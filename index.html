@@ -254,6 +254,15 @@ table.saju td small{display:block;font-size:10px;color:#6b6575;font-family:"Noto
 .sbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sbtn{min-height:46px;border:0;border-radius:10px;background:#fff;color:#5a1d1d;font:700 14px var(--font);cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:0 8px}
 .sbtn.main{grid-column:1/-1;background:linear-gradient(180deg,#fff9ea,#fbf0d4)}
+.today-row{display:grid;grid-template-columns:64px 64px 1fr;gap:10px;align-items:center;margin:4px 6px 10px}
+.today-row>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.today-row small{font-size:10px;color:#6b6575}
+.today-score b{font:800 40px/1 "Cinzel",Georgia,serif;color:#a52a26}
+.today-score span{font-size:12px;color:#6b6575}
+.today-score i{font-style:normal;color:#e8b23a;letter-spacing:2px}
+.gauge{height:10px;border-radius:5px;background:#eadfd0;margin:0 6px;overflow:hidden}
+.gauge span{display:block;height:100%;background:linear-gradient(90deg,#e58fc0,#a52a26)}
+.shared-banner{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#fff;color:#5a1d1d;font-size:13px;font-weight:700;text-align:center}
 .story{margin-top:26px;text-align:left;color:#3d3844;padding:0 4px}
 .story+.story{margin-top:44px}
 .story h4{margin:0;font-size:20px;font-weight:800;color:#2a1418;line-height:1.6;text-wrap:balance}
@@ -299,10 +308,10 @@ table.saju td small{display:block;font-size:10px;color:#6b6575;font-family:"Noto
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg>
       ရှာဖွေမှု ရလဒ် မရှိပါ
     </div>
-    <section class="invite" id="invite" hidden>
-      <p class="inv-t"><b id="inv-name"></b> က သင့်ကို fated ကို ဖိတ်ခေါ်ထားပါတယ်</p>
-      <p class="inv-s">ကိုယ့်ဆာဂျူ ကြည့်ပြီးရင် <b id="inv-code"></b> နဲ့ ချစ်သူအဖြစ် ဘယ်လောက် လိုက်ဖက်လဲ အလိုလို ထွက်လာပါမယ်။</p>
-      <button type="button" class="inv-btn" id="inv-go">ကိုယ့်ဆာဂျူ ကြည့်ပြီး လိုက်ဖက်မှု စစ်မယ်</button>
+    <section class="invite" id="shared-note" hidden>
+      <p class="inv-t" id="shared-t"></p>
+      <p class="inv-s">သူငယ်ချင်းရဲ့ ရလဒ်ကို ကြည့်ပြီးပြီဆိုရင် ကိုယ့်ကံကိုလည်း စမ်းကြည့်ပါ။</p>
+      <button type="button" class="inv-btn" id="shared-again">ရလဒ် ပြန်ကြည့်မယ်</button>
     </section>
     <section class="hero" id="home">
       <button class="card" id="card" aria-label="ဂျိုဆွန် ဗေဒင် ဖွင့်ရန်">
@@ -345,25 +354,7 @@ table.saju td small{display:block;font-size:10px;color:#6b6575;font-family:"Noto
 
     <div class="step" data-s="1" hidden>
       <p class="quote">“ နှစ်ယောက်ရဲ့ ရေစက်ကို မကြည့်ခင်၊<br>မေးခွန်း အနည်းငယ်လောက် မေးပါရစေ။ ”</p>
-      <button class="cta" data-next>ကောင်းပြီ၊ ဘာတွေ သိချင်လဲ?</button>
-    </div>
-
-    <div class="step" data-s="2" hidden>
-      <p class="quote">“ နှစ်ယောက်ရဲ့ ဆက်ဆံရေးက ဘယ်လိုလဲ ရှင်? ”</p>
-      <div class="pick">
-        <label for="rel">အခု</label>
-        <span class="select">
-          <select id="rel">
-            <option value="" selected disabled>ရွေးချယ်ပါ</option>
-            <option value="dating">ချစ်သူအဖြစ် တွဲနေ</option>
-            <option value="crush">တစ်ဖက်သတ် အချစ်</option>
-            <option value="some">အီစီကလီ</option>
-          </select>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-        </span>
-        <span>အခြေအနေ</span>
-      </div>
-      <button class="cta" id="next-final" disabled>ရှေ့ဆက်မယ်</button>
+      <button class="cta" data-go="3">ကောင်းပြီ၊ ဘာတွေ သိချင်လဲ?</button>
     </div>
 
     <div class="step form" data-s="3" hidden data-who="me"></div>
@@ -581,22 +572,22 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   function update(){const has=q.value.trim().length>0;results.hidden=!has;home.hidden=has}
 
   /* Flow */
-  const flow=$('#flow'),steps=[...flow.querySelectorAll('.step')],rel=$('#rel'),nextFinal=$('#next-final');
+  const flow=$('#flow'),steps=[...flow.querySelectorAll('.step')];
   let step=0;
   function show(i){
-    nav(i<3?'/s'+(i+1):i===3?'/form':location.pathname);
+    nav(i<2?'/s'+(i+1):i===3?'/form':location.pathname);
     step=i;flow.dataset.step=i;
     flow.classList.toggle('blur',i>=3);flow.classList.toggle('res',i===5);
     steps.forEach(s=>{const k=+s.dataset.s;s.hidden=k!==i;if(k===i){s.scrollTop=0}});
   }
-  function openFlow(){closeSearch();rel.value='';nextFinal.disabled=true;forms.forEach(f=>f.reset());flow.hidden=false;show(0)}
+  function openFlow(){closeSearch();shared=null;forms.forEach(f=>f.reset());flow.hidden=false;show(0)}
   function closeFlow(){flow.hidden=true;setNav('home')}
   $('#card').onclick=openFlow;
   flow.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
-  function uiBack(){if(!flow.hidden){if(step===5){if(rp>0){rp--;renderPage()}else show(3);return}step===0?closeFlow():show(step-1)}else if(!barS.hidden)closeSearch()}
+  flow.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
+  let shared=null;
+  function uiBack(){if(!flow.hidden){if(step===5){if(rp>0){rp--;renderPage()}else if(shared)closeFlow();else show(3);return}step===0?closeFlow():show(step===3?1:step-1)}else if(!barS.hidden)closeSearch()}
   $('#back').onclick=back;
-  rel.addEventListener('change',()=>nextFinal.disabled=!rel.value);
-  nextFinal.onclick=()=>show(3);
 
   /* Birth info forms (me, partner) */
   const tpl=$('#form-tpl');
@@ -661,6 +652,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   const LVCOL=['#f6d3d3','#f0b5b5','#eb9a9a','#e57e7e','#cc5c5c','#b44744','#982923'];
   const pctLab=v=>v<5?'ချို့တဲ့':v<12?'နည်း':v<28?'သင့်တင့်':v<38?'များ':'အလွန်များ';
   const GUIDE=[
+    "ဒါက ဒီနေ့ သင့်ရဲ့ အချစ်ကံပါ။ ဒီနေ့ရဲ့ 日辰 (နေ့ရဲ့ ကောင်းကင်ပင်စည်နဲ့ မြေအကိုင်း) ကို သင့်ဆာဂျူနဲ့ ယှဉ်ပြီး ဝတ်စားဆင်ယင်ပုံ၊ တစ်ဖက်လူကို ဆက်ဆံပုံကို အကြံပေးထားပါတယ်။ နေ့တိုင်း ပြောင်းလဲပါတယ်။",
     "ဒါက သင့်ရဲ့ ဆာဂျူ ဇယားပါ။ မွေးနှစ် (年)၊ လ (月)၊ ရက် (日)၊ အချိန် (時) လေးခုကို ‘တိုင်လေးတိုင်’ လို့ခေါ်ပါတယ်။ အပေါ်တန်းက ကောင်းကင်ပင်စည်၊ အောက်တန်းက မြေအကိုင်းပါ။ 日 တိုင်ရဲ့ အပေါ်စာလုံး (日干) က သင်ကိုယ်တိုင်ပါ။",
     "ဆာဂျူ စာလုံးတိုင်းမှာ သစ်၊ မီး၊ မြေ၊ သတ္တု၊ ရေ ဆိုတဲ့ ဒြပ်စင်ငါးပါး ရှိပါတယ်။ အပြာမြှားက တစ်ခုက နောက်တစ်ခုကို မွေးပေးတာ (生)၊ အနီမြှားက ထိန်းချုပ်တာ (克) ပါ။ ဂဏန်းက သင့်ဇယားထဲမှာ ဘယ်နှစ်လုံး ပါလဲ ပြတာပါ။",
     "စာလုံးအရေအတွက်ထက် တကယ့်အားကို ကြည့်တာပါ။ မွေးလ (月) ကို နှစ်ဆ အလေးပေးပြီး မြေအကိုင်းထဲ ဝှက်ထားတဲ့ ဒြပ်စင်တွေကိုပါ ထည့်တွက်ထားလို့ အရေအတွက်နဲ့ ကွာနိုင်ပါတယ်။ ‘ကိုယ့်ဒြပ်စင်’ က 日干 ရဲ့ ဒြပ်စင်ပါ။",
@@ -668,8 +660,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     "日干 (သင်ကိုယ်တိုင်) ရဲ့ အားအင်ကို ခုနစ်ဆင့်နဲ့ ပြထားတာပါ။ အားကောင်းရင် ကိုယ့်လမ်းကိုယ် ထွင်တတ်ပြီး၊ အားနည်းရင် ပတ်ဝန်းကျင်နဲ့ ပေါင်းစပ်တတ်ပါတယ်။ ဘယ်အဆင့်မှ ကောင်းတာ၊ ဆိုးတာ မဟုတ်ပါဘူး။",
     "대운 က ဆယ်နှစ်တစ်ကြိမ် ပြောင်းလဲတဲ့ ဘဝရဲ့ ကြီးမားတဲ့ ကံရေစီးကြောင်းပါ။ ကိုရီးယားနည်းမှာ မွေးကတည်းက အသက် ၁ နှစ်လို့ ရေတွက်လို့ အသက်က တစ်နှစ် ပိုနေနိုင်ပါတယ်။",
     "လာမယ့် နှစ်နှစ်အတွင်း အချစ်နဲ့ တွေ့နိုင်ခြေ မြင့်တဲ့ လတွေပါ။ 桃花 (도화)၊ အချစ်ကြယ်၊ နေ့အကိုင်းနဲ့ 合 ဖြစ်တဲ့ လတွေကို ရွေးထားပါတယ်။",
-    "ဒါက သင့်ဆာဂျူနဲ့ ဟန်ချက်ညီမယ့် လူအမျိုးအစားပါ။ 日干 ဒြပ်စင်၊ နေ့အကိုင်း (日支)၊ မွေးနှစ် တိရစ္ဆာန် (띠) သုံးခုကို ကိုရီးယား 궁합 နည်းနဲ့ ကြည့်ထားပါတယ်။",
-    "သင့်ရဲ့ ဆာဂျူ ကုဒ်ကို သိချင်တဲ့သူဆီ ပို့ပြီး သူလည်း စမ်းကြည့်ခိုင်းပါ။ သူ့ကုဒ်ကို ဒီမှာ ထည့်လိုက်ရင် နှစ်ယောက် ချစ်သူအဖြစ် ဘယ်လောက် လိုက်ဖက်လဲ ပြပေးပါမယ်။"
+    "နောက်ဆုံးအနေနဲ့ သင့်ဆာဂျူရဲ့ ခံစားချက်နဲ့ လိုက်ဖက်မယ့်သူကို ပြောပြပါမယ်။ အောက်ဆုံးက ‘လင့်ခ် ကူးယူမယ်’ နဲ့ သူငယ်ချင်းတွေကို မျှဝေနိုင်ပါတယ်။"
   ];
   let rp=0,R=[];
   const pad=n=>String(n).padStart(2,'0');
@@ -980,7 +971,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       <p>${kw('用神')} ${ELMY[a.yong]} နဲ့ ကိုက်တဲ့ ${EL_PLACE[a.yong]} လို နေရာမှာ တွေ့ဆုံခွင့် ပိုများပါတယ်။</p>
       <p>ဒါကြောင့် ချစ်သူ ရဖို့၊</p><ul>${tips.map(x=>`<li>${x}</li>`).join('')}</ul></section>`;
   }
-  const STORY=[stTable,stDist,stRatio,stYong,stStrength,stDae,stWhen,(p,r,a)=>stLove(p,r,a)+stMatch(p,r,a),null];
+  const STORY=[(p,r,a)=>stToday(p,r,a),stTable,stDist,stRatio,stYong,stStrength,stDae,stWhen,(p,r,a)=>stLove(p,r,a)+stPartner(p,r,a)];
   /* Glossary of Korean-only terms and culture */
   const GLOSS={
     saju:['四柱 · 八字','사주팔자',"‘တိုင်လေးတိုင်’ လို့ အဓိပ္ပာယ်ရပါတယ်။ မွေးနှစ်၊ လ၊ ရက်၊ အချိန် လေးခုကို ကောင်းကင်ပင်စည်နဲ့ မြေအကိုင်း စာလုံး ရှစ်လုံး (八字) နဲ့ ဖော်ပြတဲ့ ကိုရီးယား ရိုးရာ ကံကြမ္မာ ဖတ်နည်းပါ။ တရုတ်ပြက္ခဒိန်ကနေ ဆင်းသက်လာပေမယ့် ကိုရီးယားမှာ အလုပ်၊ အိမ်ထောင်ဖက် ရွေးတဲ့အခါ အခုထိ လူကြိုက်များပါတယ်။"],
@@ -1011,7 +1002,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     lovesin:['桃花 · 紅艶 · 怨嗔 等','도화 · 홍염 · 원진 등',"အချစ်ဆာဂျူမှာ အသုံးများတဲ့ 神殺ပါ။ 桃花 = လူကြိုက်များ၊ 紅艶 = ရင်ခုန်စရာ ဆွဲဆောင်မှု (日干 အလိုက် 甲午·乙申·丙寅·丁未·戊辰·己辰·庚戌·辛酉·壬子·癸申)၊ 驛馬 = ရွေ့လျား၊ 華蓋 = ကိုယ်ပိုင်ကမ္ဘာ၊ 魁罡·白虎·羊刃 = စွမ်းအင်ပြင်း၊ 怨嗔 = စိတ်ကောက်တတ်တဲ့ ဆက်ဆံရေး (子未·丑午·寅酉·卯申·辰亥·巳戌)။ ကျောင်းအလိုက် ဇယား နည်းနည်း ကွာနိုင်ပါတယ်။"],
     eumryeok:['陰曆 · 閏月','음력 · 윤달',"လပြက္ခဒိန်ပါ။ ကိုရီးယားမှာ 설날 (နှစ်သစ်ကူး)၊ 추석 (ဆောင်းဦး ပွဲတော်) နဲ့ အသက်ကြီးသူတွေရဲ့ မွေးနေ့ကို လပြက္ခဒိန်နဲ့ ကျင်းပလေ့ ရှိပါတယ်။ 윤달 (ဝါထပ်လ) က နှစ်အနည်းငယ်ကြာတိုင်း ထပ်ဝင်တဲ့လပါ။ မြန်မာ လပြက္ခဒိန်နဲ့ ရက်မတူလို့ မသေချာရင် နေပြက္ခဒိန် (ပုံမှန် ရက်စွဲ) ကို ရွေးပါ။"]
   };
-  const PAGE_TERMS=[['saju','ganji','ilgan','sipseong','unseong','sinsal','gwiin','mudang'],['ohaeng'],['wolryeong','ohaeng'],['yongsin','johu'],['singang','deuk','ilgan'],['daeun','koreanAge'],['seun','dohwa','spouse'],['spouse','honjap','lovesin','tti','hapchung','inman'],['gunghap','hapchung','cheonsaeng']];
+  const PAGE_TERMS=[['ilgan','sipseong','yongsin','hapchung','dohwa'],['saju','ganji','ilgan','sipseong','unseong','sinsal','gwiin','mudang'],['ohaeng'],['wolryeong','ohaeng'],['yongsin','johu'],['singang','deuk','ilgan'],['daeun','koreanAge'],['seun','dohwa','spouse'],['spouse','honjap','lovesin','tti','hapchung','inman']];
   const gloss=$('#gloss'),glist=$('#gloss-list'),gall=$('#gloss-all');
   function openGloss(keys){
     const ks=keys||Object.keys(GLOSS);
@@ -1024,56 +1015,110 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   function termsBox(i){const t=PAGE_TERMS[i];if(!t)return '';return `<div class="terms"><p>ဒီစာမျက်နှာက ကိုရီးယား ဝေါဟာရ (နှိပ်ပြီး ကြည့်ပါ)</p><div>${t.map(k=>`<button type="button" class="tchip" data-term="${k}">${GLOSS[k][0]}</button>`).join('')}</div></div>`}
   $('#rpage').addEventListener('click',e=>{const b=e.target.closest('[data-term]');if(b)openGloss([b.dataset.term])});
 
-  /* Invites: a shared link carries the sharer's code; the visitor gets their own saju, then the match runs by itself */
-  let invite=null;
-  (function readInvite(){
-    try{
-      if(HOSTED){const q=new URLSearchParams(location.search),c=q.get('ref');if(c&&readCode(c))invite={code:c.toUpperCase(),name:(q.get('n')||'').slice(0,20)}}
-      else{const m=location.hash.match(/^#ref-([0-9a-z]{3})$/i);if(m)invite={code:'FATED-'+m[1].toUpperCase(),name:''}}
-    }catch(e){}
-    if(!invite)return;
-    $('#inv-name').textContent=invite.name||'သူငယ်ချင်း';$('#inv-code').textContent=invite.code;$('#invite').hidden=false;
-    $('#inv-go').onclick=()=>{ev('invite_start');openFlow()};
-  })();
-  function shareBlock(p,r,a){
-    const code=makeCode(r,a,p.gender);
-    const me=SAJU.GAN_EL[r.dS],self=a.pct[me]+a.pct[(me+1)%5],intro=a.pct[(me+4)%5]+a.pct[(me+3)%5];
-    const url=HOSTED?`${location.origin}/?ref=${code}&n=${encodeURIComponent(p.name)}&utm_source=share`:'';
-    return `<section class="share" id="share-box" data-url="${esc(url)}" data-code="${code}">
+  /* Sharing: one link-copy button. The link carries the birth input (and name on the hosted site), so friends open the same result */
+  function encodeInput(p){const pad2=n=>String(n).padStart(2,'0');
+    return `${p.y}${pad2(p.m)}${pad2(p.d)}-${p.time?p.time.replace(':',''):'x'}-${p.lunar?(p.leap?'l2':'l1'):'s'}-${p.gender}`}
+  function decodeInput(v){const m=String(v||'').match(/^(\d{4})(\d{2})(\d{2})-(\d{4}|x)-(s|l1|l2)-(m|f)$/);if(!m)return null;
+    return {y:+m[1],m:+m[2],d:+m[3],time:m[4]==='x'?null:m[4].slice(0,2)+':'+m[4].slice(2),lunar:m[5]!=='s',leap:m[5]==='l2',gender:m[6],tz:390,lmt:-5}}
+  function shareBlock(p){
+    const code=encodeInput(p);
+    const url=HOSTED?`${location.origin}/?r=${code}&n=${encodeURIComponent(p.name)}&utm_source=share`:'';
+    return `<section class="share" id="share-box" data-url="${esc(url)}">
       <h4>သူငယ်ချင်းတွေကို မျှဝေမယ်</h4>
-      <p>ရလဒ်ကို မျှဝေပြီး သူတို့လည်း စမ်းကြည့်ခိုင်းပါ။ မျှဝေတဲ့ လင့်ခ်ကနေ ဝင်လာရင် သူတို့ ဆာဂျူ ကြည့်ပြီးတာနဲ့ သင်နဲ့ လိုက်ဖက်မှု အလိုလို ထွက်လာပါမယ်။</p>
-      <div class="scard"><b>${esc(p.name)}</b> ရဲ့ ကိုရီးယား ဆာဂျူ<br>日柱 <b>${gj(r.dS,r.P.day.z)}</b> · 用神 <b>${ELMY[a.yong]} (${ELH[a.yong]})</b> · <b>${self>=intro?'자만추':'인만추'}</b><br>ဆာဂျူ ကုဒ်: <b>${code}</b></div>
-      <div class="sbtns">
-        <button type="button" class="sbtn main" data-share="native">မျှဝေမယ်</button>
-        ${url?`<a class="sbtn" data-share="facebook" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}">Facebook</a>
-        <a class="sbtn" data-share="telegram" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent('ကျွန်ုပ်နဲ့ ဘယ်လောက် လိုက်ဖက်လဲ fated မှာ စစ်ကြည့်ပါ')}">Telegram</a>`:''}
-        <button type="button" class="sbtn" data-share="copy" ${url?'':'style="grid-column:1/-1"'}>${url?'လင့်ခ် ကူးယူမယ်':'စာသား ကူးယူမယ်'}</button>
-      </div></section>`;
+      <p>လင့်ခ်ကို ကူးပြီး Messenger၊ Viber၊ Facebook မှာ ပို့လိုက်ပါ။ သူငယ်ချင်းတွေက လင့်ခ်ကို နှိပ်ရင် ဒီရလဒ်ကို တန်းကြည့်ပြီး သူတို့လည်း စမ်းကြည့်နိုင်ပါတယ်။</p>
+      <div class="sbtns"><button type="button" class="sbtn main" data-share="copy">လင့်ခ် ကူးယူမယ်</button></div></section>`;
   }
-  function shareText(box){const url=box.dataset.url,code=box.dataset.code,it=R[0];
-    return `${it.p.name} ရဲ့ ကိုရီးယား ဆာဂျူ ရလဒ် (fated)\nကျွန်ုပ်နဲ့ ချစ်သူအဖြစ် ဘယ်လောက် လိုက်ဖက်လဲ စစ်ကြည့်ပါ။\nဆာဂျူ ကုဒ်: ${code}${url?'\n'+url:''}`}
+  function shareText(box){const it=R[0];return `${it.p.name} ရဲ့ ကိုရီးယား အချစ်ဗေဒင် ရလဒ် (fated)${box.dataset.url?'\n'+box.dataset.url:''}`}
   async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){
     try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e2){return false}}}
   $('#rpage').addEventListener('click',async e=>{
-    const b=e.target.closest('[data-share]');if(!b)return;const box=$('#share-box'),kind=b.dataset.share;ev('share',{method:kind});
-    if(kind==='native'){if(HOSTED&&navigator.share){try{await navigator.share({title:'fated',text:shareText(box),url:box.dataset.url||undefined});return}catch(err){if(err&&err.name==='AbortError')return}}
-      toast(await copyText(shareText(box))?'ကူးယူပြီးပါပြီ။ Messenger၊ Viber မှာ ကပ်ပြီး ပို့ပါ':'ကူးယူလို့ မရပါ။ ကုဒ်ကို ကိုယ်တိုင် မှတ်ပြီး ပို့ပါ');}
-    else if(kind==='copy'){toast(await copyText(box.dataset.url||shareText(box))?'ကူးယူပြီးပါပြီ':'ကူးယူလို့ မရပါ')}
+    const b=e.target.closest('[data-share]');if(!b)return;const box=$('#share-box');ev('share',{method:'copy'});
+    toast(await copyText(box.dataset.url||shareText(box))?(box.dataset.url?'လင့်ခ် ကူးယူပြီးပါပြီ':'ကူးယူပြီးပါပြီ (fated ဝဘ်ဆိုက်မှာ လင့်ခ် အပြည့် ရပါမယ်)'):'ကူးယူလို့ မရပါ');
   });
-  const PAGES=[pageTable,pageDist,pageRatio,pageYong,pageStrength,pageDae,pageWhen,pageMatch,pageCompare];
+  /* Today's fortune: today's day pillar (Myanmar date) read against the natal chart */
+  const TG_TODAY={
+    '比肩':["သူငယ်ချင်းလို ပေါ့ပေါ့ပါးပါး နေရတဲ့ နေ့","ပေါ့ပါးတဲ့ casual / sporty ပုံစံ၊ sneakers နဲ့ ဖွဲ့စည်းပါ","သူငယ်ချင်းလို တန်းတူ ဆက်ဆံပါ။ ဘယ်သူမှန်လဲ ငြင်းခုန်တာကိုတော့ ရှောင်ပါ။"],
+    '劫財':["လူမှုဆက်ဆံရေး ပွင့်ပေမယ့် ပြိုင်ဘက်လည်း ပေါ်တတ်တဲ့ နေ့","ယုံကြည်မှု ရှိပုံပေါ်တဲ့ jacket၊ ပြတ်သားတဲ့ ပုံစံ","ကိုယ့်ခံစားချက်ကို ရှင်းရှင်း ပြပါ။ မနာလိုစိတ် မပြဘဲ ယုံကြည်ပေးပါ။"],
+    '食神':["ကိုယ့်ကိုယ်ကို သဘာဝအတိုင်း ပြနိုင်ပြီး ဆွဲဆောင်မှု တက်လာတဲ့ နေ့","နူးညံ့တဲ့ ပန်းနုရောင်၊ နွေးထွေးတဲ့ natural ပုံစံ","အစားအသောက် အတူစားပြီး သူ့စကားကို စိတ်ရှည်ရှည် နားထောင်ပေးပါ။"],
+    '傷官':["စကားပြော ကောင်းပြီး ထူးခြားတဲ့ ဆွဲဆောင်မှု ပေါ်လာတဲ့ နေ့","ခေတ်ဆန်တဲ့ point accessory တစ်ခု (နားကပ်၊ နာရီ) ထည့်ပါ","ဟာသလေးနဲ့ ပြောပေမယ့် ဝေဖန်တာ၊ ထိုးနှက်တဲ့ စကားကို ရှောင်ပါ။"],
+    '偏財':["လူသစ်နဲ့ တွေ့ခွင့် များပြီး ပေါ့ပါးတဲ့ ချိန်းတွေ့မှု ကံကောင်းတဲ့ နေ့","တောက်ပတဲ့ အရောင်၊ ပွဲတက်လို ပုံစံ","ရုတ်တရက် surprise လေး (ကော်ဖီ၊ လက်ဆောင်ငယ်) ပေးကြည့်ပါ။"],
+    '正財':["တည်ငြိမ်ပြီး ယုံကြည်မှု တည်ဆောက်ရ ကောင်းတဲ့ နေ့","သပ်ရပ်တဲ့ classic ပုံစံ၊ ရှပ်အင်္ကျီ၊ ရိုးရိုး အဆင်","ချိန်းထားတဲ့ အချိန်ကို တိကျစွာ လိုက်နာပြီး ကတိကို ထိန်းပါ။"],
+    '偏官':["ပြင်းထန်တဲ့ ဆွဲဆောင်မှု ပေါ်ပြီး ရုတ်တရက် အချစ် ဝင်လာနိုင်တဲ့ နေ့","chic ဖြစ်တဲ့ အရောင်ရင့်၊ ပြတ်သားတဲ့ ပုံစံ","ယုံကြည်မှု ရှိရှိ ဦးဆောင်ပေမယ့် အမိန့်ပေးသလို မပြောပါနဲ့။"],
+    '正官':["ယုံကြည်ရတဲ့ လူကောင်းနဲ့ ဆုံနိုင်ပြီး ဂုဏ်သိက္ခာ မြင့်တဲ့ နေ့","formal / သန့်ရှင်းတဲ့ ပုံစံ၊ အဖြူ သို့မဟုတ် အပြာနု","ယဉ်ကျေးစွာ ဆက်ဆံပြီး သူ့အမြင်ကို လေးစားကြောင်း ပြပါ။"],
+    '偏印':["ကိုယ့်အတွင်းစိတ်ကို နားထောင်ပြီး အာရုံ ထက်တဲ့ နေ့","ထူးခြားတဲ့ vintage / အနုပညာဆန်တဲ့ ပုံစံ","သူ့ကိုယ်ပိုင် အချိန်ကို လေးစားပြီး ကပ်မနေဘဲ နေရာ ပေးပါ။"],
+    '正印':["ဂရုစိုက်ခံရပြီး စိတ်အေးချမ်းတဲ့ နေ့","နွေးထွေးတဲ့ knit၊ သက်တောင့်သက်သာ ပုံစံ","နွေးထွေးတဲ့ စကားလေး ပြောပြီး ‘ဘာကူညီရမလဲ’ လို့ မေးကြည့်ပါ။"]};
+  const HOURS=['23:00-01:00','01:00-03:00','03:00-05:00','05:00-07:00','07:00-09:00','09:00-11:00','11:00-13:00','13:00-15:00','15:00-17:00','17:00-19:00','19:00-21:00','21:00-23:00'];
+  function todayInfo(r,a){
+    const mm=new Date(Date.now()+390*6e4),y=mm.getUTCFullYear(),m=mm.getUTCMonth()+1,d=mm.getUTCDate();
+    const T=SAJU.compute({y,m,d,lunar:false,time:'12:00',tz:390,lmt:-5}).P.day;
+    const dz=r.P.day.z,god=SAJU.tenGod(r.dS,T.s),el=SAJU.GAN_EL[T.s],zel=SAJU.ZHI_EL[T.z];
+    let sc=62;const notes=[];
+    if(a.love.starEl===el){sc+=10;notes.push(['star','ဒီနေ့ ကောင်းကင်ပင်စည်မှာ 配偶者星 (ချစ်သူကြယ်) ဝင်လို့ အချစ်ကံ ပွင့်ပါတယ်။'])}
+    if(SAJU.isLiuhe(dz,T.z)){sc+=10;notes.push(['hap',`ဒီနေ့ မြေအကိုင်း ${SAJU.ZHI[T.z]} က သင့် 日支 ${SAJU.ZHI[dz]} နဲ့ 六合 ဖြစ်လို့ စိတ်ချင်း နီးစပ်တဲ့ နေ့ပါ။`])}
+    else if(SAJU.isSamhap(dz,T.z)){sc+=5;notes.push(['samhap',`ဒီနေ့ ${SAJU.ZHI[T.z]} က သင့် 日支 နဲ့ 三合 ဖြစ်လို့ အဖွဲ့လိုက် တွေ့ဆုံမှုက ကံကောင်းပါတယ်။`])}
+    if(SAJU.isClash(dz,T.z)){sc-=12;notes.push(['clash',`ဒီနေ့ ${SAJU.ZHI[T.z]} က သင့် 日支 ${SAJU.ZHI[dz]} နဲ့ 沖 ဖြစ်လို့ စကားများတာ၊ အထင်လွဲတာ သတိထားပါ။`])}
+    else if(SAJU.isWonjin(dz,T.z)){sc-=6;notes.push(['wonjin','ဒီနေ့ 怨嗔 ဖြစ်လို့ အသေးအဖွဲ ကိစ္စမှာ စိတ်ကောက်တတ်ပါတယ်။'])}
+    if(T.z===SAJU.PEACH[dz%4]||T.z===SAJU.PEACH[r.P.year.z%4]){sc+=8;notes.push(['peach','ဒီနေ့ 桃花 (도화) ဝင်လို့ လူတွေရဲ့ အကြည့် ကျရောက်မယ့် နေ့ပါ။'])}
+    if(T.z===SAJU.HONG[r.dS]){sc+=6;notes.push(['hong','ဒီနေ့ 紅艶 (홍염) ဝင်လို့ ရင်ခုန်စရာ ဆွဲဆောင်မှု ပြင်းပါတယ်။'])}
+    if(el===a.yong||zel===a.yong){sc+=6;notes.push(['yong','ဒီနေ့ ဒြပ်စင်က သင့် 用神 နဲ့ ကိုက်လို့ ယုံကြည်မှု ပြည့်တဲ့ နေ့ပါ။'])}
+    else if(el===a.gi){sc-=5;notes.push(['gi','ဒီနေ့ ဒြပ်စင်က သင့် 忌神 ဖြစ်လို့ အရေးကြီးတဲ့ ဆုံးဖြတ်ချက်ကို နောက်ရက် ရွှေ့ပါ။'])}
+    sc=Math.max(20,Math.min(98,sc));
+    const luckyH=[0,1,2,3,4,5,6,7,8,9,10,11].filter(z=>SAJU.ZHI_EL[z]===a.yong).map(z=>HOURS[z]);
+    return {y,m,d,T,god,el,sc,notes,luckyH};
+  }
+  function pageToday(p,r,a){
+    const t=todayInfo(r,a),stars=Math.round(t.sc/20);
+    return `<section class="sheet"><h3>${esc(p.name)} ရဲ့ ဒီနေ့ အချစ်ကံ</h3>
+      <p class="r-date">${t.y} . ${pad(t.m)} . ${pad(t.d)}</p>
+      <div class="today-row"><div>${chip(SAJU.GAN[t.T.s],SAJU.GAN_KO[t.T.s],SAJU.GAN_EL[t.T.s],t.T.s%2===0)}<small>ဒီနေ့ 日辰</small></div>
+        <div>${chip(SAJU.ZHI[t.T.z],SAJU.ZHI_KO[t.T.z],SAJU.ZHI_EL[t.T.z],t.T.z%2===0)}<small>&nbsp;</small></div>
+        <div class="today-score"><b>${t.sc}</b><span>/100</span><i aria-label="${stars} / 5">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</i><small>အချစ်ကံ အမှတ်</small></div></div>
+      <div class="gauge"><span style="width:${t.sc}%"></span></div></section>`;
+  }
+  function stToday(p,r,a){
+    const t=todayInfo(r,a),G=TG_TODAY[t.god],y=a.yong;
+    return `<section class="story"><h4>ဒီနေ့ သင့်ရဲ့ ကံ</h4><p class="sub">ဒီနေ့ 日辰 (일진) ${gj(t.T.s,t.T.z)} (${gjk(t.T.s,t.T.z)}) ကို သင့် ဆာဂျူနဲ့ ယှဉ်ကြည့်ထားပါတယ်</p>
+      <p>ဒီနေ့က သင့်အတွက် ${kw(t.god+' ('+SAJU.KO[t.god]+')')} ရဲ့ နေ့ ဖြစ်လို့ <b>${G[0]}</b> ဖြစ်ပါတယ်။ ${t.notes.map(n=>n[1]).join(' ')}</p></section>
+      <section class="story"><h4>ဒီနေ့ ဘယ်လို ဝတ်စားမလဲ</h4><p class="sub">用神 အရောင်နဲ့ ဒီနေ့ စွမ်းအင်ကို ပေါင်းထားပါတယ်</p>
+      <p>${G[1]}။ အဓိက အရောင်ကို ${kw(EL_COLOR[y])} (သင့် 用神 ${ELMY[y]}) နဲ့ ရွေးပါ။${t.el===a.gi?` ဒီနေ့ ${EL_COLOR[a.gi]} အရောင်ကိုတော့ အနည်းဆုံး ထားပါ။`:''}</p>
+      <ul><li>ကံကောင်းရာ နေရာ: ${EL_PLACE[y]}</li><li>ကံကောင်းရာ ဦးတည်ရာ: ${EL_DIR[y]}</li>${t.luckyH.length?`<li>ကံကောင်းချိန် (မြန်မာစံတော်ချိန်): ${t.luckyH.join('၊ ')}</li>`:''}</ul></section>
+      <section class="story"><h4>ဒီနေ့ တစ်ဖက်လူကို ဘယ်လို ဆက်ဆံမလဲ</h4><p class="sub">ချစ်သူ၊ ရင်ခုန်နေတဲ့သူ၊ တွေ့ခါစ လူအတွက်</p>
+      <p>${G[2]}${t.notes.some(n=>n[0]==='clash')?' ဒီနေ့ 沖 ရှိလို့ အရေးကြီးတဲ့ စကား (ဝန်ခံတာ၊ ငြင်းခုန်တာ) ကို နောက်ရက်ကို ရွှေ့တာ ကောင်းပါတယ်။':t.sc>=80?' ဒီနေ့ အချစ်ကံ မြင့်လို့ ပြောချင်တဲ့ စကားကို ရဲရဲ ပြောကြည့်ပါ။':''}</p></section>`;
+  }
+  const EL_PERSON=["ဖြောင့်မတ်ပြီး ကြီးထွားချင်စိတ် ရှိတဲ့ နွေးထွေးသူ","ပွင့်လင်းပြီး စိတ်အားထက်သန်တဲ့ ပျော်ပျော်နေတတ်သူ","တည်ငြိမ်ပြီး ယုံကြည်ရတဲ့ သည်းခံသူ","ပြတ်သားပြီး စည်းကမ်းရှိတဲ့ သစ္စာရှိသူ","အေးဆေးပြီး ဉာဏ်ထက်တဲ့ နားလည်ပေးတတ်သူ"];
+  function stPartner(p,r,a){
+    const ds=r.dS,dz=r.P.day.z,yz=r.P.year.z,me=SAJU.GAN_EL[ds];
+    const vibe=`${kw(SAJU.GAN[ds]+' '+ELMY[me])} 日干 ဖြစ်တဲ့ သင်က ${STEM_LOVE[ds]}`;
+    const goodZ=[(13-dz)%12,...[0,1,2,3,4,5,6,7,8,9,10,11].filter(x=>x!==dz&&x%4===dz%4)];
+    return `<section class="story"><h4>သင့် ဆာဂျူရဲ့ ခံစားချက်</h4><p class="sub">ဘယ်လိုလူမျိုးလဲ</p><p>${vibe}</p></section>
+      <section class="story"><h4>သင်နဲ့ လိုက်ဖက်မယ့်သူ</h4><p class="sub">用神·天干合·六合 နဲ့ ကြည့်ထားပါတယ်</p>
+      <p>သင့်ကို ဖြည့်ဆည်းပေးမယ့် ${kw(ELMY[a.yong]+' ('+ELH[a.yong]+')')} စွမ်းအင် ပြင်းတဲ့ <b>${EL_PERSON[a.yong]}</b> နဲ့ အလိုက်ဖက်ဆုံးပါ။ ${kw('天干合')} အရ 日干 ${SAJU.GAN[(ds+5)%10]} (${SAJU.GAN_KO[(ds+5)%10]}) ဖြစ်တဲ့သူနဲ့ သဘာဝအတိုင်း ဆွဲဆောင်မှု ရှိပြီး၊ 日支 ${goodZ.map(z=>SAJU.ZHI[z]).join('·')} ဖြစ်တဲ့သူနဲ့ နေ့စဉ်ဘဝ အဆင်ပြေပါတယ်။</p>
+      <p>${ANIMAL[(13-yz)%12]}၊ ${[0,1,2,3,4,5,6,7,8,9,10,11].filter(x=>x!==yz&&x%4===yz%4).map(z=>ANIMAL[z]).join('၊ ')} 띠 နဲ့ လိုက်ဖက်ပြီး ${ANIMAL[(yz+6)%12]} 띠 နဲ့တော့ နားလည်မှု ပိုလိုပါတယ်။</p></section>`;
+  }
+  const PAGES=[pageToday,pageTable,pageDist,pageRatio,pageYong,pageStrength,pageDae,pageWhen,pageMatch];
   const rdots=$('#rdots'),rnext=$('#r-next'),bubble=$('#bubble'),rpage=$('#rpage');
   rdots.innerHTML=PAGES.map(()=>'<i></i>').join('');
   function renderPage(){
     nav('/r'+(rp+1));
     const it=R[0];
-    rpage.innerHTML=PAGES[rp](it.p,it.r,it.a)+(STORY[rp]?STORY[rp](it.p,it.r,it.a):'')+termsBox(rp)+(rp===PAGES.length-1?shareBlock(it.p,it.r,it.a):'');
-    bindCompare(it);
+    rpage.innerHTML=(shared&&rp===0?`<p class="shared-banner">${esc(it.p.name)} ရဲ့ ရလဒ်ကို ကြည့်နေပါတယ်</p>`:'')+PAGES[rp](it.p,it.r,it.a)+(STORY[rp]?STORY[rp](it.p,it.r,it.a):'')+termsBox(rp)+(rp===PAGES.length-1?(shared?'':shareBlock(it.p)):'');
     bubble.textContent='“ '+GUIDE[rp]+' ”';
     [...rdots.children].forEach((d,i)=>d.classList.toggle('on',i===rp));
-    rnext.textContent=rp===PAGES.length-1?'ပင်မသို့ ပြန်မယ်':'ရှေ့ဆက်မယ်';
+    rnext.textContent=rp===PAGES.length-1?(shared?'ကိုယ်တိုင် စမ်းကြည့်မယ်':'ပင်မသို့ ပြန်မယ်'):'ရှေ့ဆက်မယ်';
     flow.querySelector('[data-s="5"]').scrollTop=0;
   }
-  rnext.onclick=()=>{if(rp<PAGES.length-1){rp++;renderPage()}else{hardHome();closeFlow()}};
+  rnext.onclick=()=>{if(rp<PAGES.length-1){rp++;renderPage()}else if(shared){shared=null;hardHome();forms.forEach(f=>f.reset());show(3)}else{hardHome();closeFlow()}};
+  function renderFrom(p){const r=SAJU.compute(p);R=[{p,r,a:SAJU.analyze(r,p.gender)}];rdots.innerHTML=PAGES.map(()=>'<i></i>').join('');rp=0;renderPage()}
+  (function readShared(){
+    let inp=null,name='';
+    try{if(HOSTED){const q=new URLSearchParams(location.search);inp=decodeInput(q.get('r'));name=(q.get('n')||'').slice(0,20)}
+      else{const m=location.hash.match(/^#r-(.+)$/);if(m)inp=decodeInput(m[1])}}catch(e){}
+    if(!inp)return;
+    const go=()=>{if(typeof Solar==='undefined'){toast('ချိတ်ဆက်မှု ပြဿနာ ဖြစ်နေပါတယ်။ ခဏနေ ပြန်ကြိုးစားပါ');return}
+      try{shared={...inp,name:name||'သူငယ်ချင်း'};flow.hidden=false;renderFrom(shared);show(5);ev('shared_view')}catch(e){toast('လင့်ခ် မှားနေပါတယ်')}};
+    $('#shared-t').textContent=(name||'သူငယ်ချင်း')+' က သူ့ရဲ့ ရလဒ်ကို မျှဝေထားပါတယ်';$('#shared-note').hidden=false;$('#shared-again').onclick=go;
+    if(typeof Solar!=='undefined')go();else addEventListener('load',go,{once:true});
+  })();
   function renderResult(){
     R=forms.map(f=>{const p=f.data(),r=SAJU.compute(p);return {p,r,a:SAJU.analyze(r,p.gender)}});
     rdots.innerHTML=PAGES.map(()=>'<i></i>').join('');
