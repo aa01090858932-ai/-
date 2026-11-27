@@ -1,0 +1,107 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="chill-hosted" content="1"><meta name="description" content="미얀마 전통 점성술로 보는 나의 운세"><meta property="og:title" content="fated · 미얀마 사주"><meta property="og:description" content="미얀마 전통 점성술로 보는 나의 운세"><meta property="og:image" content="/mm-char.webp"><meta property="og:type" content="website"><link rel="icon" href="/chill-logo.webp"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head><body><title>fated Myanmar Saju</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Cinzel:wght@700&display=swap">
+<style>
+/* Layout: one 430px phone column centered on desktop. Header, single hero card, fixed bottom nav. Page language: Korean. Content: Myanmar astrology. */
+:root{
+  --brand:#9a7034;
+  --backdrop:#e9e7ef;--bg:#ffffff;--fg:#17151c;--muted:#8a8594;--line:#ece9f1;--nav:#ffffff;
+  --shadow:0 -6px 24px rgba(23,21,28,.08);
+  --c1:#3d2a0c;--c2:#b0781c;   /* teak brown to pagoda gold */
+  --seal:#b3322b;--ph:rgba(255,255,255,.55);
+  --font:"Noto Sans KR",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --brand:#e2c48e;--backdrop:#0b0a0e;--bg:#141218;--fg:#f2f0f6;--muted:#9a95a6;--line:#24212b;--nav:#1a1820;--shadow:0 -6px 24px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --brand:#e2c48e;--backdrop:#0b0a0e;--bg:#141218;--fg:#f2f0f6;--muted:#9a95a6;--line:#24212b;--nav:#1a1820;--shadow:0 -6px 24px rgba(0,0,0,.5);color-scheme:dark}
+
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--backdrop);color:var(--fg);font-family:var(--font);line-height:1.5}
+.app{position:relative;max-width:430px;min-height:100%;margin:0 auto;background:var(--bg);
+  display:flex;flex-direction:column;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px}
+.seal{width:26px;height:26px;border-radius:4px;background:var(--seal);color:#fff;font:700 9px/1 system-ui,sans-serif;display:grid;place-items:center}
+.logo-mark{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(201,154,82,.45)}
+.logo-word{font-family:"Cinzel",Georgia,serif;font-weight:700;font-size:20px;letter-spacing:.14em;color:var(--brand)}
+.icons{display:flex;gap:6px}
+.brand{display:flex;align-items:center;gap:2px;margin-left:-10px}
+.hback:disabled{opacity:.28;cursor:default}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:10px;cursor:pointer}
+.icon-btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+
+.hero{padding:22px max(24px,env(safe-area-inset-right,0px)) 10px max(24px,env(safe-area-inset-left,0px))}
+.card{aspect-ratio:4/5;max-width:100%;border-radius:18px;overflow:hidden;position:relative;color:#fff;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(170deg,var(--c1) 0%,#6e4a14 55%,var(--c2) 100%);box-shadow:0 10px 30px rgba(20,10,30,.18)}
+.badge{position:absolute;z-index:1;top:14px;left:14px;font-size:12px;font-weight:700;background:rgba(0,0,0,.35);padding:4px 12px;border-radius:999px}
+.char{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 15%}
+.copy{position:relative;padding:90px 22px 26px;text-align:center;background:linear-gradient(180deg,transparent,rgba(60,38,8,.55) 45%,rgba(40,24,4,.85))}
+.title{font-size:40px;font-weight:900;line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+.sub{margin-top:6px;font-size:14px;opacity:.85}
+.ph-text{opacity:.6;border-bottom:1px dashed currentColor}
+
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:6;
+  background:var(--nav);box-shadow:var(--shadow);border-radius:18px 18px 0 0;display:grid;grid-template-columns:repeat(3,1fr);
+  padding:10px max(8px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:12px;line-height:1.6;padding:4px 0;border-radius:10px;text-align:center}
+.nav a[aria-current="page"]{color:var(--fg);font-weight:700}
+.nav svg{width:24px;height:24px}
+</style>
+
+<div class="app" lang="ko">
+  <header class="top">
+    <div class="bar">
+      <div class="brand"><button class="icon-btn hback" id="home-back" aria-label="뒤로 가기" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="logo"><img class="logo-mark" src="/chill-logo.webp" alt=""><span class="logo-word">fated</span></div></div>
+      <div class="icons">
+        <button class="icon-btn" aria-label="검색">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="메뉴">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M8 12h12M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="hero">
+    <article class="card">
+      <span class="badge">미얀마 사주</span>
+      <img class="char" src="/mm-char.webp" alt="미얀마 전통 의상을 입은 캐릭터">
+      <div class="copy">
+        <div class="title"><span class="ph-text">제목</span></div>
+        <div class="sub"><span class="ph-text">부제목</span></div>
+      </div>
+    </article>
+  </main>
+
+  <nav class="nav" aria-label="Main">
+    <a href="#" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1V10z"/></svg>
+      홈
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      오늘의 운세
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      지도
+    </a>
+  </nav>
+</div>
+
+<script>
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  document.querySelectorAll('.nav a').forEach(x=>x.removeAttribute('aria-current'));
+  a.setAttribute('aria-current','page');
+}));
+</script>
+</body></html>
