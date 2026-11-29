@@ -46,12 +46,20 @@
   /* ===== Country report (Korea first) =====
      Unlocks when N of the country's personal fortunes are done; combines their common outputs:
      axis averages, keywords the fortunes share most, and a closing line from that tradition's point of view. */
-  const REPORT_N=3,RPOOL={KOR:['saju','tti','gung','ny','yut','samjae','dang']};
+  /* Each country lists its personal fortunes here; a country with none yet shows its report as locked ("opens with its fortunes").
+     The report needs min(REPORT_N, number of fortunes) of them. Text templates use {c} for the country name ({이} = Korean particle). */
+  const REPORT_N=3,RPOOL={KOR:['saju','tti','gung','ny','yut','samjae','dang'],CHN:[],JPN:[],MMR:[],THA:[],VNM:[],TWN:[],BGD:[],IND:[],PHL:[]};
+  const rpReq=c=>Math.min(REPORT_N,(RPOOL[c]||[]).length);
+  function cf(str,c){const n=(L.kf.cty[c]||{}).n||c;return String(str).replace(/\{c\}/g,n).replace(/\{이\}/g,jo(n,'이','가'))}
+  function rpCardHTML(c,attr){const pool=(RPOOL[c]||[]).length,r=rpReq(c),n=Math.min(rpDone(c).length,r),u=isUnlocked(c);
+    return `<button type="button" class="kcard rpcard${u?'':' off'}" ${attr}="${c}"><span class="kcard-t"><b>${esc(cf(L.kf.rpCardT,c))}</b><small>${!pool?L.kf.rpSoon:u?L.kf.rpOpen:L.kf.rpLock(n,r)}</small></span><em class="rp-lock">${u?'→':'🔒'}</em></button>`}
+  function rpProgHTML(c){const r=rpReq(c),n=Math.min(rpDone(c).length,r),u=isUnlocked(c);
+    return r?`<p class="cv-prog">${u?L.kf.rpReady:L.kf.rpProg(n,r)}</p><div class="prog-bar cv-bar"><span style="width:${(n/r*100).toFixed(0)}%"></span></div>`:`<p class="cv-prog soon">${L.soon}</p>`}
   const rpDone=c=>(RPOOL[c]||[]).filter(id=>RES[c]&&RES[c][id]);
   const UKEY=c=>'fn-unlocked-'+c;
-  function isUnlocked(c){return rpDone(c).length>=REPORT_N}
+  function isUnlocked(c){const r=rpReq(c);return r>0&&rpDone(c).length>=r}
   function checkUnlock(c){if(!isUnlocked(c))return;let was=null;try{was=localStorage.getItem(UKEY(c))}catch(e){}
-    if(!was){try{localStorage.setItem(UKEY(c),String(Date.now()))}catch(e){};ev('report_unlock',{country:c});setTimeout(()=>toast(L.kf.rpUnlocked),900)}
+    if(!was){try{localStorage.setItem(UKEY(c),String(Date.now()))}catch(e){};ev('report_unlock',{country:c});setTimeout(()=>toast(cf(L.kf.rpUnlocked,c)),900)}
     if(typeof CV!=='undefined'&&CV)renderCountry()}
   function buildReport(c){const ids=rpDone(c),recs=ids.map(id=>RES[c][id]),s={},freq={};
     AX.forEach(k=>{const v=recs.map(r=>r.s[k]).filter(x=>x!=null);if(v.length)s[k]=Math.round(v.reduce((a,b)=>a+b,0)/v.length)});
@@ -60,10 +68,10 @@
     let lo=0,lv=999;AX.forEach((k,i)=>{if(s[k]!=null&&s[k]<lv){lv=s[k];lo=i}});
     return {ids,recs,o:{s,kw,ln:null},top:topAxis(s),lo}}
   function reportHTML(c){const R2=buildReport(c);
-    const from=R2.ids.map((id,i)=>`<li><b>${esc(id==='saju'?L.kf.sajuN:L.kf.m[id].n)}</b><br>${lineOf(R2.recs[i])}</li>`).join('');
-    return `<section class="sum rp"><p class="sum-k">${L.kf.rpT}</p><h3 class="sum-line">${L.kf.rpLine[R2.top]}</h3>${axisBlock(R2.o)}
+    const from=R2.ids.map((id,i)=>`<li><b>${esc(id==='saju'?L.kf.sajuN:(L.kf.m[id]||{}).n||id)}</b><br>${lineOf(R2.recs[i])}</li>`).join('');
+    return `<section class="sum rp"><p class="sum-k">${cf(L.kf.rpT,c)}</p><h3 class="sum-line">${cf(L.kf.rpLine[R2.top],c)}</h3>${axisBlock(R2.o)}
       <p class="rp-low">${L.kf.rpLow[R2.lo]}</p>
-      <button type="button" class="cta kinv" data-rpshare>${L.kf.rpShare}</button></section>
+      <button type="button" class="cta kinv" data-rpshare="${c}">${L.kf.rpShare}</button></section>
       <details class="rsec" open><summary>${L.kf.rpFromT(R2.ids.length)}</summary><ul class="klist2 rp-from">${from}</ul></details>
       <div class="kcatline"><p class="sec-t">${L.kf.rpNextT}</p><p>${L.kf.rpNext}</p><button type="button" class="kghost" data-gomap>${L.worldT}</button></div>`}
 
@@ -74,11 +82,11 @@
   function renderPass(){
     const stamps=STAMPS.map(st=>{const done=VISITED.includes(st.id),nm=(L.kf.cty[st.id]||{}).n||st.id;
       return `<button type="button" class="pstamp${done?' done':''}${st.img?'':' ph'}" data-pst="${st.id}" aria-label="${esc(nm)}">${stampFace(st)}<span>${esc(nm)}</span></button>`}).join('');
-    const kd=rpDone('KOR').length,unl=isUnlocked('KOR');
+
     const done=Object.keys(RES).flatMap(c=>Object.keys(RES[c]).map(id=>({c,id,r:RES[c][id]}))).sort((a,b)=>b.r.at-a.r.at);
     pvBody.innerHTML=`<p class="cv-sec">${L.kf.ppStamps} <small>${VISITED.length} / ${STAMPS.length}</small></p><div class="pstamps">${stamps}</div>
       <p class="cv-sec">${L.kf.ppReports}</p>
-      <button type="button" class="kcard${unl?'':' off'}" data-rpopen="KOR"><span class="kcard-img rp-ico">${stampFace(STAMPS[0])}</span><span class="kcard-t"><b>${esc(L.kf.rpCardT)}</b><small>${unl?L.kf.rpOpen:L.kf.rpLock(kd,REPORT_N)}</small><em>${unl?'✓':'🔒'}</em></span></button>
+      <div class="prps">${STAMPS.map(st=>rpCardHTML(st.id,'data-rpopen')).join('')}</div>
       <p class="cv-sec">${L.kf.ppDone}</p>${done.length?`<ul class="pdone">${done.map(x=>`<li><b>${esc(x.id==='saju'?L.kf.sajuN:(L.kf.m[x.id]||{}).n||x.id)}</b><span>${lineOf(x.r)}</span></li>`).join('')}</ul>`:`<p class="kpick-s" style="margin:0;text-align:left">${L.kf.ppNone}</p>`}`}
   function renderSet(){
     svBody.innerHTML=`<p class="cv-sec">${L.kf.setLang}</p><div class="slang">${['ko','en','ja','zh','my'].map(c=>`<button type="button" data-slang="${c}"${c===LANG?' aria-pressed="true"':''}>${{ko:'한국어',en:'English',ja:'日本語',zh:'中文',my:'မြန်မာ'}[c]}</button>`).join('')}</div>
@@ -92,14 +100,14 @@
   function closeTabs(){pv.hidden=sv.hidden=true;setNav('')}
   document.querySelectorAll('[data-tclose]').forEach(b=>b.onclick=back);
   pvBody.addEventListener('click',e=>{const s=e.target.closest('[data-pst]');if(s){closeTabs();openCountry(s.dataset.pst);return}
-    const r=e.target.closest('[data-rpopen]');if(r){if(!isUnlocked('KOR')){toast(L.kf.rpLock(rpDone('KOR').length,REPORT_N));return}closeTabs();openCountry('KOR');openReport()}});
+    const r=e.target.closest('[data-rpopen]');if(r){const c=r.dataset.rpopen;if(!isUnlocked(c)){toast(rpReq(c)?L.kf.rpLock(rpDone(c).length,rpReq(c)):L.kf.rpSoon);return}closeTabs();openCountry(c);openReport(c)}});
   svBody.addEventListener('click',e=>{const lg=e.target.closest('[data-slang]');if(lg){applyLang(lg.dataset.slang);renderSet();ev('lang',{lang:lg.dataset.slang});return}
     if(e.target.closest('[data-sedit]')){closeTabs();openFlow();show(3);return}
     if(e.target.closest('[data-sclear]')){clearBirth();renderSet();toast(L.kf.setCleared);return}
     if(e.target.closest('[data-sreset]')){if(!confirm(L.kf.setResetQ))return;try{['fn-results','fn-birth','fated-stamps','fated-kr','fated-yut','fn-unlocked-KOR'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}});
-  function openReport(){CVS='report';renderCountry();cv.scrollTop=0;nav('/c/kor/report');ev('report_view',{country:'KOR'})}
+  function openReport(c){c=c||CV;if(CV!==c){CV=c;cv.hidden=false}CVS='report';renderCountry();cv.scrollTop=0;nav('/c/'+c.toLowerCase()+'/report');ev('report_view',{country:c})}
   cv.addEventListener('click',async e=>{
-    if(e.target.closest('[data-rpcard]')){if(isUnlocked('KOR'))openReport();else toast(L.kf.rpLock(rpDone('KOR').length,REPORT_N));return}
+    const rc=e.target.closest('[data-rpcard]');if(rc){const c=rc.dataset.rpcard;if(isUnlocked(c))openReport(c);else toast(rpReq(c)?L.kf.rpLock(rpDone(c).length,rpReq(c)):L.kf.rpSoon);return}
     if(e.target.closest('[data-gomap]')){openMap();return}
-    if(e.target.closest('[data-rpshare]')){const R2=buildReport('KOR');ev('share',{method:'report',country:'KOR'});
-      toast(await copyText(L.kf.rpShareText(L.kf.rpLine[R2.top],R2.o.kw.map(k=>'#'+(L.kf.kw[k]||k)).join(' '))+(HOSTED?'\n'+location.origin+'/?utm_source=report':''))?L.kf.rpCopied:L.toastCopyFail)}});
+    const rs=e.target.closest('[data-rpshare]');if(rs){const c=rs.dataset.rpshare,R2=buildReport(c);ev('share',{method:'report',country:c});
+      toast(await copyText(cf(L.kf.rpShareText(cf(L.kf.rpLine[R2.top],c),R2.o.kw.map(k=>'#'+(L.kf.kw[k]||k)).join(' ')),c)+(HOSTED?'\n'+location.origin+'/?utm_source=report':''))?L.kf.rpCopied:L.toastCopyFail)}});

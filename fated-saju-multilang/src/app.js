@@ -474,7 +474,7 @@
     $('#mlead').innerHTML=STAMPS.map(st=>{const [ax,ay]=st.anchor,[sx,sy]=st.at,dx=sx-ax,dy=sy-ay,Ln=Math.hypot(dx,dy),r=st.img?30:24;
       return (Ln>r+2?`<line x1="${ax}" y1="${ay}" x2="${(sx-dx/Ln*r).toFixed(1)}" y2="${(sy-dy/Ln*r).toFixed(1)}"/>`:'')+`<circle cx="${ax}" cy="${ay}" r="3.2"/>`}).join('');
     $('#mstamps').innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),sz=st.img?64:50,nm=(L.kf.cty[st.id]||{}).n||st.id;
-      return `<button type="button" class="mstamp${done?' done':''}${st.img?'':' ph'}${st.state==='open'?' open':''}" data-st="${st.id}" aria-label="${esc(nm)}" style="left:${(st.at[0]/4).toFixed(2)}%;top:${(st.at[1]/4.3).toFixed(2)}%;width:${(sz/4).toFixed(2)}%;transform:translate(-50%,-50%) rotate(${ROT[st.id]||0}deg)">${stampFace(st)}${st.state==='open'&&!done?`<em>START</em>`:''}</button>`}).join('');
+      return `<button type="button" class="mstamp${done?' done':''}${st.img?'':' ph'}" data-st="${st.id}" aria-label="${esc(nm)}" style="left:${(st.at[0]/4).toFixed(2)}%;top:${(st.at[1]/4.3).toFixed(2)}%;width:${(sz/4).toFixed(2)}%;transform:translate(-50%,-50%) rotate(${ROT[st.id]||0}deg)">${stampFace(st)}</button>`}).join('');
   }
   function onStamp(id){const st=STAMPS.find(x=>x.id===id);if(!st)return;ev('map_stamp',{country:id});if(!mapv.hidden)closeMap();openCountry(id)}
 
@@ -491,19 +491,15 @@
         <button type="button" class="carr r" data-cstep="1" aria-label="${esc(L.kf.nextC)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="cdots" aria-hidden="true">${CORDER.map((x,j)=>`<i${j===i?' class="on"':''}></i>`).join('')}</div><p class="chint">${L.kf.cardHint}</p>`;
       cvDir='';cvNavState();return}
-    if(CVS==='report'){cvT.textContent=L.kf.rpCardT;cvKor.hidden=cvOther.hidden=true;cvJJ.hidden=true;
-      cvHero.innerHTML=`<div class="cv-stamp done">${stampFace(st,1)}</div>`+reportHTML('KOR');cvNavState();return}
+    if(CVS==='report'){cvT.textContent=cf(L.kf.rpCardT,CV);cvKor.hidden=cvOther.hidden=true;cvJJ.hidden=true;
+      cvHero.innerHTML=`<div class="cv-stamp done">${stampFace(st,1)}</div>`+reportHTML(CV);cvNavState();return}
     if(CVS==='jj'){/* inside 조선 점집: saju + Korean fortunes */
       cvT.textContent=c.n+' · '+L.cardTitle;cvKor.hidden=cvOther.hidden=true;
-      const n=Math.min(rpDone('KOR').length,REPORT_N),u=isUnlocked('KOR');
       cvHero.innerHTML=`<img class="jj-face" src="mudang-face.webp" alt="" onerror="this.hidden=true"><h3>${esc(L.cardTitle)}</h3><p>${esc(L.kf.jjS)}</p>
-        <p class="cv-prog">${u?L.kf.rpReady:L.kf.rpProg(n,REPORT_N)}</p><div class="prog-bar cv-bar"><span style="width:${(n/REPORT_N*100).toFixed(0)}%"></span></div>
-        <button type="button" class="kcard rpcard${u?'':' off'}" data-rpcard><span class="kcard-t"><b>${esc(L.kf.rpCardT)}</b><small>${u?L.kf.rpOpen:L.kf.rpLock(n,REPORT_N)}</small></span><em class="rp-lock">${u?'→':'🔒'}</em></button>`;
+        ${rpProgHTML('KOR')}${rpCardHTML('KOR','data-rpcard')}`;
       renderHomeK();cvNavState();return}
     cvT.textContent=c.n;cvNavState();/* CVS==='page': a country's own page */
-    cvHero.innerHTML=`<div class="cv-stamp${done?' done':''}${st.state==='open'?' open':''}">${stampFace(st,1)}</div><h3>${esc(c.n)}</h3><p>${esc(c.t)}</p>`+
-      (CV==='KOR'?(()=>{const n=Math.min(rpDone('KOR').length,REPORT_N),u=isUnlocked('KOR');return `<p class="cv-prog">${u?L.kf.rpReady:L.kf.rpProg(n,REPORT_N)}</p><div class="prog-bar cv-bar"><span style="width:${(n/REPORT_N*100).toFixed(0)}%"></span></div>
-        <button type="button" class="kcard rpcard${u?'':' off'}" data-rpcard><span class="kcard-t"><b>${esc(L.kf.rpCardT)}</b><small>${u?L.kf.rpOpen:L.kf.rpLock(n,REPORT_N)}</small></span><em class="rp-lock">${u?'→':'🔒'}</em></button>`})():`<p class="cv-prog soon">${L.soon}</p>`);
+    cvHero.innerHTML=`<div class="cv-stamp${done?' done':''}">${stampFace(st,1)}</div><h3>${esc(c.n)}</h3><p>${esc(c.t)}</p>`+rpProgHTML(CV)+rpCardHTML(CV,'data-rpcard');
     cvKor.hidden=CV!=='KOR';cvOther.hidden=CV==='KOR';
     if(CV!=='KOR')cvOther.innerHTML=`<p class="cv-sec">${L.cvSoonT}</p><div class="klist">${c.m.map((x,i)=>`<button type="button" class="kcard off" data-soon="${i}"><span class="kcard-img kph">${esc(L.kf.imgPh)}</span><span class="kcard-t"><b>${esc(x[0])}</b><small>${esc(x[1])}</small><em>${L.soon}</em></span></button>`).join('')}</div>`;
   }
@@ -583,8 +579,8 @@
     if(!open){mmList.hidden=true;mmCountry.setAttribute('aria-expanded','false')}else mainMenu.querySelector('button').focus()}
   function closeMenus(){setMenu(false);setMain(false)}
   function renderCountries(){
-    mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),cls=done?'done':st.state==='open'?'open':'';
-      return `<button type="button" role="menuitem" data-cty="${st.id}"><span>${L.stampCap[st.id]}</span><span class="tag-s ${cls}">${done?'✓':st.state==='open'?'▶':L.soon}</span></button>`}).join('')}
+    mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),cls=done?'done':'';
+      return `<button type="button" role="menuitem" data-cty="${st.id}"><span>${L.stampCap[st.id]}</span><span class="tag-s ${cls}">${done?'✓':st.state==='open'?'':L.soon}</span></button>`}).join('')}
   function goHome(){closeMenus();pv.hidden=sv.hidden=true;if(!kv.hidden)closeK();if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('');openCountry('KOR')}
   menuBtn.onclick=e=>{e.stopPropagation();setMenu(false);setMain(mainMenu.hidden)};
   mainMenu.addEventListener('click',e=>{e.stopPropagation();
