@@ -540,11 +540,14 @@
 /*@@WORLD@@*/
 
   /* Language switch: KO / JA / ZH / MY. Choice is kept per viewer in localStorage. */
-  const LANG_CODE={ko:'KO',ja:'JA',zh:'ZH',en:'EN',my:'MY'};
+  const LANG_CODE={ko:'KO',ja:'JA',zh:'ZH',en:'EN',my:'MY'};Object.entries(XLANG).forEach(([c,m])=>LANG_CODE[c]=m.code);
   const FONT_CSS={ko:'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap',
     ja:'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;800&display=swap',
-    zh:'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;800&display=swap'},fontOn={};
+    zh:'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;800&display=swap',
+    th:'https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700;900&family=Noto+Serif+Thai:wght@600;800&display=swap'},fontOn={};
   const langBtn=$('#lang-btn'),langMenu=$('#lang-menu'),langCur=$('#lang-cur'),appEl=$('.app');
+  /* extra languages get menu entries cloned from the existing ones */
+  {const tpl=langMenu.querySelector('[data-lang="my"]');if(tpl)Object.entries(XLANG).forEach(([c,m])=>{const b=tpl.cloneNode(true);b.dataset.lang=c;b.lang=c;b.querySelector('span').textContent=m.name;langMenu.appendChild(b)})}
   function loadFont(c){const u=FONT_CSS[c];if(!u||fontOn[c])return;fontOn[c]=1;const l=document.createElement('link');l.rel='stylesheet';l.href=u;document.head.appendChild(l)}
   function setMenu(open){langMenu.hidden=!open;langBtn.setAttribute('aria-expanded',String(open));if(open)(langMenu.querySelector('[aria-checked="true"]')||langMenu.querySelector('button')).focus()}
   function applyLang(c){
@@ -570,7 +573,7 @@
     if(!I18N[c]){try{c=localStorage.getItem('fated-lang')}catch(e){c=null}}
     if(!I18N[c]){c=null;const ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
       /* first supported browser language; anything else falls back to English */
-      for(const l of ls){const k=String(l).toLowerCase().slice(0,2);if(I18N[k]){c=k;break}}}
+      for(const l of ls){const lo=String(l).toLowerCase(),k=lo.startsWith('fil')?'tl':lo.slice(0,2);if(I18N[k]){c=k;break}}}
     return I18N[c]?c:'en';
   }
   langBtn.onclick=e=>{e.stopPropagation();setMenu(langMenu.hidden)};

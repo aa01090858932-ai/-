@@ -94,7 +94,7 @@
       <div class="prps">${STAMPS.map(st=>rpCardHTML(st.id,'data-rpopen')).join('')}</div>
       <p class="cv-sec">${L.kf.ppDone}</p>${done.length?`<ul class="pdone">${done.map(x=>`<li><b>${esc(x.id==='saju'?natName('saju',L.kf.sajuN):kTitle(x.id))}</b><span>${lineOf(x.r)}</span></li>`).join('')}</ul>`:`<p class="kpick-s" style="margin:0;text-align:left">${L.kf.ppNone}</p>`}`}
   function renderSet(){
-    svBody.innerHTML=`<p class="cv-sec">${L.kf.setLang}</p><div class="slang">${['ko','en','ja','zh','my'].map(c=>`<button type="button" data-slang="${c}"${c===LANG?' aria-pressed="true"':''}>${{ko:'한국어',en:'English',ja:'日本語',zh:'中文',my:'မြန်မာ'}[c]}</button>`).join('')}</div>
+    svBody.innerHTML=`<p class="cv-sec">${L.kf.setLang}</p><div class="slang">${['ko','en','ja','zh','my',...Object.keys(XLANG)].map(c=>`<button type="button" data-slang="${c}"${c===LANG?' aria-pressed="true"':''}>${({ko:'한국어',en:'English',ja:'日本語',zh:'中文',my:'မြန်မာ'})[c]||XLANG[c].name}</button>`).join('')}</div>
       <p class="cv-sec">${L.kf.setBirth}</p><div class="kcatline"><p>${esc(birthText(BIRTH))}</p>
       <button type="button" class="kghost" data-sedit>${L.kf.editInfo}</button>${BIRTH?`<button type="button" class="kghost" data-sclear>${L.kf.setClear}</button>`:''}</div>
       <p class="cv-sec">${L.kf.setData}</p><button type="button" class="kghost sdanger" data-sreset>${L.kf.setReset}</button>`}

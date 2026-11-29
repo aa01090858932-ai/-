@@ -514,3 +514,7 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .fn-cf-b button{background:#fff;color:var(--fn-maroon);box-shadow:inset 0 0 0 1px #cfc6b4}.fn-cf-b button.dg{background:linear-gradient(180deg,var(--fn-maroon-2),var(--fn-maroon));color:#fff;box-shadow:none}
 /* settings: account and info rows reuse cards */
 .slinks{display:flex;flex-wrap:wrap;gap:8px}.slinks .kghost{margin:0;flex:1 1 auto;min-height:44px;font-size:14px}.slinks .r-note{flex-basis:100%;margin:2px 0 0}
+:root[data-lang="ru"],:root[data-lang="fr"],:root[data-lang="de"],:root[data-lang="es"],:root[data-lang="it"],:root[data-lang="pt"],:root[data-lang="vi"],:root[data-lang="id"],:root[data-lang="ms"],:root[data-lang="tl"]{--font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans KR",sans-serif;--serif:Georgia,"Noto Serif","Noto Serif KR",serif}
+:root[data-lang="th"]{--font:"Noto Sans Thai",system-ui,sans-serif;--serif:"Noto Serif Thai","Noto Sans Thai",serif}
+.lang-menu{max-height:min(70vh,520px);overflow-y:auto}
+.slang{flex-wrap:wrap}

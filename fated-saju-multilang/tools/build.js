@@ -21,7 +21,7 @@ const saju=lines.slice(s0,s1+1).join('\n');
 const lunar=lines.find(l=>l.startsWith('<script id="lunar-lib"'));
 if(!lunar)throw new Error('lunar-lib tag not found');
 
-const packs=['my','ko','ja','zh','en'].map(l=>read(`src/i18n-${l}.js`)).join('\n');
+const packs=['my','ko','ja','zh','en','extra'].map(l=>read(`src/i18n-${l}.js`)).join('\n');
 let app=read('src/app.js');
 app=app.replace('/*@@PLATFORM@@*/',()=>read('src/platform.js'));
 if(!app.includes('/*@@I18N@@*/'))throw new Error('I18N marker missing in src/app.js');
