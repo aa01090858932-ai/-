@@ -9,9 +9,12 @@
     samjae: {img:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
     dang:   {img:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
     son:    {img:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
+    tti:    {img:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
+    gung:   {img:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
+    ny:     {img:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
     tojeong:{img:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}}
   };
-  const KMETHODS=['yut','samjae','dang','son','tojeong'],KOPEN={yut:1,samjae:1,dang:1,son:1};
+  const KMETHODS=['tti','gung','ny','yut','samjae','dang','son','tojeong'],KOPEN={tti:1,gung:1,ny:1,yut:1,samjae:1,dang:1,son:1};
   const CATS=['love','money','job','happy','family','future'];
   const CAT_ICON=[
     '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
@@ -86,7 +89,7 @@
   }
 
   /* --- Korean fortune stamps: saju + the four methods, kept per device --- */
-  const KKEY='fated-kr',KSTAMPS=['saju','yut','samjae','dang','son'];let KDONE=[];
+  const KKEY='fated-kr',KSTAMPS=['saju','tti','gung','ny','yut','samjae','dang','son'];let KDONE=[];
   try{const v=JSON.parse(localStorage.getItem(KKEY)||'[]');if(Array.isArray(v))KDONE=v.filter(x=>KSTAMPS.includes(x))}catch(e){}
   function markK(id){markVisited('KOR');if(KDONE.includes(id))return;KDONE.push(id);try{localStorage.setItem(KKEY,JSON.stringify(KDONE))}catch(e){}
     ev('kstamp',{m:id,count:KDONE.length});setTimeout(()=>toast(L.kf.krToast(KDONE.length,KSTAMPS.length)),VISITED.length===1&&id==='saju'?2300:0);renderKProg();renderHomeK();if(CV)renderCountry()}
@@ -109,7 +112,7 @@
   /* --- Method page (dialog): intro + category → (input) → result --- */
   const kv=$('#kv'),kvBody=$('#kv-body'),kvT=$('#kv-t');
   let K={m:null,step:'intro',inp:null,yut:null};
-  const STEPS={yut:['intro','throw','res'],samjae:['intro','in','res'],dang:['intro','in','res'],son:['intro','res']};
+  const STEPS={tti:['intro','in','res'],gung:['intro','in','res'],ny:['intro','in','res'],yut:['intro','throw','res'],samjae:['intro','in','res'],dang:['intro','in','res'],son:['intro','res']};
   function openK(id){closeMenus();closeSearch();K={m:id,step:'intro',inp:null,yut:null};kv.hidden=false;renderK()}
   function closeK(){kv.hidden=true;K.m=null}
   function kGo(step){K.step=step;nav('/k/'+K.m+(step==='intro'?'':'/'+step));renderK()}
@@ -124,16 +127,17 @@
     if(K.step==='intro')h=`<div class="khero">${kImg(id,'khero-img')}<h3>${esc(kTitle(id))}</h3><p>${esc(kSub(id))}</p></div>
       <div class="kabout"><p class="sec-t">${L.kf.aboutT}</p><p>${L.kf.m[id].a}</p></div>
       <button type="button" class="cta kstart" data-kstart>${id==='yut'?L.kf.yThrow:id==='son'?L.kf.sonGo:L.kf.go}</button>`;
-    else if(K.step==='in')h=kForm(id);
+    else if(K.step==='in')h=id==='tti'&&!BIRTH?ttiForm():id==='gung'&&BIRTH?gungForm():kForm(id);
     else if(K.step==='throw')h=yutThrowView();
-    else if(K.step==='res')h=id==='yut'?yutRes():id==='samjae'?samjaeRes():id==='dang'?dangRes():sonRes();
+    else if(K.step==='res')h=id==='yut'?yutRes():id==='samjae'?samjaeRes():id==='dang'?dangRes():id==='tti'?ttiRes():id==='gung'?gungRes():id==='ny'?nyRes():sonRes();
     kvBody.innerHTML=h;kv.scrollTop=0;
-    if(K.step==='in')bindKForm();
+    if(K.step==='in'){if(id==='tti'&&!BIRTH)bindTtiForm();else if(id==='gung'&&BIRTH)bindGungForm();else bindKForm()}
   }
   kvBody.addEventListener('click',e=>{
     if(e.target.closest('[data-kstart]')&&K.step==='intro'){ev('kstart',{m:K.m});
       if(K.m==='yut'){const L0=yutLocked();if(L0!=null){K.yut={code:L0,locked:true};markK('yut');kGo('res')}else{K.yut={t:[]};kGo('throw')}}
       else if(K.m==='son'){markK('son');kGo('res')}
+      else if(K.m==='gung'){if(BIRTH)kFromBirth(BIRTH);kGo('in')}
       else if(BIRTH){try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}markK(K.m);kGo('res')}
       else kGo('in');return}
     if(e.target.closest('[data-kedit]')){ev('birth_edit',{m:K.m});kGo('in');return}
@@ -149,7 +153,7 @@
       ${BIRTH?`<p class="kfill">${L.kf.useSaved}</p>`:''}
       <label class="klab" for="k-date">${L.kf.fDate}</label><input id="k-date" type="text" inputmode="numeric" maxlength="10" placeholder="0000.00.00" autocomplete="off" value="${esc(pre.date)}">
       <p class="kerr" id="k-derr" hidden>${L.errDate}</p>
-      ${id==='dang'?`<div class="krow"><label class="klab" for="k-time">${L.kf.fTime}</label><label class="kopt"><input type="checkbox" id="k-notime"${pre.notime?' checked':''}><span>${L.noTime}</span></label></div>
+      ${['dang','ny','gung'].includes(id)?`<div class="krow"><label class="klab" for="k-time">${L.kf.fTime}</label><label class="kopt"><input type="checkbox" id="k-notime"${pre.notime?' checked':''}><span>${L.noTime}</span></label></div>
       <input id="k-time" type="text" inputmode="numeric" maxlength="5" placeholder="${esc(L.fTimePh)}" autocomplete="off" value="${esc(pre.time)}"${pre.notime?' disabled':''}><p class="kerr" id="k-terr" hidden>${L.errTime}</p>`:''}
       <label class="klab" for="k-place">${L.fPlace}</label><select id="k-place" class="kselect">${placeOptions(pre.place)}</select>
       <button type="button" class="cta" id="k-go">${L.kf.calc}</button></div>`;
@@ -166,7 +170,7 @@
     go.onclick=()=>{if(!val())return;if(typeof Solar==='undefined'){toast(L.toastNet);return}
       const a=pd(),keepTime=!ti&&BIRTH&&BIRTH.time;saveBirth({y:a.y,m:a.m,d:a.d,lunar:false,leap:false,time:ti?(ptm()||null):(keepTime||null),place:$('#k-place').value});
       try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}
-      markK(K.m);kGo('res')};
+      if(K.m==='gung'&&!K.inviter){renderK();return}markK(K.m);kGo('res')};
   }
   function kFromBirth(b){const so=birthSolar(b),pl=b.place||defaultPlace(),t=b.time||null;
     K.inp={y:so.y,m:so.m,d:so.d,t,place:pl,date:`${so.y}.${pad(so.m)}.${pad(so.d)}`,time:t||'',notime:!t};
@@ -266,6 +270,86 @@
       <div class="kcatline"><p class="sec-t">${L.kf.snList}</p><ul class="kdays">${list.join('')}</ul></div>
       <p class="r-note kfoot">${L.kf.snWhy}</p><p class="r-note kfoot">${L.kf.snNote}</p>${kEnd()}`;
   }
+
+  /* ===== New Korean fortunes ===== */
+  /* 띠 운세: this year's branch against your zodiac branch (합·삼합·충·원진). Birth year only. */
+  function ttiForm(){return `<div class="kform"><h3>${L.kf.ttiYearT}</h3><label class="klab" for="k-year">${L.kf.ttiYear}</label>
+    <input id="k-year" type="text" inputmode="numeric" maxlength="4" placeholder="1996" autocomplete="off" value="${K.ttiY||''}"><button type="button" class="cta" id="k-go" disabled>${L.kf.calc}</button></div>`}
+  function bindTtiForm(){const yi=$('#k-year'),go=$('#k-go');const ok=()=>{const v=+yi.value;go.disabled=!(yi.value.length===4&&v>=1901&&v<=2099)};
+    yi.addEventListener('input',()=>{yi.value=yi.value.replace(/\D/g,'');ok()});ok();go.onclick=()=>{K.ttiY=+yi.value;markK('tti');kGo('res')}}
+  function curYear(){const t=mmToday(),z=SAJU.compute({y:t.y,m:t.m,d:t.d,lunar:false,time:'12:00',tz:t.tz,lmt:0}).P.year;return {y:t.y-((zhiOfYear(t.y)-z.z+12)%12===0?0:1),s:z.s,z:z.z}}
+  function relOf(a,b){return a===b?2:SAJU.isLiuhe(a,b)?0:SAJU.isSamhap(a,b)?1:SAJU.isClash(a,b)?5:SAJU.isWonjin(a,b)?4:3}
+  function ttiRes(){
+    const z=BIRTH&&K.r?K.r.P.year.z:zhiOfYear(K.ttiY),Y=curYear(),rel=relOf(z,Y.z),base=[80,74,62,64,52,46][rel];
+    const o={s:{love:clamp(base+(rel===0?6:0)),wealth:clamp(base),career:clamp(base+(rel===1?4:0)),health:clamp(base-(rel===5?6:0)),personality:70},
+      kw:['an'+z,['l0','l0','l1','l1','l2','l2'][rel],'el'+SAJU.ZHI_EL[z]],ln:{m:'tti',a:[rel]}};saveRes('KOR','tti',o);
+    return `<section class="sheet kres"><p class="kgua">${L.kf.sjTti(L.animal[z])} · ${SAJU.ZHI[z]}</p>
+      <p class="kverse-h">${L.kf.ttiHead(Y.y,gj(Y.s,Y.z))}</p><span class="kluck l${rel<2?0:rel<4?1:2}">${L.kf.ttiRel[rel]}</span>
+      <p class="kverse">${L.kf.ttiLine[rel]}</p>${axisBlock(o)}</section>
+      <div class="kcatline"><p class="sec-t">${L.kf.tipT}</p><p>${L.kf.ttiTip[rel]}</p></div>${BIRTH?kEditBtn():''}${kEnd()}`}
+
+  /* 궁합: two charts — day-stem union, day/year branch relations, and whether each supplies the other's helpful element */
+  let GP=null; /* partner input */
+  function gungForm(){const inv=K.inviter;return `<div class="kform"><h3>${L.kf.ghPartnerT}</h3>
+    ${inv?'':`<label class="klab" for="k-pname">${L.kf.ghPName}</label><input id="k-pname" type="text" maxlength="20" autocomplete="off" value="${esc(GP&&GP.name||'')}">`}
+    <label class="klab" for="k-pdate">${L.kf.ghPDate}</label><input id="k-pdate" type="text" inputmode="numeric" maxlength="10" placeholder="0000.00.00" autocomplete="off" value="${esc(GP&&GP.date||'')}">
+    <p class="kerr" id="k-derr" hidden>${L.errDate}</p>
+    <div class="krow"><label class="klab" for="k-ptime">${L.kf.fTime}</label><label class="kopt"><input type="checkbox" id="k-pnotime"${GP&&!GP.time?' checked':''}><span>${L.noTime}</span></label></div>
+    <input id="k-ptime" type="text" inputmode="numeric" maxlength="5" placeholder="${esc(L.fTimePh)}" autocomplete="off" value="${esc(GP&&GP.time||'')}">
+    <button type="button" class="cta" id="k-go">${L.kf.calc}</button></div>`}
+  function bindGungForm(){const di=$('#k-pdate'),ti=$('#k-ptime'),nt=$('#k-pnotime'),go=$('#k-go'),nm=$('#k-pname');
+    const fmt=(v,parts,sep)=>{const dg=v.replace(/\D/g,'');let o='',i=0;parts.forEach((n,k)=>{const sg=dg.slice(i,i+n);if(!sg)return;o+=(k?sep:'')+sg;i+=n});return o};
+    const pd=()=>{const m=di.value.match(/^(\d{4})\.(\d{2})\.(\d{2})$/);if(!m)return null;const y=+m[1],mo=+m[2],d=+m[3];if(y<1901||y>2099)return null;const t=new Date(Date.UTC(y,mo-1,d));return t.getUTCMonth()===mo-1&&t.getUTCDate()===d?{y,m:mo,d}:null};
+    const pt=()=>{if(nt.checked)return '';const m=ti.value.match(/^(\d{2}):(\d{2})$/);return m&&+m[1]<24&&+m[2]<60?ti.value:null};
+    const val=()=>{const a=pd(),b=pt();$('#k-derr').hidden=!(di.value.length===10&&!a);go.disabled=!(a&&b!==null);return a&&b!==null};
+    di.addEventListener('input',()=>{di.value=fmt(di.value,[4,2,2],'.');val()});ti.addEventListener('input',()=>{ti.value=fmt(ti.value,[2,2],':');val()});
+    nt.addEventListener('change',()=>{ti.disabled=nt.checked;if(nt.checked)ti.value='';val()});ti.disabled=nt.checked;val();
+    go.onclick=()=>{if(!val())return;const a=pd(),t=pt()||null;GP={name:nm?nm.value.trim():'',date:di.value,time:t,...a};markK('gung');kGo('res')}}
+  function gungScore(A,B){/* A,B: {r,a} */
+    const ds1=A.r.dS,ds2=B.r.dS,d1=A.r.P.day.z,d2=B.r.P.day.z,y1=A.r.P.year.z,y2=B.r.P.year.z,why=[];let sc=60,comp=60;
+    if((ds1+5)%10===ds2){sc+=12;why.push('stem')}else if(SAJU.GAN_EL[ds1]===SAJU.GAN_EL[ds2])sc+=4;
+    if(SAJU.isLiuhe(d1,d2)){sc+=12;why.push('bh')}else if(SAJU.isSamhap(d1,d2)){sc+=8;why.push('bs')}
+    if(SAJU.isClash(d1,d2)){sc-=12;why.push('bc')}else if(SAJU.isWonjin(d1,d2)){sc-=8;why.push('bw')}
+    if(SAJU.isLiuhe(y1,y2))sc+=6;else if(SAJU.isSamhap(y1,y2))sc+=4;if(SAJU.isClash(y1,y2))sc-=6;else if(SAJU.isWonjin(y1,y2))sc-=4;
+    const top=a=>a.count.indexOf(Math.max(...a.count));
+    if(top(B.a)===A.a.yong){sc+=8;comp+=14;why.push('c1')}if(top(A.a)===B.a.yong){sc+=8;comp+=14;why.push('c2')}
+    if(!why.length)why.push('none');
+    return {sc:Math.max(25,Math.min(96,sc)),comp:clamp(comp),why}}
+  function gungRes(){
+    const me=birthInput(BIRTH),A={r:K.r,a:SAJU.analyze(K.r,me.gender||'f')};
+    const src=K.inviter?K.inviter.inp:{y:GP.y,m:GP.m,d:GP.d,lunar:false,time:GP.time,...placeTZ(me.place,GP.y,GP.m,GP.d,GP.time)};
+    const rB=SAJU.compute(src),B={r:rB,a:SAJU.analyze(rB,src.gender||'m')},g=gungScore(A,B),tier=g.sc>=78?0:g.sc>=60?1:2;
+    const pn=K.inviter?(K.inviter.name||L.invFriend):(GP.name||L.kf.ghThey),mn=me.name||L.kf.ghMe;
+    const o={s:{love:g.sc,personality:g.comp},kw:[['l0','an7','el1'],['l1','g1','el2'],['l2','g4','an10']][tier],ln:{m:'gung',a:[tier]}};saveRes('KOR','gung',o);
+    const code=encodeInput({...me,gender:me.gender||'f'}),url=HOSTED?`${location.origin}/?g=${code}&n=${encodeURIComponent(me.name||'')}&utm_source=invite`:`${location.href.split('#')[0]}#g-${code}`;
+    return `<section class="sheet kres"><p class="kgua">${esc(L.kf.ghAnd(mn,pn))}</p>
+      <div class="kscore"><b>${g.sc}</b><span>/100</span></div><span class="kluck l${tier}">${L.kf.luck[tier]}</span>
+      <p class="kverse">${L.kf.ghLine[tier]}</p>${axisBlock(o)}</section>
+      <div class="kcatline"><p class="sec-t">${L.kf.ghWhyT}</p><ul class="klist2">${g.why.map(k=>`<li>${L.kf.ghWhy[k]}</li>`).join('')}</ul></div>
+      ${K.inviter?'':`<div class="kcatline"><p class="sec-t">${L.kf.ghInvite}</p><p>${L.kf.ghInviteP}</p><button type="button" class="cta kinv" data-kinv="${esc(url)}">${L.copyLink}</button></div>`}${kEnd()}`}
+  kvBody.addEventListener('click',async e=>{const b=e.target.closest('[data-kinv]');if(!b)return;ev('share',{method:'invite',m:'gung'});
+    toast(await copyText(L.kf.ghInviteText(BIRTH&&BIRTH.name||'')+'\n'+b.dataset.kinv)?L.toastLinkCopied:L.toastCopyFail)});
+  function openInvite(inv){K={m:'gung',step:'intro',inp:null,yut:null,inviter:inv};closeMenus();kv.hidden=false;ev('invite_open');
+    if(BIRTH){try{kFromBirth(BIRTH)}catch(e){}markK('gung');K.step='res'}else K.step='in';renderK();
+    toast(L.kf.ghInvT(inv.name||L.invFriend))}
+
+  /* 2027 신년운 (丁未年): the year's stem as a ten-god group, its branch against your day branch, and fire/earth against your helpful element */
+  const NY={y:2027,s:3,z:7};
+  function nyRes(){
+    const r=K.r,a=SAJU.analyze(r,(BIRTH&&BIRTH.gender)||'f'),g=GRP[SAJU.tenGod(r.dS,NY.s)],dz=r.P.day.z,male=BIRTH&&BIRTH.gender==='m';
+    const t=[62,62,62,62,62];const add=(i,v)=>t[i]+=v;
+    [[()=>{add(2,4);add(1,-6);add(4,6)}],[()=>{add(0,8);add(2,4)}],[()=>{add(1,12);if(male)add(0,6)}],[()=>{add(2,12);if(!male)add(0,6);add(3,-4)}],[()=>{add(3,6);add(2,4);add(4,4)}]][g][0]();
+    const yy=[1,2].includes(a.yong),gi=[1,2].includes(a.gi);if(yy)t.forEach((_,i)=>t[i]+=6);if(gi)t.forEach((_,i)=>t[i]-=6);
+    const br=SAJU.isLiuhe(dz,NY.z)?'hap':SAJU.isSamhap(dz,NY.z)?'sam':SAJU.isClash(dz,NY.z)?'clash':SAJU.isWonjin(dz,NY.z)?'won':'none';
+    if(br==='hap')add(0,6);if(br==='sam')add(2,4);if(br==='clash'){add(0,-8);add(3,-8)}if(br==='won')add(0,-4);
+    const s=Object.fromEntries(AX.map((k,i)=>[k,clamp(t[i])])),avg=t.reduce((x,y)=>x+y,0)/5,tier=avg>=70?0:avg>=58?1:2;
+    const o={s,kw:['g'+g,['l0','l1','l2'][tier],'el'+(yy?a.yong:2)],ln:{m:'ny',a:[g]}};saveRes('KOR','ny',o);
+    const good=[];for(let m=1;m<=12;m++){const P=SAJU.compute({y:NY.y,m,d:15,lunar:false,time:'12:00',tz:540,lmt:0}).P.month;if(SAJU.GAN_EL[P.s]===a.yong||SAJU.ZHI_EL[P.z]===a.yong)good.push(m)}
+    return `<section class="sheet kres"><p class="kgua">${gj(NY.s,NY.z)} · ${SAJU.tenGod(r.dS,NY.s)}</p>
+      <p class="kverse-h">${L.kf.nyHead(NY.y)}</p><span class="kluck l${tier}">${L.kf.luck[tier]}</span>
+      <p class="kverse">${L.kf.nyLine[g]}</p>${axisBlock(o)}</section>
+      <div class="kcatline"><p class="sec-t">${L.kf.nyBrT}</p><p>${L.kf.nyBr[br]}</p></div>
+      <div class="kcatline"><p class="sec-t">${L.kf.nyMonthsT}</p><p>${good.length?good.slice(0,4).map(L.kf.nyMonth).join(' · '):L.kf.nyNoMonth}</p></div>${kEditBtn()}${kEnd()}`}
 
   /* language switch hook */
   function kfApply(){

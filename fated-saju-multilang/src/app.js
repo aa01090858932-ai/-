@@ -432,6 +432,9 @@
   (function readShared(){
     try{if(HOSTED){const q=new URLSearchParams(location.search);sharedInp=decodeInput(q.get('r'));sharedName=(q.get('n')||'').slice(0,20)}
       else{const m=location.hash.match(/^#r-(.+)$/);if(m)sharedInp=decodeInput(m[1])}}catch(e){}
+    /* compatibility invite: #g-<code> (or ?g= on the hosted site) opens the compatibility page with the inviter as partner */
+    try{let gi=null,gn='';if(HOSTED){const q=new URLSearchParams(location.search);gi=decodeInput(q.get('g'));gn=(q.get('n')||'').slice(0,20)}else{const m=location.hash.match(/^#g-(.+)$/);if(m)gi=decodeInput(m[1])}
+      if(gi){const run=()=>openInvite({inp:gi,name:gn});if(typeof Solar!=='undefined')setTimeout(run,0);else addEventListener('load',run,{once:true})}}catch(e){}
     if(!sharedInp)return;
     $('#shared-note').hidden=false;$('#shared-again').onclick=goShared;
     if(typeof Solar!=='undefined')goShared();else addEventListener('load',goShared,{once:true});
