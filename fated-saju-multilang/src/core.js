@@ -69,7 +69,7 @@
     let lo=0,lv=999;AX.forEach((k,i)=>{if(s[k]!=null&&s[k]<lv){lv=s[k];lo=i}});
     return {ids,recs,o:{s,kw,ln:null},top:topAxis(s),lo}}
   function reportHTML(c){const R2=buildReport(c);
-    const from=R2.ids.map((id,i)=>`<li><b>${esc(id==='saju'?L.kf.sajuN:(L.kf.m[id]||{}).n||id)}</b><br>${lineOf(R2.recs[i])}</li>`).join('');
+    const from=R2.ids.map((id,i)=>`<li><b>${esc(id==='saju'?natName('saju',L.kf.sajuN):kTitle(id))}</b><br>${lineOf(R2.recs[i])}</li>`).join('');
     return `<section class="sum rp"><p class="sum-k">${cf(L.kf.rpT,c)}</p><h3 class="sum-line">${cf(L.kf.rpLine[R2.top],c)}</h3>${axisBlock(R2.o)}
       <p class="rp-low">${L.kf.rpLow[R2.lo]}</p>
       <button type="button" class="cta kinv" data-rpshare="${c}">${L.kf.rpShare}</button></section>
@@ -88,7 +88,7 @@
     pvBody.innerHTML=`<p class="cv-sec">${L.kf.ppStamps} <small>${VISITED.length} / ${STAMPS.length}</small></p><div class="pstamps">${stamps}</div>
       <p class="cv-sec">${L.kf.ppReports}</p>
       <div class="prps">${STAMPS.map(st=>rpCardHTML(st.id,'data-rpopen')).join('')}</div>
-      <p class="cv-sec">${L.kf.ppDone}</p>${done.length?`<ul class="pdone">${done.map(x=>`<li><b>${esc(x.id==='saju'?L.kf.sajuN:(L.kf.m[x.id]||{}).n||x.id)}</b><span>${lineOf(x.r)}</span></li>`).join('')}</ul>`:`<p class="kpick-s" style="margin:0;text-align:left">${L.kf.ppNone}</p>`}`}
+      <p class="cv-sec">${L.kf.ppDone}</p>${done.length?`<ul class="pdone">${done.map(x=>`<li><b>${esc(x.id==='saju'?natName('saju',L.kf.sajuN):kTitle(x.id))}</b><span>${lineOf(x.r)}</span></li>`).join('')}</ul>`:`<p class="kpick-s" style="margin:0;text-align:left">${L.kf.ppNone}</p>`}`}
   function renderSet(){
     svBody.innerHTML=`<p class="cv-sec">${L.kf.setLang}</p><div class="slang">${['ko','en','ja','zh','my'].map(c=>`<button type="button" data-slang="${c}"${c===LANG?' aria-pressed="true"':''}>${{ko:'한국어',en:'English',ja:'日本語',zh:'中文',my:'မြန်မာ'}[c]}</button>`).join('')}</div>
       <p class="cv-sec">${L.kf.setBirth}</p><div class="kcatline"><p>${esc(birthText(BIRTH))}</p>

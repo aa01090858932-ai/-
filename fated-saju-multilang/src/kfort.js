@@ -103,11 +103,11 @@
 
   /* --- Home: list of Korean fortune pages --- */
   const klist=$('#klist');
-  const kTitle=id=>WF[id]?T(WF[id].name):(KCOPY[id].title[LANG]||'').trim()||L.kf.m[id].n,kSub=id=>WF[id]?T(WF[id].sub):(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
+  const kTitle=id=>natName(id,WF[id]?T(WF[id].name):(KCOPY[id].title[LANG]||'').trim()||L.kf.m[id].n),kSub=id=>WF[id]?T(WF[id].sub):(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
   const kImg=(id,cls)=>(KCOPY[id]||{}).img?`<img class="${cls}" src="${esc(KCOPY[id].img)}" alt="" onerror="this.hidden=true">`:`<span class="${cls} kph">${L.kf.imgPh}</span>`;
   function renderHomeK(){
     klist.innerHTML=`<button type="button" class="kcard" data-km="saju">${kImg('saju','kcard-img')}
-      <span class="kcard-t"><b>${esc(L.kf.sajuN)}</b><small>${esc(L.kf.sajuD)}</small><em>${L.kf.sajuTag}${KDONE.includes('saju')?' · ✓':''}</em></span></button>`+KMETHODS.map(id=>`<button type="button" class="kcard${KOPEN[id]?'':' off'}" data-km="${id}">${kImg(id,'kcard-img')}
+      <span class="kcard-t"><b>${esc(natName('saju',L.kf.sajuN))}</b><small>${esc(L.kf.sajuD)}</small><em>${L.kf.sajuTag}${KDONE.includes('saju')?' · ✓':''}</em></span></button>`+KMETHODS.map(id=>`<button type="button" class="kcard${KOPEN[id]?'':' off'}" data-km="${id}">${kImg(id,'kcard-img')}
       <span class="kcard-t"><b>${esc(kTitle(id))}</b><small>${esc(kSub(id))}</small><em>${KOPEN[id]?L.kf.m[id].tag:L.kf.soon}${KDONE.includes(id)?' · ✓':''}</em></span></button>`).join('')}
   klist.addEventListener('click',e=>{const b=e.target.closest('[data-km]');if(!b)return;const id=b.dataset.km;ev('kmethod',{m:id});
     if(id==='saju'){openFlow();return}

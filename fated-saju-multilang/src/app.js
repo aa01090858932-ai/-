@@ -486,7 +486,7 @@
       cvT.textContent=c.n;cvKor.hidden=cvOther.hidden=cvJJ.hidden=true;const i=CORDER.indexOf(CV),kor=CV==='KOR';
       cvHero.innerHTML=`<div class="ccar${cvDir?' slide'+cvDir:''}"><button type="button" class="ccard${kor?' kor':''}${done?' done':''}" data-copen aria-label="${esc(kor?L.cardTitle:c.n)}">
           ${kor?`<img class="ccard-bg" src="mudang-kr.webp" alt="" onerror="this.hidden=true"><span class="ccard-badge">${stampFace(st)}</span>`:`<span class="ccard-st">${stampFace(st,1)}</span>`}
-          <span class="ccard-copy"><span class="ccard-k">${esc(kor?c.n:Object.keys(WF).filter(k=>WF[k].c===CV&&!WF[k].soon).map(k=>T(WF[k].name)).join(' · '))}</span><span class="ccard-t">${esc(kor?L.cardTitle:c.n)}</span><span class="ccard-s">${esc(kor?L.cardSub:c.t)}</span></span></button>
+          <span class="ccard-copy"><span class="ccard-k">${esc(kor?c.n:Object.keys(WF).filter(k=>WF[k].c===CV&&!WF[k].soon).map(k=>NAT[k]?NAT[k][0]:T(WF[k].name)).join(' · '))}</span><span class="ccard-t">${esc(kor?L.cardTitle:c.n)}</span><span class="ccard-s">${esc(kor?L.cardSub:c.t)}</span></span></button>
         <button type="button" class="carr l" data-cstep="-1" aria-label="${esc(L.kf.prevC)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" class="carr r" data-cstep="1" aria-label="${esc(L.kf.nextC)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="cdots" aria-hidden="true">${CORDER.map((x,j)=>`<i${j===i?' class="on"':''}></i>`).join('')}</div><p class="chint">${L.kf.cardHint}</p>`;
@@ -501,7 +501,7 @@
     cvT.textContent=c.n;cvNavState();/* CVS==='page': a country's own page */
     cvHero.innerHTML=`<div class="cv-stamp${done?' done':''}">${stampFace(st,1)}</div><h3>${esc(c.n)}</h3><p>${esc(c.t)}</p>`+rpProgHTML(CV)+rpCardHTML(CV,'data-rpcard');
     cvKor.hidden=CV!=='KOR';cvOther.hidden=CV==='KOR';
-    if(CV!=='KOR'){const ms=Object.keys(WF).filter(k=>WF[k].c===CV);cvOther.innerHTML=`<p class="cv-sec">${L.cvOpenT}</p><div class="klist">${ms.map(k=>{const w=WF[k];return `<button type="button" class="kcard${w.soon?' off':''}" ${w.soon?`data-soon="${k}"`:`data-wm="${k}"`}><span class="kcard-img kph">${esc(L.kf.imgPh)}</span><span class="kcard-t"><b>${esc(T(w.name))}</b><small>${esc(T(w.sub))}</small><em>${w.soon?L.soon:T(w.tag)}${RES[CV]&&RES[CV][k]?' · ✓':''}</em></span></button>`}).join('')}</div>`}
+    if(CV!=='KOR'){const ms=Object.keys(WF).filter(k=>WF[k].c===CV);cvOther.innerHTML=`<p class="cv-sec">${L.cvOpenT}</p><div class="klist">${ms.map(k=>{const w=WF[k];return `<button type="button" class="kcard${w.soon?' off':''}" ${w.soon?`data-soon="${k}"`:`data-wm="${k}"`}><span class="kcard-img kph">${esc(L.kf.imgPh)}</span><span class="kcard-t"><b>${esc(kTitle(k))}</b><small>${esc(T(w.sub))}</small><em>${w.soon?L.soon:T(w.tag)}${RES[CV]&&RES[CV][k]?' · ✓':''}</em></span></button>`}).join('')}</div>`}
   }
   const CORDER=STAMPS.map(x=>x.id);
   const cvRoot=()=>!CVS;let cvDir='';
