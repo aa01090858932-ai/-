@@ -33,14 +33,14 @@
   /* Search: any query shows "no results" */
   const barD=$('#bar-default'),barS=$('#bar-search'),q=$('#q'),results=$('#results'),home=$('#home');
   function openSearch(){closeMenus();barD.hidden=true;barS.hidden=false;q.value='';q.focus();nav('/search')}
-  function closeSearch(){barS.hidden=true;barD.hidden=false;results.hidden=true;home.hidden=false}
+  function closeSearch(){barS.hidden=true;barD.hidden=false;results.hidden=true;home.hidden=false;kmore.hidden=false}
   $('#open-search').onclick=openSearch;
   $('#close-search').onclick=back;
   $('#search-back').onclick=back;
   $('#home-back').onclick=closeSearch;
   barS.addEventListener('submit',e=>{e.preventDefault();q.blur();update();ev('search')});
   q.addEventListener('input',update);
-  function update(){const has=q.value.trim().length>0;results.hidden=!has;home.hidden=has}
+  function update(){const has=q.value.trim().length>0;results.hidden=!has;home.hidden=has;kmore.hidden=has}
 
   /* Flow */
   const flow=$('#flow'),steps=[...flow.querySelectorAll('.step')];
@@ -51,13 +51,13 @@
     flow.classList.toggle('blur',i>=3);flow.classList.toggle('res',i===5);
     steps.forEach(s=>{const k=+s.dataset.s;s.hidden=k!==i;if(k===i){s.scrollTop=0}});
   }
-  function openFlow(){closeMenus();closeSearch();shared=null;forms.forEach(f=>f.reset());flow.hidden=false;show(0)}
+  function openFlow(){closeMenus();closeSearch();shared=null;CAT='love';forms.forEach(f=>f.reset());flow.hidden=false;show(0)}
   function closeFlow(){flow.hidden=true;setNav('home')}
   $('#card').onclick=openFlow;
   flow.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
   flow.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
   let shared=null;
-  function uiBack(){if(!mapv.hidden){closeMap();return}if(!flow.hidden){if(step===5){if(rp>0){rp--;renderPage()}else if(shared)closeFlow();else show(3);return}step===0?closeFlow():show(step===3?1:step-1)}else if(!barS.hidden)closeSearch()}
+  function uiBack(){if(!kv.hidden){kBack();return}if(!mapv.hidden){closeMap();return}if(!flow.hidden){if(step===5){if(rp>0){rp--;renderPage()}else if(shared)closeFlow();else show(3);return}step===0?closeFlow():show(step===3?1:step-1)}else if(!barS.hidden)closeSearch()}
   $('#back').onclick=back;
 
   /* Birth info forms (me, partner) */
@@ -101,7 +101,7 @@
     root.querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>{gender=b.dataset.g;root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));validate()});
     submit.onclick=()=>{if(typeof Solar==='undefined'||typeof Lunar==='undefined'){toast(L.toastNet);return}
       try{renderResult()}catch(e){toast(L.toastCalc);return}
-      ev('saju_done',{cal:cal(),time:notime.checked?'unknown':'known',gender,lang:LANG});show(5);markVisited('KOR')};
+      ev('saju_done',{cal:cal(),time:notime.checked?'unknown':'known',gender,lang:LANG,cat:CAT});show(5);markK('saju')};
     return {
       reset(){name.value='';date.value='';time.value='';time.disabled=false;notime.checked=false;leap.checked=false;leapWrap.hidden=true;root.querySelector('[data-lhint]').hidden=true;
         root.querySelector('input[value="solar"]').checked=true;gender='';root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed','false'));errD.hidden=errT.hidden=true;submit.disabled=true},
@@ -337,14 +337,14 @@
   }
   gloss.querySelectorAll('[data-gclose]').forEach(b=>b.onclick=()=>{gloss.hidden=true});
   gall.onclick=()=>openGloss(null);
-  function termsBox(i){const t=PAGE_TERMS[i];if(!t)return '';return `<div class="terms"><p>${L.termsT}</p><div>${t.map(k=>`<button type="button" class="tchip" data-term="${k}">${L.gloss[k][0]}</button>`).join('')}</div></div>`}
+  function termsBox(t){if(!t)return '';return `<div class="terms"><p>${L.termsT}</p><div>${t.map(k=>`<button type="button" class="tchip" data-term="${k}">${L.gloss[k][0]}</button>`).join('')}</div></div>`}
   $('#rpage').addEventListener('click',e=>{const b=e.target.closest('[data-term]');if(b)openGloss([b.dataset.term])});
 
   /* Sharing: one link-copy button. The link carries the birth input (and name on the hosted site), so friends open the same result */
   function encodeInput(p){const pad2=n=>String(n).padStart(2,'0');
-    return `${p.y}${pad2(p.m)}${pad2(p.d)}-${p.time?p.time.replace(':',''):'x'}-${p.lunar?(p.leap?'l2':'l1'):'s'}-${p.gender}`}
-  function decodeInput(v){const m=String(v||'').match(/^(\d{4})(\d{2})(\d{2})-(\d{4}|x)-(s|l1|l2)-(m|f)$/);if(!m)return null;
-    return {y:+m[1],m:+m[2],d:+m[3],time:m[4]==='x'?null:m[4].slice(0,2)+':'+m[4].slice(2),lunar:m[5]!=='s',leap:m[5]==='l2',gender:m[6],tz:390,lmt:-5}}
+    return `${p.y}${pad2(p.m)}${pad2(p.d)}-${p.time?p.time.replace(':',''):'x'}-${p.lunar?(p.leap?'l2':'l1'):'s'}-${p.gender}`+(CAT!=='love'?'-'+CAT:'')}
+  function decodeInput(v){const m=String(v||'').match(/^(\d{4})(\d{2})(\d{2})-(\d{4}|x)-(s|l1|l2)-(m|f)(?:-(money|job|happy|family|future))?$/);if(!m)return null;
+    return {y:+m[1],m:+m[2],d:+m[3],time:m[4]==='x'?null:m[4].slice(0,2)+':'+m[4].slice(2),lunar:m[5]!=='s',leap:m[5]==='l2',gender:m[6],cat:m[7]||'love',tz:390,lmt:-5}}
   function shareBlock(p){
     const code=encodeInput(p);
     const url=HOSTED?`${location.origin}/?r=${code}&n=${encodeURIComponent(p.name)}&utm_source=share`:'';
@@ -362,22 +362,22 @@
   });
   const PAGES=[pageToday,pageTable,pageDist,pageRatio,pageYong,pageStrength,pageDae,pageWhen,pageMatch];
   const rdots=$('#rdots'),rnext=$('#r-next'),bubble=$('#bubble'),rpage=$('#rpage');
-  rdots.innerHTML=PAGES.map(()=>'<i></i>').join('');
   function renderPage(){
     nav('/r'+(rp+1));
-    const it=R[0],p=it.p.name?it.p:{...it.p,name:L.invFriend};
-    rpage.innerHTML=(shared&&rp===0?`<p class="shared-banner">${L.sharedBanner(esc(p.name))}</p>`:'')+PAGES[rp](p,it.r,it.a)+(STORY[rp]?STORY[rp](p,it.r,it.a):'')+termsBox(rp)+(rp===PAGES.length-1?(shared?'':shareBlock(it.p)):'');
-    bubble.textContent=L.quote(L.guide[rp]);
+    const it=R[0],p=it.p.name?it.p:{...it.p,name:L.invFriend},S=curSet(),pg=S[rp],last=rp===S.length-1;
+    if(rdots.children.length!==S.length)rdots.innerHTML=S.map(()=>'<i></i>').join('');
+    rpage.innerHTML=(shared&&rp===0?`<p class="shared-banner">${L.sharedBanner(esc(p.name))}</p>`:'')+pg.pg(p,it.r,it.a)+(pg.st?pg.st(p,it.r,it.a):'')+termsBox(pg.t)+(last?(shared?'':shareBlock(it.p)):'');
+    bubble.textContent=L.quote(pg.g());
     [...rdots.children].forEach((d,i)=>d.classList.toggle('on',i===rp));
-    rnext.textContent=rp===PAGES.length-1?(shared?L.tryMine:L.homeBtn):L.next;
+    rnext.textContent=last?(shared?L.tryMine:L.homeBtn):L.next;
     flow.querySelector('[data-s="5"]').scrollTop=0;
   }
-  rnext.onclick=()=>{if(rp<PAGES.length-1){rp++;renderPage()}else if(shared){shared=null;hardHome();forms.forEach(f=>f.reset());show(3)}else{hardHome();closeFlow()}};
-  function renderFrom(p){const r=SAJU.compute(p);R=[{p,r,a:SAJU.analyze(r,p.gender)}];rdots.innerHTML=PAGES.map(()=>'<i></i>').join('');rp=0;renderPage()}
+  rnext.onclick=()=>{if(rp<curSet().length-1){rp++;renderPage()}else if(shared){shared=null;hardHome();forms.forEach(f=>f.reset());show(3)}else{hardHome();closeFlow()}};
+  function renderFrom(p){const r=SAJU.compute(p);R=[{p,r,a:SAJU.analyze(r,p.gender)}];rdots.innerHTML='';rp=0;renderPage()}
   /* A shared link opens the sharer's result directly */
   let sharedInp=null,sharedName='';
   function goShared(){if(typeof Solar==='undefined'){toast(L.toastNet2);return}
-    try{shared={...sharedInp,name:sharedName};flow.hidden=false;renderFrom(shared);show(5);ev('shared_view')}catch(e){toast(L.badLink)}}
+    try{shared={...sharedInp,name:sharedName};CAT=sharedInp.cat||'love';flow.hidden=false;renderFrom(shared);show(5);ev('shared_view')}catch(e){toast(L.badLink)}}
   function renderShared(){if(sharedInp)$('#shared-t').textContent=L.sharedT(sharedName||L.invFriend)}
   (function readShared(){
     try{if(HOSTED){const q=new URLSearchParams(location.search);sharedInp=decodeInput(q.get('r'));sharedName=(q.get('n')||'').slice(0,20)}
@@ -388,10 +388,10 @@
   })();
   function renderResult(){
     R=forms.map(f=>{const p=f.data(),r=SAJU.compute(p);return {p,r,a:SAJU.analyze(r,p.gender)}});
-    rdots.innerHTML=PAGES.map(()=>'<i></i>').join('');
+    rdots.innerHTML='';
     rp=0;renderPage();
   }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!flow.hidden)closeFlow()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!kv.hidden)closeK();else if(!flow.hidden)closeFlow()}});
 
   /* Fortune map: Asia drawn from Natural Earth data (pre-projected Web Mercator), stamps drawn in SVG so nothing can break */
   const STAMPS=[
@@ -426,7 +426,7 @@
   function renderProg(){const n=VISITED.length,t=STAMPS.length;
     $('#prog-t').innerHTML=L.progLabel(n,t);$('#prog-fill').style.width=(n/t*100).toFixed(1)+'%'}
   function renderMap(){
-    renderProg();
+    renderProg();renderKProg();
     $('#stamprow').innerHTML=STAMPS.map(st=>`<button type="button" data-st="${st.id}" aria-label="${st.label}"><svg viewBox="0 0 100 100" aria-hidden="true">${stampSVG(st,50,50,44)}</svg><span class="${st.state==='soon'?'soon':''}">${L.stampCap[st.id]}</span></button>`).join('');
   }
   function onStamp(id){const st=STAMPS.find(x=>x.id===id);if(!st)return;ev('map_stamp',{country:id});
@@ -444,6 +444,8 @@
   $('#mapv-back').onclick=()=>{if(HOSTED&&depth>0)history.back();else closeMap()};
   mapv.addEventListener('click',e=>{const g=e.target.closest('[data-st]');if(g)onStamp(g.dataset.st)});
   mapv.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-st]')){e.preventDefault();onStamp(e.target.closest('[data-st]').dataset.st)}});
+
+/*@@KFORT@@*/
 
   /* Language switch: KO / JA / ZH / MY. Choice is kept per viewer in localStorage. */
   const LANG_CODE={ko:'KO',ja:'JA',zh:'ZH',en:'EN',my:'MY'};
@@ -465,7 +467,7 @@
     langMenu.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.lang===c)));
     renderShared();setHint();
     if(!mapv.hidden)renderMap();
-    renderProg();if(!mmList.hidden)renderCountries();
+    renderProg();if(!mmList.hidden)renderCountries();kfApply();
     if(!flow.hidden&&step===5&&R.length)renderPage();
     if(!gloss.hidden)openGloss(glossKeys);
     try{localStorage.setItem('fated-lang',c)}catch(e){}
@@ -494,7 +496,7 @@
   function renderCountries(){
     mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),cls=done?'done':st.state==='open'?'open':'';
       return `<button type="button" role="menuitem" data-cty="${st.id}"><span>${L.stampCap[st.id]}</span><span class="tag-s ${cls}">${done?'✓':st.state==='open'?'▶':L.soon}</span></button>`}).join('')}
-  function goHome(){closeMenus();if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('home')}
+  function goHome(){closeMenus();if(!kv.hidden)closeK();if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('home')}
   menuBtn.onclick=e=>{e.stopPropagation();setMenu(false);setMain(mainMenu.hidden)};
   mainMenu.addEventListener('click',e=>{e.stopPropagation();
     const c=e.target.closest('[data-cty]');if(c){const id=c.dataset.cty;closeMenus();if(id==='KOR')setNav('fortune');onStamp(id);return}

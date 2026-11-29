@@ -67,6 +67,11 @@
         </span>
       </button>
     </section>
+    <section class="kmore" id="kmore">
+      <h2 data-kf="moreT"></h2>
+      <p data-kf="moreS"></p>
+      <div class="klist" id="klist"></div>
+    </section>
   </main>
 
   <nav class="nav" aria-label="Main">
@@ -90,14 +95,15 @@
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
 
-    <div class="step" data-s="0">
-      <h2 class="f-title" data-i="loveTitle"></h2>
-      <p class="f-sub" data-i="loveSub"></p>
-      <button class="cta" data-next data-i="s0cta"></button>
+    <div class="step kstep0" data-s="0">
+      <h2 class="f-title" data-i="cardTitle"></h2>
+      <p class="f-sub" data-kf="pickT"></p>
+      <p class="kpick-s0" data-kf="pickS"></p>
+      <div class="kcats" id="catgrid-flow"></div>
     </div>
 
     <div class="step" data-s="1" hidden>
-      <p class="quote" data-ih="s1quote"></p>
+      <p class="quote" id="s1-quote"></p>
       <button class="cta" data-go="3" data-i="s1cta"></button>
     </div>
 
@@ -165,6 +171,7 @@
       <div class="mapcard" id="mapcard" role="button" tabindex="0" data-ia="aria-label:mapZoomAria"><img src="asia-map.webp" width="1200" height="1290" data-ia="alt:mapAlt" alt="" onerror="this.parentNode.classList.add('noimg')"></div>
       <div class="stamprow" id="stamprow"></div>
       <div class="prog" id="stampprog"><p class="prog-t" id="prog-t"></p><div class="prog-bar"><span id="prog-fill"></span></div><p class="prog-h" data-i="progHint"></p></div>
+      <div class="prog kprog" id="kprog"></div>
       <p class="mapv-note" data-i="mapNote"></p>
     </div>
   </div>
@@ -176,6 +183,13 @@
       <div class="gloss-list" id="gloss-list"></div>
       <button type="button" class="gloss-all" id="gloss-all" hidden data-i="glossAll"></button>
     </div>
+  </div>
+  <div class="kv" id="kv" hidden role="dialog" aria-modal="true" aria-labelledby="kv-t">
+    <div class="kv-head">
+      <button type="button" class="icon-btn" id="kv-back" data-ia="aria-label:back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 id="kv-t"></h2>
+    </div>
+    <div class="kv-body" id="kv-body"></div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>

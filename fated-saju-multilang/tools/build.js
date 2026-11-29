@@ -25,6 +25,8 @@ const packs=['my','ko','ja','zh','en'].map(l=>read(`src/i18n-${l}.js`)).join('\n
 let app=read('src/app.js');
 if(!app.includes('/*@@I18N@@*/'))throw new Error('I18N marker missing in src/app.js');
 app=app.replace('/*@@I18N@@*/',()=>packs);
+if(!app.includes('/*@@KFORT@@*/'))throw new Error('KFORT marker missing in src/app.js');
+app=app.replace('/*@@KFORT@@*/',()=>read('src/kfort.js'));
 
 const page='<title>fated Saju Multilingual</title>\n'+head+'\n'+read('src/extra.css')+'\n</style>\n\n'+
   read('src/markup.html')+'\n<script>\n'+saju+'\n\n'+app+'</script>\n'+lunar+'\n';

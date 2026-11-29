@@ -25,6 +25,12 @@ for(const l of ['ko','ja','zh','en']){
   }
   for(const k of Object.keys(p))if(!(k in base)&&!optional.has(k))issues.push('extra '+k);
   if(p.lvh&&p.lvh.length!==7)issues.push('lvh length');
+  // Korean fortune pages (kf): full-depth key and shape check, plus array lengths
+  (function deep(b,q,path){for(const k of Object.keys(b)){const pp=path+'.'+k;
+    if(!(k in q)){issues.push('missing '+pp);continue}
+    if(shape(b[k])!==shape(q[k]))issues.push(`shape ${pp}: ${shape(b[k])} vs ${shape(q[k])}`);
+    else if(b[k]&&typeof b[k]==='object')deep(b[k],q[k],pp)}
+    for(const k of Object.keys(q))if(!(k in b))issues.push('extra '+path+'.'+k)})(base.kf,p.kf||{},'kf');
   // gloss key order should match (glossary "view all" order)
   if(Object.keys(p.gloss).join()!==Object.keys(base.gloss).join())issues.push('gloss key order differs');
   console.log(l, issues.length?issues:'OK');
