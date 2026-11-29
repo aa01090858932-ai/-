@@ -246,3 +246,9 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .mstamp.open img{filter:grayscale(.25) opacity(.9)}
 .mstamp.done img{filter:none}
 .cv-stamp.open img{filter:grayscale(.25) opacity(.9)}.cv-stamp.done img{filter:none}
+.kabout{background:#fff;border-radius:14px;padding:14px;text-align:left}
+.kabout p{margin:0;font-size:15px;line-height:1.85}
+.kabout .sec-t{margin-bottom:4px}
+.kstart{margin-top:4px;background:linear-gradient(180deg,#7a2a26,#5a1d1d);color:#fff}
+.jj-face{display:block;width:96px;height:96px;margin:6px auto 0;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 4px 14px rgba(29,43,79,.18)}
+.khero-img.kph{display:grid;place-items:center}

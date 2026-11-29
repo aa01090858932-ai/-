@@ -99,9 +99,11 @@
   const kTitle=id=>(KCOPY[id].title[LANG]||'').trim()||L.kf.m[id].n,kSub=id=>(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
   const kImg=(id,cls)=>KCOPY[id].img?`<img class="${cls}" src="${esc(KCOPY[id].img)}" alt="" onerror="this.hidden=true">`:`<span class="${cls} kph">${L.kf.imgPh}</span>`;
   function renderHomeK(){
-    klist.innerHTML=KMETHODS.map(id=>`<button type="button" class="kcard${KOPEN[id]?'':' off'}" data-km="${id}">${kImg(id,'kcard-img')}
+    klist.innerHTML=`<button type="button" class="kcard" data-km="saju"><img class="kcard-img" src="mudang-face.webp" alt="" onerror="this.hidden=true">
+      <span class="kcard-t"><b>${esc(L.kf.sajuN)}</b><small>${esc(L.kf.sajuD)}</small><em>${L.kf.sajuTag}${KDONE.includes('saju')?' · ✓':''}</em></span></button>`+KMETHODS.map(id=>`<button type="button" class="kcard${KOPEN[id]?'':' off'}" data-km="${id}">${kImg(id,'kcard-img')}
       <span class="kcard-t"><b>${esc(kTitle(id))}</b><small>${esc(kSub(id))}</small><em>${KOPEN[id]?L.kf.m[id].tag:L.kf.soon}${KDONE.includes(id)?' · ✓':''}</em></span></button>`).join('')}
   klist.addEventListener('click',e=>{const b=e.target.closest('[data-km]');if(!b)return;const id=b.dataset.km;ev('kmethod',{m:id});
+    if(id==='saju'){openFlow();return}
     if(!KOPEN[id]){toast(L.kf.soonToast(L.kf.m[id].n));return}openK(id)});
 
   /* --- Method page (dialog): intro + category → (input) → result --- */
@@ -120,7 +122,8 @@
     if(!K.m)return;const id=K.m;kvT.textContent=kTitle(id);
     let h='';
     if(K.step==='intro')h=`<div class="khero">${kImg(id,'khero-img')}<h3>${esc(kTitle(id))}</h3><p>${esc(kSub(id))}</p></div>
-      <p class="kpick-t">${L.kf.pickT}</p><p class="kpick-s">${L.kf.pickS}</p><div class="kcats">${catGrid(K.cat)}</div>`;
+      <div class="kabout"><p class="sec-t">${L.kf.aboutT}</p><p>${L.kf.m[id].a}</p></div>
+      <button type="button" class="cta kstart" data-kstart>${id==='yut'?L.kf.yThrow:id==='son'?L.kf.sonGo:L.kf.go}</button>`;
     else if(K.step==='in')h=kForm(id);
     else if(K.step==='throw')h=yutThrowView();
     else if(K.step==='res')h=id==='yut'?yutRes():id==='samjae'?samjaeRes():id==='dang'?dangRes():sonRes();
@@ -128,8 +131,7 @@
     if(K.step==='in')bindKForm();
   }
   kvBody.addEventListener('click',e=>{
-    const c=e.target.closest('[data-cat]');
-    if(c&&K.step==='intro'){K.cat=c.dataset.cat;ev('kcat',{m:K.m,cat:K.cat});
+    if(e.target.closest('[data-kstart]')&&K.step==='intro'){ev('kstart',{m:K.m});
       if(K.m==='yut'){const L0=yutLocked();if(L0!=null){K.yut={code:L0,locked:true};markK('yut');kGo('res')}else{K.yut={t:[]};kGo('throw')}}
       else if(K.m==='son'){markK('son');kGo('res')}
       else kGo('in');return}
@@ -165,7 +167,6 @@
       markK(K.m);kGo('res')};
   }
   const luckBadge=t=>`<span class="kluck l${t}">${L.kf.luck[t]}</span>`;
-  const catLine=t=>{const ci=catIdx(K.cat);return `<div class="kcatline"><p class="sec-t">${L.kf.readT(L.kf.cats[ci])}</p><p>${L.kf.lt[CATS[ci]][t]}</p></div>`};
   const kEnd=()=>`<div class="kend"><button type="button" class="cta" data-kagain>${L.kf.again}</button><button type="button" class="kghost" data-khome>${L.homeBtn}</button></div>`;
 
   /* 윷점: three throws of four sticks; flat side up counts. 도1 개2 걸3, 윷·모 both 4 (encykorea). One result per category per day. */
@@ -178,11 +179,11 @@
   const yutIdx=code=>{const s=String(code);return (s[0]-1)*16+(s[1]-1)*4+(s[2]-1)};
   const YKEY='fated-yut';
   function yutStore(){try{const v=JSON.parse(localStorage.getItem(YKEY)||'{}');return v&&v.d===ymd(mmToday())?v:{d:ymd(mmToday()),r:{}}}catch(e){return {d:ymd(mmToday()),r:{}}}}
-  function yutLocked(){const v=yutStore();return v.r&&v.r[K.cat]?v.r[K.cat]:null}
+  function yutLocked(){const v=yutStore();return v.r&&v.r.all?v.r.all:null}
   function stick(){return crypto.getRandomValues(new Uint8Array(1))[0]<128}
   function sticksSVG(flats,roll){return `<div class="ysticks${roll?' roll':''}">${[0,1,2,3].map(i=>`<span class="ystick ${flats&&flats[i]?'flat':'round'}"></span>`).join('')}</div>`}
   function yutThrowView(){const t=K.yut.t,left=3-t.length,last=t[t.length-1];
-    return `<div class="ythrow"><p class="kpick-t">${L.kf.cats[catIdx(K.cat)]} · ${L.kf.m.yut.n}</p>
+    return `<div class="ythrow"><p class="kpick-t">${L.kf.m.yut.n}</p>
       <div id="ystage">${sticksSVG(last&&last.f,false)}</div>
       <div class="ymals">${[0,1,2].map(i=>t[i]?`<span class="ymal on"><b>${L.kf.yMal[t[i].k]}</b><small>${L.kf.yAnimal[t[i].k]}</small></span>`:`<span class="ymal"></span>`).join('')}</div>
       <p class="kpick-s">${left?L.kf.yHint(left):'&nbsp;'}</p>
@@ -196,15 +197,15 @@
     setTimeout(()=>{K.yut.t.push({f,k});yBusy=false;
       if(K.yut.t.length<3){renderK();return}
       const v=K.yut.t.map(x=>Math.min(x.k+1,4)),code=v[0]*100+v[1]*10+v[2];
-      const s=yutStore();s.r[K.cat]=code;try{localStorage.setItem(YKEY,JSON.stringify(s))}catch(e){}
-      K.yut.code=code;K.yut.locked=false;ev('yut_done',{code,cat:K.cat});markK('yut');renderK();setTimeout(()=>{if(K.step==='throw')kGo('res')},reduce?0:650)},reduce?0:700);
+      const s=yutStore();s.r.all=code;try{localStorage.setItem(YKEY,JSON.stringify(s))}catch(e){}
+      K.yut.code=code;K.yut.locked=false;ev('yut_done',{code});markK('yut');renderK();setTimeout(()=>{if(K.step==='throw')kGo('res')},reduce?0:650)},reduce?0:700);
   }
   function yutRes(){const code=K.yut.code,i=yutIdx(code),t=+YUT_LUCK[i],s=String(code);
     const mal=d=>{const v=+d;return v===4?`${L.kf.yMal[3]}/${L.kf.yMal[4]}`:L.kf.yMal[v-1]};
     return `<section class="sheet kres"><p class="kgua">${L.kf.yGua(code)} · ${mal(s[0])} · ${mal(s[1])} · ${mal(s[2])}</p>
       <p class="kverse-h">${YUT_H[i]}</p><p class="kverse">${L.kf.yut[i]}</p>${luckBadge(t)}
       ${K.yut.locked?`<p class="r-note" style="margin-top:12px">${L.kf.yLocked}</p>`:''}</section>
-      ${catLine(t)}<p class="r-note kfoot">${L.kf.yNote}</p>${kEnd()}`}
+      <div class="kcatline"><p class="sec-t">${L.kf.yReadT}</p><p>${L.kf.yRead[t]}</p></div><p class="r-note kfoot">${L.kf.yNote}</p>${kEnd()}`}
 
   /* 삼재: birth-year branch group → the three years whose branch starts the group's run (encykorea). Year boundary: 입춘, as in the saju engine. */
   const SJ_START=[2,11,8,5]; /* by branch %4: 子辰申→寅, 丑巳酉→亥, 寅午戌→申, 卯未亥→巳 */
@@ -222,7 +223,6 @@
       <p class="kverse">${st<0?L.kf.sjNoneD:L.kf.sjDesc[st]}</p>
       <p class="sec-t" style="margin-top:16px">${L.kf.sjLine}</p><div class="ksjline">${line}</div>
       <p class="r-note" style="margin-top:6px">${L.kf.sjNext(n,n+2)}</p></section>
-      ${catLine(luck)}
       <div class="kcatline"><p class="sec-t">${L.kf.sjCharmT}</p><ul class="klist2">${L.kf.sjCharm.map(x=>`<li>${x}</li>`).join('')}</ul></div>
       <p class="r-note kfoot">${L.kf.sjNote}</p>${kEnd()}`;
   }
@@ -236,7 +236,7 @@
       `<div class="kdg"><p class="kdg-st">${L.kf.dgStage[i]}</p><p class="kdg-h">${DG_H[s]}<small>${L.kf.dgStar[s]}</small></p>${luckBadge(DG_BAD[s]?2:0)}<p class="kdg-m">${L.kf.dgMean[s]}</p></div>`).join('');
     const ss=[e,mi,la,lf].filter(x=>x!=null),bad=ss.filter(s=>DG_BAD[s]).length,luck=bad===0?0:bad*2<=ss.length?1:2;
     return `<section class="sheet kres"><p class="kgua">${L.kf.dgLunar(lm,ld,lun.getMonth()<0)}</p><div class="kdgs">${cards}</div></section>
-      ${catLine(luck)}<p class="r-note kfoot">${L.kf.dgNote}</p>${kEnd()}`;
+      <div class="kcatline"><p class="sec-t">${L.kf.dgSumT}</p><p>${L.kf.dgSum[luck]}</p></div><p class="r-note kfoot">${L.kf.dgNote}</p>${kEnd()}`;
   }
 
   /* 손 없는 날: lunar day ending 1·2 east, 3·4 south, 5·6 west, 7·8 north, 9 sky, 0 earth; sky/earth = no son (encykorea) */
@@ -246,12 +246,11 @@
     const wd=new Intl.DateTimeFormat(L.htmlLang,{weekday:'short'}),list=[];
     for(let i=1;i<=60&&list.length<6;i++){const dt=new Date(Date.UTC(t.y,t.m-1,t.d+i)),s=Solar.fromYmd(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate()),l=s.getLunar();
       if(l.getDay()%10===9||l.getDay()%10===0)list.push(`<li><b>${dt.getUTCMonth()+1}/${dt.getUTCDate()}</b> ${wd.format(dt)}<small>${L.kf.snLunar(Math.abs(l.getMonth()),l.getDay())}</small></li>`)}
-    const ci=catIdx(K.cat);
     return `<section class="sheet kres"><p class="r-date" style="font-size:20px;margin:0">${t.y} . ${pad(t.m)} . ${pad(t.d)}</p><p class="kgua">${L.kf.snLunar(Math.abs(lun.getMonth()),lun.getDay())}</p>
       <div class="kson"><span class="kson-c${free?' free':''}">${L.kf.snDir[dir]}</span></div>
       <p class="kverse-h">${free?L.kf.snFree:L.kf.snAt(L.kf.snDir[dir])}</p>${luckBadge(free?0:1)}
       <p class="kverse">${free?L.kf.snFreeD:L.kf.snAvoid(L.kf.snDir[dir])}</p></section>
-      <div class="kcatline"><p class="sec-t">${L.kf.snDoT(L.kf.cats[ci])}</p><p>${L.kf.snDo[ci]}</p></div>
+      <div class="kcatline"><p class="sec-t">${L.kf.snDoAllT}</p><ul class="klist2">${L.kf.snDo.map(x=>`<li>${x}</li>`).join('')}</ul></div>
       <div class="kcatline"><p class="sec-t">${L.kf.snList}</p><ul class="kdays">${list.join('')}</ul></div>
       <p class="r-note kfoot">${L.kf.snWhy}</p><p class="r-note kfoot">${L.kf.snNote}</p>${kEnd()}`;
   }

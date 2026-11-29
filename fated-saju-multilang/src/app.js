@@ -87,7 +87,7 @@
   }
   function openFlow(){closeMenus();closeSearch();shared=null;CAT='love';forms.forEach(f=>f.reset());flow.hidden=false;show(0)}
   function closeFlow(){flow.hidden=true;setNav('home')}
-  $('#card').onclick=openFlow;
+  $('#card').onclick=()=>openJeomjip();
   $('#land-start').onclick=()=>{ev('start');setNav('map');openMap()};
   flow.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
   flow.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
@@ -467,17 +467,22 @@
   function onStamp(id){const st=STAMPS.find(x=>x.id===id);if(!st)return;ev('map_stamp',{country:id});if(!mapv.hidden)closeMap();openCountry(id)}
 
   /* Country page: hero (stamp + tradition) and fortune cards. Korea has live fortunes; the others list candidate methods as Coming soon. */
-  const cv=$('#cv'),cvT=$('#cv-t'),cvHero=$('#cv-hero'),cvKor=$('#cv-kor'),cvOther=$('#cv-other');let CV=null;
+  const cv=$('#cv'),cvT=$('#cv-t'),cvHero=$('#cv-hero'),cvKor=$('#cv-kor'),cvOther=$('#cv-other'),cvJJ=$('#cv-jj');let CV=null,CVS=null;
   function renderCountry(){if(!CV)return;const st=STAMPS.find(x=>x.id===CV),c=L.kf.cty[CV],done=VISITED.includes(CV);
+    cvJJ.hidden=CVS!=='jj';
+    if(CVS==='jj'){/* inside 조선 점집: saju + Korean fortunes */
+      cvT.textContent=L.cardTitle;cvKor.hidden=cvOther.hidden=true;
+      cvHero.innerHTML=`<img class="jj-face" src="mudang-face.webp" alt="" onerror="this.hidden=true"><h3>${esc(L.cardTitle)}</h3><p>${esc(L.kf.jjS)}</p><p class="cv-prog">${L.cvDone(KDONE.length,KSTAMPS.length)}</p><div class="prog-bar cv-bar"><span style="width:${(KDONE.length/KSTAMPS.length*100).toFixed(0)}%"></span></div>`;
+      renderHomeK();return}
     cvT.textContent=c.n;
     cvHero.innerHTML=`<div class="cv-stamp${done?' done':''}${st.state==='open'?' open':''}">${stampFace(st,1)}</div><h3>${esc(c.n)}</h3><p>${esc(c.t)}</p>`+
       (CV==='KOR'?`<p class="cv-prog">${L.cvDone(KDONE.length,KSTAMPS.length)}</p><div class="prog-bar cv-bar"><span style="width:${(KDONE.length/KSTAMPS.length*100).toFixed(0)}%"></span></div>`:`<p class="cv-prog soon">${L.soon}</p>`);
     cvKor.hidden=CV!=='KOR';cvOther.hidden=CV==='KOR';
-    if(CV==='KOR')renderHomeK();
-    else cvOther.innerHTML=`<p class="cv-sec">${L.cvSoonT}</p><div class="klist">${c.m.map((x,i)=>`<button type="button" class="kcard off" data-soon="${i}"><span class="kcard-img kph">${esc(L.kf.imgPh)}</span><span class="kcard-t"><b>${esc(x[0])}</b><small>${esc(x[1])}</small><em>${L.soon}</em></span></button>`).join('')}</div>`;
+    if(CV!=='KOR')cvOther.innerHTML=`<p class="cv-sec">${L.cvSoonT}</p><div class="klist">${c.m.map((x,i)=>`<button type="button" class="kcard off" data-soon="${i}"><span class="kcard-img kph">${esc(L.kf.imgPh)}</span><span class="kcard-t"><b>${esc(x[0])}</b><small>${esc(x[1])}</small><em>${L.soon}</em></span></button>`).join('')}</div>`;
   }
-  function openCountry(id){closeMenus();closeSearch();CV=id;renderCountry();cv.hidden=false;cv.scrollTop=0;nav('/c/'+id.toLowerCase());ev('country_open',{country:id})}
-  function closeCountry(){cv.hidden=true;CV=null;setNav('home')}
+  function openCountry(id){closeMenus();closeSearch();CV=id;CVS=null;renderCountry();cv.hidden=false;cv.scrollTop=0;nav('/c/'+id.toLowerCase());ev('country_open',{country:id})}
+  function closeCountry(){if(CVS){CVS=null;renderCountry();cv.scrollTop=0;return}cv.hidden=true;CV=null;setNav('home')}
+  function openJeomjip(){if(CV!=='KOR'){CV='KOR';cv.hidden=false}CVS='jj';renderCountry();cv.scrollTop=0;nav('/c/kor/jeomjip');ev('jeomjip_open')}
   $('#cv-back').onclick=back;
   cvOther.addEventListener('click',e=>{const b=e.target.closest('[data-soon]');if(!b)return;const i=+b.dataset.soon,c=L.kf.cty[CV];
     ev('soon_click',{country:CV,method:i});toast(L.cvSoonToast(c.m[i][0]))});
@@ -542,7 +547,7 @@
   function renderCountries(){
     mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),cls=done?'done':st.state==='open'?'open':'';
       return `<button type="button" role="menuitem" data-cty="${st.id}"><span>${L.stampCap[st.id]}</span><span class="tag-s ${cls}">${done?'✓':st.state==='open'?'▶':L.soon}</span></button>`}).join('')}
-  function goHome(){closeMenus();if(!kv.hidden)closeK();if(!cv.hidden)closeCountry();if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('home')}
+  function goHome(){closeMenus();if(!kv.hidden)closeK();if(!cv.hidden){CVS=null;closeCountry()}if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('home')}
   menuBtn.onclick=e=>{e.stopPropagation();setMenu(false);setMain(mainMenu.hidden)};
   mainMenu.addEventListener('click',e=>{e.stopPropagation();
     const c=e.target.closest('[data-cty]');if(c){const id=c.dataset.cty;closeMenus();if(id==='KOR')setNav('fortune');onStamp(id);return}

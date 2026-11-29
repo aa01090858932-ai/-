@@ -568,6 +568,12 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .mstamp.open img{filter:grayscale(.25) opacity(.9)}
 .mstamp.done img{filter:none}
 .cv-stamp.open img{filter:grayscale(.25) opacity(.9)}.cv-stamp.done img{filter:none}
+.kabout{background:#fff;border-radius:14px;padding:14px;text-align:left}
+.kabout p{margin:0;font-size:15px;line-height:1.85}
+.kabout .sec-t{margin-bottom:4px}
+.kstart{margin-top:4px;background:linear-gradient(180deg,#7a2a26,#5a1d1d);color:#fff}
+.jj-face{display:block;width:96px;height:96px;margin:6px auto 0;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 4px 14px rgba(29,43,79,.18)}
+.khero-img.kph{display:grid;place-items:center}
 
 </style>
 
@@ -771,6 +777,9 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
           <span class="sub"><span class="k" data-i="cardK"></span><span data-i="cardSub"></span></span>
         </span>
       </button>
+      </div>
+      <div id="cv-jj" hidden>
+        <p class="cv-sec" data-i="cvOpenT"></p>
         <div class="klist" id="klist"></div>
       </div>
       <div id="cv-other" hidden></div>
@@ -1179,17 +1188,18 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`တံဆိပ်အသစ် ရပါပြီ! ${n} / ${t}`
   };
   I18N.my.kf={
+    sajuD:"အချစ်၊ ငွေကြေး၊ အလုပ်၊ ပျော်ရွှင်မှု၊ မိသားစု၊ အနာဂတ် — ကဏ္ဍ ၆ ခုနဲ့ ကြည့်တဲ့ ကံကြမ္မာ",sajuTag:"မွေးနေ့နဲ့ မွေးချိန်",jjS:"ဆာဂျူကနေ ယွတ်အထိ၊ ဂျိုဆွန်ခေတ် လူတွေ ကံမေးခဲ့တဲ့ နည်းတွေကို စုထားပါတယ်",aboutT:"ဘယ်လို ဗေဒင်လဲ?",go:"စတင်မယ်",sonGo:"ဒီနေ့ စစ်ကြည့်မယ်",yReadT:"ကိုယ့်ကံ",yRead:["နိမိတ်ကောင်း ထွက်ပါတယ်။ ရွှေ့ထားတာတွေ စလုပ်ပြီး လူသစ်၊ အခွင့်အလမ်းသစ်တွေကို ကြိုဆိုပါ။", "ကောင်းတာ ဆိုးတာ ရောနေတဲ့ ဂွါပါ။ မလောဘဲ ရှိပြီးသားကို ခိုင်အောင်လုပ်ပြီး ရေစီးကြောင်းကို စောင့်ကြည့်ပါ။", "သတိထားဖို့ နိမိတ်ပါ။ ဆုံးဖြတ်ချက်ကြီးတွေနဲ့ အတင်းကတိတွေကို ခဏ ရွှေ့ပြီး ကိုယ်ကျန်းမာရေးနဲ့ စကားကို ဂရုစိုက်ပါ။"],dgSumT:"တစ်သက်တာ အနှစ်ချုပ်",dgSum:["ကြယ်ကောင်းတွေက လမ်းကို လင်းပေးနေတယ်။ မွေးရာပါ ကံကို ယုံပြီး ဆက်လျှောက်ပါ။", "ကြယ်ကောင်းနဲ့ သတိထားရမယ့် ကြယ် အတူရှိတယ်။ ကြယ်ဆိုး ကျတဲ့ကာလမှာ မလောဘဲ ပြင်ဆင်ပါ။", "သတိထားရမယ့် ကြယ် များတယ်။ ကြိုတင် ပြင်ဆင်ပြီး ပတ်ဝန်းကျင်ရဲ့ အကူအညီ ယူရင် ကျော်လွှားနိုင်မယ်။"],snDoAllT:"ဆွန် မရှိတဲ့နေ့မှာ လုပ်ဖို့ကောင်းတဲ့ ကိစ္စ",
     cty:{"KOR": {"n": "ကိုရီးယား", "t": "ဆာဂျူ၊ ယွတ်၊ တန်ဆာဂျူ — ဂျိုဆွန် ဗေဒင်ဆရာတွေ ဖတ်ခဲ့တဲ့ ကံကြမ္မာ", "m": []}, "CHN": {"n": "တရုတ်", "t": "ပါ့ဇီနဲ့ ဇီဝေ့တိုးရှူ — ထောင်စုနှစ်ချီ ဗေဒင်ရဲ့ မူရင်းနေရာ", "m": [["ပါ့ဇီ (八字)", "မွေးနှစ်၊ လ၊ ရက်၊ အချိန်နဲ့ ကြည့်တဲ့ တရုတ်ဗေဒင်"], ["ဇီဝေ့တိုးရှူ (紫微斗數)", "ကြယ် ၁၀၀ ကျော်နဲ့ ဆွဲတဲ့ ဘဝမြေပုံ"], ["ချင်ချန် (求籤)", "ဝါးချောင်းတွေ လှုပ်ပြီး နှိုက်တဲ့ ဗေဒင်"]]}, "JPN": {"n": "ဂျပန်", "t": "ဘုရားကျောင်း အိုမီကုဂျိကနေ ကြယ်ကိုးလုံး ဗေဒင်အထိ", "m": [["အိုမီကုဂျိ (おみくじ)", "ရှင်တိုဘုရားကျောင်းမှာ နှိုက်တဲ့ ကံစာရွက်"], ["ကြယ်ကိုးလုံး (九星気学)", "မွေးနှစ်ကြယ်နဲ့ ကြည့်တဲ့ စရိုက်နဲ့ အရပ်မျက်နှာ"]]}, "MMR": {"n": "မြန်မာ", "t": "မွေးနေ့ (နေ့နံ) နဲ့ ဖတ်တဲ့ မြန်မာ့ ကြယ်", "m": [["မဟာဘုတ်", "မွေးနေ့နဲ့ မွေးနှစ်ကနေ ဂြိုဟ်ခုနစ်လုံးရဲ့ အိမ်"], ["နေ့နံ အမည်ပေး", "မွေးနေ့နဲ့ ကိုက်တဲ့ အက္ခရာနဲ့ ကံ"]]}, "THA": {"n": "ထိုင်း", "t": "မွေးနေ့ရဲ့ အရောင်နဲ့ ဂဏန်း", "m": [["လက်ချက်တွာ (เลข 7 ตัว)", "ဂဏန်းခုနစ်လုံးနဲ့ ကြည့်တဲ့ ထိုင်းဗေဒင်"], ["နေ့အရောင် ဗေဒင်", "မွေးနေ့ရဲ့ ကံကောင်းစေတဲ့ အရောင်"]]}, "VNM": {"n": "ဗီယက်နမ်", "t": "နှစ်သင်္ကေတနဲ့ ကြယ်တွေနဲ့ ကြည့်တဲ့ ဗီယက်နမ် တူးဗီ", "m": [["တူးဗီ (Tử vi)", "ဗီယက်နမ်စတိုင် ဇီဝေ့ ဗေဒင်"], ["ဆင်ဆမ် (Xin xăm)", "ဘုရားကျောင်းမှာ နှိုက်တဲ့ ဗေဒင်တုတ်"]]}, "TWN": {"n": "ထိုင်ဝမ်", "t": "ဘုရားကျောင်း ဗေဒင်ကဗျာနဲ့ လခြမ်းပုံ သစ်သားတုံး", "m": [["ကျိုဖွဲ့ (擲筊)", "လခြမ်းပုံ သစ်သားတုံး နှစ်တုံးနဲ့ နတ်ကို မေးတာ"], ["ချင်ချန် (求籤)", "ဘုရားကျောင်းရဲ့ ဗေဒင်ကဗျာ ၆၀"]]}, "BGD": {"n": "ဘင်္ဂလားဒေ့ရှ်", "t": "ဘင်္ဂါလီ ပြက္ခဒိန်နဲ့ ကြယ်တွေနဲ့ ကြည့်တဲ့ ကံ", "m": [["ရာရှီဖယ် (রাশিফল)", "ဘင်္ဂါလီ ရာသီခွင် ဗေဒင်"]]}, "IND": {"n": "အိန္ဒိယ", "t": "ဝေဒ နက္ခတ်ဗေဒင်ရဲ့ နိုင်ငံ", "m": [["ဝေဒ နက္ခတ် (Jyotish)", "လရဲ့ ရာသီနဲ့ နက္ခတ်နဲ့ ကြည့်တဲ့ ကံကြမ္မာ"], ["ဂဏန်းဗေဒင်", "နာမည်နဲ့ မွေးနေ့ထဲက ဂဏန်း"]]}, "PHL": {"n": "ဖိလစ်ပိုင်", "t": "တားရော့နဲ့ ရာသီခွင်နဲ့ ကြည့်တဲ့ ဒီနေ့", "m": [["တားရော့", "ကတ်တစ်ချပ်နဲ့ ဒီနေ့ရဲ့ သတင်းစကား"], ["ရာသီခွင် ဗေဒင်", "အနောက်တိုင်း ရာသီ ၁၂ ခု"]]}},
     moreT:'ကိုရီးယား ဗေဒင် နောက်ထပ်',moreS:'ဂျိုဆွန်ခေတ် ဗေဒင်ဆရာတွေ ကြည့်ခဲ့တဲ့ နည်းတွေကို တစ်ခုချင်း ဖွင့်ပေးနေပါတယ်',imgPh:'ဇာတ်ကောင် ပုံ',
     pickT:'ဘာကို သိချင်ပါသလဲ?',pickS:'ဂျိုဆွန် ဗေဒင်ဆရာဆီ ရောက်သလိုပဲ၊ ကြည့်ချင်တဲ့ ကံကို အရင် ရွေးပါ',
     cats:['အချစ်','ငွေကြေး','အလုပ်','ပျော်ရွှင်မှု','မိသားစု','အနာဂတ်'],
     catD:['သူနဲ့ ကိုယ့်ရဲ့ ရေစက်','ငွေ ဝင်ပုံ ထွက်ပုံ','အလုပ်ရဖို့နဲ့ စာမေးပွဲ ကံ','စိတ်အေးချမ်းဖို့ လမ်း','မိဘ၊ အိမ်ထောင်ဖက်၊ မိသားစု','ရှေ့ဆက် ကြုံရမယ့် ကံရေစီး'],
     q1:['“ နှစ်ယောက်ရဲ့ ရေစက်ကို မကြည့်ခင်၊<br>မေးခွန်း အနည်းငယ်လောက် မေးပါရစေ။ ”','“ ငွေကြေးကံကို မကြည့်ခင်၊<br>မေးခွန်း အနည်းငယ်လောက် မေးပါရစေ။ ”','“ အလုပ်နဲ့ စာမေးပွဲ ကံကို မကြည့်ခင်၊<br>မေးခွန်း အနည်းငယ်လောက် မေးပါရစေ။ ”','“ စိတ်ရဲ့ ပျော်ရွှင်မှုကို မကြည့်ခင်၊<br>မေးခွန်း အနည်းငယ်လောက် မေးပါရစေ။ ”','“ မိသားစု ရေစက်ကို မကြည့်ခင်၊<br>မေးခွန်း အနည်းငယ်လောက် မေးပါရစေ။ ”','“ ရှေ့ဆက်ကံကို မကြည့်ခင်၊<br>မေးခွန်း အနည်းငယ်လောက် မေးပါရစေ။ ”'],
-    m:{yut:{n:'ယွတ် ဗေဒင်',d:'ယွတ်တုတ်ချောင်းကို သုံးခါ ပစ်ပြီး ကြည့်တဲ့ ကံ',tag:'ဘာမှ ထည့်စရာ မလို'},
-      samjae:{n:'ဆမ်ဂျယ် (ဘေးသုံးပါး)',d:'ကိုးနှစ်တစ်ကြိမ် ပြန်လာတဲ့ သတိထားရမယ့် သုံးနှစ်',tag:'မွေးနေ့'},
-      dang:{n:'တန်ဆာဂျူ',d:'ကြယ် ၁၂ လုံးနဲ့ ကြည့်တဲ့ ငယ်ဘဝ၊ အလယ်ဘဝ၊ အိုဘဝ',tag:'မွေးနေ့နဲ့ မွေးချိန်'},
-      son:{n:'ဆွန် မရှိတဲ့ နေ့',d:'နတ်ဆိုး နားတဲ့နေ့၊ ချစ်ရေးဆိုဖို့နဲ့ အိမ်ပြောင်းဖို့ ကောင်းတဲ့နေ့',tag:'ဘာမှ ထည့်စရာ မလို'},
-      tojeong:{n:'တိုဂျောင် ဗီဂျော်',d:'တစ်နှစ်တာ ကံကို ၁၂ လ ခွဲပြီး ဖတ်ပေးမယ်',tag:''}},
+    m:{yut:{a:"နှစ်သစ်မှာ ယွတ်တုတ်ချောင်း လေးချောင်းကို သုံးခါ ပစ်ပြီး ထွက်လာတာနဲ့ ဂွါ ၆၄ ခုထဲက တစ်ခုကို ရကာ တစ်နှစ်တာ ကံကို ကြည့်ခဲ့တဲ့ ကစားနည်းနဲ့ ဗေဒင်ပါ။",n:'ယွတ် ဗေဒင်',d:'ယွတ်တုတ်ချောင်းကို သုံးခါ ပစ်ပြီး ကြည့်တဲ့ ကံ',tag:'ဘာမှ ထည့်စရာ မလို'},
+      samjae:{a:"ရေဘေး၊ မီးဘေး၊ လေဘေး ဆိုတဲ့ ဘေးသုံးပါးကို သတိထားရမယ့် နှစ်တွေပါ။ နှစ်သင်္ကေတအလိုက် ကိုးနှစ်တစ်ကြိမ် သုံးနှစ်ဆက်တိုက် လာတယ်။",n:'ဆမ်ဂျယ် (ဘေးသုံးပါး)',d:'ကိုးနှစ်တစ်ကြိမ် ပြန်လာတဲ့ သတိထားရမယ့် သုံးနှစ်',tag:'မွေးနေ့'},
+      dang:{a:"ကြယ် ၁၂ လုံးကို တိရစ္ဆာန်နှစ် ၁၂ နေရာမှာ ချပြီး မွေးနှစ်၊ လ၊ ရက်၊ အချိန်ကို အစဉ်လိုက် ရေတွက်ကာ ငယ်ဘဝ၊ အလယ်ဘဝ၊ အိုဘဝ၊ တစ်သက်တာ ကြယ်ကို ကြည့်တာပါ။",n:'တန်ဆာဂျူ',d:'ကြယ် ၁၂ လုံးနဲ့ ကြည့်တဲ့ ငယ်ဘဝ၊ အလယ်ဘဝ၊ အိုဘဝ',tag:'မွေးနေ့နဲ့ မွေးချိန်'},
+      son:{a:"ရက်အလိုက် အရပ်မျက်နှာ ပြောင်းတဲ့ နတ်ဆိုး ‘ဆွန်’ ကို ရှောင်ပြီး အိမ်ပြောင်းနေ့၊ မင်္ဂလာဆောင်နေ့ ရွေးခဲ့ကြတယ်။ လပြက္ခဒိန် ၉ နဲ့ ၀ ဆုံးတဲ့ ရက်တွေက ဆွန် မရှိတဲ့နေ့ပါ။",n:'ဆွန် မရှိတဲ့ နေ့',d:'နတ်ဆိုး နားတဲ့နေ့၊ ချစ်ရေးဆိုဖို့နဲ့ အိမ်ပြောင်းဖို့ ကောင်းတဲ့နေ့',tag:'ဘာမှ ထည့်စရာ မလို'},
+      tojeong:{a:"အသက်နဲ့ မွေးလ၊ မွေးရက်နဲ့ ဂွါ ၁၄၄ ခုထဲက တစ်ခုကို ရပြီး တစ်နှစ်တာ ကံကို ၁၂ လ ခွဲဖတ်တာပါ။",n:'တိုဂျောင် ဗီဂျော်',d:'တစ်နှစ်တာ ကံကို ၁၂ လ ခွဲပြီး ဖတ်ပေးမယ်',tag:''}},
     soon:'မကြာခင် ဖွင့်မယ်',soonToast:n=>`${n} ကို မကြာခင် ဖွင့်ပါမယ်`,sajuN:'ဆာဂျူ',
     luck:['ကောင်းတယ်','သာမန်ပါ','သတိထားပါ'],
     readT:c=>`${c} အဓိပ္ပာယ်`,
@@ -1500,17 +1510,18 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`새 도장을 받았어요! ${n} / ${t}`
   };
   I18N.ko.kf={
+    sajuD:"연애·재물·취업·행복·가정·미래, 6가지 분야로 나눠 보는 운명",sajuTag:"생년월일·시간",jjS:"사주부터 윷점까지, 조선 사람들이 운을 묻던 방법을 모았어요",aboutT:"어떤 점인가요?",go:"시작하기",sonGo:"오늘 확인하기",yReadT:"나의 신수",yRead:["좋은 징조가 나왔어요. 미뤄 둔 일을 시작하고, 사람과 기회를 반갑게 맞으세요.", "좋고 나쁨이 섞인 괘예요. 서두르지 말고 지금 가진 것을 다지며 흐름을 지켜보세요.", "조심하라는 징조예요. 큰 결정과 무리한 약속은 잠시 미루고, 몸과 말을 아끼세요."],dgSumT:"평생 총평",dgSum:["좋은 별이 길을 밝혀 주는 사주예요. 타고난 복을 믿고 꾸준히 나아가세요.", "좋은 별과 조심할 별이 함께 있어요. 흉성이 든 시기에는 서두르지 말고 준비하세요.", "조심할 별이 많은 편이에요. 미리 대비하고 주변의 도움을 받으면 고비를 넘길 수 있어요."],snDoAllT:"손 없는 날에 하기 좋은 일",
     cty:{"KOR": {"n": "한국", "t": "사주·윷점·당사주까지, 조선 점집이 읽어 온 운명", "m": []}, "CHN": {"n": "중국", "t": "팔자와 자미두수, 수천 년 이어진 명리의 본고장", "m": [["팔자 (八字)", "태어난 연월일시로 보는 중국 명리"], ["자미두수 (紫微斗數)", "100여 개의 별로 그리는 인생 지도"], ["구첨 (求籤)", "대나무 산가지를 흔들어 뽑는 점괘"]]}, "JPN": {"n": "일본", "t": "신사의 오미쿠지부터 구성기학까지", "m": [["오미쿠지 (おみくじ)", "신사에서 뽑는 길흉 제비"], ["구성기학 (九星気学)", "태어난 해의 별로 보는 성격과 방위"]]}, "MMR": {"n": "미얀마", "t": "태어난 요일로 읽는 미얀마의 별", "m": [["마하보테 (မဟာဘုတ်)", "태어난 요일과 해로 보는 일곱 행성의 집"], ["요일 이름풀이", "태어난 요일에 맞는 글자와 행운"]]}, "THA": {"n": "태국", "t": "태어난 요일의 색과 숫자", "m": [["렉 쩻 뚜어 (เลข 7 ตัว)", "일곱 숫자로 보는 태국 점성술"], ["요일 색 운세", "태어난 요일의 행운 색"]]}, "VNM": {"n": "베트남", "t": "띠와 별로 보는 베트남의 뜨비", "m": [["뜨비 (Tử vi)", "베트남식 자미두수"], ["신쌈 (Xin xăm)", "사원에서 뽑는 점괘"]]}, "TWN": {"n": "대만", "t": "사원의 점괘와 반달 모양 나무 조각", "m": [["착교 (擲筊)", "반달 나무 조각 두 개로 신에게 묻기"], ["구첨 (求籤)", "사원의 육십갑자 점괘"]]}, "BGD": {"n": "방글라데시", "t": "벵골 달력과 별로 보는 운세", "m": [["라시팔 (রাশিফল)", "벵골식 별자리 운세"]]}, "IND": {"n": "인도", "t": "베다 점성술의 나라", "m": [["베다 점성술 (Jyotish)", "달의 별자리와 낙샤트라로 보는 운명"], ["수비학", "이름과 생일의 숫자"]]}, "PHL": {"n": "필리핀", "t": "타로와 별자리로 보는 오늘", "m": [["타로", "카드 한 장으로 보는 오늘의 메시지"], ["별자리 운세", "서양 12별자리"]]}},
     moreT:'한국 운세 더 보기',moreS:'조선 점집에서 보던 운세를 하나씩 열어 가요',imgPh:'캐릭터 이미지',
     pickT:'무엇이 궁금하세요?',pickS:'조선 점집처럼, 보고 싶은 운을 먼저 골라 주세요',
     cats:['연애','재물','취업','행복','가정','미래'],
     catD:['그 사람과 나의 인연','돈이 들어오고 나가는 흐름','일자리와 합격의 기운','마음이 편안해지는 길','부모·배우자·가족과의 관계','앞으로 다가올 큰 흐름'],
     q1:['“ 두 사람의 인연을 보기 전에,<br>몇 가지만 물어볼게요. ”','“ 재물의 흐름을 보기 전에,<br>몇 가지만 물어볼게요. ”','“ 일과 합격의 운을 보기 전에,<br>몇 가지만 물어볼게요. ”','“ 마음의 행복을 보기 전에,<br>몇 가지만 물어볼게요. ”','“ 가족의 인연을 보기 전에,<br>몇 가지만 물어볼게요. ”','“ 앞날의 흐름을 보기 전에,<br>몇 가지만 물어볼게요. ”'],
-    m:{yut:{n:'윷점',d:'윷 세 번으로 보는 나의 운',tag:'입력 없이 바로'},
-      samjae:{n:'삼재',d:'9년마다 찾아오는 조심할 세 해',tag:'생년월일'},
-      dang:{n:'당사주',d:'12개의 별로 보는 초년·중년·말년',tag:'생년월일·시간'},
-      son:{n:'손 없는 날',d:'귀신이 쉬는 날, 고백하고 이사하기 좋은 날',tag:'입력 없이 바로'},
-      tojeong:{n:'토정비결',d:'한 해의 신수를 열두 달로 풀어 봐요',tag:''}},
+    m:{yut:{a:"정초에 윷가락 네 개를 세 번 던져, 나온 윷말로 64괘 중 하나를 얻고 그 점사로 한 해의 신수를 보던 놀이 겸 점이에요.",n:'윷점',d:'윷 세 번으로 보는 나의 운',tag:'입력 없이 바로'},
+      samjae:{a:"수재·화재·풍재처럼 사람에게 닥치는 세 가지 재난을 조심하라는 해예요. 띠에 따라 9년마다 세 해씩 찾아와요.",n:'삼재',d:'9년마다 찾아오는 조심할 세 해',tag:'생년월일'},
+      dang:{a:"12개의 별을 열두 띠 자리에 놓고, 태어난 해·달·날·시를 차례로 세어 초년·중년·말년·평생에 만나는 별을 봐요.",n:'당사주',d:'12개의 별로 보는 초년·중년·말년',tag:'생년월일·시간'},
+      son:{a:"날짜마다 방향을 옮겨 다니는 귀신 ‘손’을 피해 이사와 혼례 날을 골랐어요. 음력 9·0으로 끝나는 날은 손이 없는 날이에요.",n:'손 없는 날',d:'귀신이 쉬는 날, 고백하고 이사하기 좋은 날',tag:'입력 없이 바로'},
+      tojeong:{a:"나이와 태어난 달·날로 144괘 중 하나를 얻어 한 해의 운을 열두 달로 풀어 봐요.",n:'토정비결',d:'한 해의 신수를 열두 달로 풀어 봐요',tag:''}},
     soon:'곧 열려요',soonToast:n=>`${n}은 곧 열려요`,sajuN:'사주',
     luck:['좋아요','보통이에요','조심하세요'],
     readT:c=>`${c} 풀이`,
@@ -1827,17 +1838,18 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`新しいスタンプをゲット！ ${n} / ${t}`
   };
   I18N.ja.kf={
+    sajuD:"恋愛・金運・仕事・幸せ・家庭・未来、6つの分野で見る運命",sajuTag:"生年月日・時間",jjS:"四柱からユンノリ占いまで、朝鮮の人々が運を尋ねた方法を集めました",aboutT:"どんな占い？",go:"はじめる",sonGo:"今日を確認する",yReadT:"あなたの運勢",yRead:["良い兆しです。後回しにしていたことを始め、人とチャンスを歓迎しましょう。", "良し悪しが混じった卦です。急がず、今あるものを固めて流れを見守りましょう。", "注意の兆しです。大きな決断や無理な約束は少し延ばし、体と言葉を大切に。"],dgSumT:"生涯の総評",dgSum:["良い星が道を照らしています。生まれ持った福を信じて進みましょう。", "良い星と注意の星が共にあります。凶星の時期は急がず準備を。", "注意の星が多めです。早めに備え、周りの助けを借りれば乗り越えられます。"],snDoAllT:"ソンのない日にしたいこと",
     cty:{"KOR": {"n": "韓国", "t": "四柱・ユンノリ占い・唐四柱。朝鮮の占い処が読んできた運命", "m": []}, "CHN": {"n": "中国", "t": "八字と紫微斗数、数千年続く命理の本場", "m": [["八字", "生まれた年月日時で見る中国の命理"], ["紫微斗数", "100余りの星で描く人生の地図"], ["求籤", "竹の籤を振って引くおみくじ"]]}, "JPN": {"n": "日本", "t": "神社のおみくじから九星気学まで", "m": [["おみくじ", "神社で引く吉凶のくじ"], ["九星気学", "生まれ年の星で見る性格と方位"]]}, "MMR": {"n": "ミャンマー", "t": "生まれた曜日で読むミャンマーの星", "m": [["マハーボウテー", "生まれた曜日と年で見る七つの星の家"], ["曜日の名付け", "生まれた曜日に合う文字と幸運"]]}, "THA": {"n": "タイ", "t": "生まれた曜日の色と数字", "m": [["レーク・ジェット・トゥア", "七つの数字で見るタイ占星術"], ["曜日の色占い", "生まれた曜日のラッキーカラー"]]}, "VNM": {"n": "ベトナム", "t": "干支と星で見るベトナムのトゥヴィ", "m": [["トゥヴィ（Tử vi）", "ベトナム式の紫微斗数"], ["シンサム（Xin xăm）", "寺で引くおみくじ"]]}, "TWN": {"n": "台湾", "t": "廟のおみくじと三日月形の木片", "m": [["擲筊（ポエ）", "三日月形の木片二つで神様に尋ねる"], ["求籤", "廟の六十甲子のおみくじ"]]}, "BGD": {"n": "バングラデシュ", "t": "ベンガル暦と星で見る運勢", "m": [["ラシファル", "ベンガル式の星座占い"]]}, "IND": {"n": "インド", "t": "ヴェーダ占星術の国", "m": [["ヴェーダ占星術（ジョーティシュ）", "月の星座とナクシャトラで見る運命"], ["数秘術", "名前と誕生日の数字"]]}, "PHL": {"n": "フィリピン", "t": "タロットと星座で見る今日", "m": [["タロット", "一枚のカードで今日のメッセージ"], ["星座占い", "西洋の12星座"]]}},
     moreT:'韓国の占いをもっと',moreS:'朝鮮の占い処で見ていた占いを、ひとつずつ公開していきます',imgPh:'キャラクター画像',
     pickT:'何を占いますか？',pickS:'朝鮮の占い処のように、まず知りたい運を選んでください',
     cats:['恋愛','金運','仕事','幸せ','家庭','未来'],
     catD:['あの人と私のご縁','お金の入りと出','就職・合格の運','心が穏やかになる道','親・配偶者・家族との関係','これからの大きな流れ'],
     q1:['「 二人のご縁を見る前に、<br>少しだけ教えてください。 」','「 金運の流れを見る前に、<br>少しだけ教えてください。 」','「 仕事と合格の運を見る前に、<br>少しだけ教えてください。 」','「 心の幸せを見る前に、<br>少しだけ教えてください。 」','「 家族のご縁を見る前に、<br>少しだけ教えてください。 」','「 これからの流れを見る前に、<br>少しだけ教えてください。 」'],
-    m:{yut:{n:'ユンノリ占い',d:'ユッ（木の棒）を3回投げて占う運',tag:'入力なしですぐ'},
-      samjae:{n:'三災（サムジェ）',d:'9年ごとに巡ってくる注意の3年',tag:'生年月日'},
-      dang:{n:'唐四柱（タンサジュ）',d:'12の星で見る若年・中年・晩年',tag:'生年月日・時間'},
-      son:{n:'ソンのない日',d:'鬼神が休む日。告白や引っ越しに良い日',tag:'入力なしですぐ'},
-      tojeong:{n:'土亭秘訣',d:'一年の運勢を12か月で読み解きます',tag:''}},
+    m:{yut:{a:"正月に4本のユッを3回投げ、出た目で64卦のひとつを得て、その占辞で一年の運を見た遊び兼占いです。",n:'ユンノリ占い',d:'ユッ（木の棒）を3回投げて占う運',tag:'入力なしですぐ'},
+      samjae:{a:"水災・火災・風災の三つの災いに気をつける年です。干支によって9年ごとに3年続けて巡ってきます。",n:'三災（サムジェ）',d:'9年ごとに巡ってくる注意の3年',tag:'生年月日'},
+      dang:{a:"12の星を十二支の座に置き、生まれた年・月・日・時を順に数えて、若年・中年・晩年・生涯の星を見ます。",n:'唐四柱（タンサジュ）',d:'12の星で見る若年・中年・晩年',tag:'生年月日・時間'},
+      son:{a:"日によって方角を移る鬼神「ソン」を避けて、引っ越しや婚礼の日を選びました。旧暦の末尾が9と0の日はソンのいない日です。",n:'ソンのない日',d:'鬼神が休む日。告白や引っ越しに良い日',tag:'入力なしですぐ'},
+      tojeong:{a:"年齢と生まれた月日で144卦のひとつを得て、一年の運を12か月で読み解きます。",n:'土亭秘訣',d:'一年の運勢を12か月で読み解きます',tag:''}},
     soon:'近日公開',soonToast:n=>`${n}は近日公開です`,sajuN:'四柱',
     luck:['良い','ふつう','注意'],
     readT:c=>`${c}の読み解き`,
@@ -2148,17 +2160,18 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`获得新印章！${n} / ${t}`
   };
   I18N.zh.kf={
+    sajuD:"分爱情、财运、工作、幸福、家庭、未来六个方面看命运",sajuTag:"出生日期和时间",jjS:"从四柱到柶占，汇集了朝鲜人问运的方法",aboutT:"这是什么占卜？",go:"开始",sonGo:"查看今天",yReadT:"你的运势",yRead:["好兆头。开始拖延的事，欢迎新的人和机会吧。", "吉凶参半的卦。别着急，巩固已有的，看清走势。", "提醒你小心的兆头。大决定和勉强的承诺先缓一缓，注意身体和言语。"],dgSumT:"一生总评",dgSum:["吉星照亮你的路。相信天生的福气，稳步前行。", "吉星与需小心的星同在。凶星当头时别着急，先做准备。", "需小心的星偏多。提早准备、借助身边人的帮助就能渡过难关。"],snDoAllT:"无“孙”之日适合做的事",
     cty:{"KOR": {"n": "韩国", "t": "四柱、柶占、唐四柱：朝鲜占卜馆解读的命运", "m": []}, "CHN": {"n": "中国", "t": "八字与紫微斗数，延续数千年的命理故乡", "m": [["八字", "用出生年月日时看中国命理"], ["紫微斗数", "用一百多颗星画出人生地图"], ["求签", "摇动竹签抽出签诗"]]}, "JPN": {"n": "日本", "t": "从神社御神签到九星气学", "m": [["御神签（おみくじ）", "在神社抽的吉凶签"], ["九星气学", "用出生年的星看性格与方位"]]}, "MMR": {"n": "缅甸", "t": "用出生星期解读缅甸的星", "m": [["马哈波地（မဟာဘုတ်）", "用出生星期和年份看七星之宫"], ["星期取名", "与出生星期相配的字母和好运"]]}, "THA": {"n": "泰国", "t": "出生星期的颜色与数字", "m": [["七数占星（เลข 7 ตัว）", "用七个数字看泰国占星"], ["星期颜色运势", "出生星期的幸运色"]]}, "VNM": {"n": "越南", "t": "用生肖与星看越南紫微", "m": [["越南紫微（Tử vi）", "越南式紫微斗数"], ["求签（Xin xăm）", "在寺庙抽的签"]]}, "TWN": {"n": "台湾", "t": "寺庙的签诗与筊杯", "m": [["掷筊", "用两片月牙形筊杯问神明"], ["求签", "寺庙的六十甲子签"]]}, "BGD": {"n": "孟加拉国", "t": "用孟加拉历和星座看运势", "m": [["拉希法尔（রাশিফল）", "孟加拉式星座运势"]]}, "IND": {"n": "印度", "t": "吠陀占星的国度", "m": [["吠陀占星（Jyotish）", "用月亮星座与星宿看命运"], ["数字命理", "名字和生日里的数字"]]}, "PHL": {"n": "菲律宾", "t": "用塔罗和星座看今天", "m": [["塔罗", "一张牌看今天的讯息"], ["星座运势", "西方十二星座"]]}},
     moreT:'更多韩国占卜',moreS:'朝鲜占卜馆里的传统占法，正在一个个开放',imgPh:'角色图片',
     pickT:'你想看什么？',pickS:'就像在朝鲜占卜馆里一样，先选你想看的运势',
     cats:['爱情','财运','工作','幸福','家庭','未来'],
     catD:['我和那个人的缘分','钱的进与出','求职和考试的运气','让心安下来的路','父母、伴侣和家人','接下来的大方向'],
     q1:['“ 在看你们两人的缘分之前，<br>先问你几个问题。 ”','“ 在看财运之前，<br>先问你几个问题。 ”','“ 在看工作和考运之前，<br>先问你几个问题。 ”','“ 在看你的幸福之前，<br>先问你几个问题。 ”','“ 在看家人缘分之前，<br>先问你几个问题。 ”','“ 在看未来的走向之前，<br>先问你几个问题。 ”'],
-    m:{yut:{n:'柶占（掷尤茨）',d:'掷三次尤茨木棍来看运势',tag:'无需输入'},
-      samjae:{n:'三灾',d:'每九年来一次、需要小心的三年',tag:'出生日期'},
-      dang:{n:'唐四柱',d:'用十二颗星看早年、中年和晚年',tag:'出生日期和时间'},
-      son:{n:'无“孙”之日',d:'游神休息的日子，适合告白和搬家',tag:'无需输入'},
-      tojeong:{n:'土亭秘诀',d:'把一年的运势按十二个月解读',tag:''}},
+    m:{yut:{a:"正月里把四根尤茨木棍掷三次，用结果得到64卦之一，再看签诗判断一年运势，既是游戏也是占卜。",n:'柶占（掷尤茨）',d:'掷三次尤茨木棍来看运势',tag:'无需输入'},
+      samjae:{a:"要小心水灾、火灾、风灾这三种灾难的年份。按生肖每九年来一次，连续三年。",n:'三灾',d:'每九年来一次、需要小心的三年',tag:'出生日期'},
+      dang:{a:"把十二颗星放在十二地支上，依次数出生年、月、日、时，看早年、中年、晚年和一生遇到的星。",n:'唐四柱',d:'用十二颗星看早年、中年和晚年',tag:'出生日期和时间'},
+      son:{a:"人们会避开随日期变换方位的游神“孙”来选搬家和婚礼的日子。农历尾数为9和0的日子是无孙之日。",n:'无“孙”之日',d:'游神休息的日子，适合告白和搬家',tag:'无需输入'},
+      tojeong:{a:"用年龄和出生月日得到144卦之一，把一年的运势按十二个月解读。",n:'土亭秘诀',d:'把一年的运势按十二个月解读',tag:''}},
     soon:'即将开放',soonToast:n=>`${n}即将开放`,sajuN:'四柱',
     luck:['好','一般','小心'],
     readT:c=>`${c}解读`,
@@ -2469,17 +2482,18 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`New stamp! ${n} / ${t} fortunes collected`
   };
   I18N.en.kf={
+    sajuD:"Your destiny in six areas: love, money, career, happiness, family and future",sajuTag:"Birth date and time",jjS:"From saju to yut: the ways old Koreans asked about their fortune",aboutT:"What is it?",go:"Start",sonGo:"Check today",yReadT:"Your fortune",yRead:["A good omen. Start what you’ve put off, and welcome new people and chances.", "A mixed reading. Don’t rush; strengthen what you have and watch how things move.", "A sign to be careful. Put off big decisions and hasty promises, and take care of yourself and your words."],dgSumT:"Overall reading",dgSum:["Good stars light your way. Trust the luck you were born with and keep going.", "Good and difficult stars sit together. In the difficult stretch, prepare rather than rush.", "Several difficult stars appear. Prepare early and lean on the people around you to get through."],snDoAllT:"Good things to do on son-less days",
     cty:{"KOR": {"n": "Korea", "t": "Saju, yut and dangsaju: destiny as read by old Korean fortune houses", "m": []}, "CHN": {"n": "China", "t": "Bazi and Zi Wei Dou Shu, the home of Chinese destiny reading", "m": [["Bazi (八字)", "Destiny from your birth year, month, day and hour"], ["Zi Wei Dou Shu (紫微斗數)", "A life map drawn with over 100 stars"], ["Qiu Qian (求籤)", "Shake the bamboo sticks and draw your fortune"]]}, "JPN": {"n": "Japan", "t": "From shrine omikuji to Nine Star Ki", "m": [["Omikuji (おみくじ)", "Fortune slips drawn at a shrine"], ["Nine Star Ki (九星気学)", "Personality and lucky directions from your birth-year star"]]}, "MMR": {"n": "Myanmar", "t": "The stars of your birth weekday", "m": [["Mahabote (မဟာဘုတ်)", "Seven planetary houses from your birth weekday and year"], ["Weekday naming", "Letters and luck that match your birth weekday"]]}, "THA": {"n": "Thailand", "t": "The color and numbers of your birth weekday", "m": [["Lek Jet Tua (เลข 7 ตัว)", "Thai astrology with seven numbers"], ["Weekday colors", "The lucky color of your birth weekday"]]}, "VNM": {"n": "Vietnam", "t": "Tử vi: Vietnamese astrology of signs and stars", "m": [["Tử vi", "Vietnamese Zi Wei astrology"], ["Xin xăm", "Fortune sticks drawn at a temple"]]}, "TWN": {"n": "Taiwan", "t": "Temple fortune poems and moon blocks", "m": [["Moon blocks (擲筊)", "Ask the gods with two crescent-shaped blocks"], ["Qiu Qian (求籤)", "The temple’s sixty fortune poems"]]}, "BGD": {"n": "Bangladesh", "t": "Fortune from the Bengali calendar and stars", "m": [["Rashifal (রাশিফল)", "Bengali horoscope"]]}, "IND": {"n": "India", "t": "The land of Vedic astrology", "m": [["Vedic astrology (Jyotish)", "Destiny from your moon sign and nakshatra"], ["Numerology", "The numbers in your name and birthday"]]}, "PHL": {"n": "Philippines", "t": "Today, read by tarot and the zodiac", "m": [["Tarot", "One card with today’s message"], ["Zodiac horoscope", "The twelve Western signs"]]}},
     moreT:'More Korean fortunes',moreS:'Old-time Korean fortune telling, opening one by one',imgPh:'Character image',
     pickT:'What would you like to know?',pickS:'Like at an old Korean fortune house, pick the part of life you want to read first',
     cats:['Love','Money','Career','Happiness','Family','Future'],
     catD:['You and that special someone','How money comes and goes','Jobs, exams and getting hired','Finding peace of mind','Parents, partner and home','The big picture ahead'],
     q1:['“ Before I read the bond between you two,<br>let me ask a few things. ”','“ Before I read your money luck,<br>let me ask a few things. ”','“ Before I read your career luck,<br>let me ask a few things. ”','“ Before I read your happiness,<br>let me ask a few things. ”','“ Before I read your family ties,<br>let me ask a few things. ”','“ Before I read what lies ahead,<br>let me ask a few things. ”'],
-    m:{yut:{n:'Yut Fortune',d:'Three throws of the yut sticks',tag:'No input needed'},
-      samjae:{n:'Samjae',d:'The three careful years that return every nine',tag:'Birth date'},
-      dang:{n:'Dangsaju',d:'Twelve stars for your early, middle and later life',tag:'Birth date and time'},
-      son:{n:'Son-less Days',d:'Days when the wandering spirit rests: good for confessing or moving',tag:'No input needed'},
-      tojeong:{n:'Tojeong Bigyeol',d:'Your year ahead, read month by month',tag:''}},
+    m:{yut:{a:"At New Year, people threw four yut sticks three times; the result picked one of 64 readings that told the year’s fortune.",n:'Yut Fortune',d:'Three throws of the yut sticks',tag:'No input needed'},
+      samjae:{a:"Years to watch out for the three disasters (flood, fire and wind). They come for three years in a row every nine years, depending on your zodiac sign.",n:'Samjae',d:'The three careful years that return every nine',tag:'Birth date'},
+      dang:{a:"Twelve stars sit on the twelve zodiac places; counting your birth year, month, day and hour finds your star for early, middle and later life and your whole life.",n:'Dangsaju',d:'Twelve stars for your early, middle and later life',tag:'Birth date and time'},
+      son:{a:"People picked moving and wedding days to avoid “son”, a spirit that changes direction by date. Lunar days ending in 9 or 0 are son-less days.",n:'Son-less Days',d:'Days when the wandering spirit rests: good for confessing or moving',tag:'No input needed'},
+      tojeong:{a:"Your age and birth month and day pick one of 144 readings for the year, explained month by month.",n:'Tojeong Bigyeol',d:'Your year ahead, read month by month',tag:''}},
     soon:'Coming soon',soonToast:n=>`${n} is coming soon`,sajuN:'Saju',
     luck:['Good','So-so','Be careful'],
     readT:c=>`${c} reading`,
@@ -2607,7 +2621,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   }
   function openFlow(){closeMenus();closeSearch();shared=null;CAT='love';forms.forEach(f=>f.reset());flow.hidden=false;show(0)}
   function closeFlow(){flow.hidden=true;setNav('home')}
-  $('#card').onclick=openFlow;
+  $('#card').onclick=()=>openJeomjip();
   $('#land-start').onclick=()=>{ev('start');setNav('map');openMap()};
   flow.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
   flow.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
@@ -2987,17 +3001,22 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   function onStamp(id){const st=STAMPS.find(x=>x.id===id);if(!st)return;ev('map_stamp',{country:id});if(!mapv.hidden)closeMap();openCountry(id)}
 
   /* Country page: hero (stamp + tradition) and fortune cards. Korea has live fortunes; the others list candidate methods as Coming soon. */
-  const cv=$('#cv'),cvT=$('#cv-t'),cvHero=$('#cv-hero'),cvKor=$('#cv-kor'),cvOther=$('#cv-other');let CV=null;
+  const cv=$('#cv'),cvT=$('#cv-t'),cvHero=$('#cv-hero'),cvKor=$('#cv-kor'),cvOther=$('#cv-other'),cvJJ=$('#cv-jj');let CV=null,CVS=null;
   function renderCountry(){if(!CV)return;const st=STAMPS.find(x=>x.id===CV),c=L.kf.cty[CV],done=VISITED.includes(CV);
+    cvJJ.hidden=CVS!=='jj';
+    if(CVS==='jj'){/* inside 조선 점집: saju + Korean fortunes */
+      cvT.textContent=L.cardTitle;cvKor.hidden=cvOther.hidden=true;
+      cvHero.innerHTML=`<img class="jj-face" src="data:image/webp;base64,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" alt="" onerror="this.hidden=true"><h3>${esc(L.cardTitle)}</h3><p>${esc(L.kf.jjS)}</p><p class="cv-prog">${L.cvDone(KDONE.length,KSTAMPS.length)}</p><div class="prog-bar cv-bar"><span style="width:${(KDONE.length/KSTAMPS.length*100).toFixed(0)}%"></span></div>`;
+      renderHomeK();return}
     cvT.textContent=c.n;
     cvHero.innerHTML=`<div class="cv-stamp${done?' done':''}${st.state==='open'?' open':''}">${stampFace(st,1)}</div><h3>${esc(c.n)}</h3><p>${esc(c.t)}</p>`+
       (CV==='KOR'?`<p class="cv-prog">${L.cvDone(KDONE.length,KSTAMPS.length)}</p><div class="prog-bar cv-bar"><span style="width:${(KDONE.length/KSTAMPS.length*100).toFixed(0)}%"></span></div>`:`<p class="cv-prog soon">${L.soon}</p>`);
     cvKor.hidden=CV!=='KOR';cvOther.hidden=CV==='KOR';
-    if(CV==='KOR')renderHomeK();
-    else cvOther.innerHTML=`<p class="cv-sec">${L.cvSoonT}</p><div class="klist">${c.m.map((x,i)=>`<button type="button" class="kcard off" data-soon="${i}"><span class="kcard-img kph">${esc(L.kf.imgPh)}</span><span class="kcard-t"><b>${esc(x[0])}</b><small>${esc(x[1])}</small><em>${L.soon}</em></span></button>`).join('')}</div>`;
+    if(CV!=='KOR')cvOther.innerHTML=`<p class="cv-sec">${L.cvSoonT}</p><div class="klist">${c.m.map((x,i)=>`<button type="button" class="kcard off" data-soon="${i}"><span class="kcard-img kph">${esc(L.kf.imgPh)}</span><span class="kcard-t"><b>${esc(x[0])}</b><small>${esc(x[1])}</small><em>${L.soon}</em></span></button>`).join('')}</div>`;
   }
-  function openCountry(id){closeMenus();closeSearch();CV=id;renderCountry();cv.hidden=false;cv.scrollTop=0;nav('/c/'+id.toLowerCase());ev('country_open',{country:id})}
-  function closeCountry(){cv.hidden=true;CV=null;setNav('home')}
+  function openCountry(id){closeMenus();closeSearch();CV=id;CVS=null;renderCountry();cv.hidden=false;cv.scrollTop=0;nav('/c/'+id.toLowerCase());ev('country_open',{country:id})}
+  function closeCountry(){if(CVS){CVS=null;renderCountry();cv.scrollTop=0;return}cv.hidden=true;CV=null;setNav('home')}
+  function openJeomjip(){if(CV!=='KOR'){CV='KOR';cv.hidden=false}CVS='jj';renderCountry();cv.scrollTop=0;nav('/c/kor/jeomjip');ev('jeomjip_open')}
   $('#cv-back').onclick=back;
   cvOther.addEventListener('click',e=>{const b=e.target.closest('[data-soon]');if(!b)return;const i=+b.dataset.soon,c=L.kf.cty[CV];
     ev('soon_click',{country:CV,method:i});toast(L.cvSoonToast(c.m[i][0]))});
@@ -3112,9 +3131,11 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   const kTitle=id=>(KCOPY[id].title[LANG]||'').trim()||L.kf.m[id].n,kSub=id=>(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
   const kImg=(id,cls)=>KCOPY[id].img?`<img class="${cls}" src="${esc(KCOPY[id].img)}" alt="" onerror="this.hidden=true">`:`<span class="${cls} kph">${L.kf.imgPh}</span>`;
   function renderHomeK(){
-    klist.innerHTML=KMETHODS.map(id=>`<button type="button" class="kcard${KOPEN[id]?'':' off'}" data-km="${id}">${kImg(id,'kcard-img')}
+    klist.innerHTML=`<button type="button" class="kcard" data-km="saju"><img class="kcard-img" src="data:image/webp;base64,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" alt="" onerror="this.hidden=true">
+      <span class="kcard-t"><b>${esc(L.kf.sajuN)}</b><small>${esc(L.kf.sajuD)}</small><em>${L.kf.sajuTag}${KDONE.includes('saju')?' · ✓':''}</em></span></button>`+KMETHODS.map(id=>`<button type="button" class="kcard${KOPEN[id]?'':' off'}" data-km="${id}">${kImg(id,'kcard-img')}
       <span class="kcard-t"><b>${esc(kTitle(id))}</b><small>${esc(kSub(id))}</small><em>${KOPEN[id]?L.kf.m[id].tag:L.kf.soon}${KDONE.includes(id)?' · ✓':''}</em></span></button>`).join('')}
   klist.addEventListener('click',e=>{const b=e.target.closest('[data-km]');if(!b)return;const id=b.dataset.km;ev('kmethod',{m:id});
+    if(id==='saju'){openFlow();return}
     if(!KOPEN[id]){toast(L.kf.soonToast(L.kf.m[id].n));return}openK(id)});
 
   /* --- Method page (dialog): intro + category → (input) → result --- */
@@ -3133,7 +3154,8 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     if(!K.m)return;const id=K.m;kvT.textContent=kTitle(id);
     let h='';
     if(K.step==='intro')h=`<div class="khero">${kImg(id,'khero-img')}<h3>${esc(kTitle(id))}</h3><p>${esc(kSub(id))}</p></div>
-      <p class="kpick-t">${L.kf.pickT}</p><p class="kpick-s">${L.kf.pickS}</p><div class="kcats">${catGrid(K.cat)}</div>`;
+      <div class="kabout"><p class="sec-t">${L.kf.aboutT}</p><p>${L.kf.m[id].a}</p></div>
+      <button type="button" class="cta kstart" data-kstart>${id==='yut'?L.kf.yThrow:id==='son'?L.kf.sonGo:L.kf.go}</button>`;
     else if(K.step==='in')h=kForm(id);
     else if(K.step==='throw')h=yutThrowView();
     else if(K.step==='res')h=id==='yut'?yutRes():id==='samjae'?samjaeRes():id==='dang'?dangRes():sonRes();
@@ -3141,8 +3163,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     if(K.step==='in')bindKForm();
   }
   kvBody.addEventListener('click',e=>{
-    const c=e.target.closest('[data-cat]');
-    if(c&&K.step==='intro'){K.cat=c.dataset.cat;ev('kcat',{m:K.m,cat:K.cat});
+    if(e.target.closest('[data-kstart]')&&K.step==='intro'){ev('kstart',{m:K.m});
       if(K.m==='yut'){const L0=yutLocked();if(L0!=null){K.yut={code:L0,locked:true};markK('yut');kGo('res')}else{K.yut={t:[]};kGo('throw')}}
       else if(K.m==='son'){markK('son');kGo('res')}
       else kGo('in');return}
@@ -3178,7 +3199,6 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       markK(K.m);kGo('res')};
   }
   const luckBadge=t=>`<span class="kluck l${t}">${L.kf.luck[t]}</span>`;
-  const catLine=t=>{const ci=catIdx(K.cat);return `<div class="kcatline"><p class="sec-t">${L.kf.readT(L.kf.cats[ci])}</p><p>${L.kf.lt[CATS[ci]][t]}</p></div>`};
   const kEnd=()=>`<div class="kend"><button type="button" class="cta" data-kagain>${L.kf.again}</button><button type="button" class="kghost" data-khome>${L.homeBtn}</button></div>`;
 
   /* 윷점: three throws of four sticks; flat side up counts. 도1 개2 걸3, 윷·모 both 4 (encykorea). One result per category per day. */
@@ -3191,11 +3211,11 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   const yutIdx=code=>{const s=String(code);return (s[0]-1)*16+(s[1]-1)*4+(s[2]-1)};
   const YKEY='fated-yut';
   function yutStore(){try{const v=JSON.parse(localStorage.getItem(YKEY)||'{}');return v&&v.d===ymd(mmToday())?v:{d:ymd(mmToday()),r:{}}}catch(e){return {d:ymd(mmToday()),r:{}}}}
-  function yutLocked(){const v=yutStore();return v.r&&v.r[K.cat]?v.r[K.cat]:null}
+  function yutLocked(){const v=yutStore();return v.r&&v.r.all?v.r.all:null}
   function stick(){return crypto.getRandomValues(new Uint8Array(1))[0]<128}
   function sticksSVG(flats,roll){return `<div class="ysticks${roll?' roll':''}">${[0,1,2,3].map(i=>`<span class="ystick ${flats&&flats[i]?'flat':'round'}"></span>`).join('')}</div>`}
   function yutThrowView(){const t=K.yut.t,left=3-t.length,last=t[t.length-1];
-    return `<div class="ythrow"><p class="kpick-t">${L.kf.cats[catIdx(K.cat)]} · ${L.kf.m.yut.n}</p>
+    return `<div class="ythrow"><p class="kpick-t">${L.kf.m.yut.n}</p>
       <div id="ystage">${sticksSVG(last&&last.f,false)}</div>
       <div class="ymals">${[0,1,2].map(i=>t[i]?`<span class="ymal on"><b>${L.kf.yMal[t[i].k]}</b><small>${L.kf.yAnimal[t[i].k]}</small></span>`:`<span class="ymal"></span>`).join('')}</div>
       <p class="kpick-s">${left?L.kf.yHint(left):'&nbsp;'}</p>
@@ -3209,15 +3229,15 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     setTimeout(()=>{K.yut.t.push({f,k});yBusy=false;
       if(K.yut.t.length<3){renderK();return}
       const v=K.yut.t.map(x=>Math.min(x.k+1,4)),code=v[0]*100+v[1]*10+v[2];
-      const s=yutStore();s.r[K.cat]=code;try{localStorage.setItem(YKEY,JSON.stringify(s))}catch(e){}
-      K.yut.code=code;K.yut.locked=false;ev('yut_done',{code,cat:K.cat});markK('yut');renderK();setTimeout(()=>{if(K.step==='throw')kGo('res')},reduce?0:650)},reduce?0:700);
+      const s=yutStore();s.r.all=code;try{localStorage.setItem(YKEY,JSON.stringify(s))}catch(e){}
+      K.yut.code=code;K.yut.locked=false;ev('yut_done',{code});markK('yut');renderK();setTimeout(()=>{if(K.step==='throw')kGo('res')},reduce?0:650)},reduce?0:700);
   }
   function yutRes(){const code=K.yut.code,i=yutIdx(code),t=+YUT_LUCK[i],s=String(code);
     const mal=d=>{const v=+d;return v===4?`${L.kf.yMal[3]}/${L.kf.yMal[4]}`:L.kf.yMal[v-1]};
     return `<section class="sheet kres"><p class="kgua">${L.kf.yGua(code)} · ${mal(s[0])} · ${mal(s[1])} · ${mal(s[2])}</p>
       <p class="kverse-h">${YUT_H[i]}</p><p class="kverse">${L.kf.yut[i]}</p>${luckBadge(t)}
       ${K.yut.locked?`<p class="r-note" style="margin-top:12px">${L.kf.yLocked}</p>`:''}</section>
-      ${catLine(t)}<p class="r-note kfoot">${L.kf.yNote}</p>${kEnd()}`}
+      <div class="kcatline"><p class="sec-t">${L.kf.yReadT}</p><p>${L.kf.yRead[t]}</p></div><p class="r-note kfoot">${L.kf.yNote}</p>${kEnd()}`}
 
   /* 삼재: birth-year branch group → the three years whose branch starts the group's run (encykorea). Year boundary: 입춘, as in the saju engine. */
   const SJ_START=[2,11,8,5]; /* by branch %4: 子辰申→寅, 丑巳酉→亥, 寅午戌→申, 卯未亥→巳 */
@@ -3235,7 +3255,6 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       <p class="kverse">${st<0?L.kf.sjNoneD:L.kf.sjDesc[st]}</p>
       <p class="sec-t" style="margin-top:16px">${L.kf.sjLine}</p><div class="ksjline">${line}</div>
       <p class="r-note" style="margin-top:6px">${L.kf.sjNext(n,n+2)}</p></section>
-      ${catLine(luck)}
       <div class="kcatline"><p class="sec-t">${L.kf.sjCharmT}</p><ul class="klist2">${L.kf.sjCharm.map(x=>`<li>${x}</li>`).join('')}</ul></div>
       <p class="r-note kfoot">${L.kf.sjNote}</p>${kEnd()}`;
   }
@@ -3249,7 +3268,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       `<div class="kdg"><p class="kdg-st">${L.kf.dgStage[i]}</p><p class="kdg-h">${DG_H[s]}<small>${L.kf.dgStar[s]}</small></p>${luckBadge(DG_BAD[s]?2:0)}<p class="kdg-m">${L.kf.dgMean[s]}</p></div>`).join('');
     const ss=[e,mi,la,lf].filter(x=>x!=null),bad=ss.filter(s=>DG_BAD[s]).length,luck=bad===0?0:bad*2<=ss.length?1:2;
     return `<section class="sheet kres"><p class="kgua">${L.kf.dgLunar(lm,ld,lun.getMonth()<0)}</p><div class="kdgs">${cards}</div></section>
-      ${catLine(luck)}<p class="r-note kfoot">${L.kf.dgNote}</p>${kEnd()}`;
+      <div class="kcatline"><p class="sec-t">${L.kf.dgSumT}</p><p>${L.kf.dgSum[luck]}</p></div><p class="r-note kfoot">${L.kf.dgNote}</p>${kEnd()}`;
   }
 
   /* 손 없는 날: lunar day ending 1·2 east, 3·4 south, 5·6 west, 7·8 north, 9 sky, 0 earth; sky/earth = no son (encykorea) */
@@ -3259,12 +3278,11 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     const wd=new Intl.DateTimeFormat(L.htmlLang,{weekday:'short'}),list=[];
     for(let i=1;i<=60&&list.length<6;i++){const dt=new Date(Date.UTC(t.y,t.m-1,t.d+i)),s=Solar.fromYmd(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate()),l=s.getLunar();
       if(l.getDay()%10===9||l.getDay()%10===0)list.push(`<li><b>${dt.getUTCMonth()+1}/${dt.getUTCDate()}</b> ${wd.format(dt)}<small>${L.kf.snLunar(Math.abs(l.getMonth()),l.getDay())}</small></li>`)}
-    const ci=catIdx(K.cat);
     return `<section class="sheet kres"><p class="r-date" style="font-size:20px;margin:0">${t.y} . ${pad(t.m)} . ${pad(t.d)}</p><p class="kgua">${L.kf.snLunar(Math.abs(lun.getMonth()),lun.getDay())}</p>
       <div class="kson"><span class="kson-c${free?' free':''}">${L.kf.snDir[dir]}</span></div>
       <p class="kverse-h">${free?L.kf.snFree:L.kf.snAt(L.kf.snDir[dir])}</p>${luckBadge(free?0:1)}
       <p class="kverse">${free?L.kf.snFreeD:L.kf.snAvoid(L.kf.snDir[dir])}</p></section>
-      <div class="kcatline"><p class="sec-t">${L.kf.snDoT(L.kf.cats[ci])}</p><p>${L.kf.snDo[ci]}</p></div>
+      <div class="kcatline"><p class="sec-t">${L.kf.snDoAllT}</p><ul class="klist2">${L.kf.snDo.map(x=>`<li>${x}</li>`).join('')}</ul></div>
       <div class="kcatline"><p class="sec-t">${L.kf.snList}</p><ul class="kdays">${list.join('')}</ul></div>
       <p class="r-note kfoot">${L.kf.snWhy}</p><p class="r-note kfoot">${L.kf.snNote}</p>${kEnd()}`;
   }
@@ -3327,7 +3345,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   function renderCountries(){
     mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),cls=done?'done':st.state==='open'?'open':'';
       return `<button type="button" role="menuitem" data-cty="${st.id}"><span>${L.stampCap[st.id]}</span><span class="tag-s ${cls}">${done?'✓':st.state==='open'?'▶':L.soon}</span></button>`}).join('')}
-  function goHome(){closeMenus();if(!kv.hidden)closeK();if(!cv.hidden)closeCountry();if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('home')}
+  function goHome(){closeMenus();if(!kv.hidden)closeK();if(!cv.hidden){CVS=null;closeCountry()}if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('home')}
   menuBtn.onclick=e=>{e.stopPropagation();setMenu(false);setMain(mainMenu.hidden)};
   mainMenu.addEventListener('click',e=>{e.stopPropagation();
     const c=e.target.closest('[data-cty]');if(c){const id=c.dataset.cty;closeMenus();if(id==='KOR')setNav('fortune');onStamp(id);return}
