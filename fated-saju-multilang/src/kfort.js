@@ -33,7 +33,7 @@
 
   /* --- Saju flow, step 0: pick a category, then the usual intro and birth form --- */
   const catFlow=$('#catgrid-flow');
-  function renderCatFlow(){catFlow.innerHTML=catGrid(null)}
+  function renderCatFlow(){catFlow.innerHTML=catGrid(null);$('#saju-org').innerHTML=orgChip('saju')}
   catFlow.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;CAT=b.dataset.cat;ev('fortune_start',{country:'KOR',method:'saju',cat:CAT});
     if(BIRTH&&BIRTH.gender){forms[0].fill(BIRTH);forms[0].go()}else show(3)});
 
@@ -103,8 +103,8 @@
 
   /* --- Home: list of Korean fortune pages --- */
   const klist=$('#klist');
-  const kTitle=id=>(KCOPY[id].title[LANG]||'').trim()||L.kf.m[id].n,kSub=id=>(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
-  const kImg=(id,cls)=>KCOPY[id].img?`<img class="${cls}" src="${esc(KCOPY[id].img)}" alt="" onerror="this.hidden=true">`:`<span class="${cls} kph">${L.kf.imgPh}</span>`;
+  const kTitle=id=>WF[id]?T(WF[id].name):(KCOPY[id].title[LANG]||'').trim()||L.kf.m[id].n,kSub=id=>WF[id]?T(WF[id].sub):(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
+  const kImg=(id,cls)=>(KCOPY[id]||{}).img?`<img class="${cls}" src="${esc(KCOPY[id].img)}" alt="" onerror="this.hidden=true">`:`<span class="${cls} kph">${L.kf.imgPh}</span>`;
   function renderHomeK(){
     klist.innerHTML=`<button type="button" class="kcard" data-km="saju">${kImg('saju','kcard-img')}
       <span class="kcard-t"><b>${esc(L.kf.sajuN)}</b><small>${esc(L.kf.sajuD)}</small><em>${L.kf.sajuTag}${KDONE.includes('saju')?' · ✓':''}</em></span></button>`+KMETHODS.map(id=>`<button type="button" class="kcard${KOPEN[id]?'':' off'}" data-km="${id}">${kImg(id,'kcard-img')}
@@ -120,7 +120,9 @@
   function openK(id){closeMenus();closeSearch();K={m:id,step:'intro',inp:null,yut:null};kv.hidden=false;renderK()}
   function closeK(){kv.hidden=true;K.m=null}
   function kGo(step){K.step=step;nav('/k/'+K.m+(step==='intro'?'':'/'+step));renderK()}
-  function kBack(){const s=STEPS[K.m],i=s.indexOf(K.step);if(i<=0){closeK();return}
+  const stepsOf=id=>WF[id]?(WF[id].need==='none'?['intro','res']:['intro','in','res']):STEPS[id];
+  function markW(id){markVisited(WF[id].c);if(CV)renderCountry()}
+  function kBack(){const s=stepsOf(K.m),i=s.indexOf(K.step);if(i<=0){closeK();return}
     if(K.step==='res'&&K.m==='yut'){K.yut=null;K.step='intro'}else K.step=s[i-1];renderK()}
   $('#kv-back').onclick=back;
   const mmToday=localToday;
@@ -129,16 +131,17 @@
     if(!K.m)return;const id=K.m;kvT.textContent=kTitle(id);
     let h='';
     if(K.step==='intro')h=`<div class="khero">${kImg(id,'khero-img')}<h3>${esc(kTitle(id))}</h3><p>${esc(kSub(id))}</p></div>
-      <div class="kabout"><p class="sec-t">${L.kf.aboutT}</p><p>${L.kf.m[id].a}</p></div>
+      ${orgChip(id)}<div class="kabout"><p class="sec-t">${L.kf.aboutT}</p><p>${WF[id]?T(WF[id].sub):L.kf.m[id].a}</p></div>
       <button type="button" class="cta kstart" data-kstart>${id==='yut'?L.kf.yThrow:id==='son'?L.kf.sonGo:L.kf.go}</button>`;
     else if(K.step==='in')h=id==='tti'&&!BIRTH?ttiForm():id==='gung'&&BIRTH?gungForm():kForm(id);
     else if(K.step==='throw')h=yutThrowView();
-    else if(K.step==='res')h=id==='yut'?yutRes():id==='samjae'?samjaeRes():id==='dang'?dangRes():id==='tti'?ttiRes():id==='gung'?gungRes():id==='ny'?nyRes():sonRes();
+    else if(K.step==='res')h=WF[id]?WF[id].run()+(WF[id].need!=='none'?kEditBtn():'')+kEnd():id==='yut'?yutRes():id==='samjae'?samjaeRes():id==='dang'?dangRes():id==='tti'?ttiRes():id==='gung'?gungRes():id==='ny'?nyRes():sonRes();
     kvBody.innerHTML=h;kv.scrollTop=0;
     if(K.step==='in'){if(id==='tti'&&!BIRTH)bindTtiForm();else if(id==='gung'&&BIRTH)bindGungForm();else bindKForm()}
   }
   kvBody.addEventListener('click',e=>{
-    if(e.target.closest('[data-kstart]')&&K.step==='intro'){ev('fortune_start',{country:'KOR',method:K.m});
+    if(e.target.closest('[data-kstart]')&&K.step==='intro'){ev('fortune_start',{country:WF[K.m]?WF[K.m].c:'KOR',method:K.m});
+      if(WF[K.m]){if(WF[K.m].need==='none'){markW(K.m);kGo('res')}else if(BIRTH){try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}markW(K.m);kGo('res')}else kGo('in');return}
       if(K.m==='yut'){const L0=yutLocked();if(L0!=null){K.yut={code:L0,locked:true};markK('yut');kGo('res')}else{K.yut={t:[]};kGo('throw')}}
       else if(K.m==='son'){markK('son');kGo('res')}
       else if(K.m==='gung'){if(BIRTH)kFromBirth(BIRTH);kGo('in')}
@@ -157,7 +160,7 @@
       ${BIRTH?`<p class="kfill">${L.kf.useSaved}</p>`:''}
       <label class="klab" for="k-date">${L.kf.fDate}</label><input id="k-date" type="text" inputmode="numeric" maxlength="10" placeholder="0000.00.00" autocomplete="off" value="${esc(pre.date)}">
       <p class="kerr" id="k-derr" hidden>${L.errDate}</p>
-      ${['dang','ny','gung'].includes(id)?`<div class="krow"><label class="klab" for="k-time">${L.kf.fTime}</label><label class="kopt"><input type="checkbox" id="k-notime"${pre.notime?' checked':''}><span>${L.noTime}</span></label></div>
+      ${(['dang','ny','gung'].includes(id)||(WF[id]&&WF[id].need==='time'))?`<div class="krow"><label class="klab" for="k-time">${L.kf.fTime}</label><label class="kopt"><input type="checkbox" id="k-notime"${pre.notime?' checked':''}><span>${L.noTime}</span></label></div>
       <input id="k-time" type="text" inputmode="numeric" maxlength="5" placeholder="${esc(L.fTimePh)}" autocomplete="off" value="${esc(pre.time)}"${pre.notime?' disabled':''}><p class="kerr" id="k-terr" hidden>${L.errTime}</p>`:''}
       <label class="klab" for="k-place">${L.fPlace}</label><select id="k-place" class="kselect">${placeOptions(pre.place)}</select>
       <button type="button" class="cta" id="k-go">${L.kf.calc}</button></div>`;
@@ -174,7 +177,7 @@
     go.onclick=()=>{if(!val())return;if(typeof Solar==='undefined'){toast(L.toastNet);return}
       const a=pd(),keepTime=!ti&&BIRTH&&BIRTH.time;saveBirth({y:a.y,m:a.m,d:a.d,lunar:false,leap:false,time:ti?(ptm()||null):(keepTime||null),place:$('#k-place').value});
       try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}
-      if(K.m==='gung'&&!K.inviter){renderK();return}markK(K.m);kGo('res')};
+      if(K.m==='gung'&&!K.inviter){renderK();return}WF[K.m]?markW(K.m):markK(K.m);kGo('res')};
   }
   function kFromBirth(b){const so=birthSolar(b),pl=b.place||defaultPlace(),t=b.time||null;
     K.inp={y:so.y,m:so.m,d:so.d,t,place:pl,date:`${so.y}.${pad(so.m)}.${pad(so.d)}`,time:t||'',notime:!t};

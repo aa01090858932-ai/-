@@ -17,6 +17,7 @@
     if(m==='tti')return L.kf.ttiLine[a[0]];
     if(m==='gung')return L.kf.ghLine[a[0]];
     if(m==='ny')return L.kf.nyLine[a[0]];
+    if(m==='w')return WF[a[0]]?WF[a[0]].line(a[1]):'';
     return ''}
   function axisBlock(o){return `<div class="axes">${AX.map((k,i)=>o.s[k]==null?'':`<div class="ax"><span>${L.kf.ax[i]}</span><i><em style="width:${o.s[k]}%"></em></i><b>${o.s[k]}</b></div>`).join('')}</div>
     <div class="kws">${o.kw.map(k=>`<span>#${esc(L.kf.kw[k]||k)}</span>`).join('')}</div>`}
@@ -48,7 +49,7 @@
      axis averages, keywords the fortunes share most, and a closing line from that tradition's point of view. */
   /* Each country lists its personal fortunes here; a country with none yet shows its report as locked ("opens with its fortunes").
      The report needs min(REPORT_N, number of fortunes) of them. Text templates use {c} for the country name ({이} = Korean particle). */
-  const REPORT_N=3,RPOOL={KOR:['saju','tti','gung','ny','yut','samjae','dang'],CHN:[],JPN:[],MMR:[],THA:[],VNM:[],TWN:[],BGD:[],IND:[],PHL:[]};
+  const REPORT_N=3,RPOOL={KOR:['saju','tti','gung','ny','yut','samjae','dang'],CHN:['bazi','ziwei','qiuqian'],JPN:['omikuji','kyusei'],MMR:['mmday'],THA:['thcolor'],VNM:['tuvi','xinxam'],TWN:['poe','twqian'],BGD:['rashifal'],IND:['vedic','numer'],PHL:['tarot','zodiac']};
   const rpReq=c=>Math.min(REPORT_N,(RPOOL[c]||[]).length);
   function cf(str,c){const n=(L.kf.cty[c]||{}).n||c;return String(str).replace(/\{c\}/g,n).replace(/\{이\}/g,jo(n,'이','가'))}
   function rpCardHTML(c,attr){const pool=(RPOOL[c]||[]).length,r=rpReq(c),n=Math.min(rpDone(c).length,r),u=isUnlocked(c);

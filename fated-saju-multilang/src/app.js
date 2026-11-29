@@ -450,15 +450,15 @@
      at = stamp centre and anchor = country point, both in the 400x430 map space. */
   const STAMPS=[
     {id:'KOR',img:'stamp-kor.webp',at:[290,96],anchor:[307.6,156],state:'open'},
-    {id:'CHN',at:[205,165],anchor:[197.6,170],state:'soon'},
-    {id:'JPN',img:'stamp-jpn.webp',at:[363,124],anchor:[359,155.2],state:'soon'},
-    {id:'MMR',img:'stamp-mmr.webp',at:[133,307],anchor:[156.6,240.2],state:'soon'},
-    {id:'THA',at:[183,358],anchor:[178.3,268.8],state:'soon'},
-    {id:'VNM',at:[258,312],anchor:[210.1,268.2],state:'soon'},
-    {id:'TWN',at:[332,246],anchor:[274.5,226.5],state:'soon'},
-    {id:'BGD',at:[100,168],anchor:[126.5,225.9],state:'soon'},
-    {id:'IND',img:'stamp-ind.webp',at:[52,222],anchor:[67.5,235.6],state:'soon'},
-    {id:'PHL',at:[330,330],anchor:[277.1,278.7],state:'soon'}];
+    {id:'CHN',at:[205,165],anchor:[197.6,170],state:'open'},
+    {id:'JPN',img:'stamp-jpn.webp',at:[363,124],anchor:[359,155.2],state:'open'},
+    {id:'MMR',img:'stamp-mmr.webp',at:[133,307],anchor:[156.6,240.2],state:'open'},
+    {id:'THA',at:[183,358],anchor:[178.3,268.8],state:'open'},
+    {id:'VNM',at:[258,312],anchor:[210.1,268.2],state:'open'},
+    {id:'TWN',at:[332,246],anchor:[274.5,226.5],state:'open'},
+    {id:'BGD',at:[100,168],anchor:[126.5,225.9],state:'open'},
+    {id:'IND',img:'stamp-ind.webp',at:[52,222],anchor:[67.5,235.6],state:'open'},
+    {id:'PHL',at:[330,330],anchor:[277.1,278.7],state:'open'}];
   const ROT={KOR:-7,CHN:5,JPN:-4,MMR:6,THA:-5,VNM:4,TWN:-6,BGD:5,IND:-4,PHL:6};
   const stampFace=(st,big)=>st.img?`<img src="${st.img}" alt="" draggable="false">`:`<span class="stamp-ph${big?' big':''}"><b>${esc((L.kf.cty[st.id]||{}).n||st.id)}</b><small>${L.soon}</small></span>`;
   /* Stamp progress: distinct fortune methods this viewer has completed, out of all stamps. Kept per device in localStorage. */
@@ -486,7 +486,7 @@
       cvT.textContent=c.n;cvKor.hidden=cvOther.hidden=cvJJ.hidden=true;const i=CORDER.indexOf(CV),kor=CV==='KOR';
       cvHero.innerHTML=`<div class="ccar${cvDir?' slide'+cvDir:''}"><button type="button" class="ccard${kor?' kor':''}${done?' done':''}" data-copen aria-label="${esc(kor?L.cardTitle:c.n)}">
           ${kor?`<img class="ccard-bg" src="mudang-kr.webp" alt="" onerror="this.hidden=true"><span class="ccard-badge">${stampFace(st)}</span>`:`<span class="ccard-st">${stampFace(st,1)}</span>`}
-          <span class="ccard-copy"><span class="ccard-k">${esc(kor?c.n:L.soon)}</span><span class="ccard-t">${esc(kor?L.cardTitle:c.n)}</span><span class="ccard-s">${esc(kor?L.cardSub:c.t)}</span></span></button>
+          <span class="ccard-copy"><span class="ccard-k">${esc(kor?c.n:Object.keys(WF).filter(k=>WF[k].c===CV&&!WF[k].soon).map(k=>T(WF[k].name)).join(' · '))}</span><span class="ccard-t">${esc(kor?L.cardTitle:c.n)}</span><span class="ccard-s">${esc(kor?L.cardSub:c.t)}</span></span></button>
         <button type="button" class="carr l" data-cstep="-1" aria-label="${esc(L.kf.prevC)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" class="carr r" data-cstep="1" aria-label="${esc(L.kf.nextC)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <div class="cdots" aria-hidden="true">${CORDER.map((x,j)=>`<i${j===i?' class="on"':''}></i>`).join('')}</div><p class="chint">${L.kf.cardHint}</p>`;
@@ -501,7 +501,7 @@
     cvT.textContent=c.n;cvNavState();/* CVS==='page': a country's own page */
     cvHero.innerHTML=`<div class="cv-stamp${done?' done':''}">${stampFace(st,1)}</div><h3>${esc(c.n)}</h3><p>${esc(c.t)}</p>`+rpProgHTML(CV)+rpCardHTML(CV,'data-rpcard');
     cvKor.hidden=CV!=='KOR';cvOther.hidden=CV==='KOR';
-    if(CV!=='KOR')cvOther.innerHTML=`<p class="cv-sec">${L.cvSoonT}</p><div class="klist">${c.m.map((x,i)=>`<button type="button" class="kcard off" data-soon="${i}"><span class="kcard-img kph">${esc(L.kf.imgPh)}</span><span class="kcard-t"><b>${esc(x[0])}</b><small>${esc(x[1])}</small><em>${L.soon}</em></span></button>`).join('')}</div>`;
+    if(CV!=='KOR'){const ms=Object.keys(WF).filter(k=>WF[k].c===CV);cvOther.innerHTML=`<p class="cv-sec">${L.cvOpenT}</p><div class="klist">${ms.map(k=>{const w=WF[k];return `<button type="button" class="kcard${w.soon?' off':''}" ${w.soon?`data-soon="${k}"`:`data-wm="${k}"`}><span class="kcard-img kph">${esc(L.kf.imgPh)}</span><span class="kcard-t"><b>${esc(T(w.name))}</b><small>${esc(T(w.sub))}</small><em>${w.soon?L.soon:T(w.tag)}${RES[CV]&&RES[CV][k]?' · ✓':''}</em></span></button>`}).join('')}</div>`}
   }
   const CORDER=STAMPS.map(x=>x.id);
   const cvRoot=()=>!CVS;let cvDir='';
@@ -517,7 +517,7 @@
     if(e.target.closest('[data-copen]')){ev('country_enter',{country:CV});if(CV==='KOR')openJeomjip();else{CVS='page';renderCountry();cv.scrollTop=0;nav('/c/'+CV.toLowerCase()+'/page')}}});
   function openJeomjip(){if(CV!=='KOR'){CV='KOR';cv.hidden=false}CVS='jj';renderCountry();cv.scrollTop=0;nav('/c/kor/jeomjip');ev('jeomjip_open')}
   $('#cv-back').onclick=back;
-  cvOther.addEventListener('click',e=>{const b=e.target.closest('[data-soon]');if(!b)return;const i=+b.dataset.soon,c=L.kf.cty[CV];
+  cvOther.addEventListener('click',e=>{const w=e.target.closest('[data-wm]');if(w){ev('kmethod',{country:CV,m:w.dataset.wm});openK(w.dataset.wm);return}const b=e.target.closest('[data-soon]');if(!b)return;const k=b.dataset.soon;ev('soon_click',{country:CV,method:k});toast(L.cvSoonToast(T(WF[k].name)));return;const i=+b.dataset.soon,c=L.kf.cty[CV];
     ev('soon_click',{country:CV,method:i});toast(L.cvSoonToast(c.m[i][0]))});
   const mapv=$('#mapv'),mapcard=$('#mapcard'),mapHint=$('#mapv-hint'),mapZoom=$('#mapzoom');
   function setHint(){const z=mapcard.classList.contains('zoom');mapHint.textContent='';mapZoom.textContent=(z?'－ ':'＋ ')+(z?L.mapZoomOut:L.mapZoomAria)}
@@ -531,6 +531,7 @@
 
 /*@@KFORT@@*/
 /*@@CORE@@*/
+/*@@WORLD@@*/
 
   /* Language switch: KO / JA / ZH / MY. Choice is kept per viewer in localStorage. */
   const LANG_CODE={ko:'KO',ja:'JA',zh:'ZH',en:'EN',my:'MY'};

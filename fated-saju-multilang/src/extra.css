@@ -359,3 +359,16 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 /* guide avatar placeholder (saju artwork to be supplied) */
 .kph-av{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px dashed #c9b48a;background:#fbf4e3;box-sizing:border-box}
 .ccard.kor~.carr{background:rgba(0,0,0,.24);opacity:.72}
+/* origin chip + info sheet */
+.korg{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:8px 12px;border:1px dashed #c9b48a;border-radius:12px;background:#fffaf0;color:#5a4a2a;font:600 13px var(--font);text-align:left;cursor:pointer}
+.korg span{flex:none;color:#1d2b4f;font-weight:800}
+#saju-org .korg{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5);color:#f3e6c8}
+#saju-org .korg span{color:#fff}
+#saju-org{width:100%}
+.ginfo{font-size:14.5px;line-height:1.85;color:#2a2430}
+.ginfo h4{margin:14px 0 4px;font-size:15px;font-weight:800;color:#1d2b4f}
+.ginfo p,.ginfo ol,.ginfo ul{margin:0 0 8px}
+.ginfo ol,.ginfo ul{padding-left:20px}
+.ginfo a{color:#1d4fa0}
+.korg-p{font-weight:800;color:#8a6420}
+.thsw{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:-3px;margin-right:6px;box-shadow:0 0 0 2px #fff,0 0 0 3px #ddd}
