@@ -252,3 +252,25 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .kstart{margin-top:4px;background:linear-gradient(180deg,#7a2a26,#5a1d1d);color:#fff}
 .jj-face{display:block;width:96px;height:96px;margin:6px auto 0;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 4px 14px rgba(29,43,79,.18)}
 .khero-img.kph{display:grid;place-items:center}
+/* summary card + common output */
+.sum{background:#fff;border-radius:16px;padding:18px 16px 16px;text-align:left;box-shadow:0 2px 12px rgba(29,43,79,.08);width:100%;box-sizing:border-box}
+.sum-k{margin:0;font-size:13px;color:#6b6575;font-weight:700}
+.sum-line{margin:4px 0 12px;font-size:21px;font-weight:900;line-height:1.45;color:#1d2b4f;text-wrap:balance}
+.axes{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.ax{display:grid;grid-template-columns:76px 1fr 28px;align-items:center;gap:8px;font-size:14px;color:#3d3844;text-align:left}
+.ax i{height:9px;border-radius:5px;background:#eee7da;overflow:hidden}
+.ax em{display:block;height:100%;background:linear-gradient(90deg,#f0b429,#1d2b4f)}
+.ax b{text-align:right;font-variant-numeric:tabular-nums}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.kws span{padding:4px 11px;border-radius:999px;background:#f5efe0;color:#1d2b4f;font-size:13.5px;font-weight:700}
+.sum .share{margin-top:14px}
+.sum-edit,.kedit{display:block;width:100%;margin-top:10px;min-height:44px}
+.kedit{border:1px solid #cfc6b4;border-radius:12px;background:none;font:700 14px var(--font);color:#5a1d1d;cursor:pointer}
+.rsec{width:100%;box-sizing:border-box;background:#fff;border-radius:14px;padding:0 12px;text-align:left}
+.rsec>summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px;font-weight:800;color:#2a1418;cursor:pointer;list-style:none}
+.rsec>summary::-webkit-details-marker{display:none}
+.rsec>summary::after{content:'＋';color:#9a8e76;font-weight:700}
+.rsec[open]>summary::after{content:'－'}
+.rsec[open]{padding-bottom:14px}
+.rsec .sheet{width:100%}
+#rdots:empty{display:none}

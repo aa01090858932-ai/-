@@ -559,6 +559,28 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .kstart{margin-top:4px;background:linear-gradient(180deg,#7a2a26,#5a1d1d);color:#fff}
 .jj-face{display:block;width:96px;height:96px;margin:6px auto 0;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 4px 14px rgba(29,43,79,.18)}
 .khero-img.kph{display:grid;place-items:center}
+/* summary card + common output */
+.sum{background:#fff;border-radius:16px;padding:18px 16px 16px;text-align:left;box-shadow:0 2px 12px rgba(29,43,79,.08);width:100%;box-sizing:border-box}
+.sum-k{margin:0;font-size:13px;color:#6b6575;font-weight:700}
+.sum-line{margin:4px 0 12px;font-size:21px;font-weight:900;line-height:1.45;color:#1d2b4f;text-wrap:balance}
+.axes{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.ax{display:grid;grid-template-columns:76px 1fr 28px;align-items:center;gap:8px;font-size:14px;color:#3d3844;text-align:left}
+.ax i{height:9px;border-radius:5px;background:#eee7da;overflow:hidden}
+.ax em{display:block;height:100%;background:linear-gradient(90deg,#f0b429,#1d2b4f)}
+.ax b{text-align:right;font-variant-numeric:tabular-nums}
+.kws{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.kws span{padding:4px 11px;border-radius:999px;background:#f5efe0;color:#1d2b4f;font-size:13.5px;font-weight:700}
+.sum .share{margin-top:14px}
+.sum-edit,.kedit{display:block;width:100%;margin-top:10px;min-height:44px}
+.kedit{border:1px solid #cfc6b4;border-radius:12px;background:none;font:700 14px var(--font);color:#5a1d1d;cursor:pointer}
+.rsec{width:100%;box-sizing:border-box;background:#fff;border-radius:14px;padding:0 12px;text-align:left}
+.rsec>summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:16px;font-weight:800;color:#2a1418;cursor:pointer;list-style:none}
+.rsec>summary::-webkit-details-marker{display:none}
+.rsec>summary::after{content:'＋';color:#9a8e76;font-weight:700}
+.rsec[open]>summary::after{content:'－'}
+.rsec[open]{padding-bottom:14px}
+.rsec .sheet{width:100%}
+#rdots:empty{display:none}
 
 </style>
 
@@ -1173,6 +1195,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`တံဆိပ်အသစ် ရပါပြီ! ${n} / ${t}`
   };
   I18N.my.kf={
+    ax:["အချစ်", "ငွေကြေး", "အလုပ်", "ကျန်းမာရေး", "စရိုက်"],line:["အချစ်က အရင်ဆုံး ရောက်လာမယ့် ဆာဂျူပါ", "ငွေစုနိုင်စွမ်းက အထင်ရှားဆုံးပါ", "အလုပ်မှာ အသိအမှတ်ပြုခံရတဲ့ အင်အား အကြီးဆုံးပါ", "စွမ်းအင်တွေ ညီညီမျှမျှ ပြည့်စုံတဲ့ ဆာဂျူပါ", "ကိုယ်ပိုင် အရောင် ထင်ရှားတဲ့ ဆွဲဆောင်မှုရှိသူပါ"],kw:{"el0": "တိုးတက်မှု", "el1": "စိတ်အားထက်သန်မှု", "el2": "တည်ငြိမ်မှု", "el3": "ပြတ်သားမှု", "el4": "ဉာဏ်ပညာ", "g0": "ကိုယ့်တန်ဖိုး", "g1": "ဖော်ပြနိုင်စွမ်း", "g2": "လက်တွေ့ကျမှု", "g3": "တာဝန်ယူမှု", "g4": "သင်ယူမှု", "l0": "ကံကောင်းမှု", "l1": "ချိန်ခွင်လျှာ", "l2": "သတိကြီးမှု", "an0": "ဉာဏ်ထက်မှု", "an1": "ကြိုးစားမှု", "an2": "သတ္တိ", "an3": "နူးညံ့မှု", "an4": "ဆွဲဆောင်မှု", "an5": "အမြင်ထက်မှု", "an6": "လွတ်လပ်မှု", "an7": "နွေးထွေးမှု", "an8": "လျင်မြန်မှု", "an9": "သေချာမှု", "an10": "သစ္စာ", "an11": "ရက်ရောမှု", "dg0": "ကူညီမယ့်သူ", "dg1": "အခက်အခဲ", "dg2": "ခေါင်းဆောင်မှု", "dg3": "ပြောင်းလဲမှု", "dg4": "ဉာဏ်ကောင်းမှု", "dg5": "ပညာ", "dg6": "ကံ", "dg7": "ခရီး", "dg8": "ကိုယ်ပိုင်ရပ်တည်မှု", "dg9": "သတိ", "dg10": "အရည်အချင်း", "dg11": "အသက်ရှည်"},sumGuide:"ကတ်တစ်ချပ်တည်းနဲ့ စုထားပါတယ်။ အောက်မှာ အပိုင်းလိုက် ဖွင့်ကြည့်ပါ။",editInfo:"အချက်အလက် ပြင်မယ်",sumK:n=>`${n} ရဲ့ တစ်ကြောင်း ကံ`,
     sajuD:"အချစ်၊ ငွေကြေး၊ အလုပ်၊ ပျော်ရွှင်မှု၊ မိသားစု၊ အနာဂတ် — ကဏ္ဍ ၆ ခုနဲ့ ကြည့်တဲ့ ကံကြမ္မာ",sajuTag:"မွေးနေ့နဲ့ မွေးချိန်",jjS:"ဆာဂျူကနေ ယွတ်အထိ၊ ဂျိုဆွန်ခေတ် လူတွေ ကံမေးခဲ့တဲ့ နည်းတွေကို စုထားပါတယ်",aboutT:"ဘယ်လို ဗေဒင်လဲ?",go:"စတင်မယ်",sonGo:"ဒီနေ့ စစ်ကြည့်မယ်",yReadT:"ကိုယ့်ကံ",yRead:["နိမိတ်ကောင်း ထွက်ပါတယ်။ ရွှေ့ထားတာတွေ စလုပ်ပြီး လူသစ်၊ အခွင့်အလမ်းသစ်တွေကို ကြိုဆိုပါ။", "ကောင်းတာ ဆိုးတာ ရောနေတဲ့ ဂွါပါ။ မလောဘဲ ရှိပြီးသားကို ခိုင်အောင်လုပ်ပြီး ရေစီးကြောင်းကို စောင့်ကြည့်ပါ။", "သတိထားဖို့ နိမိတ်ပါ။ ဆုံးဖြတ်ချက်ကြီးတွေနဲ့ အတင်းကတိတွေကို ခဏ ရွှေ့ပြီး ကိုယ်ကျန်းမာရေးနဲ့ စကားကို ဂရုစိုက်ပါ။"],dgSumT:"တစ်သက်တာ အနှစ်ချုပ်",dgSum:["ကြယ်ကောင်းတွေက လမ်းကို လင်းပေးနေတယ်။ မွေးရာပါ ကံကို ယုံပြီး ဆက်လျှောက်ပါ။", "ကြယ်ကောင်းနဲ့ သတိထားရမယ့် ကြယ် အတူရှိတယ်။ ကြယ်ဆိုး ကျတဲ့ကာလမှာ မလောဘဲ ပြင်ဆင်ပါ။", "သတိထားရမယ့် ကြယ် များတယ်။ ကြိုတင် ပြင်ဆင်ပြီး ပတ်ဝန်းကျင်ရဲ့ အကူအညီ ယူရင် ကျော်လွှားနိုင်မယ်။"],snDoAllT:"ဆွန် မရှိတဲ့နေ့မှာ လုပ်ဖို့ကောင်းတဲ့ ကိစ္စ",
     cty:{"KOR": {"n": "ကိုရီးယား", "t": "ဆာဂျူ၊ ယွတ်၊ တန်ဆာဂျူ — ဂျိုဆွန် ဗေဒင်ဆရာတွေ ဖတ်ခဲ့တဲ့ ကံကြမ္မာ", "m": []}, "CHN": {"n": "တရုတ်", "t": "ပါ့ဇီနဲ့ ဇီဝေ့တိုးရှူ — ထောင်စုနှစ်ချီ ဗေဒင်ရဲ့ မူရင်းနေရာ", "m": [["ပါ့ဇီ (八字)", "မွေးနှစ်၊ လ၊ ရက်၊ အချိန်နဲ့ ကြည့်တဲ့ တရုတ်ဗေဒင်"], ["ဇီဝေ့တိုးရှူ (紫微斗數)", "ကြယ် ၁၀၀ ကျော်နဲ့ ဆွဲတဲ့ ဘဝမြေပုံ"], ["ချင်ချန် (求籤)", "ဝါးချောင်းတွေ လှုပ်ပြီး နှိုက်တဲ့ ဗေဒင်"]]}, "JPN": {"n": "ဂျပန်", "t": "ဘုရားကျောင်း အိုမီကုဂျိကနေ ကြယ်ကိုးလုံး ဗေဒင်အထိ", "m": [["အိုမီကုဂျိ (おみくじ)", "ရှင်တိုဘုရားကျောင်းမှာ နှိုက်တဲ့ ကံစာရွက်"], ["ကြယ်ကိုးလုံး (九星気学)", "မွေးနှစ်ကြယ်နဲ့ ကြည့်တဲ့ စရိုက်နဲ့ အရပ်မျက်နှာ"]]}, "MMR": {"n": "မြန်မာ", "t": "မွေးနေ့ (နေ့နံ) နဲ့ ဖတ်တဲ့ မြန်မာ့ ကြယ်", "m": [["မဟာဘုတ်", "မွေးနေ့နဲ့ မွေးနှစ်ကနေ ဂြိုဟ်ခုနစ်လုံးရဲ့ အိမ်"], ["နေ့နံ အမည်ပေး", "မွေးနေ့နဲ့ ကိုက်တဲ့ အက္ခရာနဲ့ ကံ"]]}, "THA": {"n": "ထိုင်း", "t": "မွေးနေ့ရဲ့ အရောင်နဲ့ ဂဏန်း", "m": [["လက်ချက်တွာ (เลข 7 ตัว)", "ဂဏန်းခုနစ်လုံးနဲ့ ကြည့်တဲ့ ထိုင်းဗေဒင်"], ["နေ့အရောင် ဗေဒင်", "မွေးနေ့ရဲ့ ကံကောင်းစေတဲ့ အရောင်"]]}, "VNM": {"n": "ဗီယက်နမ်", "t": "နှစ်သင်္ကေတနဲ့ ကြယ်တွေနဲ့ ကြည့်တဲ့ ဗီယက်နမ် တူးဗီ", "m": [["တူးဗီ (Tử vi)", "ဗီယက်နမ်စတိုင် ဇီဝေ့ ဗေဒင်"], ["ဆင်ဆမ် (Xin xăm)", "ဘုရားကျောင်းမှာ နှိုက်တဲ့ ဗေဒင်တုတ်"]]}, "TWN": {"n": "ထိုင်ဝမ်", "t": "ဘုရားကျောင်း ဗေဒင်ကဗျာနဲ့ လခြမ်းပုံ သစ်သားတုံး", "m": [["ကျိုဖွဲ့ (擲筊)", "လခြမ်းပုံ သစ်သားတုံး နှစ်တုံးနဲ့ နတ်ကို မေးတာ"], ["ချင်ချန် (求籤)", "ဘုရားကျောင်းရဲ့ ဗေဒင်ကဗျာ ၆၀"]]}, "BGD": {"n": "ဘင်္ဂလားဒေ့ရှ်", "t": "ဘင်္ဂါလီ ပြက္ခဒိန်နဲ့ ကြယ်တွေနဲ့ ကြည့်တဲ့ ကံ", "m": [["ရာရှီဖယ် (রাশিফল)", "ဘင်္ဂါလီ ရာသီခွင် ဗေဒင်"]]}, "IND": {"n": "အိန္ဒိယ", "t": "ဝေဒ နက္ခတ်ဗေဒင်ရဲ့ နိုင်ငံ", "m": [["ဝေဒ နက္ခတ် (Jyotish)", "လရဲ့ ရာသီနဲ့ နက္ခတ်နဲ့ ကြည့်တဲ့ ကံကြမ္မာ"], ["ဂဏန်းဗေဒင်", "နာမည်နဲ့ မွေးနေ့ထဲက ဂဏန်း"]]}, "PHL": {"n": "ဖိလစ်ပိုင်", "t": "တားရော့နဲ့ ရာသီခွင်နဲ့ ကြည့်တဲ့ ဒီနေ့", "m": [["တားရော့", "ကတ်တစ်ချပ်နဲ့ ဒီနေ့ရဲ့ သတင်းစကား"], ["ရာသီခွင် ဗေဒင်", "အနောက်တိုင်း ရာသီ ၁၂ ခု"]]}},
     moreT:'ကိုရီးယား ဗေဒင် နောက်ထပ်',moreS:'ဂျိုဆွန်ခေတ် ဗေဒင်ဆရာတွေ ကြည့်ခဲ့တဲ့ နည်းတွေကို တစ်ခုချင်း ဖွင့်ပေးနေပါတယ်',imgPh:'ဇာတ်ကောင် ပုံ',
@@ -1495,6 +1518,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`새 도장을 받았어요! ${n} / ${t}`
   };
   I18N.ko.kf={
+    ax:["연애", "재물", "일", "건강", "성격"],line:["사랑이 가장 먼저 찾아오는 사주예요", "재물을 모으는 힘이 가장 돋보여요", "일에서 인정받는 힘이 가장 커요", "기운이 고르게 갖춰진 튼튼한 사주예요", "자기 색이 뚜렷한 매력적인 사람이에요"],kw:{"el0": "성장", "el1": "열정", "el2": "안정", "el3": "결단", "el4": "지혜", "g0": "자존감", "g1": "표현력", "g2": "실속", "g3": "책임감", "g4": "배움", "l0": "행운", "l1": "균형", "l2": "신중", "an0": "영리함", "an1": "성실함", "an2": "용기", "an3": "온화함", "an4": "카리스마", "an5": "통찰력", "an6": "자유로움", "an7": "다정함", "an8": "재치", "an9": "꼼꼼함", "an10": "의리", "an11": "너그러움", "dg0": "귀인", "dg1": "고비", "dg2": "리더십", "dg3": "변화", "dg4": "꾀", "dg5": "학문", "dg6": "복", "dg7": "이동", "dg8": "독립", "dg9": "조심", "dg10": "재능", "dg11": "장수"},sumGuide:"한 장으로 정리했어요. 아래에서 항목별로 펼쳐 보세요.",editInfo:"정보 수정",sumK:n=>`${n}님의 한 줄 운세`,
     sajuD:"연애·재물·취업·행복·가정·미래, 6가지 분야로 나눠 보는 운명",sajuTag:"생년월일·시간",jjS:"사주부터 윷점까지, 조선 사람들이 운을 묻던 방법을 모았어요",aboutT:"어떤 점인가요?",go:"시작하기",sonGo:"오늘 확인하기",yReadT:"나의 신수",yRead:["좋은 징조가 나왔어요. 미뤄 둔 일을 시작하고, 사람과 기회를 반갑게 맞으세요.", "좋고 나쁨이 섞인 괘예요. 서두르지 말고 지금 가진 것을 다지며 흐름을 지켜보세요.", "조심하라는 징조예요. 큰 결정과 무리한 약속은 잠시 미루고, 몸과 말을 아끼세요."],dgSumT:"평생 총평",dgSum:["좋은 별이 길을 밝혀 주는 사주예요. 타고난 복을 믿고 꾸준히 나아가세요.", "좋은 별과 조심할 별이 함께 있어요. 흉성이 든 시기에는 서두르지 말고 준비하세요.", "조심할 별이 많은 편이에요. 미리 대비하고 주변의 도움을 받으면 고비를 넘길 수 있어요."],snDoAllT:"손 없는 날에 하기 좋은 일",
     cty:{"KOR": {"n": "한국", "t": "사주·윷점·당사주까지, 조선 점집이 읽어 온 운명", "m": []}, "CHN": {"n": "중국", "t": "팔자와 자미두수, 수천 년 이어진 명리의 본고장", "m": [["팔자 (八字)", "태어난 연월일시로 보는 중국 명리"], ["자미두수 (紫微斗數)", "100여 개의 별로 그리는 인생 지도"], ["구첨 (求籤)", "대나무 산가지를 흔들어 뽑는 점괘"]]}, "JPN": {"n": "일본", "t": "신사의 오미쿠지부터 구성기학까지", "m": [["오미쿠지 (おみくじ)", "신사에서 뽑는 길흉 제비"], ["구성기학 (九星気学)", "태어난 해의 별로 보는 성격과 방위"]]}, "MMR": {"n": "미얀마", "t": "태어난 요일로 읽는 미얀마의 별", "m": [["마하보테 (မဟာဘုတ်)", "태어난 요일과 해로 보는 일곱 행성의 집"], ["요일 이름풀이", "태어난 요일에 맞는 글자와 행운"]]}, "THA": {"n": "태국", "t": "태어난 요일의 색과 숫자", "m": [["렉 쩻 뚜어 (เลข 7 ตัว)", "일곱 숫자로 보는 태국 점성술"], ["요일 색 운세", "태어난 요일의 행운 색"]]}, "VNM": {"n": "베트남", "t": "띠와 별로 보는 베트남의 뜨비", "m": [["뜨비 (Tử vi)", "베트남식 자미두수"], ["신쌈 (Xin xăm)", "사원에서 뽑는 점괘"]]}, "TWN": {"n": "대만", "t": "사원의 점괘와 반달 모양 나무 조각", "m": [["착교 (擲筊)", "반달 나무 조각 두 개로 신에게 묻기"], ["구첨 (求籤)", "사원의 육십갑자 점괘"]]}, "BGD": {"n": "방글라데시", "t": "벵골 달력과 별로 보는 운세", "m": [["라시팔 (রাশিফল)", "벵골식 별자리 운세"]]}, "IND": {"n": "인도", "t": "베다 점성술의 나라", "m": [["베다 점성술 (Jyotish)", "달의 별자리와 낙샤트라로 보는 운명"], ["수비학", "이름과 생일의 숫자"]]}, "PHL": {"n": "필리핀", "t": "타로와 별자리로 보는 오늘", "m": [["타로", "카드 한 장으로 보는 오늘의 메시지"], ["별자리 운세", "서양 12별자리"]]}},
     moreT:'한국 운세 더 보기',moreS:'조선 점집에서 보던 운세를 하나씩 열어 가요',imgPh:'캐릭터 이미지',
@@ -1823,6 +1847,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`新しいスタンプをゲット！ ${n} / ${t}`
   };
   I18N.ja.kf={
+    ax:["恋愛", "金運", "仕事", "健康", "性格"],line:["愛がいちばん先にやって来る四柱です", "お金を集める力がいちばん目立ちます", "仕事で認められる力がいちばん大きいです", "気がバランスよくそろった丈夫な四柱です", "自分らしさがはっきりした魅力的な人です"],kw:{"el0": "成長", "el1": "情熱", "el2": "安定", "el3": "決断", "el4": "知恵", "g0": "自尊心", "g1": "表現力", "g2": "実利", "g3": "責任感", "g4": "学び", "l0": "幸運", "l1": "バランス", "l2": "慎重", "an0": "賢さ", "an1": "誠実", "an2": "勇気", "an3": "穏やかさ", "an4": "カリスマ", "an5": "洞察力", "an6": "自由", "an7": "優しさ", "an8": "機転", "an9": "几帳面", "an10": "義理堅さ", "an11": "寛大さ", "dg0": "貴人", "dg1": "試練", "dg2": "リーダーシップ", "dg3": "変化", "dg4": "知略", "dg5": "学問", "dg6": "福", "dg7": "移動", "dg8": "独立", "dg9": "用心", "dg10": "才能", "dg11": "長寿"},sumGuide:"一枚にまとめました。下で項目ごとに開いて見てください。",editInfo:"情報を修正",sumK:n=>`${n}さんのひとこと運勢`,
     sajuD:"恋愛・金運・仕事・幸せ・家庭・未来、6つの分野で見る運命",sajuTag:"生年月日・時間",jjS:"四柱からユンノリ占いまで、朝鮮の人々が運を尋ねた方法を集めました",aboutT:"どんな占い？",go:"はじめる",sonGo:"今日を確認する",yReadT:"あなたの運勢",yRead:["良い兆しです。後回しにしていたことを始め、人とチャンスを歓迎しましょう。", "良し悪しが混じった卦です。急がず、今あるものを固めて流れを見守りましょう。", "注意の兆しです。大きな決断や無理な約束は少し延ばし、体と言葉を大切に。"],dgSumT:"生涯の総評",dgSum:["良い星が道を照らしています。生まれ持った福を信じて進みましょう。", "良い星と注意の星が共にあります。凶星の時期は急がず準備を。", "注意の星が多めです。早めに備え、周りの助けを借りれば乗り越えられます。"],snDoAllT:"ソンのない日にしたいこと",
     cty:{"KOR": {"n": "韓国", "t": "四柱・ユンノリ占い・唐四柱。朝鮮の占い処が読んできた運命", "m": []}, "CHN": {"n": "中国", "t": "八字と紫微斗数、数千年続く命理の本場", "m": [["八字", "生まれた年月日時で見る中国の命理"], ["紫微斗数", "100余りの星で描く人生の地図"], ["求籤", "竹の籤を振って引くおみくじ"]]}, "JPN": {"n": "日本", "t": "神社のおみくじから九星気学まで", "m": [["おみくじ", "神社で引く吉凶のくじ"], ["九星気学", "生まれ年の星で見る性格と方位"]]}, "MMR": {"n": "ミャンマー", "t": "生まれた曜日で読むミャンマーの星", "m": [["マハーボウテー", "生まれた曜日と年で見る七つの星の家"], ["曜日の名付け", "生まれた曜日に合う文字と幸運"]]}, "THA": {"n": "タイ", "t": "生まれた曜日の色と数字", "m": [["レーク・ジェット・トゥア", "七つの数字で見るタイ占星術"], ["曜日の色占い", "生まれた曜日のラッキーカラー"]]}, "VNM": {"n": "ベトナム", "t": "干支と星で見るベトナムのトゥヴィ", "m": [["トゥヴィ（Tử vi）", "ベトナム式の紫微斗数"], ["シンサム（Xin xăm）", "寺で引くおみくじ"]]}, "TWN": {"n": "台湾", "t": "廟のおみくじと三日月形の木片", "m": [["擲筊（ポエ）", "三日月形の木片二つで神様に尋ねる"], ["求籤", "廟の六十甲子のおみくじ"]]}, "BGD": {"n": "バングラデシュ", "t": "ベンガル暦と星で見る運勢", "m": [["ラシファル", "ベンガル式の星座占い"]]}, "IND": {"n": "インド", "t": "ヴェーダ占星術の国", "m": [["ヴェーダ占星術（ジョーティシュ）", "月の星座とナクシャトラで見る運命"], ["数秘術", "名前と誕生日の数字"]]}, "PHL": {"n": "フィリピン", "t": "タロットと星座で見る今日", "m": [["タロット", "一枚のカードで今日のメッセージ"], ["星座占い", "西洋の12星座"]]}},
     moreT:'韓国の占いをもっと',moreS:'朝鮮の占い処で見ていた占いを、ひとつずつ公開していきます',imgPh:'キャラクター画像',
@@ -2145,6 +2170,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`获得新印章！${n} / ${t}`
   };
   I18N.zh.kf={
+    ax:["爱情", "财运", "事业", "健康", "性格"],line:["爱情会最先来到你身边", "聚财能力最为突出", "在工作中被认可的力量最大", "气场均衡、底子扎实的四柱", "个性鲜明、很有魅力的人"],kw:{"el0": "成长", "el1": "热情", "el2": "稳定", "el3": "果断", "el4": "智慧", "g0": "自尊", "g1": "表达力", "g2": "务实", "g3": "责任感", "g4": "学习", "l0": "好运", "l1": "平衡", "l2": "谨慎", "an0": "聪明", "an1": "勤恳", "an2": "勇气", "an3": "温和", "an4": "魅力", "an5": "洞察力", "an6": "自由", "an7": "体贴", "an8": "机智", "an9": "细致", "an10": "义气", "an11": "宽厚", "dg0": "贵人", "dg1": "关卡", "dg2": "领导力", "dg3": "变化", "dg4": "谋略", "dg5": "学问", "dg6": "福气", "dg7": "奔波", "dg8": "独立", "dg9": "小心", "dg10": "才华", "dg11": "长寿"},sumGuide:"已整理成一张卡片。可在下方逐项展开查看。",editInfo:"修改信息",sumK:n=>`${n}的一句话运势`,
     sajuD:"分爱情、财运、工作、幸福、家庭、未来六个方面看命运",sajuTag:"出生日期和时间",jjS:"从四柱到柶占，汇集了朝鲜人问运的方法",aboutT:"这是什么占卜？",go:"开始",sonGo:"查看今天",yReadT:"你的运势",yRead:["好兆头。开始拖延的事，欢迎新的人和机会吧。", "吉凶参半的卦。别着急，巩固已有的，看清走势。", "提醒你小心的兆头。大决定和勉强的承诺先缓一缓，注意身体和言语。"],dgSumT:"一生总评",dgSum:["吉星照亮你的路。相信天生的福气，稳步前行。", "吉星与需小心的星同在。凶星当头时别着急，先做准备。", "需小心的星偏多。提早准备、借助身边人的帮助就能渡过难关。"],snDoAllT:"无“孙”之日适合做的事",
     cty:{"KOR": {"n": "韩国", "t": "四柱、柶占、唐四柱：朝鲜占卜馆解读的命运", "m": []}, "CHN": {"n": "中国", "t": "八字与紫微斗数，延续数千年的命理故乡", "m": [["八字", "用出生年月日时看中国命理"], ["紫微斗数", "用一百多颗星画出人生地图"], ["求签", "摇动竹签抽出签诗"]]}, "JPN": {"n": "日本", "t": "从神社御神签到九星气学", "m": [["御神签（おみくじ）", "在神社抽的吉凶签"], ["九星气学", "用出生年的星看性格与方位"]]}, "MMR": {"n": "缅甸", "t": "用出生星期解读缅甸的星", "m": [["马哈波地（မဟာဘုတ်）", "用出生星期和年份看七星之宫"], ["星期取名", "与出生星期相配的字母和好运"]]}, "THA": {"n": "泰国", "t": "出生星期的颜色与数字", "m": [["七数占星（เลข 7 ตัว）", "用七个数字看泰国占星"], ["星期颜色运势", "出生星期的幸运色"]]}, "VNM": {"n": "越南", "t": "用生肖与星看越南紫微", "m": [["越南紫微（Tử vi）", "越南式紫微斗数"], ["求签（Xin xăm）", "在寺庙抽的签"]]}, "TWN": {"n": "台湾", "t": "寺庙的签诗与筊杯", "m": [["掷筊", "用两片月牙形筊杯问神明"], ["求签", "寺庙的六十甲子签"]]}, "BGD": {"n": "孟加拉国", "t": "用孟加拉历和星座看运势", "m": [["拉希法尔（রাশিফল）", "孟加拉式星座运势"]]}, "IND": {"n": "印度", "t": "吠陀占星的国度", "m": [["吠陀占星（Jyotish）", "用月亮星座与星宿看命运"], ["数字命理", "名字和生日里的数字"]]}, "PHL": {"n": "菲律宾", "t": "用塔罗和星座看今天", "m": [["塔罗", "一张牌看今天的讯息"], ["星座运势", "西方十二星座"]]}},
     moreT:'更多韩国占卜',moreS:'朝鲜占卜馆里的传统占法，正在一个个开放',imgPh:'角色图片',
@@ -2467,6 +2493,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`New stamp! ${n} / ${t} fortunes collected`
   };
   I18N.en.kf={
+    ax:["Love", "Money", "Career", "Health", "Personality"],line:["Love finds you first", "Your knack for money stands out most", "Your strength is being recognized at work", "Your energies are well balanced and strong", "A charming person with a clear color of your own"],kw:{"el0": "growth", "el1": "passion", "el2": "stability", "el3": "resolve", "el4": "wisdom", "g0": "self-worth", "g1": "expression", "g2": "practicality", "g3": "responsibility", "g4": "learning", "l0": "luck", "l1": "balance", "l2": "caution", "an0": "cleverness", "an1": "diligence", "an2": "courage", "an3": "gentleness", "an4": "charisma", "an5": "insight", "an6": "freedom", "an7": "warmth", "an8": "wit", "an9": "precision", "an10": "loyalty", "an11": "generosity", "dg0": "helpers", "dg1": "hurdles", "dg2": "leadership", "dg3": "change", "dg4": "ingenuity", "dg5": "scholarship", "dg6": "blessings", "dg7": "travel", "dg8": "independence", "dg9": "care", "dg10": "talent", "dg11": "longevity"},sumGuide:"Here it is on one card. Open each section below for details.",editInfo:"Edit my info",sumK:n=>`${n}’s fortune in a line`,
     sajuD:"Your destiny in six areas: love, money, career, happiness, family and future",sajuTag:"Birth date and time",jjS:"From saju to yut: the ways old Koreans asked about their fortune",aboutT:"What is it?",go:"Start",sonGo:"Check today",yReadT:"Your fortune",yRead:["A good omen. Start what you’ve put off, and welcome new people and chances.", "A mixed reading. Don’t rush; strengthen what you have and watch how things move.", "A sign to be careful. Put off big decisions and hasty promises, and take care of yourself and your words."],dgSumT:"Overall reading",dgSum:["Good stars light your way. Trust the luck you were born with and keep going.", "Good and difficult stars sit together. In the difficult stretch, prepare rather than rush.", "Several difficult stars appear. Prepare early and lean on the people around you to get through."],snDoAllT:"Good things to do on son-less days",
     cty:{"KOR": {"n": "Korea", "t": "Saju, yut and dangsaju: destiny as read by old Korean fortune houses", "m": []}, "CHN": {"n": "China", "t": "Bazi and Zi Wei Dou Shu, the home of Chinese destiny reading", "m": [["Bazi (八字)", "Destiny from your birth year, month, day and hour"], ["Zi Wei Dou Shu (紫微斗數)", "A life map drawn with over 100 stars"], ["Qiu Qian (求籤)", "Shake the bamboo sticks and draw your fortune"]]}, "JPN": {"n": "Japan", "t": "From shrine omikuji to Nine Star Ki", "m": [["Omikuji (おみくじ)", "Fortune slips drawn at a shrine"], ["Nine Star Ki (九星気学)", "Personality and lucky directions from your birth-year star"]]}, "MMR": {"n": "Myanmar", "t": "The stars of your birth weekday", "m": [["Mahabote (မဟာဘုတ်)", "Seven planetary houses from your birth weekday and year"], ["Weekday naming", "Letters and luck that match your birth weekday"]]}, "THA": {"n": "Thailand", "t": "The color and numbers of your birth weekday", "m": [["Lek Jet Tua (เลข 7 ตัว)", "Thai astrology with seven numbers"], ["Weekday colors", "The lucky color of your birth weekday"]]}, "VNM": {"n": "Vietnam", "t": "Tử vi: Vietnamese astrology of signs and stars", "m": [["Tử vi", "Vietnamese Zi Wei astrology"], ["Xin xăm", "Fortune sticks drawn at a temple"]]}, "TWN": {"n": "Taiwan", "t": "Temple fortune poems and moon blocks", "m": [["Moon blocks (擲筊)", "Ask the gods with two crescent-shaped blocks"], ["Qiu Qian (求籤)", "The temple’s sixty fortune poems"]]}, "BGD": {"n": "Bangladesh", "t": "Fortune from the Bengali calendar and stars", "m": [["Rashifal (রাশিফল)", "Bengali horoscope"]]}, "IND": {"n": "India", "t": "The land of Vedic astrology", "m": [["Vedic astrology (Jyotish)", "Destiny from your moon sign and nakshatra"], ["Numerology", "The numbers in your name and birthday"]]}, "PHL": {"n": "Philippines", "t": "Today, read by tarot and the zodiac", "m": [["Tarot", "One card with today’s message"], ["Zodiac horoscope", "The twelve Western signs"]]}},
     moreT:'More Korean fortunes',moreS:'Old-time Korean fortune telling, opening one by one',imgPh:'Character image',
@@ -2604,14 +2631,14 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     flow.classList.toggle('blur',i>=3);flow.classList.toggle('res',i===5);
     steps.forEach(s=>{const k=+s.dataset.s;s.hidden=k!==i;if(k===i){s.scrollTop=0}});
   }
-  function openFlow(){closeMenus();closeSearch();shared=null;CAT='love';forms.forEach(f=>f.reset());flow.hidden=false;show(0)}
+  function openFlow(){closeMenus();closeSearch();shared=null;CAT='love';forms.forEach(f=>{f.reset();f.fill(BIRTH)});flow.hidden=false;show(0)}
   function closeFlow(){flow.hidden=true;setNav('home')}
   $('#card').onclick=()=>openJeomjip();
   $('#land-start').onclick=()=>{ev('start');setNav('map');openMap()};
   flow.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
   flow.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
   let shared=null;
-  function uiBack(){if(!kv.hidden){kBack();return}if(!mapv.hidden){closeMap();return}if(flow.hidden&&!cv.hidden){closeCountry();return}if(!flow.hidden){if(step===5){if(rp>0){rp--;renderPage()}else if(shared)closeFlow();else show(3);return}step===0?closeFlow():show(step===3?1:step-1)}else if(!barS.hidden)closeSearch()}
+  function uiBack(){if(!kv.hidden){kBack();return}if(!mapv.hidden){closeMap();return}if(flow.hidden&&!cv.hidden){closeCountry();return}if(!flow.hidden){if(step===5){closeFlow();return}step===0?closeFlow():show(step===3?0:step-1)}else if(!barS.hidden)closeSearch()}
   $('#back').onclick=back;
 
   /* Birth info forms (me, partner) */
@@ -2645,7 +2672,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       const pd=parseDate(),pt=parseTime();
       errD.hidden=!(date.value.length===10&&!pd);
       errT.hidden=!(time.value.length===5&&pt===null);
-      submit.disabled=!(name.value.trim()&&pd&&pt!==null&&gender);
+      submit.disabled=!(pd&&pt!==null&&gender);
     }
     date.addEventListener('input',()=>{date.value=fmt(date.value,dParts);validate()});
     time.addEventListener('input',()=>{time.value=fmt(time.value,tParts);validate()});
@@ -2654,16 +2681,23 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     leap.addEventListener('change',validate);
     notime.addEventListener('change',()=>{time.disabled=notime.checked;if(notime.checked)time.value='';validate()});
     root.querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>{gender=b.dataset.g;root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));validate()});
-    submit.onclick=()=>{if(typeof Solar==='undefined'||typeof Lunar==='undefined'){toast(L.toastNet);return}
+    const go=()=>{if(typeof Solar==='undefined'||typeof Lunar==='undefined'){toast(L.toastNet);return}
       try{renderResult()}catch(e){toast(L.toastCalc);return}
+      {const d=R[0].p;saveBirth({name:d.name,y:d.y,m:d.m,d:d.d,lunar:d.lunar,leap:d.leap,time:d.time,gender:d.gender,place:d.place});saveRes('KOR','saju',sajuOut(d,R[0].r,R[0].a))}
       ev('saju_done',{cal:cal(),time:notime.checked?'unknown':'known',gender,lang:LANG,cat:CAT});show(5);markK('saju')};
+    submit.onclick=go;
     return {
       reset(){name.value='';date.value='';time.value='';time.disabled=false;notime.checked=false;leap.checked=false;leapWrap.hidden=true;root.querySelector('[data-lhint]').hidden=true;
         root.querySelector('input[value="solar"]').checked=true;gender='';placeSel.value=defaultPlace();root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed','false'));errD.hidden=errT.hidden=true;submit.disabled=true},
       data(){const pd=parseDate(),t=parseTime()||null,pl=placeSel.value;let sy=pd.y,sm=pd.m,sd=pd.d;
         if(cal()==='lunar'){const so=Lunar.fromYmd(pd.y,leap.checked?-pd.m:pd.m,pd.d).getSolar();sy=so.getYear();sm=so.getMonth();sd=so.getDay()}
         return {name:name.value.trim(),...pd,lunar:cal()==='lunar',leap:leap.checked,time:t,gender,place:pl,...placeTZ(pl,sy,sm,sd,t)}},
-      relabel(){const v=placeSel.value;placeSel.innerHTML=placeOptions(v)}
+      relabel(){const v=placeSel.value;placeSel.innerHTML=placeOptions(v)},
+      go,
+      fill(b){if(!b)return;name.value=b.name||'';date.value=`${b.y}.${pad(b.m)}.${pad(b.d)}`;root.querySelector(`input[value="${b.lunar?'lunar':'solar'}"]`).checked=true;
+        leapWrap.hidden=!b.lunar;root.querySelector('[data-lhint]').hidden=!b.lunar;leap.checked=!!b.leap;
+        notime.checked=!b.time;time.disabled=!b.time;time.value=b.time||'';if(b.place)placeSel.value=b.place;
+        gender=b.gender||'';root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.g===gender)));validate()}
     };
   });
 
@@ -2923,16 +2957,18 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   const PAGES=[pageToday,pageTable,pageDist,pageRatio,pageYong,pageStrength,pageDae,pageWhen,pageMatch];
   const rdots=$('#rdots'),rnext=$('#r-next'),bubble=$('#bubble'),rpage=$('#rpage');
   function renderPage(){
-    nav('/r'+(rp+1));
-    const it=R[0],p=it.p.name?it.p:{...it.p,name:L.invFriend},S=curSet(),pg=S[rp],last=rp===S.length-1;
-    if(rdots.children.length!==S.length)rdots.innerHTML=S.map(()=>'<i></i>').join('');
-    rpage.innerHTML=(shared&&rp===0?`<p class="shared-banner">${L.sharedBanner(esc(p.name))}</p>`:'')+pg.pg(p,it.r,it.a)+(pg.st?pg.st(p,it.r,it.a):'')+termsBox(pg.t)+(last?(shared?'':shareBlock(it.p)):'');
-    bubble.textContent=L.quote(pg.g());
-    [...rdots.children].forEach((d,i)=>d.classList.toggle('on',i===rp));
-    rnext.textContent=last?(shared?L.tryMine:L.homeBtn):L.next;
+    nav('/r');
+    const it=R[0],p=it.p.name?it.p:{...it.p,name:L.invFriend},S=curSet(),o=sajuOut(it.p,it.r,it.a);
+    const extra=(shared?'':shareBlock(it.p))+(shared?'':`<button type="button" class="kghost sum-edit" data-editbirth>${L.kf.editInfo}</button>`);
+    rpage.innerHTML=(shared?`<p class="shared-banner">${L.sharedBanner(esc(p.name))}</p>`:'')+summaryCard(o,p.name,extra)+
+      S.map((pg,i)=>{const h=pg.pg(p,it.r,it.a)+(pg.st?pg.st(p,it.r,it.a):'')+termsBox(pg.t),t=((h.match(/<h3>([\s\S]*?)<\/h3>/)||h.match(/<h4>([\s\S]*?)<\/h4>/)||[])[1]||'').replace(/<[^>]+>/g,'');
+        return `<details class="rsec"><summary>${t}</summary>${h}</details>`}).join('');
+    bubble.textContent=L.quote(L.kf.sumGuide);rdots.innerHTML='';
+    rnext.textContent=shared?L.tryMine:L.homeBtn;
     flow.querySelector('[data-s="5"]').scrollTop=0;
   }
-  rnext.onclick=()=>{if(rp<curSet().length-1){rp++;renderPage()}else if(shared){shared=null;hardHome();forms.forEach(f=>f.reset());show(3)}else{hardHome();closeFlow()}};
+  rpage.addEventListener('click',e=>{if(e.target.closest('[data-editbirth]')){ev('birth_edit');show(3)}});
+  rnext.onclick=()=>{if(shared){shared=null;hardHome();forms.forEach(f=>{f.reset();f.fill(BIRTH)});show(3)}else{hardHome();closeFlow()}};
   function renderFrom(p){const r=SAJU.compute(p);R=[{p,r,a:SAJU.analyze(r,p.gender)}];rdots.innerHTML='';rp=0;renderPage()}
   /* A shared link opens the sharer's result directly */
   let sharedInp=null,sharedName='';
@@ -3045,7 +3081,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   const catFlow=$('#catgrid-flow');
   function renderCatFlow(){catFlow.innerHTML=catGrid(null)}
   catFlow.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;CAT=b.dataset.cat;ev('cat_pick',{cat:CAT});
-    $('#s1-quote').innerHTML=L.kf.q1[catIdx(CAT)];show(1)});
+    if(BIRTH&&BIRTH.gender){forms[0].fill(BIRTH);forms[0].go()}else show(3)});
 
   /* --- Saju result for the five non-love categories: one category page, then the common chart pages --- */
   const GRP={'比肩':0,'劫財':0,'食神':1,'傷官':1,'偏財':2,'正財':2,'偏官':3,'正官':3,'偏印':4,'正印':4};
@@ -3151,7 +3187,9 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     if(e.target.closest('[data-kstart]')&&K.step==='intro'){ev('kstart',{m:K.m});
       if(K.m==='yut'){const L0=yutLocked();if(L0!=null){K.yut={code:L0,locked:true};markK('yut');kGo('res')}else{K.yut={t:[]};kGo('throw')}}
       else if(K.m==='son'){markK('son');kGo('res')}
+      else if(BIRTH){try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}markK(K.m);kGo('res')}
       else kGo('in');return}
+    if(e.target.closest('[data-kedit]')){ev('birth_edit',{m:K.m});kGo('in');return}
     if(e.target.closest('[data-ythrow]')){yutThrow();return}
     if(e.target.closest('[data-kagain]')){K.step='intro';K.yut=null;renderK();return}
     if(e.target.closest('[data-khome]')){hardHome();closeK();return}
@@ -3159,9 +3197,9 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
 
   /* Birth input (삼재·당사주). Prefilled from the saju just viewed, if any. */
   function kForm(id){
-    const s=R[0]&&R[0].r.solar,pt=R[0]&&R[0].p.time,pp=(R[0]&&R[0].p.place)||defaultPlace(),pre=K.inp||(s?{date:`${s.y}.${pad(s.m)}.${pad(s.d)}`,time:pt||'',notime:!pt,place:pp}:{date:'',time:'',notime:false,place:pp});
+    const s=BIRTH&&birthSolar(BIRTH),pt=BIRTH&&BIRTH.time,pp=(BIRTH&&BIRTH.place)||defaultPlace(),pre=K.inp||(s?{date:`${s.y}.${pad(s.m)}.${pad(s.d)}`,time:pt||'',notime:!pt,place:pp}:{date:'',time:'',notime:false,place:pp});
     return `<div class="kform"><h3>${L.kf.birthT}</h3><p class="kpick-s">${L.kf.birthS}</p>
-      ${R[0]&&!K.inp?`<p class="kfill">${L.kf.useSaved}</p>`:''}
+      ${BIRTH?`<p class="kfill">${L.kf.useSaved}</p>`:''}
       <label class="klab" for="k-date">${L.kf.fDate}</label><input id="k-date" type="text" inputmode="numeric" maxlength="10" placeholder="0000.00.00" autocomplete="off" value="${esc(pre.date)}">
       <p class="kerr" id="k-derr" hidden>${L.errDate}</p>
       ${id==='dang'?`<div class="krow"><label class="klab" for="k-time">${L.kf.fTime}</label><label class="kopt"><input type="checkbox" id="k-notime"${pre.notime?' checked':''}><span>${L.noTime}</span></label></div>
@@ -3179,10 +3217,14 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     if(ti){ti.addEventListener('input',()=>{ti.value=fmt(ti.value,[2,2],':');val()});nt.addEventListener('change',()=>{ti.disabled=nt.checked;if(nt.checked)ti.value='';val()})}
     val();
     go.onclick=()=>{if(!val())return;if(typeof Solar==='undefined'){toast(L.toastNet);return}
-      const a=pd();K.inp={date:di.value,time:ti?ti.value:'',notime:nt?nt.checked:true,...a,t:ptm()||null,place:$('#k-place').value};
-      try{K.r=SAJU.compute({y:a.y,m:a.m,d:a.d,lunar:false,time:K.inp.t,...placeTZ(K.inp.place,a.y,a.m,a.d,K.inp.t)})}catch(e){toast(L.toastCalc);return}
+      const a=pd(),keepTime=!ti&&BIRTH&&BIRTH.time;saveBirth({y:a.y,m:a.m,d:a.d,lunar:false,leap:false,time:ti?(ptm()||null):(keepTime||null),place:$('#k-place').value});
+      try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}
       markK(K.m);kGo('res')};
   }
+  function kFromBirth(b){const so=birthSolar(b),pl=b.place||defaultPlace(),t=b.time||null;
+    K.inp={y:so.y,m:so.m,d:so.d,t,place:pl,date:`${so.y}.${pad(so.m)}.${pad(so.d)}`,time:t||'',notime:!t};
+    K.r=SAJU.compute({y:so.y,m:so.m,d:so.d,lunar:false,time:t,...placeTZ(pl,so.y,so.m,so.d,t)})}
+  const kEditBtn=()=>`<button type="button" class="kedit" data-kedit>${L.kf.editInfo}</button>`;
   const luckBadge=t=>`<span class="kluck l${t}">${L.kf.luck[t]}</span>`;
   const kEnd=()=>`<div class="kend"><button type="button" class="cta" data-kagain>${L.kf.again}</button><button type="button" class="kghost" data-khome>${L.homeBtn}</button></div>`;
 
@@ -3217,11 +3259,12 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       const s=yutStore();s.r.all=code;try{localStorage.setItem(YKEY,JSON.stringify(s))}catch(e){}
       K.yut.code=code;K.yut.locked=false;ev('yut_done',{code});markK('yut');renderK();setTimeout(()=>{if(K.step==='throw')kGo('res')},reduce?0:650)},reduce?0:700);
   }
-  function yutRes(){const code=K.yut.code,i=yutIdx(code),t=+YUT_LUCK[i],s=String(code);
+  function yutRes(){const code=K.yut.code,i=yutIdx(code),t=+YUT_LUCK[i],s=String(code),base=[78,60,42][t];
+    const o={s:{love:clamp(base+(s[0]-2.5)*4),wealth:clamp(base+(s[1]-2.5)*4),career:clamp(base+(s[2]-2.5)*4),health:clamp(base)},kw:[['l0','el1','dg6'],['l1','el2','g4'],['l2','el2','dg1']][t],ln:{m:'yut',a:[i]}};saveRes('KOR','yut',o);
     const mal=d=>{const v=+d;return v===4?`${L.kf.yMal[3]}/${L.kf.yMal[4]}`:L.kf.yMal[v-1]};
     return `<section class="sheet kres"><p class="kgua">${L.kf.yGua(code)} · ${mal(s[0])} · ${mal(s[1])} · ${mal(s[2])}</p>
       <p class="kverse-h">${YUT_H[i]}</p><p class="kverse">${L.kf.yut[i]}</p>${luckBadge(t)}
-      ${K.yut.locked?`<p class="r-note" style="margin-top:12px">${L.kf.yLocked}</p>`:''}</section>
+      ${K.yut.locked?`<p class="r-note" style="margin-top:12px">${L.kf.yLocked}</p>`:''}${axisBlock(o)}</section>
       <div class="kcatline"><p class="sec-t">${L.kf.yReadT}</p><p>${L.kf.yRead[t]}</p></div><p class="r-note kfoot">${L.kf.yNote}</p>${kEnd()}`}
 
   /* 삼재: birth-year branch group → the three years whose branch starts the group's run (encykorea). Year boundary: 입춘, as in the saju engine. */
@@ -3233,18 +3276,20 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     const Y=t.y-((zhiOfYear(t.y)-nowZ+12)%12===0?0:1); /* the current 입춘 year */
     const st=samjaeOf(bz,Y);let n=Y+1;while(samjaeOf(bz,n)!==0)n++;
     const grp=[0,1,2,3,4,5,6,7,8,9,10,11].filter(z=>z%4===bz%4).map(z=>L.animal[z]).join(' · ');
-    const luck=st<0?0:st===2?1:2;
+    const luck=st<0?0:st===2?1:2,SJS=[[62,70,66,76],[56,48,52,44],[58,54,56,50],[60,62,60,60]][st+1];
+    const o={s:{love:SJS[0],wealth:SJS[1],career:SJS[2],health:SJS[3]},kw:[['l0','el1','dg3'],['l2','dg1','el2'],['l2','el2','g4'],['l1','dg3','el0']][st+1],ln:{m:'samjae',a:[Y,st]}};saveRes('KOR','samjae',o);
     const line=[...Array(12)].map((_,i)=>{const yy=Y+i,k=samjaeOf(bz,yy);return `<span class="ksj${k>=0?' s'+k:''}${i===0?' now':''}"><b>${String(yy).slice(2)}</b><small>${k>=0?L.kf.sjShort[k]:''}</small></span>`}).join('');
     return `<section class="sheet kres"><p class="kgua">${L.kf.sjTti(L.animal[bz])} · ${grp}</p>
       <p class="kverse-h">${st<0?L.kf.sjNone(Y):L.kf.sjNow(Y,L.kf.sjNames[st])}</p>${luckBadge(luck)}
       <p class="kverse">${st<0?L.kf.sjNoneD:L.kf.sjDesc[st]}</p>
       <p class="sec-t" style="margin-top:16px">${L.kf.sjLine}</p><div class="ksjline">${line}</div>
-      <p class="r-note" style="margin-top:6px">${L.kf.sjNext(n,n+2)}</p></section>
+      <p class="r-note" style="margin-top:6px">${L.kf.sjNext(n,n+2)}</p>${axisBlock(o)}${kEditBtn()}</section>
       <div class="kcatline"><p class="sec-t">${L.kf.sjCharmT}</p><ul class="klist2">${L.kf.sjCharm.map(x=>`<li>${x}</li>`).join('')}</ul></div>
       <p class="r-note kfoot">${L.kf.sjNote}</p>${kEnd()}`;
   }
 
   /* 당사주: 12 stars on the 12 branches from 子; count lunar month from the year's branch, then day, then hour (encykorea) */
+  const DG_AX=[[4,4,8,0,8],[-4,-4,-4,-10,0],[0,4,10,0,6],[-4,-10,-4,0,0],[0,4,4,0,8],[0,0,8,0,6],[4,10,0,4,0],[-6,0,2,-2,0],[-10,0,0,0,2],[-2,0,0,-8,-2],[4,2,4,0,8],[2,0,0,10,2]];
   const DG_H=['天貴','天厄','天權','天破','天奸','天文','天福','天驛','天孤','天刃','天藝','天壽'],DG_BAD=[0,1,0,1,0,0,0,1,1,1,0,0];
   function dangRes(){
     const r=K.r,lun=Solar.fromYmd(K.inp.y,K.inp.m,K.inp.d).getLunar(),lm=Math.abs(lun.getMonth()),ld=lun.getDay();
@@ -3252,7 +3297,10 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     const cards=[e,mi,la,lf].map((s,i)=>s==null?`<div class="kdg none"><p class="kdg-st">${L.kf.dgStage[i]}</p><p class="r-note">${L.kf.dgNoTime}</p></div>`:
       `<div class="kdg"><p class="kdg-st">${L.kf.dgStage[i]}</p><p class="kdg-h">${DG_H[s]}<small>${L.kf.dgStar[s]}</small></p>${luckBadge(DG_BAD[s]?2:0)}<p class="kdg-m">${L.kf.dgMean[s]}</p></div>`).join('');
     const ss=[e,mi,la,lf].filter(x=>x!=null),bad=ss.filter(s=>DG_BAD[s]).length,luck=bad===0?0:bad*2<=ss.length?1:2;
-    return `<section class="sheet kres"><p class="kgua">${L.kf.dgLunar(lm,ld,lun.getMonth()<0)}</p><div class="kdgs">${cards}</div></section>
+    const tot=[60,60,60,60,60];ss.forEach(x=>DG_AX[x].forEach((v,j)=>tot[j]+=v));
+    const kw=[...new Set([lf,la,mi,e].filter(x=>x!=null))].slice(0,3).map(x=>'dg'+x);while(kw.length<3)kw.push(['l0','l1','l2'][luck]);
+    const o={s:Object.fromEntries(AX.map((k,j)=>[k,clamp(tot[j])])),kw,ln:{m:'dang',a:[luck]}};saveRes('KOR','dang',o);
+    return `<section class="sheet kres"><p class="kgua">${L.kf.dgLunar(lm,ld,lun.getMonth()<0)}</p><div class="kdgs">${cards}</div>${axisBlock(o)}${kEditBtn()}</section>
       <div class="kcatline"><p class="sec-t">${L.kf.dgSumT}</p><p>${L.kf.dgSum[luck]}</p></div><p class="r-note kfoot">${L.kf.dgNote}</p>${kEnd()}`;
   }
 
@@ -3279,6 +3327,51 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     if(!flow.hidden&&step===1)$('#s1-quote').innerHTML=L.kf.q1[catIdx(CAT)];
     if(!kv.hidden)renderK();
   }
+
+  /* ===== Common fortune structure =====
+     Every fortune result also yields a common output: { s:{love,wealth,career,health,personality} (0-100, an axis may be missing),
+     kw:[3 keyword ids], ln:{m:methodId,a:[...]} }. Keyword ids and line ids are language-free; text comes from L.kf.kw / lineOf().
+     Results are kept per device so country reports can be built from them. */
+  const AX=['love','wealth','career','health','personality'];
+  const clamp=v=>Math.max(5,Math.min(98,Math.round(v)));
+  const RKEY='fn-results';let RES={};
+  try{const v=JSON.parse(localStorage.getItem(RKEY)||'{}');if(v&&typeof v==='object')RES=v}catch(e){}
+  function saveRes(country,id,out){const prev=RES[country]&&RES[country][id],same=prev&&JSON.stringify(prev.s)===JSON.stringify(out.s);
+    (RES[country]=RES[country]||{})[id]={...out,at:Date.now()};try{localStorage.setItem(RKEY,JSON.stringify(RES))}catch(e){}
+    if(!same){ev('fortune_done',{country,method:id});if(typeof checkUnlock==='function')checkUnlock(country)}}
+  function lineOf(o){const m=o.ln&&o.ln.m,a=(o.ln&&o.ln.a)||[];
+    if(m==='saju')return L.kf.line[a[0]];
+    if(m==='yut')return L.kf.yut[a[0]];
+    if(m==='samjae')return a[1]<0?L.kf.sjNone(a[0]):L.kf.sjNow(a[0],L.kf.sjNames[a[1]]);
+    if(m==='dang')return L.kf.dgSum[a[0]];
+    if(m==='tti')return L.kf.ttiLine[a[0]];
+    if(m==='gung')return L.kf.ghLine[a[0]];
+    if(m==='ny')return L.kf.nyLine[a[0]];
+    return ''}
+  function axisBlock(o){return `<div class="axes">${AX.map((k,i)=>o.s[k]==null?'':`<div class="ax"><span>${L.kf.ax[i]}</span><i><em style="width:${o.s[k]}%"></em></i><b>${o.s[k]}</b></div>`).join('')}</div>
+    <div class="kws">${o.kw.map(k=>`<span>#${esc(L.kf.kw[k]||k)}</span>`).join('')}</div>`}
+  function topAxis(s){let best=-1,bi=0;AX.forEach((k,i)=>{if(s[k]!=null&&s[k]>best){best=s[k];bi=i}});return bi}
+
+  /* Saju → common output */
+  function sajuOut(p,r,a){
+    const g=grpCount(r),fam=catScore('family',p,r,a).d,lv=a.love;
+    const s={love:clamp(58+8*Math.min(lv.starGods.length,2)-(lv.honjap?6:0)+(fam.spouseIn?8:0)+(fam.hap?4:0)-(fam.clash?4:0)),
+      wealth:catScore('money',p,r,a).sc,career:catScore('job',p,r,a).sc,health:catScore('happy',p,r,a).sc,
+      personality:clamp([64,72,80,90,80,72,64][a.level]+(g[1]?4:0))};
+    const me=SAJU.GAN_EL[r.dS],tg=g.indexOf(Math.max(...g));
+    const kw=['el'+me,'g'+tg,'el'+a.yong].filter((x,i,arr)=>arr.indexOf(x)===i);if(kw.length<3)kw.push('g'+((tg+1)%5));
+    return {s,kw:kw.slice(0,3),ln:{m:'saju',a:[topAxis(s)]}};
+  }
+  function summaryCard(o,name,extra){
+    return `<section class="sum"><p class="sum-k">${L.kf.sumK(esc(name))}</p><h3 class="sum-line">${lineOf(o)}</h3>${axisBlock(o)}${extra||''}</section>`}
+
+  /* Birth info: entered once, kept on the device, reused everywhere ("edit" link only) */
+  const BKEY='fn-birth';let BIRTH=null;
+  try{const v=JSON.parse(localStorage.getItem(BKEY)||'null');if(v&&v.y&&v.m&&v.d)BIRTH=v}catch(e){}
+  function saveBirth(b){BIRTH={...(BIRTH||{}),...b};try{localStorage.setItem(BKEY,JSON.stringify(BIRTH))}catch(e){};ev('birth_saved')}
+  function clearBirth(){BIRTH=null;try{localStorage.removeItem(BKEY)}catch(e){}}
+  function birthSolar(b){if(!b.lunar)return {y:b.y,m:b.m,d:b.d};try{const s=Lunar.fromYmd(b.y,b.leap?-b.m:b.m,b.d).getSolar();return {y:s.getYear(),m:s.getMonth(),d:s.getDay()}}catch(e){return {y:b.y,m:b.m,d:b.d}}}
+  function birthInput(b){const so=birthSolar(b),pl=b.place||defaultPlace();return {name:b.name||'',y:b.y,m:b.m,d:b.d,lunar:!!b.lunar,leap:!!b.leap,time:b.time||null,gender:b.gender||'',place:pl,...placeTZ(pl,so.y,so.m,so.d,b.time||null)}}
 
 
   /* Language switch: KO / JA / ZH / MY. Choice is kept per viewer in localStorage. */

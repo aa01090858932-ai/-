@@ -27,6 +27,7 @@ if(!app.includes('/*@@I18N@@*/'))throw new Error('I18N marker missing in src/app
 app=app.replace('/*@@I18N@@*/',()=>packs);
 if(!app.includes('/*@@KFORT@@*/'))throw new Error('KFORT marker missing in src/app.js');
 app=app.replace('/*@@KFORT@@*/',()=>read('src/kfort.js'));
+app=app.replace('/*@@CORE@@*/',()=>read('src/core.js'));
 
 const page='<title>Fortunaut</title>\n'+head+'\n'+read('src/extra.css')+'\n</style>\n\n'+
   read('src/markup.html')+'\n<script>\n'+saju+'\n\n'+app+'</script>\n'+lunar+'\n';

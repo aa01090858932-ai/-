@@ -28,7 +28,7 @@
   const catFlow=$('#catgrid-flow');
   function renderCatFlow(){catFlow.innerHTML=catGrid(null)}
   catFlow.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;CAT=b.dataset.cat;ev('cat_pick',{cat:CAT});
-    $('#s1-quote').innerHTML=L.kf.q1[catIdx(CAT)];show(1)});
+    if(BIRTH&&BIRTH.gender){forms[0].fill(BIRTH);forms[0].go()}else show(3)});
 
   /* --- Saju result for the five non-love categories: one category page, then the common chart pages --- */
   const GRP={'比肩':0,'劫財':0,'食神':1,'傷官':1,'偏財':2,'正財':2,'偏官':3,'正官':3,'偏印':4,'正印':4};
@@ -134,7 +134,9 @@
     if(e.target.closest('[data-kstart]')&&K.step==='intro'){ev('kstart',{m:K.m});
       if(K.m==='yut'){const L0=yutLocked();if(L0!=null){K.yut={code:L0,locked:true};markK('yut');kGo('res')}else{K.yut={t:[]};kGo('throw')}}
       else if(K.m==='son'){markK('son');kGo('res')}
+      else if(BIRTH){try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}markK(K.m);kGo('res')}
       else kGo('in');return}
+    if(e.target.closest('[data-kedit]')){ev('birth_edit',{m:K.m});kGo('in');return}
     if(e.target.closest('[data-ythrow]')){yutThrow();return}
     if(e.target.closest('[data-kagain]')){K.step='intro';K.yut=null;renderK();return}
     if(e.target.closest('[data-khome]')){hardHome();closeK();return}
@@ -142,9 +144,9 @@
 
   /* Birth input (삼재·당사주). Prefilled from the saju just viewed, if any. */
   function kForm(id){
-    const s=R[0]&&R[0].r.solar,pt=R[0]&&R[0].p.time,pp=(R[0]&&R[0].p.place)||defaultPlace(),pre=K.inp||(s?{date:`${s.y}.${pad(s.m)}.${pad(s.d)}`,time:pt||'',notime:!pt,place:pp}:{date:'',time:'',notime:false,place:pp});
+    const s=BIRTH&&birthSolar(BIRTH),pt=BIRTH&&BIRTH.time,pp=(BIRTH&&BIRTH.place)||defaultPlace(),pre=K.inp||(s?{date:`${s.y}.${pad(s.m)}.${pad(s.d)}`,time:pt||'',notime:!pt,place:pp}:{date:'',time:'',notime:false,place:pp});
     return `<div class="kform"><h3>${L.kf.birthT}</h3><p class="kpick-s">${L.kf.birthS}</p>
-      ${R[0]&&!K.inp?`<p class="kfill">${L.kf.useSaved}</p>`:''}
+      ${BIRTH?`<p class="kfill">${L.kf.useSaved}</p>`:''}
       <label class="klab" for="k-date">${L.kf.fDate}</label><input id="k-date" type="text" inputmode="numeric" maxlength="10" placeholder="0000.00.00" autocomplete="off" value="${esc(pre.date)}">
       <p class="kerr" id="k-derr" hidden>${L.errDate}</p>
       ${id==='dang'?`<div class="krow"><label class="klab" for="k-time">${L.kf.fTime}</label><label class="kopt"><input type="checkbox" id="k-notime"${pre.notime?' checked':''}><span>${L.noTime}</span></label></div>
@@ -162,10 +164,14 @@
     if(ti){ti.addEventListener('input',()=>{ti.value=fmt(ti.value,[2,2],':');val()});nt.addEventListener('change',()=>{ti.disabled=nt.checked;if(nt.checked)ti.value='';val()})}
     val();
     go.onclick=()=>{if(!val())return;if(typeof Solar==='undefined'){toast(L.toastNet);return}
-      const a=pd();K.inp={date:di.value,time:ti?ti.value:'',notime:nt?nt.checked:true,...a,t:ptm()||null,place:$('#k-place').value};
-      try{K.r=SAJU.compute({y:a.y,m:a.m,d:a.d,lunar:false,time:K.inp.t,...placeTZ(K.inp.place,a.y,a.m,a.d,K.inp.t)})}catch(e){toast(L.toastCalc);return}
+      const a=pd(),keepTime=!ti&&BIRTH&&BIRTH.time;saveBirth({y:a.y,m:a.m,d:a.d,lunar:false,leap:false,time:ti?(ptm()||null):(keepTime||null),place:$('#k-place').value});
+      try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}
       markK(K.m);kGo('res')};
   }
+  function kFromBirth(b){const so=birthSolar(b),pl=b.place||defaultPlace(),t=b.time||null;
+    K.inp={y:so.y,m:so.m,d:so.d,t,place:pl,date:`${so.y}.${pad(so.m)}.${pad(so.d)}`,time:t||'',notime:!t};
+    K.r=SAJU.compute({y:so.y,m:so.m,d:so.d,lunar:false,time:t,...placeTZ(pl,so.y,so.m,so.d,t)})}
+  const kEditBtn=()=>`<button type="button" class="kedit" data-kedit>${L.kf.editInfo}</button>`;
   const luckBadge=t=>`<span class="kluck l${t}">${L.kf.luck[t]}</span>`;
   const kEnd=()=>`<div class="kend"><button type="button" class="cta" data-kagain>${L.kf.again}</button><button type="button" class="kghost" data-khome>${L.homeBtn}</button></div>`;
 
@@ -200,11 +206,12 @@
       const s=yutStore();s.r.all=code;try{localStorage.setItem(YKEY,JSON.stringify(s))}catch(e){}
       K.yut.code=code;K.yut.locked=false;ev('yut_done',{code});markK('yut');renderK();setTimeout(()=>{if(K.step==='throw')kGo('res')},reduce?0:650)},reduce?0:700);
   }
-  function yutRes(){const code=K.yut.code,i=yutIdx(code),t=+YUT_LUCK[i],s=String(code);
+  function yutRes(){const code=K.yut.code,i=yutIdx(code),t=+YUT_LUCK[i],s=String(code),base=[78,60,42][t];
+    const o={s:{love:clamp(base+(s[0]-2.5)*4),wealth:clamp(base+(s[1]-2.5)*4),career:clamp(base+(s[2]-2.5)*4),health:clamp(base)},kw:[['l0','el1','dg6'],['l1','el2','g4'],['l2','el2','dg1']][t],ln:{m:'yut',a:[i]}};saveRes('KOR','yut',o);
     const mal=d=>{const v=+d;return v===4?`${L.kf.yMal[3]}/${L.kf.yMal[4]}`:L.kf.yMal[v-1]};
     return `<section class="sheet kres"><p class="kgua">${L.kf.yGua(code)} · ${mal(s[0])} · ${mal(s[1])} · ${mal(s[2])}</p>
       <p class="kverse-h">${YUT_H[i]}</p><p class="kverse">${L.kf.yut[i]}</p>${luckBadge(t)}
-      ${K.yut.locked?`<p class="r-note" style="margin-top:12px">${L.kf.yLocked}</p>`:''}</section>
+      ${K.yut.locked?`<p class="r-note" style="margin-top:12px">${L.kf.yLocked}</p>`:''}${axisBlock(o)}</section>
       <div class="kcatline"><p class="sec-t">${L.kf.yReadT}</p><p>${L.kf.yRead[t]}</p></div><p class="r-note kfoot">${L.kf.yNote}</p>${kEnd()}`}
 
   /* 삼재: birth-year branch group → the three years whose branch starts the group's run (encykorea). Year boundary: 입춘, as in the saju engine. */
@@ -216,18 +223,20 @@
     const Y=t.y-((zhiOfYear(t.y)-nowZ+12)%12===0?0:1); /* the current 입춘 year */
     const st=samjaeOf(bz,Y);let n=Y+1;while(samjaeOf(bz,n)!==0)n++;
     const grp=[0,1,2,3,4,5,6,7,8,9,10,11].filter(z=>z%4===bz%4).map(z=>L.animal[z]).join(' · ');
-    const luck=st<0?0:st===2?1:2;
+    const luck=st<0?0:st===2?1:2,SJS=[[62,70,66,76],[56,48,52,44],[58,54,56,50],[60,62,60,60]][st+1];
+    const o={s:{love:SJS[0],wealth:SJS[1],career:SJS[2],health:SJS[3]},kw:[['l0','el1','dg3'],['l2','dg1','el2'],['l2','el2','g4'],['l1','dg3','el0']][st+1],ln:{m:'samjae',a:[Y,st]}};saveRes('KOR','samjae',o);
     const line=[...Array(12)].map((_,i)=>{const yy=Y+i,k=samjaeOf(bz,yy);return `<span class="ksj${k>=0?' s'+k:''}${i===0?' now':''}"><b>${String(yy).slice(2)}</b><small>${k>=0?L.kf.sjShort[k]:''}</small></span>`}).join('');
     return `<section class="sheet kres"><p class="kgua">${L.kf.sjTti(L.animal[bz])} · ${grp}</p>
       <p class="kverse-h">${st<0?L.kf.sjNone(Y):L.kf.sjNow(Y,L.kf.sjNames[st])}</p>${luckBadge(luck)}
       <p class="kverse">${st<0?L.kf.sjNoneD:L.kf.sjDesc[st]}</p>
       <p class="sec-t" style="margin-top:16px">${L.kf.sjLine}</p><div class="ksjline">${line}</div>
-      <p class="r-note" style="margin-top:6px">${L.kf.sjNext(n,n+2)}</p></section>
+      <p class="r-note" style="margin-top:6px">${L.kf.sjNext(n,n+2)}</p>${axisBlock(o)}${kEditBtn()}</section>
       <div class="kcatline"><p class="sec-t">${L.kf.sjCharmT}</p><ul class="klist2">${L.kf.sjCharm.map(x=>`<li>${x}</li>`).join('')}</ul></div>
       <p class="r-note kfoot">${L.kf.sjNote}</p>${kEnd()}`;
   }
 
   /* 당사주: 12 stars on the 12 branches from 子; count lunar month from the year's branch, then day, then hour (encykorea) */
+  const DG_AX=[[4,4,8,0,8],[-4,-4,-4,-10,0],[0,4,10,0,6],[-4,-10,-4,0,0],[0,4,4,0,8],[0,0,8,0,6],[4,10,0,4,0],[-6,0,2,-2,0],[-10,0,0,0,2],[-2,0,0,-8,-2],[4,2,4,0,8],[2,0,0,10,2]];
   const DG_H=['天貴','天厄','天權','天破','天奸','天文','天福','天驛','天孤','天刃','天藝','天壽'],DG_BAD=[0,1,0,1,0,0,0,1,1,1,0,0];
   function dangRes(){
     const r=K.r,lun=Solar.fromYmd(K.inp.y,K.inp.m,K.inp.d).getLunar(),lm=Math.abs(lun.getMonth()),ld=lun.getDay();
@@ -235,7 +244,10 @@
     const cards=[e,mi,la,lf].map((s,i)=>s==null?`<div class="kdg none"><p class="kdg-st">${L.kf.dgStage[i]}</p><p class="r-note">${L.kf.dgNoTime}</p></div>`:
       `<div class="kdg"><p class="kdg-st">${L.kf.dgStage[i]}</p><p class="kdg-h">${DG_H[s]}<small>${L.kf.dgStar[s]}</small></p>${luckBadge(DG_BAD[s]?2:0)}<p class="kdg-m">${L.kf.dgMean[s]}</p></div>`).join('');
     const ss=[e,mi,la,lf].filter(x=>x!=null),bad=ss.filter(s=>DG_BAD[s]).length,luck=bad===0?0:bad*2<=ss.length?1:2;
-    return `<section class="sheet kres"><p class="kgua">${L.kf.dgLunar(lm,ld,lun.getMonth()<0)}</p><div class="kdgs">${cards}</div></section>
+    const tot=[60,60,60,60,60];ss.forEach(x=>DG_AX[x].forEach((v,j)=>tot[j]+=v));
+    const kw=[...new Set([lf,la,mi,e].filter(x=>x!=null))].slice(0,3).map(x=>'dg'+x);while(kw.length<3)kw.push(['l0','l1','l2'][luck]);
+    const o={s:Object.fromEntries(AX.map((k,j)=>[k,clamp(tot[j])])),kw,ln:{m:'dang',a:[luck]}};saveRes('KOR','dang',o);
+    return `<section class="sheet kres"><p class="kgua">${L.kf.dgLunar(lm,ld,lun.getMonth()<0)}</p><div class="kdgs">${cards}</div>${axisBlock(o)}${kEditBtn()}</section>
       <div class="kcatline"><p class="sec-t">${L.kf.dgSumT}</p><p>${L.kf.dgSum[luck]}</p></div><p class="r-note kfoot">${L.kf.dgNote}</p>${kEnd()}`;
   }
 
