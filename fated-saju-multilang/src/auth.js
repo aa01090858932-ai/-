@@ -182,6 +182,8 @@
   const applyPrefs=()=>{document.body.style.zoom=['',1.1,1.22][PREF.fs]||'';document.documentElement.classList.toggle('reduce-motion',!!PREF.motion)};applyPrefs();
   const savePref=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PREF))}catch(e){}applyPrefs()};
   const addYears=(iso,n)=>{const d=new Date(iso);d.setFullYear(d.getFullYear()+n);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+  /* inside the claude.ai artifact viewer a plain download link does nothing; use its downloads capability when offered */
+  let DLNS=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{DLNS=d}).catch(()=>{})}catch(e){}
   const _renderSet=renderSet;
   renderSet=function(){_renderSet();
     const acc=ACC?`<div class="kcatline"><p><b>${esc(ACC.nick||ACC.email||'')}</b> · ${esc(ACC.prov)}${ACC.mode==='demo'?' · demo':''}</p><button type="button" class="kghost" data-sau="info">${t(AT.myinfo)}</button><button type="button" class="kghost" data-sau="out">${t(AT.logout)}</button></div>`:`<div class="kcatline"><p>${t(AT.sub)}</p><button type="button" class="kghost" data-sau="login">${t(AT.login)}</button></div>`;
@@ -197,7 +199,9 @@
     const f=x.closest('[data-sfs]');if(f){PREF.fs=+f.dataset.sfs;savePref();renderSet();return}
     const d=x.closest('[data-sdoc]');if(d){e.preventDefault();ST.step='set';docScreen(d.dataset.sdoc);return}
     if(x.closest('[data-sexp]')){const out={exported:new Date().toISOString(),service:LEGAL.org};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(fn-|fated-)/.test(k)){try{out[k]=JSON.parse(localStorage.getItem(k))}catch(_){out[k]=localStorage.getItem(k)}}}}catch(_){}
-      const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'})),el=document.createElement('a');el.href=url;el.download='fortunaut-my-data.json';document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);ev('data_export');toast(t(AT.expDone));return}});
+      const json=JSON.stringify(out,null,2);
+      if(DLNS){DLNS.save({filename:'fortunaut-my-data.json',data:new Blob([json],{type:'application/json'})}).then(()=>{ev('data_export');toast(t(AT.expDone))}).catch(()=>{});return}
+      const url=URL.createObjectURL(new Blob([json],{type:'application/json'})),el=document.createElement('a');el.href=url;el.download='fortunaut-my-data.json';document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);ev('data_export');toast(t(AT.expDone));return}});
   svBody.addEventListener('change',e=>{if(e.target.matches('[data-smotion]')){PREF.motion=e.target.checked;savePref();return}
     if(e.target.matches('[data-smkt]')&&ACC){ACC.cons.mkt=e.target.checked;ACC.mktAt=new Date().toISOString();saveAcc(ACC);ev('marketing_consent',{on:ACC.cons.mkt});toast(t(AT.mktDone));renderSet()}});
   /* menu: Login (logged out) or My info + Log out (logged in), right below Home */
