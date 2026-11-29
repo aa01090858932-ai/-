@@ -310,3 +310,12 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .pstamp img,.pstamp .stamp-ph{display:block;width:100%;height:auto;aspect-ratio:1}
 .pstamp span:last-child{display:block;width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pstamp .stamp-ph b,.pstamp .stamp-ph small{display:none}
+/* home = country pages (Korea first), flipped with ‹ › or a swipe */
+.cv.home{top:calc(57px + env(safe-area-inset-top,0px));z-index:16}
+.cv .kv-head{gap:2px}
+.cv .kv-head h2{flex:1;min-width:0;text-align:left}
+.cv.home .kv-head h2{text-align:center}
+.cv-nav{flex:none;width:44px;height:44px;color:var(--fn-navy);border-radius:50%;background:#fff;box-shadow:0 0 0 1px #e8dfca}
+.cv-nav[hidden],.cv-idx[hidden],#cv-back[hidden]{display:none}
+.cv-idx{flex:none;font-size:12px;font-weight:700;color:#7b8197;font-variant-numeric:tabular-nums;margin-right:4px}
+.landing{display:none}

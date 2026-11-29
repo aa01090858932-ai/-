@@ -66,8 +66,8 @@
 
   /* Search: any query shows "no results" */
   const barD=$('#bar-default'),barS=$('#bar-search'),q=$('#q'),results=$('#results'),home=$('#home');
-  function openSearch(){closeMenus();barD.hidden=true;barS.hidden=false;q.value='';q.focus();nav('/search')}
-  function closeSearch(){barS.hidden=true;barD.hidden=false;results.hidden=true;home.hidden=false}
+  function openSearch(){closeMenus();cv.hidden=true;barD.hidden=true;barS.hidden=false;q.value='';q.focus();nav('/search')}
+  function closeSearch(){barS.hidden=true;barD.hidden=false;results.hidden=true;home.hidden=false;if(typeof CV!=='undefined'&&CV)cv.hidden=false}
   $('#open-search').onclick=openSearch;
   $('#close-search').onclick=back;
   $('#search-back').onclick=back;
@@ -483,20 +483,31 @@
   function renderCountry(){if(!CV)return;const st=STAMPS.find(x=>x.id===CV),c=L.kf.cty[CV],done=VISITED.includes(CV);
     cvJJ.hidden=CVS!=='jj';
     if(CVS==='report'){cvT.textContent=L.kf.rpCardT;cvKor.hidden=cvOther.hidden=true;cvJJ.hidden=true;
-      cvHero.innerHTML=`<div class="cv-stamp done">${stampFace(st,1)}</div>`+reportHTML('KOR');return}
+      cvHero.innerHTML=`<div class="cv-stamp done">${stampFace(st,1)}</div>`+reportHTML('KOR');cvNavState();return}
     if(CVS==='jj'){/* inside 조선 점집: saju + Korean fortunes */
-      cvT.textContent=L.cardTitle;cvKor.hidden=cvOther.hidden=true;
-      cvHero.innerHTML=`<img class="jj-face" src="mudang-face.webp" alt="" onerror="this.hidden=true"><h3>${esc(L.cardTitle)}</h3><p>${esc(L.kf.jjS)}</p><p class="cv-prog">${L.cvDone(KDONE.length,KSTAMPS.length)}</p><div class="prog-bar cv-bar"><span style="width:${(KDONE.length/KSTAMPS.length*100).toFixed(0)}%"></span></div>`;
-      renderHomeK();return}
-    cvT.textContent=c.n;
+      cvT.textContent=c.n+' · '+L.cardTitle;cvKor.hidden=cvOther.hidden=true;
+      const n=Math.min(rpDone('KOR').length,REPORT_N),u=isUnlocked('KOR');
+      cvHero.innerHTML=`<img class="jj-face" src="mudang-face.webp" alt="" onerror="this.hidden=true"><h3>${esc(L.cardTitle)}</h3><p>${esc(L.kf.jjS)}</p>
+        <p class="cv-prog">${u?L.kf.rpReady:L.kf.rpProg(n,REPORT_N)}</p><div class="prog-bar cv-bar"><span style="width:${(n/REPORT_N*100).toFixed(0)}%"></span></div>
+        <button type="button" class="kcard rpcard${u?'':' off'}" data-rpcard><span class="kcard-t"><b>${esc(L.kf.rpCardT)}</b><small>${u?L.kf.rpOpen:L.kf.rpLock(n,REPORT_N)}</small></span><em class="rp-lock">${u?'→':'🔒'}</em></button>`;
+      renderHomeK();cvNavState();return}
+    cvT.textContent=c.n;cvNavState();
     cvHero.innerHTML=`<div class="cv-stamp${done?' done':''}${st.state==='open'?' open':''}">${stampFace(st,1)}</div><h3>${esc(c.n)}</h3><p>${esc(c.t)}</p>`+
       (CV==='KOR'?(()=>{const n=Math.min(rpDone('KOR').length,REPORT_N),u=isUnlocked('KOR');return `<p class="cv-prog">${u?L.kf.rpReady:L.kf.rpProg(n,REPORT_N)}</p><div class="prog-bar cv-bar"><span style="width:${(n/REPORT_N*100).toFixed(0)}%"></span></div>
         <button type="button" class="kcard rpcard${u?'':' off'}" data-rpcard><span class="kcard-t"><b>${esc(L.kf.rpCardT)}</b><small>${u?L.kf.rpOpen:L.kf.rpLock(n,REPORT_N)}</small></span><em class="rp-lock">${u?'→':'🔒'}</em></button>`})():`<p class="cv-prog soon">${L.soon}</p>`);
     cvKor.hidden=CV!=='KOR';cvOther.hidden=CV==='KOR';
     if(CV!=='KOR')cvOther.innerHTML=`<p class="cv-sec">${L.cvSoonT}</p><div class="klist">${c.m.map((x,i)=>`<button type="button" class="kcard off" data-soon="${i}"><span class="kcard-img kph">${esc(L.kf.imgPh)}</span><span class="kcard-t"><b>${esc(x[0])}</b><small>${esc(x[1])}</small><em>${L.soon}</em></span></button>`).join('')}</div>`;
   }
-  function openCountry(id){closeMenus();closeSearch();CV=id;CVS=null;renderCountry();cv.hidden=false;cv.scrollTop=0;nav('/c/'+id.toLowerCase());ev('country_open',{country:id})}
-  function closeCountry(){if(CVS){CVS=null;renderCountry();cv.scrollTop=0;return}cv.hidden=true;CV=null;setNav('home')}
+  const CORDER=STAMPS.map(x=>x.id);
+  const cvRoot=()=>CV==='KOR'?CVS==='jj':!CVS;
+  function cvNavState(){const root=cvRoot(),i=CORDER.indexOf(CV);$('#cv-back').hidden=root;$('#cv-prev').hidden=$('#cv-next').hidden=$('#cv-idx').hidden=!root;
+    $('#cv-idx').textContent=`${i+1} / ${CORDER.length}`;$('#cv-prev').setAttribute('aria-label',L.kf.prevC);$('#cv-next').setAttribute('aria-label',L.kf.nextC)}
+  function stepCountry(d){const i=CORDER.indexOf(CV),j=(i+d+CORDER.length)%CORDER.length;ev('country_step',{from:CV,to:CORDER[j]});openCountry(CORDER[j])}
+  $('#cv-prev').onclick=()=>stepCountry(-1);$('#cv-next').onclick=()=>stepCountry(1);
+  {let sx=0,sy=0;cv.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+   cv.addEventListener('touchend',e=>{if(!cvRoot())return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<45)stepCountry(dx<0?1:-1)},{passive:true})}
+  function openCountry(id){closeMenus();closeSearch();CV=id;CVS=id==='KOR'?'jj':null;renderCountry();cv.hidden=false;cv.scrollTop=0;nav('/c/'+id.toLowerCase());ev('country_open',{country:id})}
+  function closeCountry(){if(cvRoot())return;CVS=CV==='KOR'?'jj':null;renderCountry();cv.scrollTop=0}
   function openJeomjip(){if(CV!=='KOR'){CV='KOR';cv.hidden=false}CVS='jj';renderCountry();cv.scrollTop=0;nav('/c/kor/jeomjip');ev('jeomjip_open')}
   $('#cv-back').onclick=back;
   cvOther.addEventListener('click',e=>{const b=e.target.closest('[data-soon]');if(!b)return;const i=+b.dataset.soon,c=L.kf.cty[CV];
@@ -563,7 +574,7 @@
   function renderCountries(){
     mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),cls=done?'done':st.state==='open'?'open':'';
       return `<button type="button" role="menuitem" data-cty="${st.id}"><span>${L.stampCap[st.id]}</span><span class="tag-s ${cls}">${done?'✓':st.state==='open'?'▶':L.soon}</span></button>`}).join('')}
-  function goHome(){closeMenus();pv.hidden=sv.hidden=true;if(!kv.hidden)closeK();if(!cv.hidden){CVS=null;closeCountry()}if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('home')}
+  function goHome(){closeMenus();pv.hidden=sv.hidden=true;if(!kv.hidden)closeK();if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('');openCountry('KOR')}
   menuBtn.onclick=e=>{e.stopPropagation();setMenu(false);setMain(mainMenu.hidden)};
   mainMenu.addEventListener('click',e=>{e.stopPropagation();
     const c=e.target.closest('[data-cty]');if(c){const id=c.dataset.cty;closeMenus();if(id==='KOR')setNav('fortune');onStamp(id);return}
@@ -583,10 +594,11 @@
   /* Bottom nav */
   navBtns.forEach(b=>b.onclick=()=>{
     const k=b.dataset.nav;
-    if(k==='map'){ev('map_click');pv.hidden=sv.hidden=true;if(!cv.hidden){CVS=null;cv.hidden=true;CV=null}setNav('map');openMap()}
+    if(k==='map'){ev('map_click');pv.hidden=sv.hidden=true;setNav('map');openMap()}
     else openTab(k);
   });
   $('.logo').onclick=goHome;
 
   applyLang(pickLang());
+  cv.classList.add('home');openCountry('KOR');
 })();

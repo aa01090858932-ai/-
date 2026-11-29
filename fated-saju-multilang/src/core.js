@@ -85,7 +85,7 @@
       <p class="cv-sec">${L.kf.setBirth}</p><div class="kcatline"><p>${esc(birthText(BIRTH))}</p>
       <button type="button" class="kghost" data-sedit>${L.kf.editInfo}</button>${BIRTH?`<button type="button" class="kghost" data-sclear>${L.kf.setClear}</button>`:''}</div>
       <p class="cv-sec">${L.kf.setData}</p><button type="button" class="kghost sdanger" data-sreset>${L.kf.setReset}</button>`}
-  function openTab(k){closeMenus();closeSearch();[pv,sv].forEach(x=>x.hidden=true);if(!mapv.hidden)closeMap();if(!cv.hidden){CVS=null;cv.hidden=true;CV=null}
+  function openTab(k){closeMenus();closeSearch();[pv,sv].forEach(x=>x.hidden=true);if(!mapv.hidden)closeMap();
     if(k==='pass'){renderPass();pv.hidden=false;pv.scrollTop=0;nav('/passport');ev('passport_open')}
     else if(k==='set'){renderSet();sv.hidden=false;sv.scrollTop=0;nav('/settings')}
     setNav(k)}
@@ -100,6 +100,6 @@
   function openReport(){CVS='report';renderCountry();cv.scrollTop=0;nav('/c/kor/report');ev('report_view',{country:'KOR'})}
   cv.addEventListener('click',async e=>{
     if(e.target.closest('[data-rpcard]')){if(isUnlocked('KOR'))openReport();else toast(L.kf.rpLock(rpDone('KOR').length,REPORT_N));return}
-    if(e.target.closest('[data-gomap]')){CVS=null;cv.hidden=true;CV=null;openMap();return}
+    if(e.target.closest('[data-gomap]')){openMap();return}
     if(e.target.closest('[data-rpshare]')){const R2=buildReport('KOR');ev('share',{method:'report',country:'KOR'});
       toast(await copyText(L.kf.rpShareText(L.kf.rpLine[R2.top],R2.o.kw.map(k=>'#'+(L.kf.kw[k]||k)).join(' '))+(HOSTED?'\n'+location.origin+'/?utm_source=report':''))?L.kf.rpCopied:L.toastCopyFail)}});
