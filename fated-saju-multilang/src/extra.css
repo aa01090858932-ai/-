@@ -274,3 +274,39 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .rsec[open]{padding-bottom:14px}
 .rsec .sheet{width:100%}
 #rdots:empty{display:none}
+/* report, passport, settings */
+.rpcard{margin-top:12px;justify-content:space-between;text-align:left}
+.rpcard .kcard-t b{font-size:16px}
+.rp-lock{font-style:normal;font-size:20px;color:var(--fn-navy);flex:none;margin-right:6px}
+.rp{text-align:left}
+.rp-low{margin:12px 0 0;font-size:15px;line-height:1.8;color:#4c5570}
+.rp .kinv,.kinv{margin-top:14px;background:var(--fn-navy);color:#fff}
+.rp-from li{margin-bottom:8px}
+.pstamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pstamp{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;cursor:pointer;color:var(--fn-navy);font:600 11px var(--font);min-height:44px}
+.pstamp img,.pstamp .stamp-ph{width:100%;aspect-ratio:1;object-fit:contain;filter:grayscale(.85) opacity(.5)}
+.pstamp.done img{filter:none}
+.pstamp .stamp-ph{filter:none;opacity:.7}
+.pstamp .stamp-ph b{font-size:7px}.pstamp .stamp-ph small{font-size:5.5px}
+.rp-ico{display:grid;place-items:center;border:0;background:none}
+.rp-ico img{width:100%;height:100%;object-fit:contain}
+.pdone{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.pdone li{background:#fff;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.6}
+.pdone b{font-size:14px}
+.cv-sec small{font-weight:600;color:#7b8197;margin-left:4px}
+.slang{display:flex;flex-wrap:wrap;gap:8px}
+.slang button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #d9cfb8;background:#fff;font:600 14px var(--font);color:var(--fn-navy);cursor:pointer}
+.slang button[aria-pressed="true"]{background:var(--fn-navy);color:#fff;border-color:var(--fn-navy)}
+.cv .kghost{width:100%;margin-top:8px}
+.sdanger{color:#b5413b!important;border-color:#e3b9b5!important}
+.logo{cursor:pointer}
+/* bottom tabs stay reachable over the map, country, passport and settings screens (flows and fortune pages cover them) */
+.nav{z-index:19}
+.mapv{z-index:17}
+.cv-body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.mapv-body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.pstamps{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pstamp{min-width:0}
+.pstamp img,.pstamp .stamp-ph{display:block;width:100%;height:auto;aspect-ratio:1}
+.pstamp span:last-child{display:block;width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pstamp .stamp-ph b,.pstamp .stamp-ph small{display:none}

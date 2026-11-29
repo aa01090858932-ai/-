@@ -30,7 +30,7 @@
   /* --- Saju flow, step 0: pick a category, then the usual intro and birth form --- */
   const catFlow=$('#catgrid-flow');
   function renderCatFlow(){catFlow.innerHTML=catGrid(null)}
-  catFlow.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;CAT=b.dataset.cat;ev('cat_pick',{cat:CAT});
+  catFlow.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;CAT=b.dataset.cat;ev('fortune_start',{country:'KOR',method:'saju',cat:CAT});
     if(BIRTH&&BIRTH.gender){forms[0].fill(BIRTH);forms[0].go()}else show(3)});
 
   /* --- Saju result for the five non-love categories: one category page, then the common chart pages --- */
@@ -134,7 +134,7 @@
     if(K.step==='in'){if(id==='tti'&&!BIRTH)bindTtiForm();else if(id==='gung'&&BIRTH)bindGungForm();else bindKForm()}
   }
   kvBody.addEventListener('click',e=>{
-    if(e.target.closest('[data-kstart]')&&K.step==='intro'){ev('kstart',{m:K.m});
+    if(e.target.closest('[data-kstart]')&&K.step==='intro'){ev('fortune_start',{country:'KOR',method:K.m});
       if(K.m==='yut'){const L0=yutLocked();if(L0!=null){K.yut={code:L0,locked:true};markK('yut');kGo('res')}else{K.yut={t:[]};kGo('throw')}}
       else if(K.m==='son'){markK('son');kGo('res')}
       else if(K.m==='gung'){if(BIRTH)kFromBirth(BIRTH);kGo('in')}

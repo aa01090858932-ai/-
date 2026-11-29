@@ -178,3 +178,33 @@ yut:{img:'yut-char.webp', title:{ko:'윷 던지는 무당', my:'…', en:'…', 
 - **메타/OG:**
   - 빌드할 때 `meta-og.html` 생성. main 배포본 `index.html`의 `<head>`에 붙이면 됨(main은 아직 손대지 않음).
   - OG 이미지는 `og-image.png`(1200×630).
+
+---
+
+## 9. 2단계 개편 (2026-11-29)
+
+- **공통 운세 구조 (`src/core.js`, 빌드할 때 `/*@@CORE@@*/` 자리에 들어감):**
+  - 모든 운세 결과가 공통 출력 `{s:{love,wealth,career,health,personality}, kw:[키워드 id 3개], ln:{m,a}}`를 함께 냄.
+  - 결과는 localStorage `fn-results`에 `{나라:{운세id:결과}}` 형태로 저장.
+  - 키워드 문구는 `L.kf.kw`, 한 줄 문장은 `lineOf()`가 언어팩에서 가져옴.
+- **출생 정보:**
+  - `fn-birth`에 한 번 저장하면 사주와 모든 한국 운세가 다시 씀.
+  - 결과 화면에 '정보 수정' 링크.
+  - 이름은 선택 항목이 됐고, 인트로 인용문 단계는 건너뜀.
+- **사주 결과:** 요약 카드 1장(한 줄 결과, 5축 점수, 키워드 3개, 공유, 정보 수정) + 섹션 9개 펼치기.
+- **새 한국 운세 (`kfort.js`):**
+  - 띠 운세(출생 연도만)
+  - 궁합(초대 링크 `#g-<코드>` / 배포본은 `?g=`)
+  - 2027 정미년 신년운
+- **한국 종합 리포트:**
+  - 사주·띠·궁합·신년운·윷점·삼재·당사주 중 3개(`REPORT_N`)를 마치면 열림.
+  - 내용: 축별 평균, 많이 겹친 키워드, 한국 관점의 총평. 손 없는 날은 날짜 도구라 리포트에 넣지 않음.
+- **하단 탭:** 세계 지도 / 내 여권(도장, 종합 리포트, 완료한 운세) / 설정(언어, 출생 정보 수정·삭제, 기록 전체 삭제). 로고를 누르면 첫 화면.
+- **이벤트 (배포본에서 Vercel Analytics):**
+  - `map_stamp`, `country_open`
+  - `fortune_start` / `fortune_done` (country, method)
+  - `report_unlock` / `report_view`
+  - `share` (method), `soon_click` (country, method), `invite_open`, `passport_open`, `birth_saved` / `birth_edit`
+- **새 나라나 새 운세를 추가할 때:**
+  - Coming soon 운세: 언어팩 `kf.cty[나라].m`에 이름과 설명만 넣으면 됨.
+  - 실제 운세: 결과 함수에서 `saveRes(나라, id, 공통출력)`을 부르고, `RPOOL[나라]`에 id를 넣으면 리포트에 합쳐짐.

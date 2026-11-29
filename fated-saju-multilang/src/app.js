@@ -92,7 +92,7 @@
   flow.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
   flow.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
   let shared=null;
-  function uiBack(){if(!kv.hidden){kBack();return}if(!mapv.hidden){closeMap();return}if(flow.hidden&&!cv.hidden){closeCountry();return}if(!flow.hidden){if(step===5){closeFlow();return}step===0?closeFlow():show(step===3?0:step-1)}else if(!barS.hidden)closeSearch()}
+  function uiBack(){if(!kv.hidden){kBack();return}if(flow.hidden&&(!pv.hidden||!sv.hidden)){closeTabs();return}if(!mapv.hidden){closeMap();return}if(flow.hidden&&!cv.hidden){closeCountry();return}if(!flow.hidden){if(step===5){closeFlow();return}step===0?closeFlow():show(step===3?0:step-1)}else if(!barS.hidden)closeSearch()}
   $('#back').onclick=back;
 
   /* Birth info forms (me, partner) */
@@ -405,7 +405,7 @@
   async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){
     try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e2){return false}}}
   $('#rpage').addEventListener('click',async e=>{
-    const b=e.target.closest('[data-share]');if(!b)return;const box=$('#share-box');ev('share',{method:'copy'});
+    const b=e.target.closest('[data-share]');if(!b)return;const box=$('#share-box');ev('share',{method:'copy',country:'KOR',fortune:'saju'});
     toast(await copyText(box.dataset.url||shareText(box))?(box.dataset.url?L.toastLinkCopied:L.toastCopiedNoLink):L.toastCopyFail);
   });
   const PAGES=[pageToday,pageTable,pageDist,pageRatio,pageYong,pageStrength,pageDae,pageWhen,pageMatch];
@@ -482,13 +482,16 @@
   const cv=$('#cv'),cvT=$('#cv-t'),cvHero=$('#cv-hero'),cvKor=$('#cv-kor'),cvOther=$('#cv-other'),cvJJ=$('#cv-jj');let CV=null,CVS=null;
   function renderCountry(){if(!CV)return;const st=STAMPS.find(x=>x.id===CV),c=L.kf.cty[CV],done=VISITED.includes(CV);
     cvJJ.hidden=CVS!=='jj';
+    if(CVS==='report'){cvT.textContent=L.kf.rpCardT;cvKor.hidden=cvOther.hidden=true;cvJJ.hidden=true;
+      cvHero.innerHTML=`<div class="cv-stamp done">${stampFace(st,1)}</div>`+reportHTML('KOR');return}
     if(CVS==='jj'){/* inside 조선 점집: saju + Korean fortunes */
       cvT.textContent=L.cardTitle;cvKor.hidden=cvOther.hidden=true;
       cvHero.innerHTML=`<img class="jj-face" src="mudang-face.webp" alt="" onerror="this.hidden=true"><h3>${esc(L.cardTitle)}</h3><p>${esc(L.kf.jjS)}</p><p class="cv-prog">${L.cvDone(KDONE.length,KSTAMPS.length)}</p><div class="prog-bar cv-bar"><span style="width:${(KDONE.length/KSTAMPS.length*100).toFixed(0)}%"></span></div>`;
       renderHomeK();return}
     cvT.textContent=c.n;
     cvHero.innerHTML=`<div class="cv-stamp${done?' done':''}${st.state==='open'?' open':''}">${stampFace(st,1)}</div><h3>${esc(c.n)}</h3><p>${esc(c.t)}</p>`+
-      (CV==='KOR'?`<p class="cv-prog">${L.cvDone(KDONE.length,KSTAMPS.length)}</p><div class="prog-bar cv-bar"><span style="width:${(KDONE.length/KSTAMPS.length*100).toFixed(0)}%"></span></div>`:`<p class="cv-prog soon">${L.soon}</p>`);
+      (CV==='KOR'?(()=>{const n=Math.min(rpDone('KOR').length,REPORT_N),u=isUnlocked('KOR');return `<p class="cv-prog">${u?L.kf.rpReady:L.kf.rpProg(n,REPORT_N)}</p><div class="prog-bar cv-bar"><span style="width:${(n/REPORT_N*100).toFixed(0)}%"></span></div>
+        <button type="button" class="kcard rpcard${u?'':' off'}" data-rpcard><span class="kcard-t"><b>${esc(L.kf.rpCardT)}</b><small>${u?L.kf.rpOpen:L.kf.rpLock(n,REPORT_N)}</small></span><em class="rp-lock">${u?'→':'🔒'}</em></button>`})():`<p class="cv-prog soon">${L.soon}</p>`);
     cvKor.hidden=CV!=='KOR';cvOther.hidden=CV==='KOR';
     if(CV!=='KOR')cvOther.innerHTML=`<p class="cv-sec">${L.cvSoonT}</p><div class="klist">${c.m.map((x,i)=>`<button type="button" class="kcard off" data-soon="${i}"><span class="kcard-img kph">${esc(L.kf.imgPh)}</span><span class="kcard-t"><b>${esc(x[0])}</b><small>${esc(x[1])}</small><em>${L.soon}</em></span></button>`).join('')}</div>`;
   }
@@ -504,7 +507,7 @@
     if(z){mapcard.scrollLeft=(mapcard.scrollWidth-mapcard.clientWidth)*0.55;mapcard.scrollTop=(mapcard.scrollHeight-mapcard.clientHeight)*0.3}}
   mapZoom.onclick=toggleZoom;
   function openMap(){closeMenus();renderMap();mapcard.classList.remove('zoom');setHint();mapv.hidden=false;mapv.scrollTop=0;nav('/map')}
-  function closeMap(){mapv.hidden=true;setNav('home')}
+  function closeMap(){mapv.hidden=true;setNav('')}
   $('#mapv-back').onclick=()=>{if(HOSTED&&depth>0)history.back();else closeMap()};
   mapv.addEventListener('click',e=>{const g=e.target.closest('[data-st]');if(g)onStamp(g.dataset.st)});
 
@@ -560,7 +563,7 @@
   function renderCountries(){
     mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),cls=done?'done':st.state==='open'?'open':'';
       return `<button type="button" role="menuitem" data-cty="${st.id}"><span>${L.stampCap[st.id]}</span><span class="tag-s ${cls}">${done?'✓':st.state==='open'?'▶':L.soon}</span></button>`}).join('')}
-  function goHome(){closeMenus();if(!kv.hidden)closeK();if(!cv.hidden){CVS=null;closeCountry()}if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('home')}
+  function goHome(){closeMenus();pv.hidden=sv.hidden=true;if(!kv.hidden)closeK();if(!cv.hidden){CVS=null;closeCountry()}if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('home')}
   menuBtn.onclick=e=>{e.stopPropagation();setMenu(false);setMain(mainMenu.hidden)};
   mainMenu.addEventListener('click',e=>{e.stopPropagation();
     const c=e.target.closest('[data-cty]');if(c){const id=c.dataset.cty;closeMenus();if(id==='KOR')setNav('fortune');onStamp(id);return}
@@ -580,10 +583,10 @@
   /* Bottom nav */
   navBtns.forEach(b=>b.onclick=()=>{
     const k=b.dataset.nav;
-    if(k==='home'){setNav('home');closeSearch()}
-    else if(k==='fortune'){setNav('fortune');openFlow()}
-    else if(k==='map'){ev('map_click');setNav('map');openMap()}
+    if(k==='map'){ev('map_click');pv.hidden=sv.hidden=true;if(!cv.hidden){CVS=null;cv.hidden=true;CV=null}setNav('map');openMap()}
+    else openTab(k);
   });
+  $('.logo').onclick=goHome;
 
   applyLang(pickLang());
 })();
