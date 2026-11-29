@@ -451,3 +451,9 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .au-g .gbtn[aria-pressed="true"]{background:var(--fn-navy,#1d2a52);border-color:var(--fn-navy,#1d2a52);color:#fff}
 .reduce-motion *,.reduce-motion *:before,.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .slinks .kghost{margin:0 6px 6px 0}
+.fn-cf{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(10,8,12,.5);padding:24px}
+.fn-cf-box{width:100%;max-width:340px;border-radius:16px;background:#fffdf8;color:#1d1b22;padding:18px 16px 12px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.fn-cf-box p{margin:0 0 14px;font-size:15px;line-height:1.6}.fn-cf-b{display:flex;gap:8px;justify-content:flex-end}
+.fn-cf-b button{min-height:44px;min-width:84px;border:0;border-radius:10px;background:#efe8d8;color:#1d1b22;font:700 14px var(--font);cursor:pointer}.fn-cf-b button.dg{background:#b4362b;color:#fff}
+.sr-links button{min-height:32px}
+#home-back:disabled{visibility:hidden}

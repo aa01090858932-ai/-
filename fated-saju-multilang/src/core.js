@@ -109,7 +109,7 @@
   svBody.addEventListener('click',e=>{const lg=e.target.closest('[data-slang]');if(lg){applyLang(lg.dataset.slang);renderSet();ev('lang',{lang:lg.dataset.slang});return}
     if(e.target.closest('[data-sedit]')){closeTabs();openFlow();show(3);return}
     if(e.target.closest('[data-sclear]')){clearBirth();renderSet();toast(L.kf.setCleared);return}
-    if(e.target.closest('[data-sreset]')){if(!confirm(L.kf.setResetQ))return;try{['fn-results','fn-birth','fated-stamps','fated-kr','fated-yut','fn-unlocked-KOR'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}});
+    if(e.target.closest('[data-sreset]')){askConfirm(L.kf.setResetQ,true).then(ok=>{if(!ok)return;try{['fn-results','fn-birth','fated-stamps','fated-kr','fated-yut','fn-unlocked-KOR'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()})}});
   function openReport(c){c=c||CV;if(CV!==c){CV=c;cv.hidden=false}CVS='report';renderCountry();cv.scrollTop=0;nav('/c/'+c.toLowerCase()+'/report');ev('report_view',{country:c})}
   cv.addEventListener('click',async e=>{
     const rc=e.target.closest('[data-rpcard]');if(rc){const c=rc.dataset.rpcard;if(isUnlocked(c))openReport(c);else toast(rpReq(c)?L.kf.rpLock(rpDone(c).length,rpReq(c)):L.kf.rpSoon);return}

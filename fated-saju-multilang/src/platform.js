@@ -13,3 +13,10 @@
   /* "add to home screen": Android/desktop Chrome give a prompt event; iOS needs Share → Add to Home Screen */
   let INSTALL_EVT=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL_EVT=e});
   const IS_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+  /* in-page confirmation (native confirm() is blocked in embedded viewers and looks out of place in apps) */
+  function askConfirm(msg,danger){return new Promise(res=>{const L2={ko:['확인','취소'],en:['OK','Cancel'],ja:['OK','キャンセル'],zh:['确定','取消'],my:['အိုကေ','မလုပ်တော့']}[typeof LANG!=='undefined'?LANG:'en']||['OK','Cancel'];
+    const w=document.createElement('div');w.className='fn-cf';w.setAttribute('role','alertdialog');w.setAttribute('aria-modal','true');
+    w.innerHTML=`<div class="fn-cf-box"><p></p><div class="fn-cf-b"><button type="button" data-cf="0">${L2[1]}</button><button type="button" data-cf="1" class="${danger?'dg':''}">${L2[0]}</button></div></div>`;
+    w.querySelector('p').textContent=msg;document.body.appendChild(w);w.querySelector('[data-cf="1"]').focus();
+    const done=v=>{w.remove();res(v)};w.addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(b)done(b.dataset.cf==='1');else if(e.target===w)done(false)});
+    w.addEventListener('keydown',e=>{if(e.key==='Escape')done(false)})})}

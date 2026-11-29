@@ -408,3 +408,19 @@ yut:{img:'yut-char.webp', title:{ko:'윷 던지는 무당', my:'…', en:'…', 
   - 계정 삭제
   - 처리방침·약관·오픈소스 라이선스(lunar-javascript MIT 고지 포함)·문의·버전
 - **출시 전 할 일:** `LAUNCH_CHECKLIST.md`(대표/Claude 담당 구분).
+
+---
+
+## 18. 웹·앱 동시 운영 준비, 3중 점검 2회 (2026-11-29)
+
+- **빌드 결과 `www/`:** `node tools/build.js`가 `index.html`(PWA 메타, `chill-hosted`, 서비스워커 등록), `manifest.webmanifest`, `sw.js`(빌드마다 버전 변경, 페이지는 네트워크 우선, 이미지·폰트는 캐시 우선), 아이콘 4종, 이미지를 생성.
+  - Vercel은 `vercel.json`의 `outputDirectory: www`로 배포(main 반영은 대표 결정).
+  - Capacitor는 `capacitor.config.json`의 `webDir: www`를 씀.
+- **플랫폼 계층 `src/platform.js`:**
+  - `PLATFORM`·`IS_APP`·`IS_STANDALONE`. `html.is-app`·`html.is-standalone` 클래스를 붙임.
+  - `nativeShare`(앱·설치형에서는 공유 시트, `copyText`가 먼저 시도), `openExternal`, `INSTALL_EVT`(설정 > 앱 > 홈 화면에 추가), `askConfirm`(화면 안 확인창).
+- **앱 만들기:** `APP.md`(명령만 실행하면 됨: `npm i`, `npx cap add ios/android`, `npm run app:ios`).
+- **3중 점검:** ① 기능(전 운세·검색·로그인·설정) ② 화면 배치·접근성(360/430px × 5개 언어: 가로 넘침, 이름 없는 버튼, alt, 중복 id, 작은 터치 영역) ③ 코드·콘텐츠(문법, 네이티브 대화상자, 언어 섞임).
+  - 1회차에서 고친 것: 초기화·탈퇴의 `confirm()`이 아티팩트·웹뷰에서 막히던 문제를 `askConfirm`으로 교체, 검색 하위 링크 터치 영역 19px→32px, 홈의 비활성 뒤로 버튼 숨김, 카카오 이메일 사실 정정.
+  - 2회차: 모두 통과.
+- **교훈:** `verify.js` 결과는 `tail -1`만 보지 말고 종료 코드까지 확인할 것(문법 오류를 한 번 놓칠 뻔했음).

@@ -782,6 +782,12 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .au-g .gbtn[aria-pressed="true"]{background:var(--fn-navy,#1d2a52);border-color:var(--fn-navy,#1d2a52);color:#fff}
 .reduce-motion *,.reduce-motion *:before,.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .slinks .kghost{margin:0 6px 6px 0}
+.fn-cf{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(10,8,12,.5);padding:24px}
+.fn-cf-box{width:100%;max-width:340px;border-radius:16px;background:#fffdf8;color:#1d1b22;padding:18px 16px 12px;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.fn-cf-box p{margin:0 0 14px;font-size:15px;line-height:1.6}.fn-cf-b{display:flex;gap:8px;justify-content:flex-end}
+.fn-cf-b button{min-height:44px;min-width:84px;border:0;border-radius:10px;background:#efe8d8;color:#1d1b22;font:700 14px var(--font);cursor:pointer}.fn-cf-b button.dg{background:#b4362b;color:#fff}
+.sr-links button{min-height:32px}
+#home-back:disabled{visibility:hidden}
 
 </style>
 
@@ -1169,6 +1175,13 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   /* "add to home screen": Android/desktop Chrome give a prompt event; iOS needs Share → Add to Home Screen */
   let INSTALL_EVT=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL_EVT=e});
   const IS_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+  /* in-page confirmation (native confirm() is blocked in embedded viewers and looks out of place in apps) */
+  function askConfirm(msg,danger){return new Promise(res=>{const L2={ko:['확인','취소'],en:['OK','Cancel'],ja:['OK','キャンセル'],zh:['确定','取消'],my:['အိုကေ','မလုပ်တော့']}[typeof LANG!=='undefined'?LANG:'en']||['OK','Cancel'];
+    const w=document.createElement('div');w.className='fn-cf';w.setAttribute('role','alertdialog');w.setAttribute('aria-modal','true');
+    w.innerHTML=`<div class="fn-cf-box"><p></p><div class="fn-cf-b"><button type="button" data-cf="0">${L2[1]}</button><button type="button" data-cf="1" class="${danger?'dg':''}">${L2[0]}</button></div></div>`;
+    w.querySelector('p').textContent=msg;document.body.appendChild(w);w.querySelector('[data-cf="1"]').focus();
+    const done=v=>{w.remove();res(v)};w.addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(b)done(b.dataset.cf==='1');else if(e.target===w)done(false)});
+    w.addEventListener('keydown',e=>{if(e.key==='Escape')done(false)})})}
 
   let depth=0,popping=false,ignorePop=false;
   function nav(path){if(!HOSTED||popping||location.pathname===path)return;history.pushState({d:++depth},'',path+location.search)}
@@ -3830,7 +3843,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   svBody.addEventListener('click',e=>{const lg=e.target.closest('[data-slang]');if(lg){applyLang(lg.dataset.slang);renderSet();ev('lang',{lang:lg.dataset.slang});return}
     if(e.target.closest('[data-sedit]')){closeTabs();openFlow();show(3);return}
     if(e.target.closest('[data-sclear]')){clearBirth();renderSet();toast(L.kf.setCleared);return}
-    if(e.target.closest('[data-sreset]')){if(!confirm(L.kf.setResetQ))return;try{['fn-results','fn-birth','fated-stamps','fated-kr','fated-yut','fn-unlocked-KOR'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}});
+    if(e.target.closest('[data-sreset]')){askConfirm(L.kf.setResetQ,true).then(ok=>{if(!ok)return;try{['fn-results','fn-birth','fated-stamps','fated-kr','fated-yut','fn-unlocked-KOR'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()})}});
   function openReport(c){c=c||CV;if(CV!==c){CV=c;cv.hidden=false}CVS='report';renderCountry();cv.scrollTop=0;nav('/c/'+c.toLowerCase()+'/report');ev('report_view',{country:c})}
   cv.addEventListener('click',async e=>{
     const rc=e.target.closest('[data-rpcard]');if(rc){const c=rc.dataset.rpcard;if(isUnlocked(c))openReport(c);else toast(rpReq(c)?L.kf.rpLock(rpDone(c).length,rpReq(c)):L.kf.rpSoon);return}
@@ -4711,7 +4724,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       const la=$('#au-lat').value,lo=$('#au-lon').value,gs=authBody.querySelector('[data-ag][aria-pressed="true"]'),nick=$('#au-nick').value.trim();
       saveBirth({name:nick,y:+dm[1],m:+dm[2],d:+dm[3],lunar:false,leap:false,time:nt?null:tm,place:$('#au-place').value,...(geoOK(la,lo)?{lat:+la,lon:+lo,geoSrc:'manual'}:{lat:null,lon:null,geoSrc:null}),...(gs?{gender:gs.dataset.ag}:{})});
       if(ACC){ACC.nick=nick||ACC.nick;saveAcc(ACC)}ev('profile_saved',{acct:!!ACC});close();toast(t(AT.welcome(nick)));return}
-    if(x.closest('#au-del')){if(!confirm(t(AT.delQ)))return;saveAcc(null);ev('account_deleted');close();toast(t(AT.deleted));return}
+    if(x.closest('#au-del')){askConfirm(t(AT.delQ),true).then(ok=>{if(!ok)return;saveAcc(null);ev('account_deleted');close();toast(t(AT.deleted))});return}
     if(x.closest('#au-out')){const w=$('#au-wipe').checked;close();signOut(w);return}});
   authBox.addEventListener('change',e=>{const c=e.target.closest('[data-cons]');if(!c)return;const k=c.dataset.cons;
     if(k==='all')Object.keys(ST.cons).forEach(q=>ST.cons[q]=c.checked);else ST.cons[k]=c.checked;
@@ -4735,7 +4748,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       ${IS_APP?'':`<p class="cv-sec">${t(AT.setApp)}</p><div class="kcatline">${IS_STANDALONE?`<p>${t(AT.installed)}</p>`:IS_IOS?`<p>${t(AT.iosHow)}</p>`:`<button type="button" class="kghost" data-sinstall>${t(AT.install)}</button>`}</div>`}
       <p class="cv-sec">${t(AT.setAbout)}</p><div class="kcatline slinks"><button type="button" class="kghost" data-sdoc="policy"><b>${t(AT.policy)}</b></button><button type="button" class="kghost" data-sdoc="terms">${t(AT.terms)}</button><button type="button" class="kghost" data-sdoc="oss">${t(AT.oss)}</button><p class="r-note">${t(AT.contact)}: ${esc(LEGAL.email)} · ${t(AT.ver)} ${LEGAL.ver}</p></div>`)};
   svBody.addEventListener('click',e=>{const x=e.target;
-    const a=x.closest('[data-sau]');if(a){const k=a.dataset.sau;if(k==='login'||k==='info')openAuth();else if(k==='out')confirmLogout();else if(k==='del'){if(!confirm(t(AT.delQ)))return;saveAcc(null);ev('account_deleted');toast(t(AT.deleted));renderSet()}return}
+    const a=x.closest('[data-sau]');if(a){const k=a.dataset.sau;if(k==='login'||k==='info')openAuth();else if(k==='out')confirmLogout();else if(k==='del'){askConfirm(t(AT.delQ),true).then(ok=>{if(!ok)return;saveAcc(null);ev('account_deleted');toast(t(AT.deleted));renderSet()})}return}
     if(x.closest('[data-sinstall]')){if(INSTALL_EVT){INSTALL_EVT.prompt();INSTALL_EVT.userChoice.then(c=>{ev('pwa_install',{outcome:c&&c.outcome});INSTALL_EVT=null;renderSet()}).catch(()=>{})}else toast(t(AT.noInstall));return}
     const f=x.closest('[data-sfs]');if(f){PREF.fs=+f.dataset.sfs;savePref();renderSet();return}
     const d=x.closest('[data-sdoc]');if(d){e.preventDefault();ST.step='set';docScreen(d.dataset.sdoc);return}

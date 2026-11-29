@@ -176,7 +176,7 @@
       const la=$('#au-lat').value,lo=$('#au-lon').value,gs=authBody.querySelector('[data-ag][aria-pressed="true"]'),nick=$('#au-nick').value.trim();
       saveBirth({name:nick,y:+dm[1],m:+dm[2],d:+dm[3],lunar:false,leap:false,time:nt?null:tm,place:$('#au-place').value,...(geoOK(la,lo)?{lat:+la,lon:+lo,geoSrc:'manual'}:{lat:null,lon:null,geoSrc:null}),...(gs?{gender:gs.dataset.ag}:{})});
       if(ACC){ACC.nick=nick||ACC.nick;saveAcc(ACC)}ev('profile_saved',{acct:!!ACC});close();toast(t(AT.welcome(nick)));return}
-    if(x.closest('#au-del')){if(!confirm(t(AT.delQ)))return;saveAcc(null);ev('account_deleted');close();toast(t(AT.deleted));return}
+    if(x.closest('#au-del')){askConfirm(t(AT.delQ),true).then(ok=>{if(!ok)return;saveAcc(null);ev('account_deleted');close();toast(t(AT.deleted))});return}
     if(x.closest('#au-out')){const w=$('#au-wipe').checked;close();signOut(w);return}});
   authBox.addEventListener('change',e=>{const c=e.target.closest('[data-cons]');if(!c)return;const k=c.dataset.cons;
     if(k==='all')Object.keys(ST.cons).forEach(q=>ST.cons[q]=c.checked);else ST.cons[k]=c.checked;
@@ -200,7 +200,7 @@
       ${IS_APP?'':`<p class="cv-sec">${t(AT.setApp)}</p><div class="kcatline">${IS_STANDALONE?`<p>${t(AT.installed)}</p>`:IS_IOS?`<p>${t(AT.iosHow)}</p>`:`<button type="button" class="kghost" data-sinstall>${t(AT.install)}</button>`}</div>`}
       <p class="cv-sec">${t(AT.setAbout)}</p><div class="kcatline slinks"><button type="button" class="kghost" data-sdoc="policy"><b>${t(AT.policy)}</b></button><button type="button" class="kghost" data-sdoc="terms">${t(AT.terms)}</button><button type="button" class="kghost" data-sdoc="oss">${t(AT.oss)}</button><p class="r-note">${t(AT.contact)}: ${esc(LEGAL.email)} · ${t(AT.ver)} ${LEGAL.ver}</p></div>`)};
   svBody.addEventListener('click',e=>{const x=e.target;
-    const a=x.closest('[data-sau]');if(a){const k=a.dataset.sau;if(k==='login'||k==='info')openAuth();else if(k==='out')confirmLogout();else if(k==='del'){if(!confirm(t(AT.delQ)))return;saveAcc(null);ev('account_deleted');toast(t(AT.deleted));renderSet()}return}
+    const a=x.closest('[data-sau]');if(a){const k=a.dataset.sau;if(k==='login'||k==='info')openAuth();else if(k==='out')confirmLogout();else if(k==='del'){askConfirm(t(AT.delQ),true).then(ok=>{if(!ok)return;saveAcc(null);ev('account_deleted');toast(t(AT.deleted));renderSet()})}return}
     if(x.closest('[data-sinstall]')){if(INSTALL_EVT){INSTALL_EVT.prompt();INSTALL_EVT.userChoice.then(c=>{ev('pwa_install',{outcome:c&&c.outcome});INSTALL_EVT=null;renderSet()}).catch(()=>{})}else toast(t(AT.noInstall));return}
     const f=x.closest('[data-sfs]');if(f){PREF.fs=+f.dataset.sfs;savePref();renderSet();return}
     const d=x.closest('[data-sdoc]');if(d){e.preventDefault();ST.step='set';docScreen(d.dataset.sdoc);return}
