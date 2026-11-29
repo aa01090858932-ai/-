@@ -583,7 +583,9 @@
     mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),ms=countryMethods(st.id);
       return `<div class="mmc"><button type="button" role="menuitem" data-cty="${st.id}"><span>${esc((L.kf.cty[st.id]||{}).n||st.id)}</span><span class="tag-s ${done?'done':''}">${done?'✓':''}</span></button>
         <div class="mmm">${ms.map(id=>`<button type="button" role="menuitem" data-mmeth="${id}">${esc(kTitle(id))}</button>`).join('')}</div></div>`}).join('')}
-  function goHome(){closeMenus();pv.hidden=sv.hidden=true;if(!kv.hidden)closeK();if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('');openCountry('KOR')}
+  /* first home card: the visitor's own country when we have it, otherwise Korea (most complete) */
+  const FIRSTC={ja:'JPN',zh:'CHN',my:'MMR'},firstCountry=()=>FIRSTC[LANG]||'KOR';
+  function goHome(){closeMenus();pv.hidden=sv.hidden=true;if(!kv.hidden)closeK();if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('');openCountry(firstCountry())}
   menuBtn.onclick=e=>{e.stopPropagation();setMenu(false);setMain(mainMenu.hidden)};
   mainMenu.addEventListener('click',e=>{e.stopPropagation();
     const mt=e.target.closest('[data-mmeth]');if(mt){ev('menu_method',{m:mt.dataset.mmeth});openMethod(mt.dataset.mmeth);return}
@@ -611,5 +613,5 @@
   $('.logo').onclick=goHome;
 
   applyLang(pickLang());
-  cv.classList.add('home');openCountry('KOR');
+  cv.classList.add('home');openCountry(firstCountry());
 })();

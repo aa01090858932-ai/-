@@ -231,7 +231,7 @@
     mapZoomAria:'Zoom map',
     mapAlt:'Asia fortune map: tap a country stamp to open its fortune page',
     mapNote:'Tap a stamp to open that country’s fortune page. Stamps fill with color once you finish a fortune there. Map data: Natural Earth',
-    stampCap:{KOR:'Korean Saju',CHN:'Chinese Bazi',JPN:'Japanese Nine Star Ki',MMR:'Myanmar Mahabote',THA:'Thailand',VNM:'Vietnam',TWN:'Taiwan',BGD:'Bangladesh',IND:'India',PHL:'Philippines'},
+    stampCap:{KOR:'Korean Saju',CHN:'Chinese Bazi',JPN:'Japanese Nine Star Ki',MMR:'Myanmar weekday sign',THA:'Thailand',VNM:'Vietnam',TWN:'Taiwan',BGD:'Bangladesh',IND:'India',PHL:'Philippines'},
     soon:'Coming soon',
     preparing:cap=>`${cap} is still being prepared`,
     menuAria:'Menu',menuCountry:'Choose a country',

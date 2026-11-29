@@ -190,7 +190,7 @@
     toastCopiedNoLink:'복사했어요 (Fortunaut 웹사이트에서는 전체 링크가 복사돼요)',
     toastCopyFail:'복사하지 못했어요',
     todayOf:n=>`${n}님의 오늘의 연애운`,
-    todayPillar:'오늘의 日辰',
+    todayPillar:'오늘의 일진',
     loveScore:'연애운 점수',
     tgToday:{
       '比肩':["친구처럼 가볍게 지낼 수 있는 날","캐주얼이나 스포티한 스타일에 스니커즈로 가볍게","친구처럼 대등하게 대해 주세요. 누가 옳은지 따지는 말다툼은 피하세요."],
@@ -231,7 +231,7 @@
     mapZoomAria:'지도 확대',
     mapAlt:'아시아 운세 지도: 나라별 도장을 누르면 그 나라의 운세 페이지로 가요',
     mapNote:'도장을 누르면 그 나라의 운세 페이지로 가요. 체험을 마친 나라의 도장은 색이 채워져요. 지도 데이터: Natural Earth',
-    stampCap:{KOR:'한국 사주',CHN:'중국 八字',JPN:'일본 九星',MMR:'미얀마 마하보테',THA:'태국',VNM:'베트남',TWN:'대만',BGD:'방글라데시',IND:'인도',PHL:'필리핀'},
+    stampCap:{KOR:'한국 사주',CHN:'중국 八字',JPN:'일본 九星',MMR:'미얀마 요일점',THA:'태국',VNM:'베트남',TWN:'대만',BGD:'방글라데시',IND:'인도',PHL:'필리핀'},
     soon:'곧 열려요',
     preparing:cap=>`${cap} 운세는 준비 중이에요`,
     menuAria:'메뉴',menuCountry:'나라 선택하기',
