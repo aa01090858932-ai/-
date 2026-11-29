@@ -449,3 +449,5 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .lg-t{width:100%;border-collapse:collapse;margin:6px 0;font-size:12.5px}.lg-t th,.lg-t td{border:1px solid #eadfca;padding:6px 8px;text-align:left;vertical-align:top}.lg-t th{background:#faf5ea;white-space:nowrap}
 .au-g{display:flex;gap:8px}.au-g .gbtn{flex:1;min-height:44px;border:1px solid #d9d0bd;border-radius:10px;background:#fff;color:#1d1b22;font:700 15px var(--font);cursor:pointer}
 .au-g .gbtn[aria-pressed="true"]{background:var(--fn-navy,#1d2a52);border-color:var(--fn-navy,#1d2a52);color:#fff}
+.reduce-motion *,.reduce-motion *:before,.reduce-motion *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.slinks .kghost{margin:0 6px 6px 0}
