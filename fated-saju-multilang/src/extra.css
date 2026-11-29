@@ -398,3 +398,11 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .sr-chip{display:inline-block;margin:4px 6px 0 0;min-height:34px;padding:4px 12px;border:1px solid #d9cfb8;border-radius:999px;background:#fff;font:700 13px var(--font);color:#1a4fb8;cursor:pointer}
 .top{z-index:17}
 .tag-s:empty{display:none}
+
+.hl-chips{line-height:1.9}
+.ic{font-family:monospace;letter-spacing:1px;margin:6px 0 10px;color:var(--ink,#222)}
+.ic-l{line-height:1.5}
+.ic{display:flex;flex-direction:column;gap:6px;max-width:150px;margin:8px 0 12px}
+.ic-l{display:flex;gap:14px;height:9px}
+.ic-l i{flex:1;background:var(--ink,#2a2320);border-radius:2px}
+.ic-l.ch i{background:#b8892c}

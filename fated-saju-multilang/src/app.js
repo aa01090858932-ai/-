@@ -460,7 +460,7 @@
     {id:'IND',img:'stamp-ind.webp',at:[52,222],anchor:[67.5,235.6],state:'open'},
     {id:'PHL',at:[330,330],anchor:[277.1,278.7],state:'open'}];
   const ROT={KOR:-7,CHN:5,JPN:-4,MMR:6,THA:-5,VNM:4,TWN:-6,BGD:5,IND:-4,PHL:6};
-  const stampFace=(st,big)=>st.img?`<img src="${st.img}" alt="" draggable="false">`:`<span class="stamp-ph${big?' big':''}"><b>${esc((L.kf.cty[st.id]||{}).n||st.id)}</b><small>${L.soon}</small></span>`;
+  const stampFace=(st,big)=>st.img?`<img src="${st.img}" alt="" draggable="false">`:`<span class="stamp-ph${big?' big':''}"><b>${esc((L.kf.cty[st.id]||{}).n||st.id)}</b>${Object.keys(WF).some(k=>WF[k].c===st.id&&!WF[k].soon)||st.id==='KOR'?'':`<small>${L.soon}</small>`}</span>`;
   /* Stamp progress: distinct fortune methods this viewer has completed, out of all stamps. Kept per device in localStorage. */
   const VKEY='fated-stamps';let VISITED=[];
   try{const v=JSON.parse(localStorage.getItem(VKEY)||'[]');if(Array.isArray(v))VISITED=v.filter(id=>STAMPS.some(s=>s.id===id))}catch(e){}
