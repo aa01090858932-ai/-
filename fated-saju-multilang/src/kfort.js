@@ -54,7 +54,7 @@
     else if(cat==='future'){const nowY=new Date().getFullYear(),age=nowY-r.solar.y+1;
       const cur=[...a.dae].reverse().find(x=>x.age<=age),nxt=a.dae.find(x=>x.age>age);
       const rate=x=>{const el=SAJU.GAN_EL[x.s];return {good:el===a.yong||el===a.hee,bad:el===a.gi}};
-      const Y=SAJU.compute({y:nowY,m:7,d:1,lunar:false,time:'12:00',tz:390,lmt:-5}).P.year,yg=SAJU.GAN_EL[Y.s]===a.yong||SAJU.ZHI_EL[Y.z]===a.yong;
+      const Y=SAJU.compute({y:nowY,m:7,d:1,lunar:false,time:'12:00',tz:localToday().tz,lmt:0}).P.year,yg=SAJU.GAN_EL[Y.s]===a.yong||SAJU.ZHI_EL[Y.z]===a.yong;
       const c=cur&&{age:cur.age,gj:gj(cur.s,cur.z),...rate(cur)},n=nxt&&{year:nxt.year,gj:gj(nxt.s,nxt.z),...rate(nxt)};
       if(c){sc+=c.good?14:c.bad?-8:0}if(n){sc+=n.good?6:n.bad?-3:0}if(yg)sc+=4;
       d={...d,cur:c,nxt:n,yearGood:yg}}
@@ -89,13 +89,13 @@
   const KKEY='fated-kr',KSTAMPS=['saju','yut','samjae','dang','son'];let KDONE=[];
   try{const v=JSON.parse(localStorage.getItem(KKEY)||'[]');if(Array.isArray(v))KDONE=v.filter(x=>KSTAMPS.includes(x))}catch(e){}
   function markK(id){markVisited('KOR');if(KDONE.includes(id))return;KDONE.push(id);try{localStorage.setItem(KKEY,JSON.stringify(KDONE))}catch(e){}
-    ev('kstamp',{m:id,count:KDONE.length});setTimeout(()=>toast(L.kf.krToast(KDONE.length,KSTAMPS.length)),VISITED.length===1&&id==='saju'?2300:0);renderKProg();renderHomeK()}
+    ev('kstamp',{m:id,count:KDONE.length});setTimeout(()=>toast(L.kf.krToast(KDONE.length,KSTAMPS.length)),VISITED.length===1&&id==='saju'?2300:0);renderKProg();renderHomeK();if(CV)renderCountry()}
   function kName(id){return id==='saju'?L.kf.sajuN:L.kf.m[id].n}
   function renderKProg(){const el=$('#kprog');if(!el)return;
     el.innerHTML=`<p class="prog-t">${L.kf.krLabel(KDONE.length,KSTAMPS.length)}</p><div class="kchips">${KSTAMPS.map(id=>`<span class="${KDONE.includes(id)?'done':''}">${KDONE.includes(id)?'✓ ':''}${kName(id)}</span>`).join('')}</div>`}
 
   /* --- Home: list of Korean fortune pages --- */
-  const klist=$('#klist'),kmore=$('#kmore');
+  const klist=$('#klist');
   const kTitle=id=>(KCOPY[id].title[LANG]||'').trim()||L.kf.m[id].n,kSub=id=>(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
   const kImg=(id,cls)=>KCOPY[id].img?`<img class="${cls}" src="${esc(KCOPY[id].img)}" alt="" onerror="this.hidden=true">`:`<span class="${cls} kph">${L.kf.imgPh}</span>`;
   function renderHomeK(){
@@ -114,7 +114,7 @@
   function kBack(){const s=STEPS[K.m],i=s.indexOf(K.step);if(i<=0){closeK();return}
     if(K.step==='res'&&K.m==='yut'){K.yut=null;K.step='intro'}else K.step=s[i-1];renderK()}
   $('#kv-back').onclick=back;
-  const mmToday=()=>{const t=new Date(Date.now()+390*6e4);return {y:t.getUTCFullYear(),m:t.getUTCMonth()+1,d:t.getUTCDate()}};
+  const mmToday=localToday;
   const ymd=o=>`${o.y}-${pad(o.m)}-${pad(o.d)}`;
   function renderK(){
     if(!K.m)return;const id=K.m;kvT.textContent=kTitle(id);
@@ -140,13 +140,14 @@
 
   /* Birth input (삼재·당사주). Prefilled from the saju just viewed, if any. */
   function kForm(id){
-    const s=R[0]&&R[0].r.solar,pt=R[0]&&R[0].p.time,pre=K.inp||(s?{date:`${s.y}.${pad(s.m)}.${pad(s.d)}`,time:pt||'',notime:!pt}:{date:'',time:'',notime:false});
+    const s=R[0]&&R[0].r.solar,pt=R[0]&&R[0].p.time,pp=(R[0]&&R[0].p.place)||defaultPlace(),pre=K.inp||(s?{date:`${s.y}.${pad(s.m)}.${pad(s.d)}`,time:pt||'',notime:!pt,place:pp}:{date:'',time:'',notime:false,place:pp});
     return `<div class="kform"><h3>${L.kf.birthT}</h3><p class="kpick-s">${L.kf.birthS}</p>
       ${R[0]&&!K.inp?`<p class="kfill">${L.kf.useSaved}</p>`:''}
       <label class="klab" for="k-date">${L.kf.fDate}</label><input id="k-date" type="text" inputmode="numeric" maxlength="10" placeholder="0000.00.00" autocomplete="off" value="${esc(pre.date)}">
       <p class="kerr" id="k-derr" hidden>${L.errDate}</p>
       ${id==='dang'?`<div class="krow"><label class="klab" for="k-time">${L.kf.fTime}</label><label class="kopt"><input type="checkbox" id="k-notime"${pre.notime?' checked':''}><span>${L.noTime}</span></label></div>
       <input id="k-time" type="text" inputmode="numeric" maxlength="5" placeholder="${esc(L.fTimePh)}" autocomplete="off" value="${esc(pre.time)}"${pre.notime?' disabled':''}><p class="kerr" id="k-terr" hidden>${L.errTime}</p>`:''}
+      <label class="klab" for="k-place">${L.fPlace}</label><select id="k-place" class="kselect">${placeOptions(pre.place)}</select>
       <button type="button" class="cta" id="k-go">${L.kf.calc}</button></div>`;
   }
   function bindKForm(){
@@ -159,8 +160,8 @@
     if(ti){ti.addEventListener('input',()=>{ti.value=fmt(ti.value,[2,2],':');val()});nt.addEventListener('change',()=>{ti.disabled=nt.checked;if(nt.checked)ti.value='';val()})}
     val();
     go.onclick=()=>{if(!val())return;if(typeof Solar==='undefined'){toast(L.toastNet);return}
-      const a=pd();K.inp={date:di.value,time:ti?ti.value:'',notime:nt?nt.checked:true,...a,t:ptm()||null};
-      try{K.r=SAJU.compute({y:a.y,m:a.m,d:a.d,lunar:false,time:K.inp.t,tz:390,lmt:-5})}catch(e){toast(L.toastCalc);return}
+      const a=pd();K.inp={date:di.value,time:ti?ti.value:'',notime:nt?nt.checked:true,...a,t:ptm()||null,place:$('#k-place').value};
+      try{K.r=SAJU.compute({y:a.y,m:a.m,d:a.d,lunar:false,time:K.inp.t,...placeTZ(K.inp.place,a.y,a.m,a.d,K.inp.t)})}catch(e){toast(L.toastCalc);return}
       markK(K.m);kGo('res')};
   }
   const luckBadge=t=>`<span class="kluck l${t}">${L.kf.luck[t]}</span>`;
@@ -210,7 +211,7 @@
   const zhiOfYear=y=>((y-4)%12+12)%12;
   function samjaeOf(bz,y){const k=(zhiOfYear(y)-SJ_START[bz%4]+12)%12;return k<3?k:-1}
   function samjaeRes(){
-    const bz=K.r.P.year.z,t=mmToday(),nowZ=SAJU.compute({y:t.y,m:t.m,d:t.d,lunar:false,time:'12:00',tz:390,lmt:-5}).P.year.z;
+    const bz=K.r.P.year.z,t=mmToday(),nowZ=SAJU.compute({y:t.y,m:t.m,d:t.d,lunar:false,time:'12:00',tz:t.tz,lmt:0}).P.year.z;
     const Y=t.y-((zhiOfYear(t.y)-nowZ+12)%12===0?0:1); /* the current 입춘 year */
     const st=samjaeOf(bz,Y);let n=Y+1;while(samjaeOf(bz,n)!==0)n++;
     const grp=[0,1,2,3,4,5,6,7,8,9,10,11].filter(z=>z%4===bz%4).map(z=>L.animal[z]).join(' · ');

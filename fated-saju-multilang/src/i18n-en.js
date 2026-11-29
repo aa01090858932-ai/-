@@ -1,6 +1,7 @@
   /* ===== English ===== */
   I18N.en={
     htmlLang:'en',
+    brandLine:"Your fortune, read by the world.",brandSub:"Try fortune-telling from different countries and collect stamps in your passport",startBtn:"Start",openNow:"Open now: Korea · 9 more countries coming",fPlace:"Place of birth",placeOther:"Not listed (choose by UTC offset)",placeHint:"Your birth hour is calculated from the time zone and longitude of where you were born.",cvOpenT:"Fortunes you can try now",cvSoonT:"Coming soon",mapZoomOut:'Back to full map',worldT:"World map",cvDone:(n,t)=>`${n} of ${t} done`,cvSoonToast:n=>`${n} is coming soon`,
     back:'Back',search:'Search',glossTitle:'Korean Saju Glossary',searchPh:'What are you looking for?',close:'Close',langAria:'Change language',
     noResults:'No results found',
     invFriend:'Guest',
@@ -11,9 +12,9 @@
     s1quote:'“Before I look into your bond,<br>let me ask you a few things.”',s1cta:'Sure, what do you want to know?',
     next:'Next',
     fName:'Name',fNamePh:'Enter your name',fDate:'Date of birth',solar:'Solar',lunar:'Lunar',leap:'Leap month',
-    lunarHint:'This is the Korean (Chinese) lunar calendar, not the Myanmar calendar. If you’re not sure, choose Solar (your regular birthday).',
+    lunarHint:'This is the Korean (Chinese) lunar calendar. If you’re not sure, choose Solar (your regular birthday).',
     errDate:'Please enter a valid date',fTime:'Time of birth',noTime:'I don’t know',fTimePh:'Enter your birth time (e.g. 13:20)',
-    tzHint:'Enter it in Myanmar Standard Time (UTC+6:30).',errTime:'Please enter a valid time (00:00 – 23:59)',
+    tzHint:'Enter the local time where you were born.',errTime:'Please enter a valid time (00:00 – 23:59)',
     fGender:'Gender',male:'Male',female:'Female',
     whoMe:'About you',whoYou:'About them',submit:'See my saju',
     glossAll:'See all terms',
@@ -81,7 +82,7 @@
       "You’re soft and sensitive, like raindrops. You read the other person’s heart before a single word is said."],
     elMany:["growth-minded and kind-hearted","passionate and open about your feelings","calm and reliable","decisive and principled","deep-feeling and sharp"],
     elLack:["hesitate to make the first move","find it hard to express your feelings","need time to settle your emotions","struggle to make decisions","forget to rest"],
-    sinTxt:{'年殺':"also called peach blossom (桃花), it draws people to you easily",'驛馬殺':"you often meet love while traveling or on the move",'華蓋殺':"you have your own world and an artistic charm",'將星殺':"you’re a natural leader who stands out in a crowd",'天殺':"fated, sudden encounters tend to happen to you",'月殺':"you’re strong inside and want deep connections",'攀鞍殺':"you prefer stability",'亡身殺':"you tend to keep your inner charm hidden",'地殺':"you’re always on the go, with lots of chances to meet new people"},
+    sinTxt:{'年殺':"also called peach blossom (桃花), it draws people to you easily",'驛馬殺':"you often meet love while traveling or on the move",'華蓋殺':"you have your own world and an artistic charm",'將星殺':"you’re a natural leader who stands out in a crowd",'天殺':"Fortunaut, sudden encounters tend to happen to you",'月殺':"you’re strong inside and want deep connections",'攀鞍殺':"you prefer stability",'亡身殺':"you tend to keep your inner charm hidden",'地殺':"you’re always on the go, with lots of chances to meet new people"},
     elColor:["green","red or pink","yellow or beige","white or gold","black or navy"],
     elDir:["east","south","center","west","north"],
     elPlace:["a park or café with trees and flowers","a festival or somewhere with bright lights","a cozy, homey restaurant","a gallery or shopping mall","a riverside or beach"],
@@ -145,7 +146,7 @@
     termsT:'Saju terms on this page (tap to read)',
     gloss:{
       saju:['四柱 · 八字','Saju palja',"It means ‘four pillars’. Korea’s traditional way of reading destiny, it writes the year, month, day and hour of your birth as eight characters (八字) of heavenly stems and earthly branches. It comes from the Chinese calendar, but in Korea people still often consult it when choosing a career or a spouse."],
-      mudang:['巫堂','Mudang',"A shaman in Korea’s traditional folk religion (巫俗). A mudang performs a ritual called a ‘gut’ and is said to call the spirits with a cluster of bells held in the hand. fated’s character is inspired by this culture."],
+      mudang:['巫堂','Mudang',"A shaman in Korea’s traditional folk religion (巫俗). A mudang performs a ritual called a ‘gut’ and is said to call the spirits with a cluster of bells held in the hand. Fortunaut’s character is inspired by this culture."],
       ganji:['天干 · 地支','Cheongan · Jiji',"The 10 heavenly stems (甲乙丙丁戊己庚辛壬癸) and 12 earthly branches (子丑寅卯辰巳午未申酉戌亥) pair up to count years, months, days and hours in a 60-step cycle. The small letters above each character in the chart (임, 자 …) are the Korean readings."],
       ilgan:['日干','Ilgan',"The top character of your day (日) pillar. Korean saju treats it as ‘you’, and every other character is read by its relationship to it. The day pillar (日柱) means both characters of the day pillar together."],
       sipseong:['十星 · 十神','Sipseong (Ten Gods)',"The ten relationships between your day stem and the other characters. 比肩·劫財 = friends and rivals. 食神·傷官 = self-expression and talent. 偏財·正財 = money, and a partner for men. 偏官·正官 = rules, and a partner for women. 偏印·正印 = learning and support."],
@@ -160,17 +161,17 @@
       koreanAge:['세는나이','Seneun nai (Korean age)',"Korea’s traditional age count: you’re one at birth and gain a year every New Year, so you’re 1–2 years older than your international age. Since 2023 the Korean government officially uses international age, but major luck cycles still use the traditional count."],
       seun:['歲運 · 月運','Seun · Wolun',"歲運 = yearly luck, 月運 = monthly luck. The stem and branch of each year or month are compared with your saju. Here a ‘month’ doesn’t start on the 1st — it starts at the solar term (節氣), around the 4th–8th of each month."],
       dohwa:['桃花','Dohwa (peach blossom)',"Means ‘peach blossom’ — a magnetic, attractive luck linked to the 子·午·卯·酉 branches. In Korea, saying someone ‘has dohwasal’ means they’re popular and lucky in love."],
-      gunghap:['宮合','Gunghap',"Comparing two people’s saju to see how well they match. In Korea it’s a custom for parents to check gunghap before a wedding. fated’s scores are based on traditional beliefs — just for fun."],
+      gunghap:['宮合','Gunghap',"Comparing two people’s saju to see how well they match. In Korea it’s a custom for parents to check gunghap before a wedding. Fortunaut’s scores are based on traditional beliefs — just for fun."],
       tti:['띠 (十二支 動物)','Tti (zodiac animal)',"The twelve animals of the birth-year branch: Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog, Pig. In saju the year changes at the start of spring (立春, around February 4), so people born in January may belong to the previous year’s animal."],
       hapchung:['合 · 沖','Hap · Chung',"合 (hap) = a pull that binds two things together (六合 = a pair of branches, 三合 = a group of three). 沖 (chung) = a clash between opposites (facing each other on the circle). Stem combination (天干合) is when two heavenly stems combine (甲己·乙庚·丙辛·丁壬·戊癸)."],
       inman:['인만추 · 자만추','Inmanchu · Jamanchu',"Korean slang among young people. Inmanchu = ‘seeking an arranged meeting’ (wanting to meet through introductions, like a 소개팅 blind date). Jamanchu = ‘seeking a natural meeting’ (wanting to meet someone naturally)."],
       cheonsaeng:['天生緣分','Cheonsaeng yeonbun',"‘A bond made in heaven’ — Korean for a couple who are perfect for each other. 좋은 인연 = a good match, 노력하는 인연 = a match that takes effort."],
-      deuk:['得令 · 得地 · 得勢','Deungnyeong · Deukji · Deukse',"Three Korean tests for day-stem strength. 得令 = does the birth month (month branch) support the day stem? 得地 = is it rooted in the day branch? 得勢 = do the other characters support it? fated scores the month branch at 30 points, the day branch at 15 and every other character at 10."],
-      johu:['調候 · 抑扶','Johu · Eokbu',"Two ways to choose the useful element. 抑扶 (eokbu) = trim a strong day stem, boost a weak one. 調候 (johu) = balance the season (summer births → Water, winter births → Fire). fated uses johu first when the season is extreme, and eokbu otherwise."],
+      deuk:['得令 · 得地 · 得勢','Deungnyeong · Deukji · Deukse',"Three Korean tests for day-stem strength. 得令 = does the birth month (month branch) support the day stem? 得地 = is it rooted in the day branch? 得勢 = do the other characters support it? Fortunaut scores the month branch at 30 points, the day branch at 15 and every other character at 10."],
+      johu:['調候 · 抑扶','Johu · Eokbu',"Two ways to choose the useful element. 抑扶 (eokbu) = trim a strong day stem, boost a weak one. 調候 (johu) = balance the season (summer births → Water, winter births → Fire). Fortunaut uses johu first when the season is extreme, and eokbu otherwise."],
       spouse:['配偶者宮 · 配偶者星','Partner’s seat · Love star',"配偶者宮 = your day branch, the seat of your partner and marriage. 配偶者星 = for men, the wealth stars (正財 = wife, 偏財 = girlfriend); for women, the authority stars (正官 = husband, 偏官 = boyfriend). It’s the foundation of Korean love saju."],
       honjap:['官殺混雜','Gwansal honjap',"When a woman’s chart has both 正官 and 偏官. It’s read as being torn between two very different types. A man’s chart with both 正財 and 偏財 is read the same way."],
       lovesin:['桃花 · 紅艶 · 怨嗔 等','Dohwa · Hongyeom · Wonjin, etc.',"Spirit stars often used in love saju. 桃花 = popularity; 紅艶 = heart-fluttering charm (by day stem: 甲午·乙申·丙寅·丁未·戊辰·己辰·庚戌·辛酉·壬子·癸申); 驛馬 = movement; 華蓋 = your own world; 魁罡·白虎·羊刃 = strong energy; 怨嗔 = a sulky bond (子未·丑午·寅酉·卯申·辰亥·巳戌). Tables can vary slightly between schools."],
-      eumryeok:['陰曆 · 閏月','Eumnyeok · Yundal',"The lunar calendar, which follows the phases of the moon. In Korea, Seollal (Lunar New Year), Chuseok and elders’ birthdays are often celebrated by it. A leap month (윤달) is an extra month added every few years. Its dates differ from the Myanmar calendar, so if you’re not sure, choose Solar (your regular birthday)."]
+      eumryeok:['陰曆 · 閏月','Eumnyeok · Yundal',"The lunar calendar, which follows the phases of the moon. In Korea, Seollal (Lunar New Year), Chuseok and elders’ birthdays are often celebrated by it. A leap month (윤달) is an extra month added every few years. If you’re not sure, choose Solar (your regular birthday)."]
     },
     /* Share */
     shareT:'Share with friends',
@@ -184,9 +185,9 @@
     badLink:'This link isn’t valid',
     shareP:'Copy the link and send it on Messenger, WhatsApp or anywhere you chat. When friends tap it, they’ll see this result right away — and can try it themselves.',
     copyLink:'Copy link',
-    shareText:n=>`${n}’s Korean love saju result (fated)`,
+    shareText:n=>`${n}’s Korean love saju result (Fortunaut)`,
     toastLinkCopied:'Link copied',
-    toastCopiedNoLink:'Copied (on the fated website the full link is copied)',
+    toastCopiedNoLink:'Copied (on the Fortunaut website the full link is copied)',
     toastCopyFail:'Couldn’t copy',
     todayOf:n=>`${n}’s Love Luck Today`,
     todayPillar:'Today’s pillar',
@@ -216,7 +217,7 @@
       <p>For you, today is a ${kw(c.god+' ('+SAJU.KO[c.god]+')')} day — <b>${c.G[0]}</b>. ${c.notes.join(' ')}</p></section>
       <section class="story"><h4>What to wear today</h4><p class="sub">Your lucky color plus today’s energy</p>
       <p>${c.G[1]}. Make ${kw(L.elColor[c.y])} your main color (your useful element, ${E(c.y)}).${c.elIsGi?` Keep ${L.elColor[c.gi]} to a minimum today.`:''}</p>
-      <ul><li>Lucky place: ${L.elPlace[c.y]}</li><li>Lucky direction: ${L.elDir[c.y]}</li>${c.luckyH.length?`<li>Lucky hours (Myanmar time): ${c.luckyH.join(', ')}</li>`:''}</ul></section>
+      <ul><li>Lucky place: ${L.elPlace[c.y]}</li><li>Lucky direction: ${L.elDir[c.y]}</li>${c.luckyH.length?`<li>Lucky hours (local time): ${c.luckyH.join(', ')}</li>`:''}</ul></section>
       <section class="story"><h4>How to treat them today</h4><p class="sub">For a partner, a crush, or someone you just met</p>
       <p>${c.G[2]}${c.clash?' There’s a clash today, so save big conversations — confessions or serious talks — for another day.':c.high?' Your love luck is high today, so go ahead and say what’s on your mind.':''}</p></section>`,
     elPerson:["a warm, upright person who’s always growing","an open, passionate person who’s always fun to be around","a calm, dependable and patient person","a decisive, principled and loyal person","a composed, clever and understanding person"],
@@ -228,8 +229,8 @@
     mapHint:'Tap the map to zoom in',
     mapHintZoomed:'Tap again to zoom out (drag with your finger to look around)',
     mapZoomAria:'Zoom map',
-    mapAlt:'Asia fortune map: stamps for Korea, China, Japan and Myanmar, plus countries coming soon',
-    mapNote:'Tap a stamp to see that country’s fortune. Map data: Natural Earth',
+    mapAlt:'Asia fortune map: tap a country stamp to open its fortune page',
+    mapNote:'Tap a stamp to open that country’s fortune page. Stamps fill with color once you finish a fortune there. Map data: Natural Earth',
     stampCap:{KOR:'Korean Saju',CHN:'Chinese Bazi',JPN:'Japanese Nine Star Ki',MMR:'Myanmar Mahabote',THA:'Thailand',VNM:'Vietnam',TWN:'Taiwan',BGD:'Bangladesh',IND:'India',PHL:'Philippines'},
     soon:'Coming soon',
     preparing:cap=>`${cap} is still being prepared`,
@@ -239,6 +240,7 @@
     progToast:(n,t)=>`New stamp! ${n} / ${t} fortunes collected`
   };
   I18N.en.kf={
+    cty:{"KOR": {"n": "Korea", "t": "Saju, yut and dangsaju: destiny as read by old Korean fortune houses", "m": []}, "CHN": {"n": "China", "t": "Bazi and Zi Wei Dou Shu, the home of Chinese destiny reading", "m": [["Bazi (八字)", "Destiny from your birth year, month, day and hour"], ["Zi Wei Dou Shu (紫微斗數)", "A life map drawn with over 100 stars"], ["Qiu Qian (求籤)", "Shake the bamboo sticks and draw your fortune"]]}, "JPN": {"n": "Japan", "t": "From shrine omikuji to Nine Star Ki", "m": [["Omikuji (おみくじ)", "Fortune slips drawn at a shrine"], ["Nine Star Ki (九星気学)", "Personality and lucky directions from your birth-year star"]]}, "MMR": {"n": "Myanmar", "t": "The stars of your birth weekday", "m": [["Mahabote (မဟာဘုတ်)", "Seven planetary houses from your birth weekday and year"], ["Weekday naming", "Letters and luck that match your birth weekday"]]}, "THA": {"n": "Thailand", "t": "The color and numbers of your birth weekday", "m": [["Lek Jet Tua (เลข 7 ตัว)", "Thai astrology with seven numbers"], ["Weekday colors", "The lucky color of your birth weekday"]]}, "VNM": {"n": "Vietnam", "t": "Tử vi: Vietnamese astrology of signs and stars", "m": [["Tử vi", "Vietnamese Zi Wei astrology"], ["Xin xăm", "Fortune sticks drawn at a temple"]]}, "TWN": {"n": "Taiwan", "t": "Temple fortune poems and moon blocks", "m": [["Moon blocks (擲筊)", "Ask the gods with two crescent-shaped blocks"], ["Qiu Qian (求籤)", "The temple’s sixty fortune poems"]]}, "BGD": {"n": "Bangladesh", "t": "Fortune from the Bengali calendar and stars", "m": [["Rashifal (রাশিফল)", "Bengali horoscope"]]}, "IND": {"n": "India", "t": "The land of Vedic astrology", "m": [["Vedic astrology (Jyotish)", "Destiny from your moon sign and nakshatra"], ["Numerology", "The numbers in your name and birthday"]]}, "PHL": {"n": "Philippines", "t": "Today, read by tarot and the zodiac", "m": [["Tarot", "One card with today’s message"], ["Zodiac horoscope", "The twelve Western signs"]]}},
     moreT:'More Korean fortunes',moreS:'Old-time Korean fortune telling, opening one by one',imgPh:'Character image',
     pickT:'What would you like to know?',pickS:'Like at an old Korean fortune house, pick the part of life you want to read first',
     cats:['Love','Money','Career','Happiness','Family','Future'],
@@ -264,7 +266,7 @@
     yHow:'How many of the four sticks land flat side up decides do, gae, geol, yut or mo.',
     yMal:['Do','Gae','Geol','Yut','Mo'],yAnimal:['pig','dog','sheep','cow','horse'],yGua:c=>`Gua ${c}`,
     yLocked:'You already threw the yut for this today. Yut fortune is once a day; come back tomorrow.',
-    yNote:'The verses are the 64 yut-fortune readings recorded in the 18th-century Gyeongdo japji, as given in the Encyclopedia of Korean Culture. The good/careful marks and the topic readings are added by fated.',
+    yNote:'The verses are the 64 yut-fortune readings recorded in the 18th-century Gyeongdo japji, as given in the Encyclopedia of Korean Culture. The good/careful marks and the topic readings are added by Fortunaut.',
     yut:['A child meets a loving mother','A rat gets into the storehouse','A candle on a dark night','Flies meet the spring','A great river flows backward','Earning merit in the middle of a fault','A moth flies into the lamp','Iron meets fire','A crane loses its wings','The hungry find food','A dragon enters the great sea','A turtle wanders into a bamboo grove','A tree without roots','The dead come back to life','The cold find clothes','The poor find treasure',
       'The sun hides behind the clouds','Sunshine after the long rains','A bow loses its arrows','A bird without wings','A weak horse with a heavy load','A crane rises to the sky','A hungry hawk finds meat','A cart without its wheels','A newborn finds milk','Medicine for a grave illness','A butterfly finds a flower','A bow gets its arrows','Bowing to greet a rare guest','A river fish out of water','Ripples on the water','A dragon gets its magic pearl',
       'A big fish slips into the water','A fan given on a scorching day','A hawk without talons','A pearl thrown into the river','Horns grow on a dragon’s head','Poor and lowly too','A poor scholar gets a salary','A cat catches a mouse','A fish turns into a dragon','An ox gets hay and beans','Blossoms turn into fruit','A monk returns to everyday life','A traveler longs for home','A horse without a whip','A traveler finds the way','Sunlight on the morning dew',
@@ -276,13 +278,13 @@
     sjLine:'The next 12 years',sjNext:(a,b)=>`Next samjae: ${a}–${b}`,
     sjCharmT:'Traditional ways to ward it off',
     sjCharm:['Draw three hawks and hang the picture above the door (Dongguk sesigi)','Paint a three-headed hawk in red and stick it on the door','Burn the clothes of the person in samjae at a three-way crossroads and pray','On the first tiger day and first horse day of the year, set out three bowls of rice at a crossroads and pray','Carry a samjae charm from a shaman'],
-    sjNote:'Rules and customs follow the Encyclopedia of Korean Culture entry on samjae. The year changes at Ipchun (around Feb 4), the same as in saju. Topic readings are added by fated.',
+    sjNote:'Rules and customs follow the Encyclopedia of Korean Culture entry on samjae. The year changes at Ipchun (around Feb 4), the same as in saju. Topic readings are added by Fortunaut.',
     dgStage:['Early life','Middle life','Later life','Whole life'],
     dgStar:['Star of Honor','Star of Misfortune','Star of Power','Star of Breaking','Star of Cunning','Star of Learning','Star of Blessing','Star of Travel','Star of Solitude','Star of the Blade','Star of Art','Star of Long Life'],
     dgMean:['You are respected and meet helpful people.','Unexpected trouble comes easily.','You lead people and earn a position.','Plans tend to fall apart.','Sharp-minded, good at solving problems.','Blessed in study and in working with words.','Good food and good fortune follow you.','Always on the move and busy.','Many things to carry on your own.','Beware of quarrels and injuries.','Skilled hands and a strong sense for art.','A long, healthy and peaceful life.'],
     dgLunar:(m,d,leap)=>`Born on lunar ${leap?'leap ':''}month ${m}, day ${d}`,
     dgNoTime:'Without your birth time, the whole-life box can’t be read.',
-    dgNote:'The twelve stars and the counting follow the Encyclopedia of Korean Culture entry on dangsaju (stars placed from 子; count year → lunar month → day → hour). Star and topic readings are added by fated.',
+    dgNote:'The twelve stars and the counting follow the Encyclopedia of Korean Culture entry on dangsaju (stars placed from 子; count year → lunar month → day → hour). Star and topic readings are added by Fortunaut.',
     snDir:['East','South','West','North','Sky','Earth'],
     snLunar:(m,d)=>`Lunar ${m}/${d}`,
     snFree:'Today is a son-less day',snAt:d=>`Today the son is in the ${d}`,
@@ -292,7 +294,7 @@
     snDo:['Confessing your feelings, a first date','Signing a contract, opening a shop','Job interviews, sending applications','Starting a trip or a new hobby','Moving house, a family gathering','Starting a new plan, writing down a resolution'],
     snList:'Upcoming son-less days',
     snWhy:'“Son” is a spirit believed to move among east, south, west and north by date and to bring harm. On lunar days ending in 9 or 0 it is in the sky or the earth, so those are called son-less days.',
-    snNote:'The rule follows the Encyclopedia of Korean Culture entry on son. Topic suggestions are added by fated.',
+    snNote:'The rule follows the Encyclopedia of Korean Culture entry on son. Topic suggestions are added by Fortunaut.',
     catOf:(n,c)=>`${n}’s ${c.toLowerCase()} luck`,grpT:'The five forces in your saju (Ten Gods)',
     grp:['Peers','Output','Wealth','Officer','Resource'],grpH:['比劫','食傷','財星','官星','印星'],
     grpNote:'Peers = same energy as you · Output = expression, talent · Wealth = money · Officer = work, status · Resource = learning, support',

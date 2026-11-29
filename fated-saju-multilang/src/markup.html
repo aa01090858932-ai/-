@@ -1,7 +1,7 @@
-<div class="app" lang="my">
+<div class="app" lang="en">
   <header class="top">
     <div class="bar" id="bar-default">
-      <div class="brand"><button class="icon-btn hback" id="home-back" data-ia="aria-label:back" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="logo"><img class="logo-mark" onerror="this.hidden=true" src="chill-logo.webp" alt=""><span class="logo-word">fated</span></div></div>
+      <div class="brand"><button class="icon-btn hback" id="home-back" data-ia="aria-label:back" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="logo"><img class="logo-full" src="logo-full.webp" width="512" height="163" alt="Fortunaut"></div></div>
       <div class="icons">
         <div class="lang" id="lang">
           <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" data-ia="aria-label:langAria">
@@ -57,20 +57,12 @@
       <p class="inv-s" data-i="sharedS"></p>
       <button type="button" class="inv-btn" id="shared-again" data-i="sharedAgain"></button>
     </section>
-    <section class="hero" id="home">
-      <button class="card" id="card" data-ia="aria-label:cardAria">
-        <span class="badge" data-i="badge"></span>
-        <img class="char" onerror="this.hidden=true" src="mudang-kr.webp" data-ia="alt:charAlt" alt="">
-        <span class="copy">
-          <span class="title" data-i="cardTitle"></span>
-          <span class="sub"><span class="k" data-i="cardK"></span><span data-i="cardSub"></span></span>
-        </span>
-      </button>
-    </section>
-    <section class="kmore" id="kmore">
-      <h2 data-kf="moreT"></h2>
-      <p data-kf="moreS"></p>
-      <div class="klist" id="klist"></div>
+    <section class="landing" id="home">
+      <img class="land-map" src="world-map.webp" width="1200" height="640" alt="">
+      <h1 class="land-t" data-i="brandLine"></h1>
+      <p class="land-s" data-i="brandSub"></p>
+      <button type="button" class="cta land-cta" id="land-start" data-i="startBtn"></button>
+      <p class="land-open" data-i="openNow"></p>
     </section>
   </main>
 
@@ -151,6 +143,11 @@
       <p class="hint" data-i="tzHint"></p>
       <p class="err" data-err="time" hidden data-i="errTime"></p>
     </div>
+    <div class="field">
+      <label class="f-label" data-for="place" data-i="fPlace"></label>
+      <select class="f-select" data-k="place"></select>
+      <p class="hint" data-i="placeHint"></p>
+    </div>
     <div class="field nb">
       <span class="f-label" data-i="fGender"></span>
       <div class="genders">
@@ -168,8 +165,8 @@
     </div>
     <div class="mapv-body">
       <p class="mapv-hint" id="mapv-hint"></p>
-      <div class="mapcard" id="mapcard" role="button" tabindex="0" data-ia="aria-label:mapZoomAria"><img src="asia-map.webp" width="1200" height="1290" data-ia="alt:mapAlt" alt="" onerror="this.parentNode.classList.add('noimg')"></div>
-      <div class="stamprow" id="stamprow"></div>
+      <div class="mapcard" id="mapcard"><div class="mapin" id="mapin"><img src="asia-map.webp" width="1200" height="1290" data-ia="alt:mapAlt" alt="" onerror="this.parentNode.parentNode.classList.add('noimg')"><svg class="mlead" id="mlead" viewBox="0 0 400 430" aria-hidden="true"></svg><div id="mstamps"></div></div></div>
+      <button type="button" class="mapzoom" id="mapzoom"></button>
       <div class="prog" id="stampprog"><p class="prog-t" id="prog-t"></p><div class="prog-bar"><span id="prog-fill"></span></div><p class="prog-h" data-i="progHint"></p></div>
       <div class="prog kprog" id="kprog"></div>
       <p class="mapv-note" data-i="mapNote"></p>
@@ -182,6 +179,28 @@
         <button type="button" class="icon-btn" data-gclose data-ia="aria-label:close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div class="gloss-list" id="gloss-list"></div>
       <button type="button" class="gloss-all" id="gloss-all" hidden data-i="glossAll"></button>
+    </div>
+  </div>
+  <div class="cv" id="cv" hidden role="dialog" aria-modal="true" aria-labelledby="cv-t">
+    <div class="kv-head">
+      <button type="button" class="icon-btn" id="cv-back" data-ia="aria-label:back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 id="cv-t"></h2>
+    </div>
+    <div class="cv-body">
+      <div class="cv-hero" id="cv-hero"></div>
+      <div id="cv-kor" hidden>
+        <p class="cv-sec" data-i="cvOpenT"></p>
+        <button class="card" id="card" data-ia="aria-label:cardAria">
+        <span class="badge" data-i="badge"></span>
+        <img class="char" onerror="this.hidden=true" src="mudang-kr.webp" data-ia="alt:charAlt" alt="">
+        <span class="copy">
+          <span class="title" data-i="cardTitle"></span>
+          <span class="sub"><span class="k" data-i="cardK"></span><span data-i="cardSub"></span></span>
+        </span>
+      </button>
+        <div class="klist" id="klist"></div>
+      </div>
+      <div id="cv-other" hidden></div>
     </div>
   </div>
   <div class="kv" id="kv" hidden role="dialog" aria-modal="true" aria-labelledby="kv-t">

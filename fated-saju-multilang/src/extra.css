@@ -175,3 +175,74 @@
 .kchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .kchips span{padding:3px 10px;border-radius:999px;border:1px dashed #4a5670;font-size:12px;color:#aab3c5}
 .kchips span.done{border:1px solid #D9553F;color:#fff;background:rgba(217,85,63,.25)}
+
+/* ===== Fortunaut brand shell (global) ===== */
+:root{--fn-navy:#1d2b4f;--fn-gold:#f0b429;--fn-cream:#fbf6ea}
+.logo-full{display:block;height:30px;width:auto}
+.landing{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px max(20px,env(safe-area-inset-right,0px)) 120px max(20px,env(safe-area-inset-left,0px));background:var(--fn-cream);min-height:calc(100vh - 57px);box-sizing:border-box}
+.land-map{display:block;width:calc(100% + 24px);max-width:none;height:auto;margin:6px -12px 4px}
+.land-t{margin:10px 0 0;font-size:28px;font-weight:900;line-height:1.35;color:var(--fn-navy);text-wrap:balance}
+.land-s{margin:10px 0 0;font-size:16px;line-height:1.7;color:#4c5570;text-wrap:balance}
+.land-cta{margin-top:26px;max-width:340px;background:var(--fn-navy);color:#fff;box-shadow:0 8px 20px rgba(29,43,79,.25)}
+.land-cta:focus-visible{outline:3px solid var(--fn-gold);outline-offset:3px}
+.land-open{margin:14px 0 0;font-size:13px;color:#7b8197}
+main:has(.landing:not([hidden])){background:var(--fn-cream)}
+/* map (light) */
+.mapv{background:var(--fn-cream);color:var(--fn-navy)}
+.mapv-head{background:var(--fn-cream)}
+.mapv-head .icon-btn{color:var(--fn-navy)}
+.mapv-hint{display:none}
+.mapv-note{color:#7b8197}
+.mapcard{background:#dfe7ec;box-shadow:0 0 0 1px #e1d7bf;cursor:default;max-height:none}
+.mapin{position:relative;width:100%}
+.mapcard.zoom{max-height:70vh}
+.mapcard.zoom .mapin{width:220%}
+.mapcard img{width:100%}
+.mapcard.zoom img{width:100%}
+.mlead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mlead line{stroke:#9a8e76;stroke-width:1.2;stroke-dasharray:3 3;opacity:.8}
+.mlead circle{fill:var(--fn-navy);stroke:var(--fn-cream);stroke-width:1.2}
+.mstamp{position:absolute;aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;min-width:44px}
+.mstamp img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(.85) opacity(.55);transition:filter .3s}
+.mstamp.done img{filter:none}
+.mstamp em{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);padding:1px 6px;border-radius:999px;background:var(--fn-gold);color:var(--fn-navy);font:800 8.5px/1.5 Inter,system-ui,sans-serif;letter-spacing:.06em;font-style:normal}
+.mstamp:focus-visible{outline:3px solid var(--fn-gold);outline-offset:2px}
+.mcard.zoom .mstamp em{font-size:10px}
+.stamp-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;box-sizing:border-box;border-radius:50%;border:2px dashed #a9a28f;background:rgba(251,246,234,.85);color:#8a8170;text-align:center;line-height:1.15}
+.stamp-ph b{font:800 7.5px/1.2 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:0 3px}
+.stamp-ph small{font:700 6px/1.3 Inter,system-ui,sans-serif;letter-spacing:.04em;opacity:.8}
+.stamp-ph.big b{font-size:18px}.stamp-ph.big small{font-size:12px}
+.mapzoom{display:block;margin:8px auto 0;min-height:44px;padding:0 16px;border:1px solid #d9cfb8;border-radius:999px;background:#fff;color:var(--fn-navy);font:600 13px var(--font);cursor:pointer}
+.prog{background:#fff;box-shadow:0 0 0 1px #e8dfca}
+.prog-t{color:#4c5570}.prog-t b{color:#c2860f}
+.prog-h{color:#7b8197}
+.prog-bar{background:#efe7d4}
+.kchips span{border-color:#c9bfa8;color:#7b8197}
+.kchips span.done{border-color:var(--fn-navy);color:#fff;background:var(--fn-navy)}
+/* country page */
+.cv{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:18;background:var(--fn-cream);color:var(--fn-navy);overflow-y:auto}
+.cv .kv-head{background:rgba(251,246,234,.95)}
+.cv .kv-head .icon-btn{color:var(--fn-navy)}
+.cv-body{display:flex;flex-direction:column;gap:12px;padding:4px max(16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.cv-hero{text-align:center}
+.cv-stamp{width:150px;height:150px;margin:4px auto 0}
+.cv-stamp img{width:100%;height:100%;object-fit:contain;filter:grayscale(.85) opacity(.55)}
+.cv-stamp.done img{filter:none}
+.cv-hero h3{margin:8px 0 0;font-size:24px;font-weight:900}
+.cv-hero p{margin:4px 0 0;font-size:15px;line-height:1.7;color:#4c5570;text-wrap:balance}
+.cv-hero .cv-prog{margin-top:12px;font-size:14px;font-weight:700;color:var(--fn-navy)}
+.cv-hero .cv-prog.soon{color:#8a8170}
+.cv-bar{max-width:240px;margin:6px auto 0}
+.cv-sec{margin:10px 0 0;font-size:16px;font-weight:800}
+.cv .card{border-radius:18px;overflow:hidden;position:relative;min-height:300px;color:#fff}
+.cv .card .copy{padding:28px 18px 20px}
+.cv .card .title{font-size:28px}
+.f-select,.kselect{width:100%;box-sizing:border-box;margin-top:6px;min-height:44px;padding:10px 12px;border-radius:10px;font:16px var(--font)}
+.f-select{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff}
+.f-select option,.f-select optgroup{color:#1d1b22}
+.kselect{border:1px solid #d9d0bd;background:#fff;color:#1d1b22}
+@media (max-width:360px){.logo-full{height:26px}.land-t{font-size:24px}}
+.mstamp em{white-space:nowrap}
+.mstamp.open img{filter:grayscale(.25) opacity(.9)}
+.mstamp.done img{filter:none}
+.cv-stamp.open img{filter:grayscale(.25) opacity(.9)}.cv-stamp.done img{filter:none}

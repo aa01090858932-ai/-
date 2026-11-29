@@ -28,19 +28,53 @@
   const PAGE_TERMS=[['ilgan','sipseong','yongsin','hapchung','dohwa'],['saju','ganji','ilgan','sipseong','unseong','sinsal','gwiin','mudang'],['ohaeng'],['wolryeong','ohaeng'],['yongsin','johu'],['singang','deuk','ilgan'],['daeun','koreanAge'],['seun','dohwa','spouse'],['spouse','honjap','lovesin','tti','hapchung','inman']];
   const I18N={};
 /*@@I18N@@*/
-  let L=I18N.my,LANG='my';
+  let L=I18N.en,LANG='en';
+
+  /* Birthplace: time zone (IANA, so historical DST is handled by the browser) and longitude for local mean time.
+     Old links and inputs without a place keep the original Yangon setting (tz 390, lmt -5). */
+  const PLACES=[['rgn','Yangon','Asia/Yangon',96.16],['mdl','Mandalay','Asia/Yangon',96.08],['sel','Seoul','Asia/Seoul',126.98],['pus','Busan','Asia/Seoul',129.08],
+    ['tyo','Tokyo','Asia/Tokyo',139.69],['osa','Osaka','Asia/Tokyo',135.5],['bjs','Beijing','Asia/Shanghai',116.4],['sha','Shanghai','Asia/Shanghai',121.47],
+    ['hkg','Hong Kong','Asia/Hong_Kong',114.17],['tpe','Taipei','Asia/Taipei',121.56],['bkk','Bangkok','Asia/Bangkok',100.5],['han','Hanoi','Asia/Ho_Chi_Minh',105.85],
+    ['sgn','Ho Chi Minh City','Asia/Ho_Chi_Minh',106.7],['mnl','Manila','Asia/Manila',120.98],['sin','Singapore','Asia/Singapore',103.82],['kul','Kuala Lumpur','Asia/Kuala_Lumpur',101.69],
+    ['jkt','Jakarta','Asia/Jakarta',106.85],['dac','Dhaka','Asia/Dhaka',90.41],['ccu','Kolkata','Asia/Kolkata',88.36],['del','Delhi','Asia/Kolkata',77.21],
+    ['bom','Mumbai','Asia/Kolkata',72.88],['dxb','Dubai','Asia/Dubai',55.27],['ist','Istanbul','Europe/Istanbul',28.98],['mow','Moscow','Europe/Moscow',37.62],
+    ['lon','London','Europe/London',-0.13],['par','Paris','Europe/Paris',2.35],['ber','Berlin','Europe/Berlin',13.4],['cai','Cairo','Africa/Cairo',31.24],
+    ['los','Lagos','Africa/Lagos',3.38],['nyc','New York','America/New_York',-74.01],['chi','Chicago','America/Chicago',-87.63],['den','Denver','America/Denver',-104.99],
+    ['lax','Los Angeles','America/Los_Angeles',-118.24],['yto','Toronto','America/Toronto',-79.38],['mex','Mexico City','America/Mexico_City',-99.13],
+    ['sao','São Paulo','America/Sao_Paulo',-46.63],['syd','Sydney','Australia/Sydney',151.21],['akl','Auckland','Pacific/Auckland',174.76]];
+  const placeById=id=>PLACES.find(x=>x[0]===id);
+  /* UTC offset (minutes) of a wall-clock time in an IANA zone */
+  function tzOff(iana,y,m,d,hh,mi){try{const f=new Intl.DateTimeFormat('en-US',{timeZone:iana,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+    const g=Date.UTC(y,m-1,d,hh,mi);let off=0;for(let i=0;i<3;i++){const ps={};f.formatToParts(new Date(g-off*6e4)).forEach(x=>ps[x.type]=x.value);
+      off=Math.round((Date.UTC(+ps.year,+ps.month-1,+ps.day,+ps.hour%24,+ps.minute)-(g-off*6e4))/6e4)}return off}catch(e){return null}}
+  /* place code: 'c:<id>' for a city, 'o:<minutes>' for a bare UTC offset. Returns {tz,lmt} for that birth (solar date) and clock time. */
+  function placeTZ(code,y,m,d,time){
+    const [hh,mi]=(time||'12:00').split(':').map(Number);
+    if(code&&code.startsWith('c:')){const c=placeById(code.slice(2));if(c){const off=tzOff(c[2],y,m,d,hh,mi);if(off!=null)return {tz:off,lmt:Math.round(c[3]*4-off)}}}
+    if(code&&code.startsWith('o:')){const o=+code.slice(2);if(isFinite(o))return {tz:o,lmt:0}}
+    return {tz:390,lmt:-5};
+  }
+  function defaultPlace(){let z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+    if(z==='Asia/Rangoon')z='Asia/Yangon';if(z==='Asia/Calcutta')z='Asia/Kolkata';if(z==='Asia/Saigon')z='Asia/Ho_Chi_Minh';
+    const c=PLACES.find(x=>x[2]===z);return c?'c:'+c[0]:'o:'+(-new Date().getTimezoneOffset())}
+  const OFFS=[];for(let o=-720;o<=840;o+=30)OFFS.push(o);
+  const offLabel=o=>`UTC${o<0?'−':'+'}${Math.floor(Math.abs(o)/60)}${Math.abs(o)%60?':'+String(Math.abs(o)%60).padStart(2,'0'):''}`;
+  function placeOptions(sel){return PLACES.map(c=>`<option value="c:${c[0]}"${sel==='c:'+c[0]?' selected':''}>${c[1]}</option>`).join('')+
+    `<optgroup label="${esc(L.placeOther)}">${OFFS.map(o=>`<option value="o:${o}"${sel==='o:'+o?' selected':''}>${offLabel(o)}</option>`).join('')}</optgroup>`}
+  /* the device's own date and offset, for "today" */
+  const localToday=()=>{const t=new Date();return {y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate(),tz:-t.getTimezoneOffset()}};
 
   /* Search: any query shows "no results" */
   const barD=$('#bar-default'),barS=$('#bar-search'),q=$('#q'),results=$('#results'),home=$('#home');
   function openSearch(){closeMenus();barD.hidden=true;barS.hidden=false;q.value='';q.focus();nav('/search')}
-  function closeSearch(){barS.hidden=true;barD.hidden=false;results.hidden=true;home.hidden=false;kmore.hidden=false}
+  function closeSearch(){barS.hidden=true;barD.hidden=false;results.hidden=true;home.hidden=false}
   $('#open-search').onclick=openSearch;
   $('#close-search').onclick=back;
   $('#search-back').onclick=back;
   $('#home-back').onclick=closeSearch;
   barS.addEventListener('submit',e=>{e.preventDefault();q.blur();update();ev('search')});
   q.addEventListener('input',update);
-  function update(){const has=q.value.trim().length>0;results.hidden=!has;home.hidden=has;kmore.hidden=has}
+  function update(){const has=q.value.trim().length>0;results.hidden=!has;home.hidden=has}
 
   /* Flow */
   const flow=$('#flow'),steps=[...flow.querySelectorAll('.step')];
@@ -54,10 +88,11 @@
   function openFlow(){closeMenus();closeSearch();shared=null;CAT='love';forms.forEach(f=>f.reset());flow.hidden=false;show(0)}
   function closeFlow(){flow.hidden=true;setNav('home')}
   $('#card').onclick=openFlow;
+  $('#land-start').onclick=()=>{ev('start');setNav('map');openMap()};
   flow.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
   flow.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
   let shared=null;
-  function uiBack(){if(!kv.hidden){kBack();return}if(!mapv.hidden){closeMap();return}if(!flow.hidden){if(step===5){if(rp>0){rp--;renderPage()}else if(shared)closeFlow();else show(3);return}step===0?closeFlow():show(step===3?1:step-1)}else if(!barS.hidden)closeSearch()}
+  function uiBack(){if(!kv.hidden){kBack();return}if(!mapv.hidden){closeMap();return}if(flow.hidden&&!cv.hidden){closeCountry();return}if(!flow.hidden){if(step===5){if(rp>0){rp--;renderPage()}else if(shared)closeFlow();else show(3);return}step===0?closeFlow():show(step===3?1:step-1)}else if(!barS.hidden)closeSearch()}
   $('#back').onclick=back;
 
   /* Birth info forms (me, partner) */
@@ -66,6 +101,7 @@
     const root=flow.querySelector(`[data-who="${who}"]`);
     root.appendChild(tpl.content.cloneNode(true));
     const q=k=>root.querySelector(`[data-k="${k}"]`);
+    const placeSel=root.querySelector('[data-k="place"]');placeSel.id=who+'-place';placeSel.innerHTML=placeOptions(defaultPlace());
     root.querySelectorAll('input').forEach(el=>{el.id=who+'-'+el.dataset.k+(el.value&&el.type==='radio'?'-'+el.value:'');if(el.type==='radio')el.name=who+'-cal'});
     root.querySelectorAll('[data-for]').forEach(l=>l.htmlFor=who+'-'+l.dataset.for);
     root.querySelector('.f-who').dataset.i=who==='me'?'whoMe':'whoYou';
@@ -104,8 +140,11 @@
       ev('saju_done',{cal:cal(),time:notime.checked?'unknown':'known',gender,lang:LANG,cat:CAT});show(5);markK('saju')};
     return {
       reset(){name.value='';date.value='';time.value='';time.disabled=false;notime.checked=false;leap.checked=false;leapWrap.hidden=true;root.querySelector('[data-lhint]').hidden=true;
-        root.querySelector('input[value="solar"]').checked=true;gender='';root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed','false'));errD.hidden=errT.hidden=true;submit.disabled=true},
-      data(){const pd=parseDate();return {name:name.value.trim(),...pd,lunar:cal()==='lunar',leap:leap.checked,time:parseTime()||null,gender,tz:390,lmt:-5}}
+        root.querySelector('input[value="solar"]').checked=true;gender='';placeSel.value=defaultPlace();root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed','false'));errD.hidden=errT.hidden=true;submit.disabled=true},
+      data(){const pd=parseDate(),t=parseTime()||null,pl=placeSel.value;let sy=pd.y,sm=pd.m,sd=pd.d;
+        if(cal()==='lunar'){const so=Lunar.fromYmd(pd.y,leap.checked?-pd.m:pd.m,pd.d).getSolar();sy=so.getYear();sm=so.getMonth();sd=so.getDay()}
+        return {name:name.value.trim(),...pd,lunar:cal()==='lunar',leap:leap.checked,time:t,gender,place:pl,...placeTZ(pl,sy,sm,sd,t)}},
+      relabel(){const v=placeSel.value;placeSel.innerHTML=placeOptions(v)}
     };
   });
 
@@ -252,7 +291,7 @@
     const dz=r.P.day.z,yz=r.P.year.z,star=a.love.starEl,peach=[SAJU.PEACH[dz%4],SAJU.PEACH[yz%4]],hong=SAJU.HONG[r.dS];
     const now=new Date();let y=now.getFullYear(),m=now.getMonth()+2;const out=[];
     for(let i=0;i<24;i++){if(m>12){m=1;y++}
-      const P=SAJU.compute({y,m,d:15,lunar:false,time:'12:00',tz:390,lmt:-5}).P,c=P.month,Y=P.year;
+      const P=SAJU.compute({y,m,d:15,lunar:false,time:'12:00',tz:localToday().tz,lmt:0}).P,c=P.month,Y=P.year;
       let charm=3,meet=2.5;const why=[];
       if(peach.includes(c.z)){charm+=1.2;meet+=.3;why.push('peach')}
       if(c.z===hong){charm+=.8;why.push('hong')}
@@ -296,8 +335,8 @@
   /* Today's fortune: today's day pillar (Myanmar date) read against the natal chart */
   const HOURS=['23:00-01:00','01:00-03:00','03:00-05:00','05:00-07:00','07:00-09:00','09:00-11:00','11:00-13:00','13:00-15:00','15:00-17:00','17:00-19:00','19:00-21:00','21:00-23:00'];
   function todayInfo(r,a){
-    const mm=new Date(Date.now()+390*6e4),y=mm.getUTCFullYear(),m=mm.getUTCMonth()+1,d=mm.getUTCDate();
-    const T=SAJU.compute({y,m,d,lunar:false,time:'12:00',tz:390,lmt:-5}).P.day;
+    const lt=localToday(),y=lt.y,m=lt.m,d=lt.d;
+    const T=SAJU.compute({y,m,d,lunar:false,time:'12:00',tz:lt.tz,lmt:0}).P.day;
     const dz=r.P.day.z,god=SAJU.tenGod(r.dS,T.s),el=SAJU.GAN_EL[T.s],zel=SAJU.ZHI_EL[T.z];
     let sc=62;const notes=[];
     if(a.love.starEl===el){sc+=10;notes.push('star')}
@@ -342,9 +381,11 @@
 
   /* Sharing: one link-copy button. The link carries the birth input (and name on the hosted site), so friends open the same result */
   function encodeInput(p){const pad2=n=>String(n).padStart(2,'0');
-    return `${p.y}${pad2(p.m)}${pad2(p.d)}-${p.time?p.time.replace(':',''):'x'}-${p.lunar?(p.leap?'l2':'l1'):'s'}-${p.gender}`+(CAT!=='love'?'-'+CAT:'')}
-  function decodeInput(v){const m=String(v||'').match(/^(\d{4})(\d{2})(\d{2})-(\d{4}|x)-(s|l1|l2)-(m|f)(?:-(money|job|happy|family|future))?$/);if(!m)return null;
-    return {y:+m[1],m:+m[2],d:+m[3],time:m[4]==='x'?null:m[4].slice(0,2)+':'+m[4].slice(2),lunar:m[5]!=='s',leap:m[5]==='l2',gender:m[6],cat:m[7]||'love',tz:390,lmt:-5}}
+    return `${p.y}${pad2(p.m)}${pad2(p.d)}-${p.time?p.time.replace(':',''):'x'}-${p.lunar?(p.leap?'l2':'l1'):'s'}-${p.gender}`+(CAT!=='love'?'-'+CAT:'')+(p.place?(p.place.startsWith('c:')?'-p'+p.place.slice(2):'-o'+(+p.place.slice(2)+720)):'')}
+  function decodeInput(v){const m=String(v||'').match(/^(\d{4})(\d{2})(\d{2})-(\d{4}|x)-(s|l1|l2)-(m|f)(?:-(money|job|happy|family|future))?(?:-(p[a-z]{3}|o\d{1,4}))?$/);if(!m)return null;
+    const pc=m[8]?(m[8][0]==='p'?'c:'+m[8].slice(1):'o:'+(+m[8].slice(1)-720)):null,tm=m[4]==='x'?null:m[4].slice(0,2)+':'+m[4].slice(2);
+    let so={y:+m[1],m:+m[2],d:+m[3]};if(pc&&m[5]!=='s'){try{const x=Lunar.fromYmd(so.y,m[5]==='l2'?-so.m:so.m,so.d).getSolar();so={y:x.getYear(),m:x.getMonth(),d:x.getDay()}}catch(e){}}
+    return {y:+m[1],m:+m[2],d:+m[3],time:m[4]==='x'?null:m[4].slice(0,2)+':'+m[4].slice(2),lunar:m[5]!=='s',leap:m[5]==='l2',gender:m[6],cat:m[7]||'love',place:pc,...(pc?placeTZ(pc,so.y,so.m,so.d,tm):{tz:390,lmt:-5})}}
   function shareBlock(p){
     const code=encodeInput(p);
     const url=HOSTED?`${location.origin}/?r=${code}&n=${encodeURIComponent(p.name)}&utm_source=share`:'';
@@ -393,30 +434,21 @@
   }
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!kv.hidden)closeK();else if(!flow.hidden)closeFlow()}});
 
-  /* Fortune map: Asia drawn from Natural Earth data (pre-projected Web Mercator), stamps drawn in SVG so nothing can break */
+  /* Fortune map: light Asia map (Natural Earth, Web Mercator). Stamps are images placed over it as buttons; each opens that country's page.
+     at = stamp centre and anchor = country point, both in the 400x430 map space. */
   const STAMPS=[
-    {id:'KOR',label:'KOREA',title:'사주',color:'#D9553F',font:'"Noto Serif KR",serif',at:[290,96],state:'open'},
-    {id:'CHN',label:'CHINA',title:'八字',color:'#2E9E7A',font:'"Noto Serif KR",serif',at:[205,165],state:'stamped'},
-    {id:'JPN',label:'JAPAN',title:'九星',color:'#5B7BE0',font:'"Noto Serif KR",serif',at:[363,124],state:'stamped'},
-    {id:'MMR',label:'MYANMAR',title:'မဟာဘုတ်',color:'#D9A63F',font:'"Noto Sans Myanmar",sans-serif',at:[133,307],state:'stamped'},
-    {id:'THA',label:'THAILAND',at:[183,358],state:'soon'},
-    {id:'VNM',label:'VIETNAM',at:[258,312],state:'soon'},
-    {id:'TWN',label:'TAIWAN',at:[332,246],state:'soon'},
-    {id:'BGD',label:'BANGLADESH',at:[100,168],state:'soon'},
-    {id:'IND',label:'INDIA',at:[52,222],state:'soon'},
-    {id:'PHL',label:'PHILIPPINES',at:[330,330],state:'soon'}];
+    {id:'KOR',img:'stamp-kor.webp',at:[290,96],anchor:[307.6,156],state:'open'},
+    {id:'CHN',at:[205,165],anchor:[197.6,170],state:'soon'},
+    {id:'JPN',img:'stamp-jpn.webp',at:[363,124],anchor:[359,155.2],state:'soon'},
+    {id:'MMR',img:'stamp-mmr.webp',at:[133,307],anchor:[156.6,240.2],state:'soon'},
+    {id:'THA',at:[183,358],anchor:[178.3,268.8],state:'soon'},
+    {id:'VNM',at:[258,312],anchor:[210.1,268.2],state:'soon'},
+    {id:'TWN',at:[332,246],anchor:[274.5,226.5],state:'soon'},
+    {id:'BGD',at:[100,168],anchor:[126.5,225.9],state:'soon'},
+    {id:'IND',img:'stamp-ind.webp',at:[52,222],anchor:[67.5,235.6],state:'soon'},
+    {id:'PHL',at:[330,330],anchor:[277.1,278.7],state:'soon'}];
   const ROT={KOR:-7,CHN:5,JPN:-4,MMR:6,THA:-5,VNM:4,TWN:-6,BGD:5,IND:-4,PHL:6};
-  function stampSVG(st,cx,cy,r){
-    const soon=st.state==='soon',done=VISITED.includes(st.id),k=r/46,rot=ROT[st.id]||0,c=soon?'#A9B0C4':st.color;
-    const bottom=soon?'COMING SOON':done?'STAMPED':st.state==='open'?'START':'OPENING SOON',title=soon?'?':st.title,ts=(soon?28:(st.title.length>3?13:23))*k;
-    const outer=soon?` stroke-dasharray="${(5*k).toFixed(1)} ${(3.5*k).toFixed(1)}"`:'',inner=soon?` stroke-dasharray="${(2*k).toFixed(1)} ${(2.5*k).toFixed(1)}"`:'';
-    return `<g transform="rotate(${rot} ${cx} ${cy})" opacity="${soon?.6:done?1:.9}">
-      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" fill-opacity="${soon?.04:.08}" stroke="${c}" stroke-width="${(2.4*k).toFixed(2)}"${outer}/>
-      <circle cx="${cx}" cy="${cy}" r="${(r-6*k).toFixed(1)}" fill="none" stroke="${c}" stroke-width="${(0.9*k).toFixed(2)}"${inner} opacity=".8"/>
-      <text x="${cx}" y="${(cy-19*k).toFixed(1)}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="${((st.label.length>8?5.6:6.6)*k).toFixed(1)}" letter-spacing="${(0.9*k).toFixed(1)}" fill="${c}">${st.label}</text>
-      <text x="${cx}" y="${(cy+ts*0.36).toFixed(1)}" text-anchor="middle" font-family='${soon?'Inter,system-ui,sans-serif':st.font}' font-weight="800" font-size="${ts.toFixed(1)}" fill="${c}">${title}</text>
-      <text x="${cx}" y="${(cy+26*k).toFixed(1)}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="${((soon?5:5.4)*k).toFixed(1)}" letter-spacing="${(0.7*k).toFixed(1)}" fill="${c}">${bottom}</text></g>`;
-  }
+  const stampFace=(st,big)=>st.img?`<img src="${st.img}" alt="" draggable="false">`:`<span class="stamp-ph${big?' big':''}"><b>${esc((L.kf.cty[st.id]||{}).n||st.id)}</b><small>${L.soon}</small></span>`;
   /* Stamp progress: distinct fortune methods this viewer has completed, out of all stamps. Kept per device in localStorage. */
   const VKEY='fated-stamps';let VISITED=[];
   try{const v=JSON.parse(localStorage.getItem(VKEY)||'[]');if(Array.isArray(v))VISITED=v.filter(id=>STAMPS.some(s=>s.id===id))}catch(e){}
@@ -427,23 +459,37 @@
     $('#prog-t').innerHTML=L.progLabel(n,t);$('#prog-fill').style.width=(n/t*100).toFixed(1)+'%'}
   function renderMap(){
     renderProg();renderKProg();
-    $('#stamprow').innerHTML=STAMPS.map(st=>`<button type="button" data-st="${st.id}" aria-label="${st.label}"><svg viewBox="0 0 100 100" aria-hidden="true">${stampSVG(st,50,50,44)}</svg><span class="${st.state==='soon'?'soon':''}">${L.stampCap[st.id]}</span></button>`).join('');
+    $('#mlead').innerHTML=STAMPS.map(st=>{const [ax,ay]=st.anchor,[sx,sy]=st.at,dx=sx-ax,dy=sy-ay,Ln=Math.hypot(dx,dy),r=st.img?30:24;
+      return (Ln>r+2?`<line x1="${ax}" y1="${ay}" x2="${(sx-dx/Ln*r).toFixed(1)}" y2="${(sy-dy/Ln*r).toFixed(1)}"/>`:'')+`<circle cx="${ax}" cy="${ay}" r="3.2"/>`}).join('');
+    $('#mstamps').innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),sz=st.img?64:50,nm=(L.kf.cty[st.id]||{}).n||st.id;
+      return `<button type="button" class="mstamp${done?' done':''}${st.img?'':' ph'}${st.state==='open'?' open':''}" data-st="${st.id}" aria-label="${esc(nm)}" style="left:${(st.at[0]/4).toFixed(2)}%;top:${(st.at[1]/4.3).toFixed(2)}%;width:${(sz/4).toFixed(2)}%;transform:translate(-50%,-50%) rotate(${ROT[st.id]||0}deg)">${stampFace(st)}${st.state==='open'&&!done?`<em>START</em>`:''}</button>`}).join('');
   }
-  function onStamp(id){const st=STAMPS.find(x=>x.id===id);if(!st)return;ev('map_stamp',{country:id});
-    if(id==='KOR'){closeMap();openFlow();return}
-    toast(st.state==='soon'?L.soon:L.preparing(L.stampCap[id]))}
-  const mapv=$('#mapv'),mapcard=$('#mapcard'),mapHint=$('#mapv-hint');
-  function setHint(){mapHint.textContent=mapcard.classList.contains('zoom')?L.mapHintZoomed:L.mapHint}
+  function onStamp(id){const st=STAMPS.find(x=>x.id===id);if(!st)return;ev('map_stamp',{country:id});if(!mapv.hidden)closeMap();openCountry(id)}
+
+  /* Country page: hero (stamp + tradition) and fortune cards. Korea has live fortunes; the others list candidate methods as Coming soon. */
+  const cv=$('#cv'),cvT=$('#cv-t'),cvHero=$('#cv-hero'),cvKor=$('#cv-kor'),cvOther=$('#cv-other');let CV=null;
+  function renderCountry(){if(!CV)return;const st=STAMPS.find(x=>x.id===CV),c=L.kf.cty[CV],done=VISITED.includes(CV);
+    cvT.textContent=c.n;
+    cvHero.innerHTML=`<div class="cv-stamp${done?' done':''}${st.state==='open'?' open':''}">${stampFace(st,1)}</div><h3>${esc(c.n)}</h3><p>${esc(c.t)}</p>`+
+      (CV==='KOR'?`<p class="cv-prog">${L.cvDone(KDONE.length,KSTAMPS.length)}</p><div class="prog-bar cv-bar"><span style="width:${(KDONE.length/KSTAMPS.length*100).toFixed(0)}%"></span></div>`:`<p class="cv-prog soon">${L.soon}</p>`);
+    cvKor.hidden=CV!=='KOR';cvOther.hidden=CV==='KOR';
+    if(CV==='KOR')renderHomeK();
+    else cvOther.innerHTML=`<p class="cv-sec">${L.cvSoonT}</p><div class="klist">${c.m.map((x,i)=>`<button type="button" class="kcard off" data-soon="${i}"><span class="kcard-img kph">${esc(L.kf.imgPh)}</span><span class="kcard-t"><b>${esc(x[0])}</b><small>${esc(x[1])}</small><em>${L.soon}</em></span></button>`).join('')}</div>`;
+  }
+  function openCountry(id){closeMenus();closeSearch();CV=id;renderCountry();cv.hidden=false;cv.scrollTop=0;nav('/c/'+id.toLowerCase());ev('country_open',{country:id})}
+  function closeCountry(){cv.hidden=true;CV=null;setNav('home')}
+  $('#cv-back').onclick=back;
+  cvOther.addEventListener('click',e=>{const b=e.target.closest('[data-soon]');if(!b)return;const i=+b.dataset.soon,c=L.kf.cty[CV];
+    ev('soon_click',{country:CV,method:i});toast(L.cvSoonToast(c.m[i][0]))});
+  const mapv=$('#mapv'),mapcard=$('#mapcard'),mapHint=$('#mapv-hint'),mapZoom=$('#mapzoom');
+  function setHint(){const z=mapcard.classList.contains('zoom');mapHint.textContent='';mapZoom.textContent=(z?'－ ':'＋ ')+(z?L.mapZoomOut:L.mapZoomAria)}
   function toggleZoom(){const z=!mapcard.classList.contains('zoom');mapcard.classList.toggle('zoom',z);setHint();
     if(z){mapcard.scrollLeft=(mapcard.scrollWidth-mapcard.clientWidth)*0.55;mapcard.scrollTop=(mapcard.scrollHeight-mapcard.clientHeight)*0.3}}
-  let downX=0,downY=0;mapcard.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY});
-  mapcard.addEventListener('click',e=>{if(Math.hypot(e.clientX-downX,e.clientY-downY)<8)toggleZoom()});
-  mapcard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleZoom()}});
+  mapZoom.onclick=toggleZoom;
   function openMap(){closeMenus();renderMap();mapcard.classList.remove('zoom');setHint();mapv.hidden=false;mapv.scrollTop=0;nav('/map')}
   function closeMap(){mapv.hidden=true;setNav('home')}
   $('#mapv-back').onclick=()=>{if(HOSTED&&depth>0)history.back();else closeMap()};
   mapv.addEventListener('click',e=>{const g=e.target.closest('[data-st]');if(g)onStamp(g.dataset.st)});
-  mapv.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-st]')){e.preventDefault();onStamp(e.target.closest('[data-st]').dataset.st)}});
 
 /*@@KFORT@@*/
 
@@ -456,7 +502,7 @@
   function loadFont(c){const u=FONT_CSS[c];if(!u||fontOn[c])return;fontOn[c]=1;const l=document.createElement('link');l.rel='stylesheet';l.href=u;document.head.appendChild(l)}
   function setMenu(open){langMenu.hidden=!open;langBtn.setAttribute('aria-expanded',String(open));if(open)(langMenu.querySelector('[aria-checked="true"]')||langMenu.querySelector('button')).focus()}
   function applyLang(c){
-    if(!I18N[c])c='my';
+    if(!I18N[c])c='en';
     LANG=c;L=I18N[c];
     const root=document.documentElement;root.lang=L.htmlLang;root.dataset.lang=c;appEl.lang=L.htmlLang;
     loadFont(c);
@@ -467,7 +513,7 @@
     langMenu.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.lang===c)));
     renderShared();setHint();
     if(!mapv.hidden)renderMap();
-    renderProg();if(!mmList.hidden)renderCountries();kfApply();
+    renderProg();if(!mmList.hidden)renderCountries();kfApply();forms.forEach(f=>f.relabel());if(!cv.hidden)renderCountry();
     if(!flow.hidden&&step===5&&R.length)renderPage();
     if(!gloss.hidden)openGloss(glossKeys);
     try{localStorage.setItem('fated-lang',c)}catch(e){}
@@ -477,9 +523,9 @@
     try{c=new URLSearchParams(location.search).get('lang')}catch(e){}
     if(!I18N[c]){try{c=localStorage.getItem('fated-lang')}catch(e){c=null}}
     if(!I18N[c]){c=null;const ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
-      /* English is chosen only by hand or ?lang=en: many Myanmar phones are set to English, and Burmese stays the default for them */
-      for(const l of ls){const k=String(l).toLowerCase().slice(0,2);if(I18N[k]&&k!=='en'){c=k;break}}}
-    return I18N[c]?c:'my';
+      /* first supported browser language; anything else falls back to English */
+      for(const l of ls){const k=String(l).toLowerCase().slice(0,2);if(I18N[k]){c=k;break}}}
+    return I18N[c]?c:'en';
   }
   langBtn.onclick=e=>{e.stopPropagation();setMenu(langMenu.hidden)};
   langMenu.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;e.stopPropagation();applyLang(b.dataset.lang);setMenu(false);langBtn.focus();ev('lang',{lang:b.dataset.lang})});
@@ -496,7 +542,7 @@
   function renderCountries(){
     mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),cls=done?'done':st.state==='open'?'open':'';
       return `<button type="button" role="menuitem" data-cty="${st.id}"><span>${L.stampCap[st.id]}</span><span class="tag-s ${cls}">${done?'✓':st.state==='open'?'▶':L.soon}</span></button>`}).join('')}
-  function goHome(){closeMenus();if(!kv.hidden)closeK();if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('home')}
+  function goHome(){closeMenus();if(!kv.hidden)closeK();if(!cv.hidden)closeCountry();if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('home')}
   menuBtn.onclick=e=>{e.stopPropagation();setMenu(false);setMain(mainMenu.hidden)};
   mainMenu.addEventListener('click',e=>{e.stopPropagation();
     const c=e.target.closest('[data-cty]');if(c){const id=c.dataset.cty;closeMenus();if(id==='KOR')setNav('fortune');onStamp(id);return}

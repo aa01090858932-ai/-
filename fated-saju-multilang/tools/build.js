@@ -28,16 +28,23 @@ app=app.replace('/*@@I18N@@*/',()=>packs);
 if(!app.includes('/*@@KFORT@@*/'))throw new Error('KFORT marker missing in src/app.js');
 app=app.replace('/*@@KFORT@@*/',()=>read('src/kfort.js'));
 
-const page='<title>fated Saju Multilingual</title>\n'+head+'\n'+read('src/extra.css')+'\n</style>\n\n'+
+const page='<title>Fortunaut</title>\n'+head+'\n'+read('src/extra.css')+'\n</style>\n\n'+
   read('src/markup.html')+'\n<script>\n'+saju+'\n\n'+app+'</script>\n'+lunar+'\n';
 fs.writeFileSync(path.join(root,'saju-multilang.html'),page);
 
+// meta / Open Graph for the hosted page (copy these into the deployed index.html head)
+const META=['<meta name="description" content="Try fortune-telling from countries around the world, collect stamps, and get each country\'s reading of your fortune.">',
+  '<meta property="og:title" content="Fortunaut · Your fortune, read by the world">',
+  '<meta property="og:description" content="Korean saju, yut and more, with fortunes from 9 more countries on the way. Collect a stamp for every country.">',
+  '<meta property="og:image" content="/og-image.png">','<meta property="og:type" content="website">','<meta name="twitter:card" content="summary_large_image">',
+  '<link rel="icon" href="/logo-mark.webp">'].join('\n')+'\n';
+fs.writeFileSync(path.join(root,'meta-og.html'),META);
 // standalone: full document, images inlined as data URIs
 let solo=page;
-for(const img of ['chill-logo.webp','mudang-kr.webp','mudang-face.webp','asia-map.webp']){
+for(const img of ['logo-full.webp','mudang-kr.webp','mudang-face.webp','asia-map.webp','world-map.webp','stamp-kor.webp','stamp-jpn.webp','stamp-mmr.webp','stamp-ind.webp']){
   const uri='data:image/webp;base64,'+fs.readFileSync(path.join(root,img)).toString('base64');
   solo=solo.split(`src="${img}"`).join(`src="${uri}"`);
 }
-solo='<!doctype html>\n<html lang="my">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<style>body{margin:0;padding:0}</style>\n</head>\n<body>\n'+solo+'</body>\n</html>\n';
+solo='<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'+META+'<style>body{margin:0;padding:0}</style>\n</head>\n<body>\n'+solo+'</body>\n</html>\n';
 fs.writeFileSync(path.join(root,'saju-standalone.html'),solo);
 console.log(`built saju-multilang.html (${page.length} chars) and saju-standalone.html (${(solo.length/1024).toFixed(0)} KB)`);
