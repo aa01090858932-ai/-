@@ -209,3 +209,61 @@
   function openInfo(id){const o=orgOf(id);if(!o)return;$('#gloss-t').textContent=`${kTitle(id)} · ${T(UI.origin)}`;glist.innerHTML=`<div class="ginfo">${infoHTML(o.org,o.src)}</div>`;gall.hidden=true;gloss.hidden=false;gloss.querySelector('.gloss-panel').scrollTop=0;ev('origin_open',{method:id})}
   const orgChip=id=>{const o=orgOf(id);return o?`<button type="button" class="korg" data-org="${id}">📍 ${esc(T(o.org.p))} <span>${T(UI.origin)} ›</span></button>`:''};
   document.addEventListener('click',e=>{const b=e.target.closest('[data-org]');if(b){e.stopPropagation();openInfo(b.dataset.org)}},true);
+
+  /* ===== Menu: shortcuts and every country's fortunes ===== */
+  const countryMethods=c=>c==='KOR'?['saju',...KMETHODS.filter(k=>KOPEN[k])]:Object.keys(WF).filter(k=>WF[k].c===c&&!WF[k].soon);
+  function openMethod(id){closeMenus();closeSearch();const c=WF[id]?WF[id].c:'KOR';openCountry(c);
+    if(c==='KOR'){openJeomjip();if(id==='saju'){openFlow();return}}else{CVS='page';renderCountry()}openK(id)}
+
+  /* ===== Search: names (native + all languages), explanations, origins and calculation methods ===== */
+  const SUI={res:NM('검색 결과','Results','検索結果','搜索结果','ရှာဖွေမှု ရလဒ်'),open:NM('운세 보기','Open','占う','去占卜','ကြည့်မယ်'),org:NM('유래·원리','Origin & method','由来・しくみ','由来与原理','မူလနဲ့ နည်းလမ်း'),
+    did:NM('혹시 이걸 찾으셨나요?','Did you mean?','もしかして？','您是不是要找？','ဒါကို ရှာနေတာလား?'),
+    near:NM('딱 맞는 결과는 없지만 비슷한 내용을 찾았어요.','No exact match, but here is something close.','完全一致はありませんが、近い内容です。','没有完全匹配的结果，这些比较接近。','တိတိကျကျ မတွေ့ပေမယ့် ဆင်တူတာ တွေ့ပါတယ်။'),
+    tryT:NM('이렇게 검색해 보시겠어요?','Try searching like this','こう検索してみませんか？','试试这样搜索','ဒီလို ရှာကြည့်မလား?'),
+    none:NM('아직 찾은 내용이 없어요.','Nothing found yet.','まだ見つかりません。','还没有找到。','မတွေ့သေးပါ။'),
+    how:NM('계산 방법','how it is calculated','計算方法','计算方法','တွက်နည်း'),orgw:NM('유래','origin','由来','由来','မူလ')};
+  const SKEY_HOW=/계산|어떻게|방법|공식|how|calcul|method|formula|計算|しくみ|计算|原理|方法|တွက်/i,SKEY_ORG=/유래|기원|역사|어디|origin|history|由来|起源|歴史|历史|မူလ/i;
+  const snorm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[\s·\-_,.()（）「」“”"'!?、。:：;/]+/g,'');
+  const strip=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  const grams=s=>{const g=new Set();for(let i=0;i<s.length-1;i++)g.add(s.slice(i,i+2));if(s.length===1)g.add(s);return g};
+  const dice=(a,b)=>{const A=grams(a),B=grams(b);if(!A.size||!B.size)return 0;let n=0;A.forEach(x=>{if(B.has(x))n++});return 2*n/(A.size+B.size)};
+  /* character overlap for CJK / Hangul / other non-Latin scripts (one wrong character, e.g. 紫薇 for 紫微) */
+  const uni=(a,b)=>{const f=x=>[...x].filter(c=>c.charCodeAt(0)>0x2e7f),A=new Set(f(a)),B=new Set(f(b));if(A.size<2||!B.size)return 0;let n=0;A.forEach(c=>{if(B.has(c))n++});return n/A.size};
+  function searchIndex(){const ids=['saju',...KMETHODS,...Object.keys(WF)];return ids.map(id=>{const w=WF[id],o=orgOf(id),c=w?w.c:'KOR';
+      const names=[NAT[id]&&NAT[id][0],w?Object.values(w.name).join(' '):[L.kf.m[id]&&L.kf.m[id].n,id==='saju'?L.kf.sajuN:''].join(' '),w?Object.values(w.sub||{}).join(' '):''].filter(Boolean);
+      const sec=o?{ko:strip(o.org.h.ko),en:strip(o.org.h.en),cur:strip(T(o.org.h))}:{ko:'',en:'',cur:''};
+      const desc=w?T(w.sub):(id==='saju'?L.kf.sajuD:(L.kf.m[id]||{}).a||'');
+      return {id,c,soon:w&&w.soon||(!w&&!KOPEN[id]&&id!=='saju'),title:kTitle(id),names,nNames:names.map(snorm),desc,body:[desc,sec.cur].join(' '),nBody:snorm([desc,sec.cur,sec.ko,sec.en,(L.kf.cty[c]||{}).n].join(' ')),place:o?T(o.org.p):''}})}
+  function snippet(e,q,toks){const txt=e.body,low=txt.toLowerCase();let at=-1;
+    for(const t of [q,...toks])if(t&&(at=low.indexOf(t.toLowerCase()))>=0)break;
+    if(at<0){const want=SKEY_HOW.test(q)?/계산|calculat|計算|计算|တွက်/i:SKEY_ORG.test(q)?/유래|Origin|由来|မူလ/i:null;const m=want&&txt.match(want);at=m?m.index:0}
+    const s=Math.max(0,at-40),part=txt.slice(s,s+150);let h=esc(part);toks.filter(t=>t.length>1).forEach(t=>{h=h.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>`<mark>${m}</mark>`)});return (s?'… ':'')+h+(s+150<txt.length?' …':'')}
+  function runSearch(raw){const q=raw.trim(),nq=snorm(q),toks=q.split(/\s+/).filter(Boolean),ntoks=toks.map(snorm).filter(t=>t.length>0);
+    const idx=searchIndex(),intentHow=SKEY_HOW.test(q),intentOrg=SKEY_ORG.test(q);
+    const core=toks.filter(t=>!SKEY_HOW.test(t)&&!SKEY_ORG.test(t)).map(snorm).filter(Boolean);const coreQ=core.join('')||nq;
+    const scored=idx.map(e=>{let sc=0,exact=false;
+      if(e.nNames.some(n=>n.includes(coreQ))){sc+=100;exact=true}
+      else if(e.nBody.includes(coreQ)){sc+=60;exact=true}
+      let hits=0;core.forEach(t=>{if((t.length>1||/[^\x00-\x7f]/.test(t))&&(e.nNames.some(n=>n.includes(t))||e.nBody.includes(t))){sc+=18;hits++}});
+      const fz=Math.max(...e.nNames.map(n=>Math.max(dice(coreQ,n),...(n.match(/.{1,12}/g)||['']).map(p=>dice(coreQ,p)))),...e.names.map(n=>uni(core.join('')||raw,n.toLowerCase())));sc+=fz*70;let br=0;
+      if(!exact){const G=grams(coreQ),B=grams(e.nBody);let n=0;G.forEach(x=>{if(B.has(x))n++});br=G.size?n/G.size:0;sc+=br*30}
+      if(intentHow||intentOrg)sc+=core.length?0:20;if(e.soon)sc-=8;
+      return {e,sc,exact,fz,br,all:core.length>0&&hits===core.length}}).filter(x=>x.exact||x.all||x.fz>=0.42).sort((a,b)=>b.sc-a.sc);
+    return {q,toks:core.length?toks.filter(t=>!SKEY_HOW.test(t)&&!SKEY_ORG.test(t)):toks,list:scored.slice(0,12),anyExact:scored.some(x=>x.exact),idx,intentHow,intentOrg}}
+  function suggestions(r){const out=[];const top=r.list[0];
+    if(top){const nm=NAT[top.e.id]?NAT[top.e.id][0]:top.e.title;out.push(`${nm} ${T(SUI.how)}`,`${nm} ${T(SUI.orgw)}`)}
+    const pool=['saju','omikuji','ziwei','vedic','tarot','yut'].filter(id=>!top||id!==top.e.id);out.push(...pool.slice(0,4).map(id=>NAT[id]?NAT[id][0]:kTitle(id)));return [...new Set(out)].slice(0,6)}
+  function renderSearch(raw){const has=raw.trim().length>0;results.hidden=!has;home.hidden=has;if(!has)return;
+    const r=runSearch(raw);let h='';
+    if(r.list.length&&!r.anyExact){const best=r.list.slice(0,3).map(x=>NAT[x.e.id]?NAT[x.e.id][0]:x.e.title);
+      h+=`<div class="sr-did"><p>${T(SUI.near)}</p><p><b>${T(SUI.did)}</b> ${best.map(b=>`<button type="button" class="sr-chip" data-sq="${esc(b)}">${esc(b)}</button>`).join('')}</p></div>`}
+    if(r.list.length){h+=`<p class="sr-n">${T(SUI.res)} · ${r.list.length}</p>`+r.list.map(({e})=>`<article class="sr">
+        <button type="button" class="sr-t" data-sropen="${e.id}">${esc(e.title)}</button>
+        <p class="sr-c">${esc((L.kf.cty[e.c]||{}).n||e.c)}${e.place?' · 📍 '+esc(e.place):''}${e.soon?' · '+L.soon:''}</p>
+        <p class="sr-s">${snippet(e,r.q,r.toks)}</p>
+        <div class="sr-b">${e.soon?'':`<button type="button" class="sr-btn" data-sropen="${e.id}">${T(SUI.open)}</button>`}${orgOf(e.id)?`<button type="button" class="sr-btn ghost" data-org="${e.id}">${T(SUI.org)}</button>`:''}</div></article>`).join('')}
+    else h+=`<p class="sr-n">${T(SUI.none)}</p>`;
+    h+=`<div class="sr-try"><p><b>${T(SUI.tryT)}</b></p>${suggestions(r).map(sq=>`<button type="button" class="sr-chip" data-sq="${esc(sq)}">${esc(sq)}</button>`).join('')}</div>`;
+    results.innerHTML=h;ev('search',{q:raw.slice(0,40),n:r.list.length,exact:r.anyExact})}
+  results.addEventListener('click',e=>{const c=e.target.closest('[data-sq]');if(c){q.value=c.dataset.sq;renderSearch(q.value);q.focus();return}
+    const o=e.target.closest('[data-sropen]');if(o){const id=o.dataset.sropen;const w=WF[id];if(w&&w.soon){toast(L.cvSoonToast(kTitle(id)));return}ev('search_open',{m:id});openMethod(id)}});

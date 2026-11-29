@@ -697,6 +697,29 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .nat-tr{display:block;margin-top:2px;font:600 14px/1.5 var(--font);letter-spacing:0;color:#6b6575}
 .kgua .nat-tr,.sec-t .nat-tr{display:inline;font-size:12px}
 .kres .kverse-h small:not(.nat-tr){display:block;font:600 14px var(--font);color:#6b6575;letter-spacing:0}
+/* menu: shortcuts + countries with their fortunes */
+.main-menu{max-height:calc(100vh - 90px);overflow-y:auto}
+.mmc{border-top:1px solid #f0ebe0}
+.mmc>button{font-weight:800}
+.mmm{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.mmm button{min-height:34px;padding:4px 10px;border:1px solid #e3d8c1;border-radius:999px;background:#fffaf0;font:600 12.5px var(--font);color:#1d2b4f;cursor:pointer;text-align:left}
+/* search results */
+.results{text-align:left;padding:14px max(16px,env(safe-area-inset-right,0px)) 110px max(16px,env(safe-area-inset-left,0px));color:var(--fg);font-size:14px}
+.results>svg{display:none}
+.sr-n{margin:4px 0 10px;font-size:13px;color:#7b8197}
+.sr{padding:12px 0;border-bottom:1px solid #eee7da}
+.sr-t{display:block;padding:0;border:0;background:none;font:800 17px/1.45 var(--font);color:#1a4fb8;text-align:left;cursor:pointer}
+.sr-c{margin:2px 0 4px;font-size:12.5px;color:#2f7d4e}
+.sr-s{margin:0;font-size:14px;line-height:1.75;color:#3d3844}
+.sr-s mark{background:#fde9a8;color:inherit;padding:0 1px;border-radius:2px}
+.sr-b{display:flex;gap:8px;margin-top:8px}
+.sr-btn{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--fn-navy);color:#fff;font:700 13px var(--font);cursor:pointer}
+.sr-btn.ghost{background:#fff;color:var(--fn-navy);box-shadow:inset 0 0 0 1px #d9cfb8}
+.sr-did,.sr-try{margin:6px 0 12px;padding:12px;border-radius:12px;background:#fffaf0;box-shadow:inset 0 0 0 1px #efe4c9}
+.sr-did p,.sr-try p{margin:0 0 6px}
+.sr-chip{display:inline-block;margin:4px 6px 0 0;min-height:34px;padding:4px 12px;border:1px solid #d9cfb8;border-radius:999px;background:#fff;font:700 13px var(--font);color:#1a4fb8;cursor:pointer}
+.top{z-index:17}
+.tag-s:empty{display:none}
 
 </style>
 
@@ -729,6 +752,8 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
             <button type="button" role="menuitem" data-mm="home"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10v10a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1V10z"/></svg><span data-i="navHome"></span></button>
             <button type="button" role="menuitem" data-mm="fortune"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span data-i="navFortune"></span></button>
             <button type="button" role="menuitem" data-mm="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i="navMap"></span></button>
+            <button type="button" role="menuitem" data-mm="pass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg><span data-i="tabPass"></span></button>
+            <button type="button" role="menuitem" data-mm="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span data-i="tabSet"></span></button>
             <button type="button" role="menuitem" data-mm="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span data-i="search"></span></button>
             <button type="button" role="menuitem" data-mm="country" aria-expanded="false" aria-controls="mm-countries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9M12 3c-2.6 2.8-3.9 5.8-3.9 9s1.3 6.2 3.9 9"/></svg><span data-i="menuCountry"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <div class="mm-countries" id="mm-countries" hidden></div>
@@ -2771,9 +2796,9 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   $('#close-search').onclick=back;
   $('#search-back').onclick=back;
   $('#home-back').onclick=closeSearch;
-  barS.addEventListener('submit',e=>{e.preventDefault();q.blur();update();ev('search')});
+  barS.addEventListener('submit',e=>{e.preventDefault();q.blur();update()});
   q.addEventListener('input',update);
-  function update(){const has=q.value.trim().length>0;results.hidden=!has;home.hidden=has}
+  function update(){if(typeof renderSearch==='function'){renderSearch(q.value);return}const has=q.value.trim().length>0;results.hidden=!has;home.hidden=has}
 
   /* Flow */
   const flow=$('#flow'),steps=[...flow.querySelectorAll('.step')];
@@ -3333,7 +3358,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
 
   /* --- Home: list of Korean fortune pages --- */
   const klist=$('#klist');
-  const kTitle=id=>natName(id,WF[id]?T(WF[id].name):(KCOPY[id].title[LANG]||'').trim()||L.kf.m[id].n),kSub=id=>WF[id]?T(WF[id].sub):(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
+  const kTitle=id=>natName(id,WF[id]?T(WF[id].name):(KCOPY[id].title[LANG]||'').trim()||(id==='saju'?L.kf.sajuN:L.kf.m[id].n)),kSub=id=>WF[id]?T(WF[id].sub):(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
   const kImg=(id,cls)=>(KCOPY[id]||{}).img?`<img class="${cls}" src="${esc(KCOPY[id].img)}" alt="" onerror="this.hidden=true">`:`<span class="${cls} kph">${L.kf.imgPh}</span>`;
   function renderHomeK(){
     klist.innerHTML=`<button type="button" class="kcard" data-km="saju">${kImg('saju','kcard-img')}
@@ -3923,6 +3948,64 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   const orgChip=id=>{const o=orgOf(id);return o?`<button type="button" class="korg" data-org="${id}">📍 ${esc(T(o.org.p))} <span>${T(UI.origin)} ›</span></button>`:''};
   document.addEventListener('click',e=>{const b=e.target.closest('[data-org]');if(b){e.stopPropagation();openInfo(b.dataset.org)}},true);
 
+  /* ===== Menu: shortcuts and every country's fortunes ===== */
+  const countryMethods=c=>c==='KOR'?['saju',...KMETHODS.filter(k=>KOPEN[k])]:Object.keys(WF).filter(k=>WF[k].c===c&&!WF[k].soon);
+  function openMethod(id){closeMenus();closeSearch();const c=WF[id]?WF[id].c:'KOR';openCountry(c);
+    if(c==='KOR'){openJeomjip();if(id==='saju'){openFlow();return}}else{CVS='page';renderCountry()}openK(id)}
+
+  /* ===== Search: names (native + all languages), explanations, origins and calculation methods ===== */
+  const SUI={res:NM('검색 결과','Results','検索結果','搜索结果','ရှာဖွေမှု ရလဒ်'),open:NM('운세 보기','Open','占う','去占卜','ကြည့်မယ်'),org:NM('유래·원리','Origin & method','由来・しくみ','由来与原理','မူလနဲ့ နည်းလမ်း'),
+    did:NM('혹시 이걸 찾으셨나요?','Did you mean?','もしかして？','您是不是要找？','ဒါကို ရှာနေတာလား?'),
+    near:NM('딱 맞는 결과는 없지만 비슷한 내용을 찾았어요.','No exact match, but here is something close.','完全一致はありませんが、近い内容です。','没有完全匹配的结果，这些比较接近。','တိတိကျကျ မတွေ့ပေမယ့် ဆင်တူတာ တွေ့ပါတယ်။'),
+    tryT:NM('이렇게 검색해 보시겠어요?','Try searching like this','こう検索してみませんか？','试试这样搜索','ဒီလို ရှာကြည့်မလား?'),
+    none:NM('아직 찾은 내용이 없어요.','Nothing found yet.','まだ見つかりません。','还没有找到。','မတွေ့သေးပါ။'),
+    how:NM('계산 방법','how it is calculated','計算方法','计算方法','တွက်နည်း'),orgw:NM('유래','origin','由来','由来','မူလ')};
+  const SKEY_HOW=/계산|어떻게|방법|공식|how|calcul|method|formula|計算|しくみ|计算|原理|方法|တွက်/i,SKEY_ORG=/유래|기원|역사|어디|origin|history|由来|起源|歴史|历史|မူလ/i;
+  const snorm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[\s·\-_,.()（）「」“”"'!?、。:：;/]+/g,'');
+  const strip=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  const grams=s=>{const g=new Set();for(let i=0;i<s.length-1;i++)g.add(s.slice(i,i+2));if(s.length===1)g.add(s);return g};
+  const dice=(a,b)=>{const A=grams(a),B=grams(b);if(!A.size||!B.size)return 0;let n=0;A.forEach(x=>{if(B.has(x))n++});return 2*n/(A.size+B.size)};
+  /* character overlap for CJK / Hangul / other non-Latin scripts (one wrong character, e.g. 紫薇 for 紫微) */
+  const uni=(a,b)=>{const f=x=>[...x].filter(c=>c.charCodeAt(0)>0x2e7f),A=new Set(f(a)),B=new Set(f(b));if(A.size<2||!B.size)return 0;let n=0;A.forEach(c=>{if(B.has(c))n++});return n/A.size};
+  function searchIndex(){const ids=['saju',...KMETHODS,...Object.keys(WF)];return ids.map(id=>{const w=WF[id],o=orgOf(id),c=w?w.c:'KOR';
+      const names=[NAT[id]&&NAT[id][0],w?Object.values(w.name).join(' '):[L.kf.m[id]&&L.kf.m[id].n,id==='saju'?L.kf.sajuN:''].join(' '),w?Object.values(w.sub||{}).join(' '):''].filter(Boolean);
+      const sec=o?{ko:strip(o.org.h.ko),en:strip(o.org.h.en),cur:strip(T(o.org.h))}:{ko:'',en:'',cur:''};
+      const desc=w?T(w.sub):(id==='saju'?L.kf.sajuD:(L.kf.m[id]||{}).a||'');
+      return {id,c,soon:w&&w.soon||(!w&&!KOPEN[id]&&id!=='saju'),title:kTitle(id),names,nNames:names.map(snorm),desc,body:[desc,sec.cur].join(' '),nBody:snorm([desc,sec.cur,sec.ko,sec.en,(L.kf.cty[c]||{}).n].join(' ')),place:o?T(o.org.p):''}})}
+  function snippet(e,q,toks){const txt=e.body,low=txt.toLowerCase();let at=-1;
+    for(const t of [q,...toks])if(t&&(at=low.indexOf(t.toLowerCase()))>=0)break;
+    if(at<0){const want=SKEY_HOW.test(q)?/계산|calculat|計算|计算|တွက်/i:SKEY_ORG.test(q)?/유래|Origin|由来|မူလ/i:null;const m=want&&txt.match(want);at=m?m.index:0}
+    const s=Math.max(0,at-40),part=txt.slice(s,s+150);let h=esc(part);toks.filter(t=>t.length>1).forEach(t=>{h=h.replace(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>`<mark>${m}</mark>`)});return (s?'… ':'')+h+(s+150<txt.length?' …':'')}
+  function runSearch(raw){const q=raw.trim(),nq=snorm(q),toks=q.split(/\s+/).filter(Boolean),ntoks=toks.map(snorm).filter(t=>t.length>0);
+    const idx=searchIndex(),intentHow=SKEY_HOW.test(q),intentOrg=SKEY_ORG.test(q);
+    const core=toks.filter(t=>!SKEY_HOW.test(t)&&!SKEY_ORG.test(t)).map(snorm).filter(Boolean);const coreQ=core.join('')||nq;
+    const scored=idx.map(e=>{let sc=0,exact=false;
+      if(e.nNames.some(n=>n.includes(coreQ))){sc+=100;exact=true}
+      else if(e.nBody.includes(coreQ)){sc+=60;exact=true}
+      let hits=0;core.forEach(t=>{if((t.length>1||/[^\x00-\x7f]/.test(t))&&(e.nNames.some(n=>n.includes(t))||e.nBody.includes(t))){sc+=18;hits++}});
+      const fz=Math.max(...e.nNames.map(n=>Math.max(dice(coreQ,n),...(n.match(/.{1,12}/g)||['']).map(p=>dice(coreQ,p)))),...e.names.map(n=>uni(core.join('')||raw,n.toLowerCase())));sc+=fz*70;let br=0;
+      if(!exact){const G=grams(coreQ),B=grams(e.nBody);let n=0;G.forEach(x=>{if(B.has(x))n++});br=G.size?n/G.size:0;sc+=br*30}
+      if(intentHow||intentOrg)sc+=core.length?0:20;if(e.soon)sc-=8;
+      return {e,sc,exact,fz,br,all:core.length>0&&hits===core.length}}).filter(x=>x.exact||x.all||x.fz>=0.42).sort((a,b)=>b.sc-a.sc);
+    return {q,toks:core.length?toks.filter(t=>!SKEY_HOW.test(t)&&!SKEY_ORG.test(t)):toks,list:scored.slice(0,12),anyExact:scored.some(x=>x.exact),idx,intentHow,intentOrg}}
+  function suggestions(r){const out=[];const top=r.list[0];
+    if(top){const nm=NAT[top.e.id]?NAT[top.e.id][0]:top.e.title;out.push(`${nm} ${T(SUI.how)}`,`${nm} ${T(SUI.orgw)}`)}
+    const pool=['saju','omikuji','ziwei','vedic','tarot','yut'].filter(id=>!top||id!==top.e.id);out.push(...pool.slice(0,4).map(id=>NAT[id]?NAT[id][0]:kTitle(id)));return [...new Set(out)].slice(0,6)}
+  function renderSearch(raw){const has=raw.trim().length>0;results.hidden=!has;home.hidden=has;if(!has)return;
+    const r=runSearch(raw);let h='';
+    if(r.list.length&&!r.anyExact){const best=r.list.slice(0,3).map(x=>NAT[x.e.id]?NAT[x.e.id][0]:x.e.title);
+      h+=`<div class="sr-did"><p>${T(SUI.near)}</p><p><b>${T(SUI.did)}</b> ${best.map(b=>`<button type="button" class="sr-chip" data-sq="${esc(b)}">${esc(b)}</button>`).join('')}</p></div>`}
+    if(r.list.length){h+=`<p class="sr-n">${T(SUI.res)} · ${r.list.length}</p>`+r.list.map(({e})=>`<article class="sr">
+        <button type="button" class="sr-t" data-sropen="${e.id}">${esc(e.title)}</button>
+        <p class="sr-c">${esc((L.kf.cty[e.c]||{}).n||e.c)}${e.place?' · 📍 '+esc(e.place):''}${e.soon?' · '+L.soon:''}</p>
+        <p class="sr-s">${snippet(e,r.q,r.toks)}</p>
+        <div class="sr-b">${e.soon?'':`<button type="button" class="sr-btn" data-sropen="${e.id}">${T(SUI.open)}</button>`}${orgOf(e.id)?`<button type="button" class="sr-btn ghost" data-org="${e.id}">${T(SUI.org)}</button>`:''}</div></article>`).join('')}
+    else h+=`<p class="sr-n">${T(SUI.none)}</p>`;
+    h+=`<div class="sr-try"><p><b>${T(SUI.tryT)}</b></p>${suggestions(r).map(sq=>`<button type="button" class="sr-chip" data-sq="${esc(sq)}">${esc(sq)}</button>`).join('')}</div>`;
+    results.innerHTML=h;ev('search',{q:raw.slice(0,40),n:r.list.length,exact:r.anyExact})}
+  results.addEventListener('click',e=>{const c=e.target.closest('[data-sq]');if(c){q.value=c.dataset.sq;renderSearch(q.value);q.focus();return}
+    const o=e.target.closest('[data-sropen]');if(o){const id=o.dataset.sropen;const w=WF[id];if(w&&w.soon){toast(L.cvSoonToast(kTitle(id)));return}ev('search_open',{m:id});openMethod(id)}});
+
 
   /* Language switch: KO / JA / ZH / MY. Choice is kept per viewer in localStorage. */
   const LANG_CODE={ko:'KO',ja:'JA',zh:'ZH',en:'EN',my:'MY'};
@@ -3971,11 +4054,13 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     if(!open){mmList.hidden=true;mmCountry.setAttribute('aria-expanded','false')}else mainMenu.querySelector('button').focus()}
   function closeMenus(){setMenu(false);setMain(false)}
   function renderCountries(){
-    mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),cls=done?'done':'';
-      return `<button type="button" role="menuitem" data-cty="${st.id}"><span>${L.stampCap[st.id]}</span><span class="tag-s ${cls}">${done?'✓':st.state==='open'?'':L.soon}</span></button>`}).join('')}
+    mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),ms=countryMethods(st.id);
+      return `<div class="mmc"><button type="button" role="menuitem" data-cty="${st.id}"><span>${esc((L.kf.cty[st.id]||{}).n||st.id)}</span><span class="tag-s ${done?'done':''}">${done?'✓':''}</span></button>
+        <div class="mmm">${ms.map(id=>`<button type="button" role="menuitem" data-mmeth="${id}">${esc(kTitle(id))}</button>`).join('')}</div></div>`}).join('')}
   function goHome(){closeMenus();pv.hidden=sv.hidden=true;if(!kv.hidden)closeK();if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('');openCountry('KOR')}
   menuBtn.onclick=e=>{e.stopPropagation();setMenu(false);setMain(mainMenu.hidden)};
   mainMenu.addEventListener('click',e=>{e.stopPropagation();
+    const mt=e.target.closest('[data-mmeth]');if(mt){ev('menu_method',{m:mt.dataset.mmeth});openMethod(mt.dataset.mmeth);return}
     const c=e.target.closest('[data-cty]');if(c){const id=c.dataset.cty;closeMenus();if(id==='KOR')setNav('fortune');onStamp(id);return}
     const b=e.target.closest('[data-mm]');if(!b)return;const k=b.dataset.mm;
     if(k==='country'){const open=mmList.hidden;if(open)renderCountries();mmList.hidden=!open;b.setAttribute('aria-expanded',String(open));return}
@@ -3983,6 +4068,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     if(k==='home')goHome();
     else if(k==='fortune'){setNav('fortune');openFlow()}
     else if(k==='map'){ev('map_click');setNav('map');openMap()}
+    else if(k==='pass'||k==='set')openTab(k);
     else if(k==='search')openSearch();
     else if(k==='gloss')openGloss(null);
   });

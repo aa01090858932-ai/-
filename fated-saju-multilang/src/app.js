@@ -72,9 +72,9 @@
   $('#close-search').onclick=back;
   $('#search-back').onclick=back;
   $('#home-back').onclick=closeSearch;
-  barS.addEventListener('submit',e=>{e.preventDefault();q.blur();update();ev('search')});
+  barS.addEventListener('submit',e=>{e.preventDefault();q.blur();update()});
   q.addEventListener('input',update);
-  function update(){const has=q.value.trim().length>0;results.hidden=!has;home.hidden=has}
+  function update(){if(typeof renderSearch==='function'){renderSearch(q.value);return}const has=q.value.trim().length>0;results.hidden=!has;home.hidden=has}
 
   /* Flow */
   const flow=$('#flow'),steps=[...flow.querySelectorAll('.step')];
@@ -580,11 +580,13 @@
     if(!open){mmList.hidden=true;mmCountry.setAttribute('aria-expanded','false')}else mainMenu.querySelector('button').focus()}
   function closeMenus(){setMenu(false);setMain(false)}
   function renderCountries(){
-    mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),cls=done?'done':'';
-      return `<button type="button" role="menuitem" data-cty="${st.id}"><span>${L.stampCap[st.id]}</span><span class="tag-s ${cls}">${done?'✓':st.state==='open'?'':L.soon}</span></button>`}).join('')}
+    mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),ms=countryMethods(st.id);
+      return `<div class="mmc"><button type="button" role="menuitem" data-cty="${st.id}"><span>${esc((L.kf.cty[st.id]||{}).n||st.id)}</span><span class="tag-s ${done?'done':''}">${done?'✓':''}</span></button>
+        <div class="mmm">${ms.map(id=>`<button type="button" role="menuitem" data-mmeth="${id}">${esc(kTitle(id))}</button>`).join('')}</div></div>`}).join('')}
   function goHome(){closeMenus();pv.hidden=sv.hidden=true;if(!kv.hidden)closeK();if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('');openCountry('KOR')}
   menuBtn.onclick=e=>{e.stopPropagation();setMenu(false);setMain(mainMenu.hidden)};
   mainMenu.addEventListener('click',e=>{e.stopPropagation();
+    const mt=e.target.closest('[data-mmeth]');if(mt){ev('menu_method',{m:mt.dataset.mmeth});openMethod(mt.dataset.mmeth);return}
     const c=e.target.closest('[data-cty]');if(c){const id=c.dataset.cty;closeMenus();if(id==='KOR')setNav('fortune');onStamp(id);return}
     const b=e.target.closest('[data-mm]');if(!b)return;const k=b.dataset.mm;
     if(k==='country'){const open=mmList.hidden;if(open)renderCountries();mmList.hidden=!open;b.setAttribute('aria-expanded',String(open));return}
@@ -592,6 +594,7 @@
     if(k==='home')goHome();
     else if(k==='fortune'){setNav('fortune');openFlow()}
     else if(k==='map'){ev('map_click');setNav('map');openMap()}
+    else if(k==='pass'||k==='set')openTab(k);
     else if(k==='search')openSearch();
     else if(k==='gloss')openGloss(null);
   });

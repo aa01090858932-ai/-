@@ -103,7 +103,7 @@
 
   /* --- Home: list of Korean fortune pages --- */
   const klist=$('#klist');
-  const kTitle=id=>natName(id,WF[id]?T(WF[id].name):(KCOPY[id].title[LANG]||'').trim()||L.kf.m[id].n),kSub=id=>WF[id]?T(WF[id].sub):(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
+  const kTitle=id=>natName(id,WF[id]?T(WF[id].name):(KCOPY[id].title[LANG]||'').trim()||(id==='saju'?L.kf.sajuN:L.kf.m[id].n)),kSub=id=>WF[id]?T(WF[id].sub):(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
   const kImg=(id,cls)=>(KCOPY[id]||{}).img?`<img class="${cls}" src="${esc(KCOPY[id].img)}" alt="" onerror="this.hidden=true">`:`<span class="${cls} kph">${L.kf.imgPh}</span>`;
   function renderHomeK(){
     klist.innerHTML=`<button type="button" class="kcard" data-km="saju">${kImg('saju','kcard-img')}
