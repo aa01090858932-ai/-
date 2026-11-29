@@ -1,0 +1,21 @@
+
+/* Language switch (KO / JA / ZH / MY) and per-language fonts */
+:root[data-lang="ko"]{--font:"Noto Sans KR",system-ui,sans-serif;--serif:"Noto Serif KR","Noto Sans KR",serif}
+:root[data-lang="ja"]{--font:"Noto Sans JP","Noto Sans KR",system-ui,sans-serif;--serif:"Noto Serif JP","Noto Sans JP",serif}
+:root[data-lang="zh"]{--font:"Noto Sans SC","Noto Sans KR",system-ui,sans-serif;--serif:"Noto Serif SC","Noto Sans SC",serif}
+:root[data-lang="ko"] .app{word-break:keep-all;overflow-wrap:anywhere}
+:root[data-lang="ja"] .app,:root[data-lang="zh"] .app{line-break:strict}
+.lang{position:relative}
+.lang-btn{height:40px;display:flex;align-items:center;gap:3px;padding:0 8px;border:0;border-radius:10px;background:none;color:inherit;cursor:pointer;font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em}
+.lang-btn svg{flex:none}
+.lang-btn[aria-expanded="true"]{background:var(--field)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:8;min-width:172px;padding:6px;display:flex;flex-direction:column;gap:2px;
+  background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(20,10,30,.18)}
+.lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:0 12px;border:0;border-radius:9px;
+  background:none;color:inherit;font-size:15px;line-height:1.4;text-align:left;cursor:pointer}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--field)}
+.lang-menu button svg{flex:none;color:var(--brand);visibility:hidden}
+.lang-menu button[aria-checked="true"]{font-weight:700}
+.lang-menu button[aria-checked="true"] svg{visibility:visible}
+.lang-menu [lang="my"]{font-family:"Noto Sans Myanmar",system-ui,sans-serif}
+.lang-menu [lang="ko"]{font-family:"Noto Sans KR",system-ui,sans-serif}

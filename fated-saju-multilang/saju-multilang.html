@@ -1,0 +1,2057 @@
+<title>fated Saju Multilingual</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700;900&family=Noto+Serif+Myanmar:wght@600;800&family=Noto+Serif+KR:wght@500;800&family=Noto+Sans+KR:wght@400;500&family=Cinzel:wght@700&display=swap">
+<style>
+/* Layout: one 430px phone column centered on desktop. Home: header, hero card, bottom nav. Card tap opens a full-screen step flow over the column. Page language: Burmese. */
+:root{
+  --brand:#9a7034;
+  --backdrop:#e9e7ef;--bg:#ffffff;--fg:#17151c;--muted:#8a8594;--line:#ece9f1;--nav:#ffffff;--field:#f4f2f7;
+  --shadow:0 -6px 24px rgba(23,21,28,.08);
+  --seal:#b3322b;
+  --gold:#f3d9a4;--gold-2:#c99a52;--cream:#fbf0d4;--cream-fg:#5a1d1d;
+  --font:"Noto Sans Myanmar",system-ui,sans-serif;
+  --serif:"Noto Serif Myanmar","Noto Sans Myanmar",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --brand:#e2c48e;--backdrop:#0b0a0e;--bg:#141218;--fg:#f2f0f6;--muted:#9a95a6;--line:#24212b;--nav:#1a1820;--field:#201d27;--shadow:0 -6px 24px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --brand:#e2c48e;--backdrop:#0b0a0e;--bg:#141218;--fg:#f2f0f6;--muted:#9a95a6;--line:#24212b;--nav:#1a1820;--field:#201d27;--shadow:0 -6px 24px rgba(0,0,0,.5);color-scheme:dark}
+
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--backdrop);color:var(--fg);font-family:var(--font);line-height:1.7}
+button{font-family:inherit}
+.app{position:relative;max-width:430px;min-height:100%;margin:0 auto;background:var(--bg);
+  display:flex;flex-direction:column;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px;gap:8px;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px}
+.seal{width:26px;height:26px;border-radius:4px;background:var(--seal);color:#fff;font:700 9px/1 system-ui,sans-serif;display:grid;place-items:center}
+.logo-mark{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(201,154,82,.45)}
+.logo-word{font-family:"Cinzel",Georgia,serif;font-weight:700;font-size:20px;letter-spacing:.14em;color:var(--brand)}
+.icons{display:flex;gap:6px}
+.brand{display:flex;align-items:center;gap:2px;margin-left:-10px}
+.hback:disabled{opacity:.28;cursor:default}
+.icon-btn{width:40px;height:40px;display:grid;place-items:center;border:0;background:none;color:inherit;border-radius:10px;cursor:pointer}
+
+/* Search */
+.search{display:flex;align-items:center;gap:6px;flex:1;min-width:0;margin-left:-10px}
+.search input{flex:1;min-width:0;height:40px;border:0;border-radius:10px;background:var(--field);color:var(--fg);
+  padding:0 14px;font:15px var(--font)}
+.results{padding:40px max(24px,env(safe-area-inset-left,0px));text-align:center;color:var(--muted);font-size:15px}
+.results svg{display:block;margin:0 auto 10px;opacity:.5}
+
+/* Home card */
+.hero{padding:22px max(24px,env(safe-area-inset-right,0px)) 10px max(24px,env(safe-area-inset-left,0px))}
+.card{display:flex;width:100%;border:0;padding:0;cursor:pointer;text-align:center;
+  aspect-ratio:4/5;max-width:100%;border-radius:18px;overflow:hidden;position:relative;color:#fff;
+  flex-direction:column;justify-content:flex-end;background:linear-gradient(170deg,#1b2140 0%,#2a1d3a 55%,#6b1f2a 100%);box-shadow:0 10px 30px rgba(20,10,30,.18)}
+.badge{position:absolute;z-index:1;top:14px;left:14px;font-size:12px;font-weight:700;background:rgba(0,0,0,.35);padding:4px 12px;border-radius:999px}
+.char{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 20%}
+.copy{position:relative;display:block;box-sizing:border-box;width:100%;padding:40px 22px 26px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.45) 40%)}
+.title{display:block;margin:0;font-size:34px;font-weight:900;line-height:1.5;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.sub{display:block;margin:8px 0 0;font-size:14px;opacity:.92;text-wrap:balance}
+.sub .k{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#f3c98b;margin-bottom:2px}
+
+/* Bottom nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:6;
+  background:var(--nav);box-shadow:var(--shadow);border-radius:18px 18px 0 0;display:grid;grid-template-columns:repeat(3,1fr);
+  padding:10px max(8px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;cursor:pointer;
+  color:var(--muted);font-size:12px;line-height:1.6;padding:4px 0;border-radius:10px}
+.nav button[aria-current="page"]{color:var(--fg);font-weight:700}
+.nav svg{width:24px;height:24px}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);z-index:30;
+  max-width:min(360px,calc(100% - 32px));background:rgba(23,21,28,.92);color:#fff;font-size:14px;padding:10px 18px;border-radius:12px;
+  text-align:center;opacity:0;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Flow (full-screen story steps) */
+.flow{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:20;background:#1a0d0d;color:#fff;overflow:hidden}
+.flow .bg{position:absolute;top:0;left:-12.5%;width:125%;height:auto;max-width:none}
+.flow::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,transparent 18%,transparent 42%,rgba(35,10,8,.7) 68%,rgba(25,8,6,.95) 100%)}
+.back{position:absolute;z-index:2;top:calc(8px + env(safe-area-inset-top,0px));left:max(8px,env(safe-area-inset-left,0px));
+  width:44px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer;border-radius:12px}
+.step{position:absolute;z-index:1;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;
+  padding:0 max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));}
+.f-title{margin:0;font-family:var(--serif);font-weight:800;font-size:46px;line-height:1.5;
+  background:linear-gradient(180deg,#fff6df 10%,var(--gold) 50%,var(--gold-2));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,.45))}
+.f-sub{margin:-6px 0 6px;font-size:15px;color:var(--gold)}
+.quote{margin:0 0 4px;font-size:17px;font-weight:700;line-height:1.9;text-wrap:balance;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.cta{width:100%;min-height:56px;border:0;border-radius:12px;cursor:pointer;font-size:16px;font-weight:700;
+  background:linear-gradient(180deg,#fff9ea,var(--cream));color:var(--cream-fg);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.cta:disabled{background:#a9a698;color:#d9d6cb;cursor:not-allowed;box-shadow:none}
+.pick{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:15px;margin-bottom:6px}
+.select{position:relative}
+.select select{appearance:none;-webkit-appearance:none;min-width:190px;height:46px;border:0;border-radius:10px;
+  background:rgba(70,62,58,.85);color:#fff;font:15px var(--font);padding:0 40px 0 16px;cursor:pointer}
+.select select option{color:#17151c;background:#fff}
+.select svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+
+/* Form steps: blurred background */
+.flow.blur .bg{filter:blur(14px) brightness(.55)}
+.flow.blur::after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.2) 30%,rgba(10,8,12,.85))}
+.step.form{max-height:100%;overflow-y:auto;padding-top:calc(64px + env(safe-area-inset-top,0px));align-items:stretch;text-align:left;gap:0}
+.f-head{font-size:13px;color:var(--gold);font-weight:700;margin:0 0 2px;display:flex;justify-content:space-between}
+.f-who{margin:0 0 14px;font-size:20px;font-weight:800}
+.field{padding:14px 0 8px;border-bottom:1px solid rgba(255,255,255,.28)}
+.field.nb{border-bottom:0}
+.f-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.f-label{font-size:16px;font-weight:700}
+.field input[type=text]{width:100%;border:0;background:none;color:#fff;font:16px var(--font);padding:8px 0 4px;outline:none}
+.field input::placeholder{color:rgba(255,255,255,.55)}
+.field input:disabled{opacity:.35}
+.err{font-size:12px;color:#ffb4a8;min-height:0;margin:2px 0 0}
+.hint{font-size:11.5px;color:rgba(255,255,255,.62);margin:4px 0 0;line-height:1.7}
+.opts{display:flex;gap:12px;flex-wrap:wrap}
+.opt{display:inline-flex;align-items:center;gap:5px;font-size:13px;cursor:pointer;color:rgba(255,255,255,.75)}
+.opt input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:2px solid rgba(255,255,255,.75);border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.opt input:checked{background:#fff;border-color:#fff}
+.opt input:checked::after{content:"";width:8px;height:5px;border:2px solid #1a1418;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.opt input:checked+span{color:#fff;font-weight:700}
+.genders{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.gbtn{height:58px;border-radius:12px;border:1px solid rgba(255,255,255,.75);background:none;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.gbtn[aria-pressed="true"]{background:var(--cream);color:var(--cream-fg);border-color:var(--cream)}
+.step.form .cta{margin-top:20px}
+
+/* Result */
+.step.result{top:0;overflow-y:auto;background:#f4f1ea;color:#1d1b22;padding-top:calc(64px + env(safe-area-inset-top,0px));justify-content:flex-start;gap:16px;}
+.flow.res .back{color:#1d1b22;background:rgba(244,241,234,.92);border-radius:50%}
+.r-intro{margin:0;font-size:15px;font-weight:700;line-height:1.9;color:#5a1d1d}
+.sheet{box-sizing:border-box;width:calc(100% - 8px);margin:0 auto;background:#f7f4ec;border:2px solid #232a45;outline:1px solid #232a45;outline-offset:3px;padding:20px 10px 14px;border-radius:2px}
+.sheet h3{margin:0;font-size:16px;font-weight:500}
+.sheet .r-date{margin:2px 0 14px;font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.sheet .r-lunar{margin:-12px 0 12px;font-size:12px;color:#6b6575}
+.tbl-wrap{overflow-x:auto}
+table.saju{width:100%;min-width:300px;border-collapse:collapse;table-layout:fixed;font-family:"Noto Serif KR","Noto Serif Myanmar",serif}
+table.saju th,table.saju td{border:1px solid #c9c4b8;text-align:center;padding:6px 2px;vertical-align:middle}
+table.saju thead th{font-size:22px;font-weight:800;border-top:0;border-bottom:2px solid #1d1b22}
+table.saju thead th:first-child{border:0;border-right:2px solid #1d1b22;width:24%}
+table.saju tbody th{border-right:2px solid #1d1b22;font-size:15px;font-weight:800;line-height:1.3}
+table.saju tbody th small{display:block;font-family:var(--font);font-size:9px;font-weight:500;color:#6b6575;line-height:1.5;margin-top:2px}
+table.saju tbody tr:last-child th,table.saju tbody tr:last-child td{border-bottom:2px solid #1d1b22}
+table.saju td b{display:block;font-size:15px;font-weight:800;line-height:1.3}
+table.saju td small{display:block;font-size:10px;color:#6b6575;font-family:"Noto Sans KR",var(--font)}
+.chip{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:64px;aspect-ratio:1;margin:0 auto;border-radius:10px;color:#fff;line-height:1}
+.chip i{font-style:normal;font-size:9px;opacity:.85;font-family:"Noto Sans KR",sans-serif}
+.chip b{font-size:28px !important;margin:2px 0}
+.chip span{font-size:9px;opacity:.9}
+.el0{background:#3f7d4e}.el1{background:#b03f38}.el2{background:#c4a03a}.el3{background:#e7e2d6;color:#2a2620}.el4{background:#262626}
+.none{font-size:10px;color:#8a8594;font-family:var(--font)}
+.r-note{font-size:12px;color:#6b6575;margin:0;text-align:center}
+.step.result .cta{flex:none}
+
+/* Result pager */
+.step.result{gap:14px}
+.r-top{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ptabs{display:flex;background:#e7e1d4;border-radius:999px;padding:3px;gap:3px;max-width:100%}
+.ptab{border:0;background:none;border-radius:999px;padding:4px 16px;font:600 14px var(--font);color:#6b6575;cursor:pointer;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ptab[aria-selected="true"]{background:#fff;color:#1d1b22;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.rdots{display:flex;gap:5px}
+.rdots i{width:6px;height:6px;border-radius:3px;background:#d6cfc0}
+.rdots i.on{width:18px;background:#5a1d1d}
+.guide{width:100%;display:flex;align-items:flex-end;gap:10px;text-align:left}
+.avatar{flex:none;width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #c99a52;box-shadow:0 3px 10px rgba(90,29,29,.2)}
+.bubble{position:relative;flex:1;min-width:0;margin:0;background:#fff;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:13.5px;line-height:1.85;color:#2a2430;box-shadow:0 2px 10px rgba(60,30,20,.1)}
+.rpage{width:100%}
+.sheet h3{font-size:19px;font-weight:800}
+.sec-t{margin:0 0 6px;font-size:14px;font-weight:700;text-align:left}
+.legend{display:flex;flex-direction:column;gap:2px;font-size:11px;text-align:left;margin-bottom:-26px;position:relative;z-index:1}
+.legend span{display:flex;align-items:center;gap:6px}
+.wheel{width:100%;max-width:340px;display:block;margin:0 auto}
+.bars{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:end;height:200px;margin:34px 6px 6px}
+.bar{position:relative;border-radius:8px 8px 0 0;min-height:0}
+.bar .tip{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#111;color:#fff;font-size:11px;white-space:nowrap;padding:3px 9px;border-radius:7px}
+.bar .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#111}
+.bar-l{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0 6px;font:800 15px "Noto Serif KR",serif}
+.plist{margin-top:14px;text-align:left}
+.prow{display:flex;justify-content:space-between;align-items:center;padding:13px 12px;border-bottom:1px solid #e6e1d6;font-size:14px}
+.prow.me{background:#fff;border-radius:12px;border:0;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+.prow b{font-variant-numeric:tabular-nums}
+.c0{color:#4f8a8b}.c1{color:#b5413b}.c2{color:#b8932f}.c3{color:#6f6a62}.c4{color:#2a2a2a}
+.ys{display:grid;grid-template-columns:repeat(3,1fr);margin:6px 0 4px}
+.ys>div{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 2px}
+.ys>div+div{border-left:1px solid #e3ddd1}
+.ys .lab{font-weight:800;font-size:15px}
+.ys .lab small{display:block;font-family:var(--font);font-weight:500;font-size:10px;color:#6b6575}
+.orb{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:800 26px "Noto Serif KR",serif;border:2px solid currentColor}
+.o0{color:#4f8a8b;background:#e3eeee}.o1{color:#b5413b;background:#f6e3e1}.o2{color:#b8932f;background:#f5edd4}.o3{color:#5b5750;background:#fff}.o4{color:#2a2a2a;background:#e4e2de}
+.ys .nm{font-size:13px;font-weight:700}
+.scale{position:relative;display:grid;grid-template-columns:repeat(7,1fr);margin:18px 0 8px}
+.scale::before{content:"";position:absolute;left:7%;right:7%;top:14px;height:2px;background:linear-gradient(90deg,#f3c9c9,#a52a26)}
+.lv{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;font:600 12px "Noto Serif KR",serif;color:#9a95a0}
+.lv i{width:28px;height:28px;border-radius:50%}
+.lv.on{color:#1d1b22;font-weight:800}
+.lv.on i{box-shadow:0 0 0 3px #fff,0 0 0 5px #1d1b22}
+.verdict{margin:14px auto 4px;border:1px solid #1d1b22;background:#fff;padding:10px 14px;font-size:14px;line-height:1.9;max-width:300px}
+.verdict em{font-style:normal;color:#a52a26;font-weight:800}
+.dtbl{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:14px}
+.dtbl th,.dtbl td{border:1px solid #d3cdc0;padding:8px 1px;text-align:center;font-size:12px}
+.dtbl tr:first-child th{border-top:1.5px solid #1d1b22;font-weight:800;background:#fff}
+.dtbl tr:last-child td{border-bottom:1.5px solid #1d1b22}
+.dtbl td.gj{font:800 15px "Noto Serif KR",serif}
+.dsub{font-size:13px;color:#4a4552;margin:4px 0 0}
+.dsub b{color:#1d1b22}
+
+.mlist{display:flex;flex-direction:column;margin-top:10px;text-align:left}
+.mrow{padding:14px 4px;border-bottom:1px solid #e6e1d6}
+.mrow:last-child{border-bottom:0}
+.mq{margin:0 0 8px;font-size:14px;font-weight:700;text-align:left;display:block}
+.mwhy{margin:8px 0 0;font-size:12.5px;color:#5d5866;line-height:1.8;text-align:left}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{display:inline-flex;align-items:baseline;gap:4px;background:#fff;border:1px solid #e3ddd1;border-radius:999px;padding:3px 11px;font:800 17px "Noto Serif KR",serif}
+.tag small{font:500 11px var(--font);color:#6b6575}
+.codebox{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1.5px dashed #c99a52;border-radius:12px;padding:10px 10px 10px 16px}
+.code{font:700 22px "Cinzel",Georgia,serif;letter-spacing:.08em;color:#5a1d1d;user-select:all}
+.copybtn{border:0;background:#5a1d1d;color:#fff;border-radius:9px;padding:6px 14px;font:600 13px var(--font);cursor:pointer}
+.sep{border:0;border-top:1px solid #e3ddd1;margin:18px 0 14px}
+.cin{display:block;width:100%;box-sizing:border-box;height:46px;border:1px solid #d9d2c4;border-radius:10px;background:#fff;color:#1d1b22;padding:0 14px;font:16px var(--font);margin-bottom:12px}
+.cmp{margin-top:18px;background:#fff;border-radius:16px;padding:18px 14px;box-shadow:0 3px 14px rgba(90,29,29,.1);text-align:center}
+.cmp-names{margin:0;font-weight:700;color:#5a1d1d}
+.cmp-sc{margin:0;font:800 56px/1.2 "Cinzel",Georgia,serif;color:#a52a26;font-variant-numeric:tabular-nums}
+.cmp-sc small{font-size:24px}
+.cmp-v{margin:4px 0 10px;font-size:14px;line-height:1.8}
+.cmp-v b{font-family:"Noto Serif KR",serif;font-size:18px}
+.cmp-pair{display:flex;justify-content:center;align-items:center;gap:4px;flex-wrap:wrap;margin:0 0 10px}
+.why{list-style:none;margin:0;padding:0;text-align:left;font-size:13px;line-height:1.8}
+.why li{display:flex;gap:10px;padding:8px 0;border-top:1px solid #eee8dc}
+.why li span{flex:none;width:34px;font-weight:800;font-variant-numeric:tabular-nums}
+.why li.up span{color:#2f7d4e}.why li.down span{color:#b5413b}
+
+.invite{margin:18px max(24px,env(safe-area-inset-right,0px)) 0 max(24px,env(safe-area-inset-left,0px));padding:14px 16px;border:1.5px solid #c99a52;border-radius:14px;background:var(--field)}
+.inv-t{margin:0;font-size:14px;font-weight:700}
+.inv-s{margin:4px 0 10px;font-size:13px;color:var(--muted);line-height:1.8}
+.inv-btn{width:100%;min-height:46px;border:0;border-radius:10px;background:#5a1d1d;color:#fff;font:700 14px var(--font);cursor:pointer}
+.gloss{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.gloss-bg{position:absolute;inset:0;background:rgba(10,8,12,.55)}
+.gloss-panel{position:relative;width:100%;max-width:430px;max-height:82%;overflow-y:auto;background:#fffdf8;color:#1d1b22;border-radius:18px 18px 0 0;
+  padding:6px max(18px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));box-sizing:border-box}
+.gloss-head{position:sticky;top:0;background:#fffdf8;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #eee6d8}
+.gloss-head h2{margin:0;font-size:16px;font-weight:800}
+.gitem{padding:14px 0;border-bottom:1px solid #f0e9dc}
+.gitem h3{margin:0 0 4px;font-size:15px;font-weight:800;color:#5a1d1d}
+.gitem h3 small{font-family:"Noto Sans KR","Noto Serif KR",sans-serif;font-weight:500;color:#8a8494;font-size:12px;margin-left:6px}
+.gitem p{margin:0;font-size:14px;line-height:1.95;color:#3d3844}
+.gloss-all{margin-top:14px;width:100%;min-height:44px;border:1px solid #d9d2c4;border-radius:10px;background:#fff;font:600 14px var(--font);cursor:pointer;color:#1d1b22}
+.terms{margin-top:28px;padding:14px;border-radius:14px;background:#fff;text-align:left}
+.terms p{margin:0 0 8px;font-size:13px;font-weight:700;color:#5a1d1d}
+.terms div{display:flex;flex-wrap:wrap;gap:6px}
+.tchip{border:1px solid #e3ddd1;background:#fbf8f2;border-radius:999px;padding:4px 12px;font:600 13px var(--font);color:#1d1b22;cursor:pointer}
+.share{margin-top:26px;padding:18px 14px;border-radius:16px;background:#5a1d1d;color:#fff;text-align:center}
+.share h4{margin:0;font-size:18px;font-weight:800}
+.share p{margin:6px 0 14px;font-size:13px;line-height:1.85;opacity:.9}
+.scard{background:#fff8ea;color:#1d1b22;border-radius:12px;padding:12px;margin-bottom:14px;text-align:left;font-size:13px;line-height:1.9}
+.scard b{color:#5a1d1d}
+.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sbtn{min-height:46px;border:0;border-radius:10px;background:#fff;color:#5a1d1d;font:700 14px var(--font);cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.sbtn.main{grid-column:1/-1;background:linear-gradient(180deg,#fff9ea,#fbf0d4)}
+.today-row{display:grid;grid-template-columns:64px 64px 1fr;gap:10px;align-items:center;margin:4px 6px 10px}
+.today-row>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.today-row small{font-size:10px;color:#6b6575}
+.today-score b{font:800 40px/1 "Cinzel",Georgia,serif;color:#a52a26}
+.today-score span{font-size:12px;color:#6b6575}
+.today-score i{font-style:normal;color:#e8b23a;letter-spacing:2px}
+.gauge{height:10px;border-radius:5px;background:#eadfd0;margin:0 6px;overflow:hidden}
+.gauge span{display:block;height:100%;background:linear-gradient(90deg,#e58fc0,#a52a26)}
+.shared-banner{margin:0 0 12px;padding:8px 12px;border-radius:10px;background:#fff;color:#5a1d1d;font-size:13px;font-weight:700;text-align:center}
+.mapv{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:25;background:#0e1420;color:#e8ebf2;overflow-y:auto}
+.mapv-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;height:56px;background:#0e1420;
+  padding:env(safe-area-inset-top,0px) max(12px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px));border-bottom:1px solid #1c2638}
+.mapv-head h2{margin:0;font-size:17px;font-weight:800}
+.mapv-head .icon-btn{color:#e8ebf2}
+.mapv-body{padding:14px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.mapv-prog{margin:0 0 6px;font-size:14px;color:#aab3c5}
+.mapv-prog b{color:#e8b23a;font-size:18px;font-variant-numeric:tabular-nums}
+.mapv-bar{height:6px;border-radius:3px;background:#1f2a3d;overflow:hidden;margin-bottom:14px}
+.mapv-bar span{display:block;height:100%;background:linear-gradient(90deg,#D9553F,#D9A63F)}
+.mapcard{border-radius:16px;overflow:hidden;background:#17263c;box-shadow:0 0 0 1px #22314a}
+.mapcard{cursor:zoom-in;overflow:auto;-webkit-overflow-scrolling:touch;max-height:70vh}
+.mapcard img{display:block;width:100%;height:auto;aspect-ratio:1200/1290;max-width:none}
+.mapcard.zoom{cursor:zoom-out}
+.mapcard.zoom img{width:220%}
+.mapv-hint{margin:0 0 8px;font-size:12px;color:#7d8699}
+.mapcard.noimg{min-height:200px}
+.mapcard.noimg img{visibility:hidden}
+.mapcard .stp{cursor:pointer}
+.mapcard .stp:focus-visible{outline:none}
+.mapcard .stp:focus-visible circle.o{stroke-width:4}
+.stamprow{display:flex;gap:14px;overflow-x:auto;padding:18px 2px 6px;scrollbar-width:none}
+.stamprow::-webkit-scrollbar{display:none}
+.stamprow button{flex:none;width:92px;border:0;background:none;color:inherit;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.stamprow svg{width:92px;height:92px;display:block}
+.stamprow span{font-size:11.5px;line-height:1.5;text-align:center;color:#c8cfdc}
+.stamprow span.soon{color:#7d8699}
+.mapv-note{margin:12px 0 0;font-size:11.5px;color:#7d8699;line-height:1.8}
+.story{margin-top:26px;text-align:left;color:#3d3844;padding:0 4px}
+.story+.story{margin-top:44px}
+.story h4{margin:0;font-size:20px;font-weight:800;color:#2a1418;line-height:1.6;text-wrap:balance}
+.story .sub{margin:2px 0 14px;font-size:13px;color:#8a8494;opacity:1}
+.story p{margin:0 0 16px;font-size:15px;line-height:2.05}
+.kw{text-decoration:underline;text-decoration-color:#e58fc0;text-decoration-thickness:2px;text-underline-offset:6px;text-decoration-skip-ink:none}
+.story .yr{margin:18px 0 6px;font-size:15px;color:#6b6575}
+.story .mo{display:flex;align-items:center;gap:6px;margin:14px 0 6px;font-size:16px;font-weight:700;color:#2a1418}
+.story .mo svg{flex:none}
+.story ul{margin:0 0 6px;padding-left:20px;font-size:14.5px;line-height:1.95}
+.story li{margin:2px 0}
+.story li b{font-variant-numeric:tabular-nums}
+
+
+
+/* Language switch (KO / JA / ZH / MY) and per-language fonts */
+:root[data-lang="ko"]{--font:"Noto Sans KR",system-ui,sans-serif;--serif:"Noto Serif KR","Noto Sans KR",serif}
+:root[data-lang="ja"]{--font:"Noto Sans JP","Noto Sans KR",system-ui,sans-serif;--serif:"Noto Serif JP","Noto Sans JP",serif}
+:root[data-lang="zh"]{--font:"Noto Sans SC","Noto Sans KR",system-ui,sans-serif;--serif:"Noto Serif SC","Noto Sans SC",serif}
+:root[data-lang="ko"] .app{word-break:keep-all;overflow-wrap:anywhere}
+:root[data-lang="ja"] .app,:root[data-lang="zh"] .app{line-break:strict}
+.lang{position:relative}
+.lang-btn{height:40px;display:flex;align-items:center;gap:3px;padding:0 8px;border:0;border-radius:10px;background:none;color:inherit;cursor:pointer;font:700 12px/1 system-ui,sans-serif;letter-spacing:.04em}
+.lang-btn svg{flex:none}
+.lang-btn[aria-expanded="true"]{background:var(--field)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:8;min-width:172px;padding:6px;display:flex;flex-direction:column;gap:2px;
+  background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(20,10,30,.18)}
+.lang-menu button{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:0 12px;border:0;border-radius:9px;
+  background:none;color:inherit;font-size:15px;line-height:1.4;text-align:left;cursor:pointer}
+.lang-menu button:hover,.lang-menu button:focus-visible{background:var(--field)}
+.lang-menu button svg{flex:none;color:var(--brand);visibility:hidden}
+.lang-menu button[aria-checked="true"]{font-weight:700}
+.lang-menu button[aria-checked="true"] svg{visibility:visible}
+.lang-menu [lang="my"]{font-family:"Noto Sans Myanmar",system-ui,sans-serif}
+.lang-menu [lang="ko"]{font-family:"Noto Sans KR",system-ui,sans-serif}
+
+</style>
+
+<div class="app" lang="my">
+  <header class="top">
+    <div class="bar" id="bar-default">
+      <div class="brand"><button class="icon-btn hback" id="home-back" data-ia="aria-label:back" disabled><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="logo"><img class="logo-mark" onerror="this.hidden=true" src="chill-logo.webp" alt=""><span class="logo-word">fated</span></div></div>
+      <div class="icons">
+        <div class="lang" id="lang">
+          <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" data-ia="aria-label:langAria">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9M12 3c-2.6 2.8-3.9 5.8-3.9 9s1.3 6.2 3.9 9"/></svg>
+            <span id="lang-cur">MY</span>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="menu" hidden>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="ko" lang="ko"><span>한국어</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="ja" lang="ja"><span>日本語</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="zh" lang="zh-Hans"><span>中文 (简体)</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="my" lang="my"><span>မြန်မာ</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></button>
+          </div>
+        </div>
+        <button class="icon-btn" id="open-search" data-ia="aria-label:search">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn" id="open-gloss" data-ia="aria-label:glossTitle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M8 12h12M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <form class="bar" id="bar-search" hidden>
+      <div class="search">
+        <button type="button" class="icon-btn" id="search-back" data-ia="aria-label:back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <input id="q" type="search" data-ia="placeholder:searchPh,aria-label:search" autocomplete="off">
+        <button type="button" class="icon-btn" id="close-search" data-ia="aria-label:close">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </form>
+  </header>
+
+  <main>
+    <div class="results" id="results" hidden>
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg>
+      <span data-i="noResults"></span>
+    </div>
+    <section class="invite" id="shared-note" hidden>
+      <p class="inv-t" id="shared-t"></p>
+      <p class="inv-s" data-i="sharedS"></p>
+      <button type="button" class="inv-btn" id="shared-again" data-i="sharedAgain"></button>
+    </section>
+    <section class="hero" id="home">
+      <button class="card" id="card" data-ia="aria-label:cardAria">
+        <span class="badge" data-i="badge"></span>
+        <img class="char" onerror="this.hidden=true" src="mudang-kr.webp" data-ia="alt:charAlt" alt="">
+        <span class="copy">
+          <span class="title" data-i="cardTitle"></span>
+          <span class="sub"><span class="k" data-i="cardK"></span><span data-i="cardSub"></span></span>
+        </span>
+      </button>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Main">
+    <button data-nav="home" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10a1 1 0 0 0 1 1h5v-6h6v6h5a1 1 0 0 0 1-1V10z"/></svg>
+      <span data-i="navHome"></span>
+    </button>
+    <button data-nav="fortune">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span data-i="navFortune"></span>
+    </button>
+    <button data-nav="map">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span data-i="navMap"></span>
+    </button>
+  </nav>
+
+  <div class="flow" id="flow" data-step="0" hidden role="dialog" aria-modal="true" data-ia="aria-label:loveTitle">
+    <img class="bg" id="scene-img" onerror="this.hidden=true" src="mudang-kr.webp" alt="">
+    <button class="back" id="back" data-ia="aria-label:back">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+
+    <div class="step" data-s="0">
+      <h2 class="f-title" data-i="loveTitle"></h2>
+      <p class="f-sub" data-i="loveSub"></p>
+      <button class="cta" data-next data-i="s0cta"></button>
+    </div>
+
+    <div class="step" data-s="1" hidden>
+      <p class="quote" data-ih="s1quote"></p>
+      <button class="cta" data-go="3" data-i="s1cta"></button>
+    </div>
+
+    <div class="step form" data-s="3" hidden data-who="me"></div>
+
+    <div class="step result" data-s="5" hidden>
+      <div class="r-top">
+        <div class="rdots" id="rdots" aria-hidden="true"></div>
+      </div>
+      <div class="guide">
+        <img class="avatar" onerror="this.style.visibility='hidden'" src="mudang-face.webp" alt="">
+        <p class="bubble" id="bubble" aria-live="polite"></p>
+      </div>
+      <div id="rpage" class="rpage"></div>
+      <button class="cta" id="r-next" data-i="next"></button>
+    </div>
+  </div>
+
+  <template id="form-tpl">
+    <p class="f-head"><span class="f-step"></span></p>
+    <h2 class="f-who"></h2>
+    <div class="field">
+      <label class="f-label" data-for="name" data-i="fName"></label>
+      <input type="text" data-k="name" maxlength="20" data-ia="placeholder:fNamePh" autocomplete="off">
+    </div>
+    <div class="field">
+      <div class="f-row">
+        <label class="f-label" data-for="date" data-i="fDate"></label>
+        <div class="opts">
+          <label class="opt"><input type="radio" data-k="cal" value="solar" checked><span data-i="solar"></span></label>
+          <label class="opt"><input type="radio" data-k="cal" value="lunar"><span data-i="lunar"></span></label>
+          <label class="opt" data-leap hidden><input type="checkbox" data-k="leap"><span data-i="leap"></span></label>
+        </div>
+      </div>
+      <p class="hint" data-lhint hidden data-i="lunarHint"></p>
+      <input type="text" data-k="date" inputmode="numeric" maxlength="10" placeholder="0000.00.00" autocomplete="off">
+      <p class="err" data-err="date" hidden data-i="errDate"></p>
+    </div>
+    <div class="field">
+      <div class="f-row">
+        <label class="f-label" data-for="time" data-i="fTime"></label>
+        <label class="opt"><input type="checkbox" data-k="notime"><span data-i="noTime"></span></label>
+      </div>
+      <input type="text" data-k="time" inputmode="numeric" maxlength="5" data-ia="placeholder:fTimePh" autocomplete="off">
+      <p class="hint" data-i="tzHint"></p>
+      <p class="err" data-err="time" hidden data-i="errTime"></p>
+    </div>
+    <div class="field nb">
+      <span class="f-label" data-i="fGender"></span>
+      <div class="genders">
+        <button type="button" class="gbtn" data-g="m" aria-pressed="false" data-i="male"></button>
+        <button type="button" class="gbtn" data-g="f" aria-pressed="false" data-i="female"></button>
+      </div>
+    </div>
+    <button class="cta" data-submit disabled data-i="submit"></button>
+  </template>
+
+  <div class="mapv" id="mapv" hidden role="dialog" aria-modal="true" aria-labelledby="mapv-t">
+    <div class="mapv-head">
+      <button type="button" class="icon-btn" id="mapv-back" data-ia="aria-label:back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 id="mapv-t" data-i="mapTitle"></h2>
+    </div>
+    <div class="mapv-body">
+      <p class="mapv-hint" id="mapv-hint"></p>
+      <div class="mapcard" id="mapcard" role="button" tabindex="0" data-ia="aria-label:mapZoomAria"><img src="asia-map.webp" width="1200" height="1290" data-ia="alt:mapAlt" alt="" onerror="this.parentNode.classList.add('noimg')"></div>
+      <div class="stamprow" id="stamprow"></div>
+      <p class="mapv-note" data-i="mapNote"></p>
+    </div>
+  </div>
+  <div class="gloss" id="gloss" hidden role="dialog" aria-modal="true" aria-labelledby="gloss-t">
+    <div class="gloss-bg" data-gclose></div>
+    <div class="gloss-panel">
+      <div class="gloss-head"><h2 id="gloss-t" data-i="glossTitle"></h2>
+        <button type="button" class="icon-btn" data-gclose data-ia="aria-label:close"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      <div class="gloss-list" id="gloss-list"></div>
+      <button type="button" class="gloss-all" id="gloss-all" hidden data-i="glossAll"></button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+/* Saju (Four Pillars) core, Korean method. Solar terms and lunar conversion from lunar-javascript (Beijing time, converted to KST). */
+const SAJU=(function(){
+const GAN='甲乙丙丁戊己庚辛壬癸',ZHI='子丑寅卯辰巳午未申酉戌亥';
+const GAN_KO='갑을병정무기경신임계',ZHI_KO='자축인묘진사오미신유술해';
+const GAN_EL=[0,0,1,1,2,2,3,3,4,4],ZHI_EL=[4,2,0,0,2,1,1,2,3,3,2,4];
+const ZHI_MAIN=[9,5,0,1,4,2,3,5,6,7,4,8];
+const JIE=['小寒','立春','惊蛰','清明','立夏','芒种','小暑','立秋','白露','寒露','立冬','大雪'],JIE_ZHI=[1,2,3,4,5,6,7,8,9,10,11,0];
+const jdn=(y,m,d)=>{const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045};
+function tenGod(ds,s){const rel=(GAN_EL[s]-GAN_EL[ds]+5)%5,same=ds%2===s%2;return [['比肩','劫財'],['食神','傷官'],['偏財','正財'],['偏官','正官'],['偏印','正印']][rel][same?0:1]}
+const CS=[11,6,2,9,2,9,5,0,8,3],STAGES=['長生','沐浴','冠帶','建祿','帝旺','衰','病','死','墓','絶','胎','養'];
+const stage=(ds,z)=>{const s=CS[ds];return STAGES[ds%2===0?(z-s+12)%12:(s-z+12)%12]};
+const SIN=['將星殺','攀鞍殺','驛馬殺','六害殺','華蓋殺','劫殺','災殺','天殺','地殺','年殺','月殺','亡身殺'];
+const sinsal=(bz,z)=>SIN[(z-[0,9,6,3][bz%4]+12)%12];
+const GWI=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[2,6],[5,3],[5,3]];
+const KO={'比肩':'비견','劫財':'겁재','食神':'식신','傷官':'상관','偏財':'편재','正財':'정재','偏官':'편관','正官':'정관','偏印':'편인','正印':'정인','日干':'일간',
+ '長生':'장생','沐浴':'목욕','冠帶':'관대','建祿':'건록','帝旺':'제왕','衰':'쇠','病':'병','死':'사','墓':'묘','絶':'절','胎':'태','養':'양',
+ '將星殺':'장성살','攀鞍殺':'반안살','驛馬殺':'역마살','六害殺':'육해살','華蓋殺':'화개살','劫殺':'겁살','災殺':'재살','天殺':'천살','地殺':'지살','年殺':'년살','月殺':'월살','亡身殺':'망신살'};
+function compute(inp){
+  let {y,m,d}=inp;
+  if(inp.lunar){const s=Lunar.fromYmd(y,inp.leap?-m:m,d).getSolar();y=s.getYear();m=s.getMonth();d=s.getDay()}
+  let hh=12,mi=0;const hasTime=!!inp.time;if(hasTime)[hh,mi]=inp.time.split(':').map(Number);
+  const TZ=inp.tz??540,LMT=inp.lmt??-30; /* minutes: UTC offset of the birth clock, and local-mean-time correction */
+  const kst=Date.UTC(y,m-1,d,hh,mi)-TZ*6e4,list=[];
+  for(const yr of [y-1,y,y+1]){const t=Solar.fromYmd(yr,6,1).getLunar().getJieQiTable();
+    for(const k in t){const i=JIE.indexOf(k);if(i<0)continue;const s=t[k];
+      list.push({ms:Date.UTC(s.getYear(),s.getMonth()-1,s.getDay(),s.getHour(),s.getMinute(),s.getSecond())-8*3600e3,zhi:JIE_ZHI[i],name:k,y:s.getYear()})}}
+  list.sort((a,b)=>a.ms-b.ms);
+  let cur=null;for(const j of list){if(j.ms<=kst)cur=j;else break}
+  const lichun=list.find(j=>j.name==='立春'&&j.y===y),sy=kst>=lichun.ms?y:y-1;
+  const yS=((sy-4)%10+10)%10,yZ=((sy-4)%12+12)%12,mZ=cur.zhi,mS=((yS%5)*2+2+(mZ-2+12)%12)%10;
+  let dy=y,dm=m,dd=d,hZ=null;
+  if(hasTime){let t=hh*60+mi+LMT;const late=t>=1380;if(t<0)t+=1440;hZ=Math.floor(((t+60)%1440)/120);
+    if(late){const n=new Date(Date.UTC(y,m-1,d+1));dy=n.getUTCFullYear();dm=n.getUTCMonth()+1;dd=n.getUTCDate()}}
+  const di=((jdn(dy,dm,dd)+49)%60+60)%60,dS=di%10,dZ=di%12;
+  const P={hour:hZ===null?null:{s:((dS%5)*2+hZ)%10,z:hZ},day:{s:dS,z:dZ},month:{s:mS,z:mZ},year:{s:yS,z:yZ}};
+  const cols={};
+  for(const k in P){const p=P[k];if(!p){cols[k]=null;continue}
+    cols[k]={s:p.s,z:p.z,godS:k==='day'?'日干':tenGod(dS,p.s),godZ:tenGod(dS,ZHI_MAIN[p.z]),stage:stage(dS,p.z),sinsal:sinsal(dZ,p.z),gwiin:GWI[dS].includes(p.z)}}
+  return {solar:{y,m,d},cols,P,jie:list,kst,yS,dS};
+}
+/* Hidden stems (지장간) with day shares out of 30 */
+const HID=[[[8,10],[9,20]],[[9,9],[7,3],[5,18]],[[4,7],[2,7],[0,16]],[[0,10],[1,20]],[[1,9],[9,3],[4,18]],[[4,7],[6,7],[2,16]],
+ [[2,10],[5,9],[3,11]],[[3,9],[1,3],[5,18]],[[4,7],[8,7],[6,16]],[[6,10],[7,20]],[[7,9],[3,3],[4,18]],[[4,7],[0,7],[8,16]]];
+const idx60=(s,z)=>{for(let i=0;i<60;i++)if(i%10===s&&i%12===z)return i};
+/* Korean method, mainstream school:
+   strength = 得令 (month branch) + 得地 (day branch) + 得勢 (other characters), positional weights month-branch 30, day-branch 15, others 10;
+   用神 = 調候 first when the season is extreme, otherwise 抑扶. */
+const W={hour_s:10,hour_z:10,day_z:15,month_s:10,month_z:30,year_s:10,year_z:10};
+const HONG=[6,8,2,7,4,4,10,9,0,8];                 // 紅艶殺 branch by day stem
+const PEACH=[9,6,3,0],HORSE=[2,11,8,5],CANOPY=[4,1,10,7]; // 桃花·驛馬·華蓋 by 三合 group (z%4)
+const YANGIN={0:3,2:6,4:6,6:9,8:0};                  // 羊刃 for yang day stems
+const GOEGANG=['庚辰','庚戌','壬辰','壬戌','戊戌'],BAEKHO=['甲辰','乙未','丙戌','丁丑','戊辰','壬戌','癸丑'];
+const WONJIN=[[0,7],[1,6],[2,9],[3,8],[4,11],[5,10]];
+const isWonjin=(a,b)=>WONJIN.some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
+const isLiuhe=(a,b)=>(a+b)%12===1;
+const isSamhap=(a,b)=>a!==b&&a%4===b%4;
+const isClash=(a,b)=>Math.abs(a-b)===6;
+const isHyung=(a,b)=>{const g=[[2,5,8],[1,10,7]];return (a!==b&&g.some(t=>t.includes(a)&&t.includes(b)))||((a===0&&b===3)||(a===3&&b===0))};
+function analyze(r,gender){
+  const P=r.P,keys=['hour','day','month','year'].filter(k=>P[k]),dS=r.dS,me=GAN_EL[dS];
+  const helps=e=>e===me||e===(me+4)%5;
+  // surface count (8 or 6 characters)
+  const count=[0,0,0,0,0];keys.forEach(k=>{count[GAN_EL[P[k].s]]++;count[ZHI_EL[P[k].z]]++});
+  // weighted ratio incl. day stem (10), branches split by 支藏干
+  const w=[0,0,0,0,0];w[me]+=10;let tot=10,helpPts=0,allPts=0;
+  keys.forEach(k=>{
+    if(k!=='day'){const ws=W[k+'_s'];w[GAN_EL[P[k].s]]+=ws;tot+=ws;allPts+=ws;if(helps(GAN_EL[P[k].s]))helpPts+=ws}
+    const wz=W[k+'_z'];tot+=wz;allPts+=wz;HID[P[k].z].forEach(([st,dd])=>{const v=wz*dd/30;w[GAN_EL[st]]+=v;if(helps(GAN_EL[st]))helpPts+=v})});
+  const pct=w.map(v=>v/tot*100),help=helpPts/allPts*100;
+  const mainEl=z=>GAN_EL[ZHI_MAIN[z]];
+  const deukryeong=helps(mainEl(P.month.z));
+  const deukji=helps(mainEl(P.day.z))||['長生','冠帶','建祿','帝旺'].includes(stage(dS,P.day.z));
+  const others=[];keys.forEach(k=>{if(k!=='day')others.push(GAN_EL[P[k].s]);if(k!=='day'&&k!=='month')others.push(mainEl(P[k].z))});
+  const deukse=others.filter(helps).length*2>=others.length;
+  const LV=[15,25,38,52,65,78];let level=LV.findIndex(t=>help<t);if(level<0)level=6;
+  // 用神
+  const R={bi:me,sik:(me+1)%5,jae:(me+2)%5,gwan:(me+3)%5,in:(me+4)%5};
+  const mz=P.month.z,hot=[5,6,7].includes(mz),cold=[11,0,1].includes(mz);
+  let yong,method,reason;
+  if(hot&&pct[1]>=30&&pct[4]<15){yong=4;method='johu';reason='hot'}
+  else if(cold&&pct[4]>=30&&pct[1]<15){yong=1;method='johu';reason='cold'}
+  else if(help<50){method='eokbu';
+    if(pct[R.gwan]>=pct[R.jae]&&pct[R.gwan]>=pct[R.sik]){yong=R.in;reason='weak_gwan'}
+    else if(pct[R.jae]>=pct[R.sik]){yong=R.bi;reason='weak_jae'}
+    else{yong=R.in;reason='weak_sik'}}
+  else{method='eokbu';
+    if(pct[R.bi]>=pct[R.in]){if(pct[R.gwan]>=8){yong=R.gwan;reason='strong_bi_gwan'}else{yong=R.sik;reason='strong_bi_sik'}}
+    else{yong=R.jae;reason='strong_in'}}
+  const hee=(yong+4)%5,gi=(yong+3)%5;
+  // 大運
+  const yang=r.yS%2===0,fwd=(yang&&gender==='m')||(!yang&&gender==='f');
+  let target=null;for(const j of r.jie){if(fwd){if(j.ms>r.kst){target=j;break}}else if(j.ms<=r.kst)target=j}
+  let num=Math.round(Math.abs(target.ms-r.kst)/864e5/3);if(num<1)num=1;if(num>10)num=10;
+  const m60=idx60(P.month.s,P.month.z),dae=[];
+  for(let i=0;i<7;i++){const g=((m60+(fwd?1:-1)*(i+1))%60+60)%60;dae.push({age:num+i*10,year:r.solar.y+num-1+i*10,s:g%10,z:g%12})}
+  // 연애: 配偶者星 (male 財, female 官) and 配偶者宮 (日支)
+  const starEl=gender==='f'?R.gwan:R.jae,starGods=[];
+  keys.forEach(k=>{if(k!=='day'&&GAN_EL[P[k].s]===starEl)starGods.push(tenGod(dS,P[k].s));if(mainEl(P[k].z)===starEl)starGods.push(tenGod(dS,ZHI_MAIN[P[k].z]))});
+  const honjap=gender==='f'?(starGods.includes('正官')&&starGods.includes('偏官')):(starGods.includes('正財')&&starGods.includes('偏財'));
+  const dz=P.day.z,palaceGod=tenGod(dS,ZHI_MAIN[dz]),palaceStage=stage(dS,dz);
+  const rel=[];['year','month','hour'].forEach(k=>{if(!P[k])return;const z=P[k].z;
+    if(isClash(dz,z))rel.push({k,t:'clash',z});else if(isLiuhe(dz,z))rel.push({k,t:'liuhe',z});else if(isWonjin(dz,z))rel.push({k,t:'wonjin',z});else if(isHyung(dz,z))rel.push({k,t:'hyung',z})});
+  // 연애 관련 신살
+  const zs=keys.map(k=>P[k].z),sin=[];
+  const otherZ=k=>keys.filter(x=>x!==k).map(x=>P[x].z);
+  if(otherZ('day').includes(PEACH[dz%4])||otherZ('year').includes(PEACH[P.year.z%4]))sin.push('dohwa');
+  if(zs.includes(HONG[dS]))sin.push('hongyeom');
+  if(otherZ('day').includes(HORSE[dz%4]))sin.push('yeokma');
+  if(otherZ('day').includes(CANOPY[dz%4]))sin.push('hwagae');
+  if(GOEGANG.includes(GAN[dS]+ZHI[dz]))sin.push('goegang');
+  if(keys.some(k=>BAEKHO.includes(GAN[P[k].s]+ZHI[P[k].z])))sin.push('baekho');
+  if(YANGIN[dS]!==undefined&&zs.includes(YANGIN[dS]))sin.push('yangin');
+  if(keys.some((k,i)=>keys.slice(i+1).some(k2=>isWonjin(P[k].z,P[k2].z))))sin.push('wonjin');
+  return {count,pct,me,help,level,yong,hee,gi,method,reason,deukryeong,deukji,deukse,num,fwd,dae,
+    love:{starEl,starGods,honjap,palaceGod,palaceStage,rel,sin}};
+}
+return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuhe,isSamhap,isClash,isHyung,isWonjin,tenGod};
+})();
+
+(function(){
+  const $=s=>document.querySelector(s);
+  /* Analytics (hosted build only): each screen gets its own URL so Vercel Web Analytics counts it; UTM query is kept on every screen */
+  const HOSTED=!!document.querySelector('meta[name="chill-hosted"]');
+  let depth=0,popping=false,ignorePop=false;
+  function nav(path){if(!HOSTED||popping||location.pathname===path)return;history.pushState({d:++depth},'',path+location.search)}
+  function ev(name,data){if(HOSTED&&window.va)try{window.va('event',data?{name,data}:{name})}catch(e){}}
+  function back(){if(HOSTED&&depth>0)history.back();else uiBack()}
+  function hardHome(){if(HOSTED&&depth>0){ignorePop=true;history.go(-depth);depth=0}}
+  addEventListener('popstate',()=>{if(ignorePop){ignorePop=false;return}depth=Math.max(0,depth-1);popping=true;try{uiBack()}finally{popping=false}});
+  const navBtns=[...document.querySelectorAll('.nav button')];
+  const toastEl=$('#toast');let tt;
+  function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2200)}
+  function setNav(k){navBtns.forEach(b=>b.dataset.nav===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+
+  /* Helpers shared by the language packs */
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const kw=t=>`<span class="kw">${t}</span>`;
+  const gj=(s,z)=>SAJU.GAN[s]+SAJU.ZHI[z],gjk=(s,z)=>SAJU.GAN_KO[s]+SAJU.ZHI_KO[z];
+  const pad=n=>String(n).padStart(2,'0');
+  const ELN='木火土金水',ELH='木火土金水';
+  const LVH=['極弱','太弱','身弱','中和','身强','太强','極旺'],LVKO=['극약','태약','신약','중화','신강','태강','극왕'];
+  const LVCOL=['#f6d3d3','#f0b5b5','#eb9a9a','#e57e7e','#cc5c5c','#b44744','#982923'];
+  /* Korean particle picker: a after a final consonant (batchim), b after a vowel */
+  const jo=(w,a,b)=>{const s=String(w),c=s.charCodeAt(s.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?a:b};
+  const E=i=>L.el[i],EF=i=>L.elF(i);
+  const ok=b=>b?`<b style="color:#2f7d4e">${L.yes}</b>`:`<b style="color:#b5413b">${L.no}</b>`;
+  const PAGE_TERMS=[['ilgan','sipseong','yongsin','hapchung','dohwa'],['saju','ganji','ilgan','sipseong','unseong','sinsal','gwiin','mudang'],['ohaeng'],['wolryeong','ohaeng'],['yongsin','johu'],['singang','deuk','ilgan'],['daeun','koreanAge'],['seun','dohwa','spouse'],['spouse','honjap','lovesin','tti','hapchung','inman']];
+  const I18N={};
+  /* ===== မြန်မာ (Burmese) — original copy ===== */
+  I18N.my={
+    htmlLang:'my',
+    back:'နောက်သို့',search:'ရှာဖွေရန်',glossTitle:'ကိုရီးယား ဝေါဟာရ ရှင်းလင်းချက်',searchPh:'ဘာကို ရှာချင်ပါသလဲ',close:'ပိတ်ရန်',langAria:'ဘာသာစကား ပြောင်းရန်',
+    noResults:'ရှာဖွေမှု ရလဒ် မရှိပါ',
+    invFriend:'သူငယ်ချင်း',
+    cardAria:'ဂျိုဆွန် ဗေဒင် ဖွင့်ရန်',badge:'ကိုရီးယား ဆာဂျူ',charAlt:'ကိုရီးယား နတ်ကတော် ဇာတ်ကောင်',
+    cardTitle:'ဂျိုဆွန် ဗေဒင်',cardK:'K-ဗေဒင်',cardSub:'ကိုရီးယား ဗေဒင်ဖြင့် ကိုယ့်ရဲ့ ကံကြမ္မာကို ရှာဖွေကြည့်ပါ',
+    navHome:'ပင်မ',navFortune:'ယနေ့ ကံကြမ္မာ',navMap:'မြေပုံ',
+    loveTitle:'အချစ်ဗေဒင်',loveSub:'‘ သူနဲ့ ကိုယ်၊ ကံကြမ္မာလား၊ တိုက်ဆိုင်မှုလား? ’',s0cta:'သွားစစ်ကြည့်မယ်',
+    s1quote:'“ နှစ်ယောက်ရဲ့ ရေစက်ကို မကြည့်ခင်၊<br>မေးခွန်း အနည်းငယ်လောက် မေးပါရစေ။ ”',s1cta:'ကောင်းပြီ၊ ဘာတွေ သိချင်လဲ?',
+    next:'ရှေ့ဆက်မယ်',
+    fName:'အမည်',fNamePh:'အမည်ကို ရိုက်ထည့်ပါ',fDate:'မွေးနေ့',solar:'နေပြက္ခဒိန်',lunar:'လပြက္ခဒိန်',leap:'ဝါထပ်လ',
+    lunarHint:'ကိုရီးယား (တရုတ်) လပြက္ခဒိန် ဖြစ်ပါတယ်။ မြန်မာ လပြက္ခဒိန် မဟုတ်ပါ။ မသေချာရင် နေပြက္ခဒိန် (ပုံမှန် ရက်စွဲ) ကို ရွေးပါ။',
+    errDate:'ရက်စွဲ မှန်ကန်စွာ ထည့်ပါ',fTime:'မွေးချိန်',noTime:'အချိန် မသိပါ',fTimePh:'မွေးချိန် ထည့်ပါ (ဥပမာ 13:20)',
+    tzHint:'မြန်မာ စံတော်ချိန် (UTC+6:30) နဲ့ ထည့်ပါ။',errTime:'အချိန် မှန်ကန်စွာ ထည့်ပါ (00:00 – 23:59)',
+    fGender:'ကျား / မ',male:'အမျိုးသား',female:'အမျိုးသမီး',
+    whoMe:'ကိုယ့် အချက်အလက်',whoYou:'တစ်ဖက်လူရဲ့ အချက်အလက်',submit:'ဆာဂျူ ကြည့်မယ်',
+    glossAll:'ဝေါဟာရ အားလုံး ကြည့်မယ်',
+    toastNet:'ချိတ်ဆက်မှု ပြဿနာ ဖြစ်နေပါတယ်။ အင်တာနက် စစ်ပြီး ခဏနေ ပြန်ကြိုးစားပါ',
+    toastCalc:'တွက်ချက်ရာမှာ ပြဿနာ ဖြစ်ပါတယ်။ ရက်စွဲကို ပြန်စစ်ပါ',
+    homeBtn:'ပင်မသို့ ပြန်မယ်',
+    quote:t=>'“ '+t+' ”',
+    /* Result pages */
+    el:['သစ်','မီး','မြေ','သတ္တု','ရေ'],
+    elF:i=>I18N.my.el[i]+' ('+ELH[i]+')',
+    elRow:i=>I18N.my.el[i]+' '+ELH[i],
+    lvDesc:['အလွန်အားနည်း','များစွာအားနည်း','အားနည်း','ချိန်ခွင်လျှာညီ','အားကောင်း','များစွာအားကောင်း','အလွန်အားကောင်း'],
+    pctLab:['ချို့တဲ့','နည်း','သင့်တင့်','များ','အလွန်များ'],
+    guide:[
+      "ဒါက ဒီနေ့ သင့်ရဲ့ အချစ်ကံပါ။ ဒီနေ့ရဲ့ 日辰 (နေ့ရဲ့ ကောင်းကင်ပင်စည်နဲ့ မြေအကိုင်း) ကို သင့်ဆာဂျူနဲ့ ယှဉ်ပြီး ဝတ်စားဆင်ယင်ပုံ၊ တစ်ဖက်လူကို ဆက်ဆံပုံကို အကြံပေးထားပါတယ်။ နေ့တိုင်း ပြောင်းလဲပါတယ်။",
+      "ဒါက သင့်ရဲ့ ဆာဂျူ ဇယားပါ။ မွေးနှစ် (年)၊ လ (月)၊ ရက် (日)၊ အချိန် (時) လေးခုကို ‘တိုင်လေးတိုင်’ လို့ခေါ်ပါတယ်။ အပေါ်တန်းက ကောင်းကင်ပင်စည်၊ အောက်တန်းက မြေအကိုင်းပါ။ 日 တိုင်ရဲ့ အပေါ်စာလုံး (日干) က သင်ကိုယ်တိုင်ပါ။",
+      "ဆာဂျူ စာလုံးတိုင်းမှာ သစ်၊ မီး၊ မြေ၊ သတ္တု၊ ရေ ဆိုတဲ့ ဒြပ်စင်ငါးပါး ရှိပါတယ်။ အပြာမြှားက တစ်ခုက နောက်တစ်ခုကို မွေးပေးတာ (生)၊ အနီမြှားက ထိန်းချုပ်တာ (克) ပါ။ ဂဏန်းက သင့်ဇယားထဲမှာ ဘယ်နှစ်လုံး ပါလဲ ပြတာပါ။",
+      "စာလုံးအရေအတွက်ထက် တကယ့်အားကို ကြည့်တာပါ။ မွေးလ (月) ကို နှစ်ဆ အလေးပေးပြီး မြေအကိုင်းထဲ ဝှက်ထားတဲ့ ဒြပ်စင်တွေကိုပါ ထည့်တွက်ထားလို့ အရေအတွက်နဲ့ ကွာနိုင်ပါတယ်။ ‘ကိုယ့်ဒြပ်စင်’ က 日干 ရဲ့ ဒြပ်စင်ပါ။",
+      "용신 က သင့်ကို အကူအညီ အများဆုံးပေးတဲ့ ဒြပ်စင်၊ 희신 က 용신 ကို ထောက်ပံ့ပေးတဲ့ ဒြပ်စင်၊ 기신 က သတိထားရမယ့် ဒြပ်စင်ပါ။ ကိုရီးယားမှာ အရောင်၊ ဦးတည်ရာ၊ အလုပ် ရွေးတဲ့အခါ 용신 ကို ကိုးကားလေ့ရှိပါတယ်။",
+      "日干 (သင်ကိုယ်တိုင်) ရဲ့ အားအင်ကို ခုနစ်ဆင့်နဲ့ ပြထားတာပါ။ အားကောင်းရင် ကိုယ့်လမ်းကိုယ် ထွင်တတ်ပြီး၊ အားနည်းရင် ပတ်ဝန်းကျင်နဲ့ ပေါင်းစပ်တတ်ပါတယ်။ ဘယ်အဆင့်မှ ကောင်းတာ၊ ဆိုးတာ မဟုတ်ပါဘူး။",
+      "대운 က ဆယ်နှစ်တစ်ကြိမ် ပြောင်းလဲတဲ့ ဘဝရဲ့ ကြီးမားတဲ့ ကံရေစီးကြောင်းပါ။ ကိုရီးယားနည်းမှာ မွေးကတည်းက အသက် ၁ နှစ်လို့ ရေတွက်လို့ အသက်က တစ်နှစ် ပိုနေနိုင်ပါတယ်။",
+      "လာမယ့် နှစ်နှစ်အတွင်း အချစ်နဲ့ တွေ့နိုင်ခြေ မြင့်တဲ့ လတွေပါ။ 桃花 (도화)၊ အချစ်ကြယ်၊ နေ့အကိုင်းနဲ့ 合 ဖြစ်တဲ့ လတွေကို ရွေးထားပါတယ်။",
+      "နောက်ဆုံးအနေနဲ့ သင့်ဆာဂျူရဲ့ ခံစားချက်နဲ့ လိုက်ဖက်မယ့်သူကို ပြောပြပါမယ်။ အောက်ဆုံးက ‘လင့်ခ် ကူးယူမယ်’ နဲ့ သူငယ်ချင်းတွေကို မျှဝေနိုင်ပါတယ်။"
+    ],
+    sajuOf:n=>`${n} ရဲ့ ဆာဂျူ`,
+    lunarLine:(d,lp)=>`လပြက္ခဒိန် ${d}${lp?' (ဝါထပ်လ)':''}`,
+    rowG:{ten:'ဆယ်ကြယ်',gan:'ကောင်းကင်ပင်စည်',zhi:'မြေအကိုင်း',stage:'ဘဝစက်ဝန်း ၁၂',sinsal:'ကံအမှတ်အသား',gwiin:'ကူညီမည့်သူ'},
+    none:'(မရှိ)',
+    wheelAria:'ဒြပ်စင်ငါးပါး ဖြန့်ကျက်မှု',
+    elOf:n=>`${n} ရဲ့ ဒြပ်စင်ငါးပါး`,
+    distT:'ဒြပ်စင် ဖြန့်ကျက်မှု: မြင်သာတဲ့ ဒြပ်စင် ညီမျှမှု',gen:'မွေးပေး (生)',kek:'ထိန်းချုပ် (克)',
+    myEl:'ကိုယ့်ဒြပ်စင်',ratioT:'ဒြပ်စင် အချိုး: ဆာဂျူထဲက တကယ့် အားအင်',
+    yongOf:n=>`${n} ရဲ့ 용신`,
+    yongCells:[['용신','အကူအညီ ဒြပ်စင်'],['희신','ထောက်ပံ့ ဒြပ်စင်'],['기신','သတိထားရန်']],
+    yongNote:'* 日干 ၏ အားအင် (억부) ကို အခြေခံ၍ တွက်ထားသော ရလဒ် ဖြစ်ပါသည် *',
+    strOf:n=>`${n} ရဲ့ 신강신약`,
+    verdict:(ds,dk,h,k,d)=>`日干 <em>‘${ds} (${dk})’</em>၊ <em>‘${h} (${k})’</em><br>${d} ဖြစ်သော ဆာဂျူ ဖြစ်ပါသည်။`,
+    daeOf:n=>`${n} ရဲ့ 대운 ဇယား`,
+    daeSub:(n,num)=>`${n} ရဲ့ 대운 သည် <b>အသက် ${num} နှစ်မှ စ၍ ၁၀ နှစ်တစ်ကြိမ်</b> ပြောင်းလဲပါသည်။`,
+    age:a=>`${a} နှစ်`,
+    noonNote:'* မွေးချိန် မသိသဖြင့် နေ့လယ် ၁၂ နာရီဖြင့် တွက်ထားပါသည် *',
+    animal:['ကြွက်','နွား','ကျား','ယုန်','နဂါး','မြွေ','မြင်း','ဆိတ်','မျောက်','ကြက်','ခွေး','ဝက်'],
+    matchOf:n=>`${n} နဲ့ လိုက်ဖက်တဲ့သူ`,
+    m1q:(a,b)=>`日干 ဒြပ်စင်က ${a} သို့မဟုတ် ${b} ဖြစ်သူ`,
+    m1why:'သင့် 용신·희신 ဒြပ်စင် ဖြစ်လို့ သင့်ကို ဖြည့်ဆည်းပေးမယ့်သူပါ။',
+    m2q:'日干 ချင်း 合 (합) ဖြစ်သူ',
+    m2why:s=>`သင့် 日干 ${s} နဲ့ သဘာဝအတိုင်း ဆွဲဆောင်မှု ရှိတဲ့ ပေါင်းစပ်မှုပါ။`,
+    m3q:'နေ့အကိုင်း (日支) ကိုက်ညီသူ',
+    m3why:z=>`日支 က အိမ်ထောင်ဖက်နေရာ ဖြစ်ပြီး ${z} နဲ့ 六合·三合 ဖြစ်တဲ့ အကိုင်းတွေပါ။`,
+    m4q:'လိုက်ဖက်တဲ့ 띠 (မွေးနှစ် တိရစ္ဆာန်)',m4bad:'သတိထားရမယ့် 띠',
+    m4why:(an,z)=>`သင်က ${an} နှစ်ဖွား (${z}) ဖြစ်ပါတယ်။`,
+    matchNote:'* ကိုရီးယား ရိုးရာ 궁합 အယူအဆ ဖြစ်ပြီး ဖျော်ဖြေရေးအတွက်သာ ဖြစ်ပါသည် *',
+    /* Narrative */
+    pillar:{year:'年柱',month:'月柱',hour:'時柱'},unknown:'(မသိ)',
+    stemLove:[
+      "မတ်မတ်ရပ်တဲ့ သစ်ပင်ကြီးလို ဖြောင့်မတ်ပြီး ယုံကြည်စိတ်ချရသူပါ။ အချစ်မှာလည်း ဦးဆောင်ချင်ပြီး ချစ်သူကို ကာကွယ်ပေးတတ်ပါတယ်။",
+      "ပန်းနွယ်လို နူးညံ့ပြီး လိုက်လျောညီထွေ ရှိသူပါ။ အပြင်က တိတ်ဆိတ်ပေမယ့် အတွင်းမှာ ချစ်ခြင်းကို ပြင်းပြင်းပြပြ လိုချင်ပါတယ်။",
+      "နေမင်းလို တောက်ပပြီး ပွင့်လင်းသူပါ။ ချစ်ရင် ပြတ်ပြတ်သားသား ဖော်ပြပြီး ပတ်ဝန်းကျင်ကို ပျော်ရွှင်စေပါတယ်။",
+      "ဖယောင်းတိုင်မီးလို နွေးထွေးပြီး အသေးစိတ် ဂရုစိုက်တတ်သူပါ။ တိတ်တဆိတ် စောင့်ရှောက်ပေးတဲ့ အချစ်မျိုး ပေးတတ်ပါတယ်။",
+      "တောင်ကြီးလို တည်ငြိမ်ပြီး သည်းခံနိုင်သူပါ။ အချစ်မှာ နှေးပေမယ့် တစ်ခါချစ်ရင် ရေရှည် တည်မြဲပါတယ်။",
+      "လယ်မြေလို ပြုစုပျိုးထောင်တတ်သူပါ။ ချစ်သူ ဘာလိုလဲဆိုတာ မမေးဘဲ သိတတ်ပါတယ်။",
+      "သံမဏိလို ပြတ်သားပြီး သစ္စာရှိသူပါ။ ချစ်ရင် ကတိကို အသက်လို တန်ဖိုးထားပါတယ်။",
+      "ကျောက်မျက်ရတနာလို သပ်ရပ်ပြီး အလှကို နားလည်သူပါ။ အချစ်မှာ ခံစားချက် နူးညံ့ပြီး ဂရုစိုက်ခံချင်ပါတယ်။",
+      "သမုဒ္ဒရာလို နက်ရှိုင်းပြီး လွတ်လပ်မှုကို ချစ်သူပါ။ ဆွဲဆောင်မှု ပြင်းပြီး ချစ်သူကို အသစ်အဆန်းတွေ ပြတတ်ပါတယ်။",
+      "မိုးစက်လို ညင်သာပြီး ခံစားချက် ထက်မြက်သူပါ။ စကားမပြောခင် တစ်ဖက်လူ စိတ်ကို အရင် ဖတ်တတ်ပါတယ်။"],
+    elMany:["တိုးတက်ချင်စိတ် ပြင်းပြီး စိတ်ရင်းကောင်း","စိတ်အားထက်သန်ပြီး ချစ်ခြင်းကို ပွင့်ပွင့်လင်းလင်း ပြတတ်","တည်ငြိမ်ပြီး ယုံကြည်ရ","ပြတ်သားပြီး စည်းကမ်းရှိ","ခံစားချက် နက်ရှိုင်းပြီး ဉာဏ်ထက်"],
+    elLack:["အစပြုဖို့ တွန့်ဆုတ်တတ်","ခံစားချက် ဖော်ပြဖို့ ခက်တတ်","စိတ်ငြိမ်ဖို့ အချိန်ယူရတတ်","ဆုံးဖြတ်ဖို့ ခက်တတ်","အနားယူဖို့ မေ့တတ်"],
+    sinTxt:{'年殺':"桃花 (도화) လို့လည်း ခေါ်ပြီး လူတွေ ဆွဲဆောင်ခံရလွယ်ပါတယ်",'驛馬殺':"ခရီးသွားရင်း၊ နေရာပြောင်းရင်း အချစ်နဲ့ တွေ့တတ်ပါတယ်",'華蓋殺':"ကိုယ်ပိုင်ကမ္ဘာ ရှိပြီး အနုပညာဆန်တဲ့ ဆွဲဆောင်မှု ရှိပါတယ်",'將星殺':"ဦးဆောင်တတ်ပြီး လူအုပ်ထဲမှာ ထင်ရှားပါတယ်",'天殺':"ကံကြမ္မာလို ရုတ်တရက် တွေ့ဆုံမှုမျိုး ရှိတတ်ပါတယ်",'月殺':"အတွင်းစိတ် ခိုင်မာပြီး ဆက်ဆံရေးကို နက်နက်နဲနဲ လိုချင်ပါတယ်",'攀鞍殺':"တည်ငြိမ်တဲ့ အခြေအနေကို နှစ်သက်ပါတယ်",'亡身殺':"အတွင်းထဲက ဆွဲဆောင်မှုကို လျှို့ဝှက်ထားတတ်ပါတယ်",'地殺':"လှုပ်ရှားမှု များပြီး လူသစ်တွေ တွေ့ခွင့် များပါတယ်"},
+    elColor:["အစိမ်း","အနီ၊ ပန်းရောင်","အဝါ၊ ဝါညို","အဖြူ၊ ရွှေရောင်","အနက်၊ အပြာရင့်"],
+    elDir:["အရှေ့","တောင်","အလယ်","အနောက်","မြောက်"],
+    elPlace:["သစ်ပင်ပန်းမန်တွေ ရှိတဲ့ ပန်းခြံ၊ ကော်ဖီဆိုင်","ပွဲတော်၊ မီးရောင်တောက်ပတဲ့ နေရာ","အိမ်လို နွေးထွေးတဲ့ စားသောက်ဆိုင်","ပြခန်း၊ ဈေးဝယ်စင်တာ","မြစ်ကမ်း၊ ပင်လယ်ကမ်း"],
+    godLove:{'比肩':"သူငယ်ချင်းလို ဆက်ဆံရေး၊ ပြိုင်ဘက်လည်း ပေါ်တတ်တဲ့ ကာလ",'劫財':"လူမှုဆက်ဆံရေး ကျယ်ပြန့်ပြီး ပြိုင်ဘက် သတိထားရမယ့် ကာလ",'食神':"ကိုယ့်ကိုယ်ကို သဘာဝကျကျ ဖော်ပြနိုင်လို့ ဆွဲဆောင်မှု တက်လာမယ့် ကာလ",'傷官':"ထူးခြားတဲ့ ဆွဲဆောင်မှု ပေါ်ပြီး ရင်ခုန်စရာ ဖူးစာ များမယ့် ကာလ",'偏財':"လူသစ်တွေနဲ့ တွေ့ခွင့် များပြီး ပေါ့ပေါ့ပါးပါး ချိန်းတွေ့မှု များမယ့် ကာလ",'正財':"တည်ငြိမ်တဲ့ ချစ်သူ ရနိုင်ပြီး လက်တွဲဖော် ဆုံဖြတ်ရမယ့် ကာလ",'偏官':"ပြင်းထန်တဲ့ ဆွဲဆောင်မှုနဲ့ ရုတ်တရက် အချစ် ဝင်လာမယ့် ကာလ",'正官':"ယုံကြည်ရတဲ့ လူကောင်းနဲ့ တွေ့ပြီး အိမ်ထောင်ရေးအထိ စဉ်းစားမယ့် ကာလ",'偏印':"ကိုယ့်အတွင်းစိတ်ကို လေ့လာပြီး ကိုယ့်ကိုယ်ကို ပြင်ဆင်မယ့် ကာလ",'正印':"ဂရုစိုက်ခံရပြီး အကူအညီ ပေးမယ့်သူ ပေါ်လာမယ့် ကာလ"},
+    stTable:c=>`<section class="story"><h4>ကိုယ့် ဆာဂျူ မူလဇယား ခွဲခြမ်းချက်</h4><p class="sub">မွေးရာပါ စရိုက်နဲ့ တစ်ဖက်လူ မြင်တဲ့ ပထမ အထင်အမြင်</p>
+      <p>${c.name}၊ သင့်ရဲ့ ${kw('日柱')} က <b>${c.ilju} (${c.iljuK})</b> ဖြစ်ပါတယ်။ ${kw('日干')} ${c.ds} (${E(c.me)}) က သင်ကိုယ်တိုင်ပါ။ ${L.stemLove[c.dsi]}</p>
+      <p>${c.pil('year')}၊ ${c.pil('month')}၊ ${c.pil('hour')} တို့နဲ့ ပေါင်းကြည့်ရင် ${kw(EF(c.many))} ဒြပ်စင် အများဆုံး ပါလို့ ${L.elMany[c.many]}တဲ့ အရည်အသွေး ထင်ရှားပါတယ်။${c.lack.length?` ${c.lack.map(i=>kw(EF(i))).join('၊ ')} မရှိလို့ ${c.lack.map(i=>L.elLack[i]).join('၊ ')}ပါတယ်။`:''}</p>
+      <p>${kw('神殺')} ထဲမှာ ${c.sins.map(x=>kw(x)).join('၊ ')} ပါပါတယ်။ ${c.sins.filter(x=>L.sinTxt[x]).slice(0,2).map(x=>`${x} က ${L.sinTxt[x]}။`).join(' ')}</p></section>`,
+    stDist:c=>`<section class="story"><h4>ဒြပ်စင်ငါးပါး ဟန်ချက်</h4><p class="sub">ဘယ်ဒြပ်စင်တွေက သင့်ကို ဖန်တီးထားလဲ</p>
+      <p>သင့်ဇယားထဲမှာ ${c.order.filter(i=>c.count[i]).map(i=>`${kw(EF(i))} ${c.count[i]} လုံး`).join('၊ ')} ပါပါတယ်။ ${kw('生')} စက်ဝိုင်းအရ ${E(c.o0)} က ${E(c.o1)} ကို မွေးပေးလို့ ${E(c.o1)} ဒြပ်စင် ပိုင်ရှင်နဲ့ တွေ့ရင် သင်က ပေးဆပ်တတ်တဲ့ ဘက် ဖြစ်တတ်ပါတယ်။</p></section>`,
+    stRatio:c=>`<section class="story"><h4>တကယ့် အားအင် ဘယ်မှာ စုနေလဲ</h4><p class="sub">မွေးလ (月令) နဲ့ ဝှက်ထားတဲ့ ဒြပ်စင် (支藏干) ကို ထည့်တွက်ထားပါတယ်</p>
+      <p>အားအကောင်းဆုံးက ${kw(EF(c.hi))} <b>${c.pHi}%</b> ဖြစ်လို့ အချစ်မှာ ${L.elMany[c.hi]}တဲ့ ဘက်ကို ဦးစားပေးတတ်ပါတယ်။ အားအနည်းဆုံး ${kw(EF(c.lo))} <b>${c.pLo}%</b> ကြောင့် ${L.elLack[c.lo]}ပါတယ်။ ${E(c.lo)} ဒြပ်စင် အားကောင်းတဲ့သူက သင့်ကို ဖြည့်ဆည်းပေးနိုင်ပါတယ်။</p></section>`,
+    yongWhy:{hot:"နွေရာသီ (巳午未 လ) မွေးပြီး မီး အားကြီးလို့ အေးမြစေမယ့် ရေ ကို 調候用神 အဖြစ် ရွေးပါတယ်။",
+      cold:"ဆောင်းရာသီ (亥子丑 လ) မွေးပြီး ရေ အားကြီးလို့ နွေးထွေးစေမယ့် မီး ကို 調候用神 အဖြစ် ရွေးပါတယ်။",
+      weak_gwan:"日干 အားနည်းပြီး 官星 (ဖိအား) များလို့ 官 ကို ပြောင်းပြီး ကိုယ့်ကို မွေးပေးမယ့် 印星 ကို ရွေးပါတယ် (殺印相生)။",
+      weak_jae:"日干 အားနည်းပြီး 財星 များလို့ (財多身弱) ကိုယ့်ဘက်က ဒြပ်စင် 比劫 ကို ရွေးပါတယ်။",
+      weak_sik:"日干 အားနည်းပြီး 食傷 (ထုတ်ပေးမှု) များလို့ ကိုယ့်ကို ပြန်ဖြည့်မယ့် 印星 ကို ရွေးပါတယ်။",
+      strong_bi_gwan:"日干 အားကောင်းပြီး 比劫 များလို့ ထိန်းညှိပေးမယ့် 官星 ကို ရွေးပါတယ်။",
+      strong_bi_sik:"日干 အားကောင်းပြီး 官星 နည်းလို့ အားကို ထုတ်ပေးမယ့် 食傷 ကို ရွေးပါတယ်။",
+      strong_in:"日干 အားကောင်းပြီး 印星 များလို့ 印 ကို ထိန်းမယ့် 財星 ကို ရွေးပါတယ်။"},
+    stYong:c=>`<section class="story"><h4>ကံကောင်းစေမယ့် ဒြပ်စင်</h4><p class="sub">${c.method==='johu'?'調候 (ရာသီ ဟန်ချက်)':'抑扶 (အားအင် ဟန်ချက်)'} နည်းနဲ့ ရွေးထားပါတယ်</p>
+      <p>${L.yongWhy[c.reason]} ဒါကြောင့် သင့် ${kw('用神')} က ${kw(EF(c.y))} ဖြစ်ပါတယ်။</p>
+      <p>အရေးကြီးတဲ့ ချိန်းတွေ့မှုမှာ ${kw(L.elColor[c.y])} အရောင် ဝတ်ပြီး ${L.elDir[c.y]} ဘက် ဦးတည်ရာ၊ ${L.elPlace[c.y]} လို နေရာမှာ တွေ့ရင် ကံကောင်းစေပါတယ်။ ${kw('喜神')} ${E(c.hee)} ကလည်း ကူညီပေးပြီး ${kw('忌神')} ${E(c.gi)} (${L.elColor[c.gi]}) ကိုတော့ အရေးကြီးတဲ့ နေ့တွေမှာ ရှောင်ကြည့်ပါ။</p></section>`,
+    yes:'ရ',no:'မရ',
+    stStrength:c=>{const t=c.lv<=2?"အားနည်းဘက် ဖြစ်လို့ ကိုယ့်ကို နားလည်ပေးပြီး ထောက်ပံ့ပေးမယ့်သူနဲ့ ပိုလိုက်ဖက်ပါတယ်။ ဆက်ဆံရေးမှာ ကိုယ့်လိုအပ်ချက်ကို ရှင်းရှင်း ပြောတတ်ဖို့ လိုပါတယ်။"
+        :c.lv===3?"ချိန်ခွင်လျှာ ညီတဲ့ ဆာဂျူ ဖြစ်လို့ ပေးတာနဲ့ ယူတာ မျှတပြီး လူအမျိုးမျိုးနဲ့ လိုက်လျောညီထွေ ဖြစ်နိုင်ပါတယ်။"
+        :"အားကောင်းဘက် ဖြစ်လို့ ကိုယ့်လမ်းကိုယ် ဦးဆောင်တတ်ပါတယ်။ ချစ်သူရဲ့ အမြင်ကို နားထောင်ပေးရင် ဆက်ဆံရေး ပိုလှပါမယ်။";
+      return `<section class="story"><h4>ကိုယ့် အားအင်နဲ့ အချစ်ပုံစံ</h4><p class="sub">得令 · 得地 · 得勢 သုံးချက်နဲ့ ဆုံးဖြတ်ထားပါတယ်</p>
+      <p>${kw('得令')} (မွေးလက ကူညီလား): ${ok(c.dr)} · ${kw('得地')} (日支 မှာ အမြစ်ရှိလား): ${ok(c.dj)} · ${kw('得勢')} (ကျန်စာလုံးတွေ ကူညီလား): ${ok(c.dse)}</p>
+      <p>ကူညီတဲ့ ဒြပ်စင် (比劫·印星) အားက <b>${c.help}%</b> ဖြစ်လို့ ${kw('日干')} ${c.ds} က ${kw(LVH[c.lv]+' ('+LVKO[c.lv]+')')} အဆင့်ပါ။ ${t}</p></section>`},
+    stDae:c=>{let t='';
+      if(c.cur)t=`အခု (${c.nowY}) သင်က ${kw(c.cur.gj+' ('+c.cur.gjk+')')} 대운 ထဲမှာ ရှိပါတယ်။ ${kw(c.cur.g+' ('+SAJU.KO[c.cur.g]+')')} 대운 ဖြစ်လို့ ${L.godLove[c.cur.g]} ဖြစ်ပါတယ်။`;
+      else t=`ပထမ 대운 က ${c.first} ခုနှစ်မှ စပါမယ်။`;
+      if(c.nxt)t+=` ${c.nxt.year} ခုနှစ်ကစပြီး ${kw(c.nxt.gj)} 대운 ရောက်ရင် ${L.godLove[c.nxt.g]} ဆီ ပြောင်းသွားပါမယ်။`;
+      return `<section class="story"><h4>လက်ရှိ 대운 နဲ့ အချစ်</h4><p class="sub">ဆယ်နှစ်တာ ကံရေစီးကြောင်း</p><p>${t}</p></section>`},
+    yr:y=>`${y} ခုနှစ်`,mo:(m,g)=>`${m} လ (${g})`,
+    charm:'ဆွဲဆောင်မှု အလားအလာ: ',meet:'ဖူးစာ တွေ့နိုင်ခြေ: ',point:'ထူးခြားချက်: ',tip:'နည်းဗျူဟာ: ',
+    whenH:'ဘယ်တော့ တွေ့မလဲ?',whenSub:`${kw('歲運')} နဲ့ ${kw('月運')} နဲ့ ကြည့်တဲ့ နောက်တစ်ကြိမ် အချစ်ကာလ`,whenEmpty:'လာမယ့် နှစ်နှစ်အတွင်း ထူးခြားတဲ့ လ မတွေ့ပါ။',
+    whenOf:n=>`${n} ရဲ့ အချစ်ကာလ`,whenNote:'ဖူးစာ တွေ့နိုင်ခြေ (၅ မှတ် ပြည့်)',
+    whyTxt:{peach:["桃花 (도화) ဝင်တဲ့ လ ဖြစ်လို့ ဆွဲဆောင်မှု အမြင့်ဆုံးပါ။ လူတွေရဲ့ အကြည့်က သင့်ဆီ ရောက်လာပါမယ်။","ပုံစံသစ် ပြောင်းကြည့်ပါ၊ လူစုလူဝေး ပွဲတွေကို ရဲရဲ သွားပါ။"],
+      hong:["紅艶 (홍염) ဝင်တဲ့ လ ဖြစ်လို့ ရင်ခုန်စရာ ဆွဲဆောင်မှု ပြင်းပါတယ်။","ကိုယ့်ခံစားချက်ကို ရိုးရိုးသားသား ပြပါ၊ ညနေပိုင်း ချိန်းတွေ့မှုက ကံကောင်းပါတယ်။"],
+      star:["配偶者星 (ချစ်သူကြယ်) ဝင်လာတဲ့ လ ဖြစ်လို့ ဆက်ဆံရေး အသစ် စတင်နိုင်ခြေ အမြင့်ဆုံးပါ။","မိတ်ဆက်ပေးတာကို လက်ခံပါ၊ ကိုယ့်ခံစားချက်ကို ရဲရဲ ပြောပါ။"],
+      ystar:["ဒီနှစ်ရဲ့ 歲運 မှာ 配偶者星 ပါလို့ နှစ်တစ်နှစ်လုံး အချစ်ကံ ပွင့်နေပါတယ်။","အဆက်အသွယ် ပြတ်နေတဲ့ သူငယ်ချင်းတွေနဲ့ ပြန်ဆက်သွယ်ကြည့်ပါ။"],
+      hap:["配偶者宮 (日支) နဲ့ 六合 ဖြစ်တဲ့ လ ဖြစ်လို့ စိတ်ချင်း နီးစပ်တဲ့သူ တွေ့နိုင်ပါတယ်။","ကော်ဖီဆိုင်၊ ညနေ လမ်းလျှောက်ရင်း စကားများများ ပြောပါ။"],
+      samhap:["日支 နဲ့ 三合 ဖြစ်တဲ့ လ ဖြစ်လို့ ရည်မှန်းချက်တူတဲ့သူ ပေါ်လာနိုင်ပါတယ်။","သင်တန်း၊ အသင်းအဖွဲ့၊ အားကစားအသင်း ဝင်ကြည့်ပါ။"],
+      yong:["用神 ဒြပ်စင် လ ဖြစ်လို့ စိတ်ခံစားမှု ကောင်းပြီး ယုံကြည်မှု ပြည့်ပါတယ်။","用神 အရောင် ဝတ်ပြီး ချိန်းတွေ့ပါ။"]},
+    palaceGod:{'比肩':"သူငယ်ချင်းလို တန်းတူ ဆက်ဆံရေးကို လိုချင်ပါတယ်။ ကိုယ့်အမြင် ခိုင်မာလို့ အပေးအယူ မျှဖို့ လိုပါတယ်။",'劫財':"ချစ်သူအပေါ် ပိုင်ဆိုင်လိုစိတ် ပြင်းတတ်ပြီး ပြိုင်ဘက် ပေါ်လာရင် စိတ်လှုပ်ရှားတတ်ပါတယ်။",'食神':"ချစ်သူကို ပြုစုတတ်ပြီး ပျော်ရွှင်ဖွယ် နေ့စဉ်ဘဝ ဖန်တီးတတ်ပါတယ်။",'傷官':"စကားပြောကောင်းပြီး ဆွဲဆောင်မှု ရှိပေမယ့် ချစ်သူကို ဝေဖန်မိတတ်လို့ သတိထားရပါမယ်။",'偏財':"လူမှုဆက်ဆံရေး ကျယ်ပြီး ရက်ရောတဲ့ ချစ်သူ ဖြစ်တတ်ပါတယ်။",'正財':"တည်ငြိမ်ပြီး တာဝန်သိတဲ့ အိမ်ထောင်ရေးကို တန်ဖိုးထားပါတယ်။",'偏官':"ပြင်းထန်ပြီး ဆွဲဆောင်မှုရှိတဲ့ လူမျိုးကို သဘောကျတတ်ပြီး ဆက်ဆံရေးမှာ အပြောင်းအလဲ များနိုင်ပါတယ်။",'正官':"ယုံကြည်ရပြီး စည်းကမ်းရှိတဲ့ ချစ်သူကို နှစ်သက်ပြီး ရိုးရာ အိမ်ထောင်ရေးကို လိုချင်ပါတယ်။",'偏印':"ကိုယ်ပိုင်ကမ္ဘာ အရေးကြီးပြီး ခံစားချက်ကို အလွယ်တကူ မဖော်ပြတတ်ပါ။",'正印':"နွေးထွေးပြီး ဂရုစိုက်ပေးမယ့် ချစ်သူနဲ့ ဆုံတတ်ပါတယ်။"},
+    palaceStage:{'長生':"ချစ်သူနဲ့ အတူ ကြီးထွားတဲ့ ဆက်ဆံရေး",'沐浴':"ရင်ခုန်မှု များပြီး အချစ် ပြောင်းလဲမှု များတတ်တဲ့ ပုံစံ",'冠帶':"ချစ်သူရှေ့မှာ ကိုယ့်ကိုယ်ကို ပြချင်စိတ် ရှိတဲ့ ပုံစံ",'建祿':"အိမ်ထောင်ရေးမှာ ကိုယ်တိုင် ဦးဆောင်တတ်တဲ့ ပုံစံ",'帝旺':"ကိုယ့်အမြင် ခိုင်မာလို့ ချစ်သူနဲ့ အားပြိုင်တတ်တဲ့ ပုံစံ",'衰':"အေးဆေး တည်ငြိမ်တဲ့ ချစ်ခြင်း",'病':"ချစ်သူကို စိတ်ပူပြီး ဂရုစိုက်လွန်တတ်တဲ့ ပုံစံ",'死':"တစ်ယောက်တည်းကို အာရုံစိုက်ပြီး ခံစားချက် နက်ရှိုင်းတဲ့ ပုံစံ",'墓':"ခံစားချက်ကို သိမ်းထားပြီး ဖွင့်ဟဖို့ အချိန်ယူတတ်တဲ့ ပုံစံ",'絶':"ရုတ်တရက် ချစ်မိပြီး ရုတ်တရက် ပြတ်တတ်တဲ့ ပုံစံ",'胎':"အချစ်အသစ်ကို မျှော်လင့်ချက် ကြီးကြီးနဲ့ စတင်တတ်တဲ့ ပုံစံ",'養':"ချစ်သူရဲ့ ဂရုစိုက်မှုကို ခံယူချင်တဲ့ ပုံစံ"},
+    loveSin:{dohwa:['桃花殺','လူတွေကို သဘာဝအတိုင်း ဆွဲဆောင်ပြီး လူကြိုက်များတဲ့ ကံ'],hongyeom:['紅艶殺','ရင်ခုန်စရာ ဆွဲဆောင်မှု ပြင်းပြီး အချစ်ဇာတ်လမ်း များတတ်တဲ့ ကံ'],yeokma:['驛馬殺','ခရီး၊ နိုင်ငံခြား၊ နေရာပြောင်းရင်း ဖူးစာ တွေ့တတ်တဲ့ ကံ'],hwagae:['華蓋殺','ကိုယ်ပိုင်ကမ္ဘာ၊ အနုပညာဆန်တဲ့ ဆွဲဆောင်မှု'],goegang:['魁罡殺','ခေါင်းဆောင်စိတ် ပြင်းပြီး ကိုယ့်လမ်းကိုယ် လျှောက်တတ်တဲ့ စရိုက်'],baekho:['白虎殺','စွမ်းအင် ပြင်းထန်ပြီး ဆုံးဖြတ်ချက် မြန်တဲ့ စရိုက်'],yangin:['羊刃殺','ဇွဲကောင်းပြီး ပိုင်ဆိုင်လိုစိတ် ပြင်းတဲ့ စရိုက်'],wonjin:['怨嗔殺','ချစ်ပေမယ့် စိတ်ကောက်တတ်၊ အထင်လွဲတတ်တဲ့ ဆက်ဆံရေး ပုံစံ']},
+    zhiPos:{year:'年支',month:'月支',hour:'時支'},
+    relt:{clash:['沖','ဆက်ဆံရေးမှာ အပြောင်းအလဲ ရှိတတ်ပြီး အချိန်ယူ နားလည်ဖို့ လိုပါတယ်'],liuhe:['六合','တစ်ခါ ချစ်ရင် အတွယ်အတာ ကြီးပြီး ဆက်ဆံရေး တည်မြဲပါတယ်'],wonjin:['怨嗔','ချစ်ပေမယ့် အသေးအဖွဲ ကိစ္စမှာ စိတ်ကောက်တတ်ပါတယ်'],hyung:['刑','ချစ်သူကို ဖိအားပေးမိတတ်လို့ အနည်းငယ် လွှတ်ပေးဖို့ လိုပါတယ်']},
+    stLove:c=>{const starName=c.g==='f'?'官星 (正官·偏官)':'財星 (正財·偏財)';
+      const starTxt=c.n===0?`${kw('配偶者星')} ${starName} က ဇယားထဲ မရှိပါ။ ဒါက ဖူးစာ မရှိတာ မဟုတ်ဘဲ 大運·歲運 မှာ ${EF(c.starEl)} ဝင်လာတဲ့ ကာလမှာ အချစ် ပွင့်တတ်တယ်လို့ ဖတ်ပါတယ်။`
+        :c.n===1?`${kw('配偶者星')} ${kw(c.starGods[0])} တစ်လုံး သန့်သန့်ရှင်းရှင်း ရှိလို့ အချစ်မှာ ရည်ရွယ်ချက် ရှင်းပြီး တစ်ယောက်တည်းကို အာရုံစိုက်တတ်ပါတယ်။`
+        :`${kw('配偶者星')} ${c.starGods.map(kw).join('၊ ')} (${c.n} လုံး) ရှိလို့ ဖူးစာ ခွင့်အလမ်း များပြီး လူကြိုက်များပါတယ်။`;
+      const hon=c.honjap?` ${kw(c.g==='f'?'官殺混雜':'正偏財混雜')} ဖြစ်လို့ ဆွဲဆောင်မှု မတူတဲ့ လူနှစ်မျိုးကြား စိတ်ရှုပ်တတ်ပါတယ်။ ရွေးချယ်မှုကို ရှင်းရှင်းလင်းလင်း လုပ်ဖို့ အရေးကြီးပါတယ်။`:'';
+      const relTxt=c.rel.map(x=>`${kw('日支')} ${c.dz} က ${L.zhiPos[x.k]} ${x.z} နဲ့ ${kw(L.relt[x.t][0])} ဖြစ်လို့ ${L.relt[x.t][1]}။`).join(' ');
+      const sinTxt=c.sin.length?`<p>အချစ်နဲ့ ဆိုင်တဲ့ ${kw('神殺')}: ${c.sin.map(k=>`${kw(L.loveSin[k][0])} (${L.loveSin[k][1]})`).join('၊ ')}။</p>`:'<p>အချစ်နဲ့ ဆိုင်တဲ့ အထူး 神殺 (桃花·紅艶 စသည်) မပါလို့ ဆွဲဆောင်မှုက ရုတ်တရက် ထက် တဖြည်းဖြည်း ယုံကြည်မှုကနေ လာတတ်ပါတယ်။</p>';
+      return `<section class="story"><h4>အချစ် ဆာဂျူ အနှစ်ချုပ်</h4><p class="sub">配偶者宮 (日支) နဲ့ 配偶者星 နဲ့ ကြည့်တဲ့ ချစ်သူ ကံ</p>
+      <p>${kw('配偶者宮')} ဖြစ်တဲ့ ${kw('日支')} ${c.dz} မှာ ${kw(c.palaceGod)} ရှိလို့ ${L.palaceGod[c.palaceGod]} ${kw('十二運星')} က ${kw(c.palaceStage)} ဖြစ်လို့ ${L.palaceStage[c.palaceStage]} ပါ။</p>
+      <p>${starTxt}${hon}</p>${relTxt?`<p>${relTxt}</p>`:''}${sinTxt}</section>`},
+    /* Glossary */
+    termsT:'ဒီစာမျက်နှာက ကိုရီးယား ဝေါဟာရ (နှိပ်ပြီး ကြည့်ပါ)',
+    gloss:{
+      saju:['四柱 · 八字','사주팔자',"‘တိုင်လေးတိုင်’ လို့ အဓိပ္ပာယ်ရပါတယ်။ မွေးနှစ်၊ လ၊ ရက်၊ အချိန် လေးခုကို ကောင်းကင်ပင်စည်နဲ့ မြေအကိုင်း စာလုံး ရှစ်လုံး (八字) နဲ့ ဖော်ပြတဲ့ ကိုရီးယား ရိုးရာ ကံကြမ္မာ ဖတ်နည်းပါ။ တရုတ်ပြက္ခဒိန်ကနေ ဆင်းသက်လာပေမယ့် ကိုရီးယားမှာ အလုပ်၊ အိမ်ထောင်ဖက် ရွေးတဲ့အခါ အခုထိ လူကြိုက်များပါတယ်။"],
+      mudang:['巫堂','무당',"ကိုရီးယား ရိုးရာ ယုံကြည်မှု (巫俗) ရဲ့ နတ်ဝင်သည်ပါ။ မြန်မာ နတ်ကတော်နဲ့ ဆင်တူပြီး ‘굿’ (ဂွတ်) လို့ခေါ်တဲ့ ပူဇော်ပွဲ ကျင်းပပါတယ်။ လက်ထဲက ကြေးစည်ကလေးတွေ (방울) က နတ်ကို ခေါ်တဲ့ ပစ္စည်းပါ။ fated ရဲ့ ဇာတ်ကောင်က ဒီယဉ်ကျေးမှုကို အခြေခံ ဖန်တီးထားပါတယ်။"],
+      ganji:['天干 · 地支','천간 · 지지',"ကောင်းကင်ပင်စည် ၁၀ လုံး (甲乙丙丁戊己庚辛壬癸) နဲ့ မြေအကိုင်း ၁၂ လုံး (子丑寅卯辰巳午未申酉戌亥) ကို တွဲပြီး နှစ်၊ လ၊ ရက်၊ အချိန်ကို ၆၀ စက်ဝန်းနဲ့ ရေတွက်တာပါ။ ဇယားထဲက စာလုံးအပေါ်က အသံထွက် (임, 자 …) က ကိုရီးယား ဖတ်သံပါ။"],
+      ilgan:['日干','일간',"မွေးနေ့ (日) တိုင်ရဲ့ အပေါ်စာလုံးပါ။ ကိုရီးယား ဆာဂျူမှာ ဒါကို ‘ကိုယ်တိုင်’ လို့ သတ်မှတ်ပြီး ကျန်စာလုံးအားလုံးကို ဒီစာလုံးနဲ့ ဆက်စပ်ပြီး ကြည့်ပါတယ်။ 日柱 (일주) က 日 တိုင် နှစ်လုံးလုံးကို ခေါ်တာပါ။"],
+      sipseong:['十星 · 十神','십성',"日干 နဲ့ တခြားစာလုံးတွေရဲ့ ဆက်ဆံရေး ၁၀ မျိုးပါ။ 比肩·劫財 = သူငယ်ချင်း၊ ပြိုင်ဘက်။ 食神·傷官 = ကိုယ့်ကိုယ်ကို ဖော်ပြမှု၊ အနုပညာ။ 偏財·正財 = ငွေကြေး၊ ယောက်ျားအတွက် ချစ်သူ။ 偏官·正官 = စည်းကမ်း၊ မိန်းမအတွက် ချစ်သူ။ 偏印·正印 = ပညာ၊ ထောက်ပံ့မှု။"],
+      unseong:['十二運星','십이운성',"日干 ရဲ့ အားအင်ကို လူ့ဘဝ အဆင့် ၁၂ ဆင့် (長生 မွေးဖွား၊ 沐浴 ရေချိုး၊ 冠帶 လူလားမြောက်၊ 建祿 အလုပ်ရ၊ 帝旺 အထွတ်အထိပ်၊ 衰 ယိုယွင်း၊ 病 နာ၊ 死 သေ၊ 墓 သင်္ချိုင်း၊ 絶 ပြတ်၊ 胎 ပဋိသန္ဓေ၊ 養 ပြုစုခံ) နဲ့ ဥပမာပြတာပါ။"],
+      sinsal:['神殺','신살',"ဆာဂျူထဲက အထူး အမှတ်အသားတွေပါ။ ဒီမှာ ကိုရီးယားမှာ အသုံးများတဲ့ 12神殺 ကို 日支 (နေ့အကိုင်း) အခြေခံပြီး ပြထားပါတယ် (年支 အခြေခံ ကျောင်းလည်း ရှိပါတယ်)။ ‘殺’ (살) ဆိုပေမယ့် ဆိုးတာ မဟုတ်ဘဲ စရိုက်လက္ခဏာ တစ်ခုလို့ နားလည်ပါ။"],
+      gwiin:['貴人 · 天乙貴人','귀인 · 천을귀인',"ကူညီပေးမယ့် ကံကောင်းသူပါ။ 天乙貴人 က ကံကောင်းကြယ်ထဲမှာ အင်အားအကြီးဆုံးဖြစ်ပြီး ဇယားထဲ ရှိရင် ခက်ခဲချိန်မှာ အကူအညီ ရတတ်တယ်လို့ ယုံကြည်ပါတယ်။ ‘(မရှိ)’ ဆိုရင် ဒီဇယားထဲ မပါတာပါ၊ ကံဆိုးတာ မဟုတ်ပါ။"],
+      ohaeng:['五行 · 生克','오행 · 생극',"သစ် (木)၊ မီး (火)၊ မြေ (土)၊ သတ္တု (金)၊ ရေ (水) ဒြပ်စင် ငါးပါးပါ။ 生 (မွေးပေး): သစ်→မီး→မြေ→သတ္တု→ရေ→သစ်။ 克 (ထိန်းချုပ်): သစ်→မြေ→ရေ→မီး→သတ္တု→သစ်။ မြန်မာ ဗေဒင်ရဲ့ ဂြိုဟ်တွေနဲ့ မတူဘဲ ဒြပ်စင် ဟန်ချက်ကို ကြည့်ပါတယ်။"],
+      wolryeong:['月令 · 支藏干','월령 · 지장간',"မွေးလ (月令) က ဆာဂျူရဲ့ ရာသီဥတုကို ဆုံးဖြတ်လို့ အလေးအနက် အထားဆုံးပါ။ 支藏干 က မြေအကိုင်း တစ်လုံးထဲမှာ ဝှက်ထားတဲ့ ကောင်းကင်ပင်စည် ၂-၃ လုံးပါ။ ဒါကြောင့် စာလုံးအရေအတွက်နဲ့ တကယ့် အားအင် ရာခိုင်နှုန်း ကွာနိုင်ပါတယ်။"],
+      yongsin:['用神 · 喜神 · 忌神','용신 · 희신 · 기신',"用神 = ဆာဂျူကို ဟန်ချက်ညီအောင် အလိုအပ်ဆုံး ဒြပ်စင်။ 喜神 = 用神 ကို မွေးပေးလို့ ကူညီတဲ့ ဒြပ်စင်။ 忌神 = 用神 ကို ထိန်းချုပ်လို့ ရှောင်သင့်တဲ့ ဒြပ်စင်။ ကိုရီးယားမှာ နာမည်ပေး၊ အရောင်၊ ဦးတည်ရာ ရွေးတဲ့အခါ အသုံးပြုလေ့ ရှိပါတယ်။"],
+      singang:['身强 · 身弱','신강 · 신약',"日干 ရဲ့ အားကို 身强 (အားကောင်း) နဲ့ 身弱 (အားနည်း) နဲ့ ပြောပါတယ်။ ဒီမှာ 極弱 (အလွန်အားနည်း) ကနေ 極旺 (အလွန်အားကောင်း) အထိ ၇ ဆင့် ခွဲထားပြီး 中和 (중화) က ဟန်ချက်ညီတာပါ။ ဘယ်အဆင့်မှ ကောင်း၊ ဆိုး မဟုတ်ပါ။"],
+      daeun:['大運','대운',"၁၀ နှစ်တစ်ကြိမ် ပြောင်းတဲ့ ဘဝ ကံရေစီးကြောင်းပါ။ မွေးလ တိုင်ကနေ ရှေ့ (順行) သို့မဟုတ် နောက် (逆行) ကို တစ်ဆင့်ချင်း ရွေ့ပြီး တွက်ပါတယ်။ ဘယ်ဘက်ရွေ့မလဲဆိုတာ ယောက်ျား/မိန်းမ နဲ့ မွေးနှစ်ရဲ့ 陰陽 ပေါ် မူတည်ပါတယ်။"],
+      koreanAge:['세는나이','세는나이',"ကိုရီးယား ရိုးရာ အသက်ရေတွက်နည်းပါ။ မွေးတဲ့နေ့မှာ ၁ နှစ် လို့ ရေတွက်ပြီး နှစ်သစ်ကူးတိုင်း တစ်နှစ်ထပ်တိုးလို့ နိုင်ငံတကာ အသက်ထက် ၁-၂ နှစ် ပိုပါတယ်။ ၂၀၂၃ ခုနှစ်ကစပြီး ကိုရီးယား အစိုးရက တရားဝင် အသက်ကို နိုင်ငံတကာ ပုံစံ ပြောင်းထားပေမယ့် 대운 မှာ ရိုးရာနည်းကို သုံးနေဆဲပါ။"],
+      seun:['歲運 · 月運','세운 · 월운',"歲運 = နှစ်စဉ် ကံ၊ 月運 = လစဉ် ကံ။ အဲဒီနှစ်/လ ရဲ့ ကောင်းကင်ပင်စည်၊ မြေအကိုင်းကို ကိုယ့်ဆာဂျူနဲ့ ယှဉ်ပြီး ကြည့်ပါတယ်။ လ က ပုံမှန် ပြက္ခဒိန်လ မဟုတ်ဘဲ 節氣 (ရာသီ အပြောင်း၊ လစဉ် ၄-၈ ရက် ဝန်းကျင်) မှာ စပါတယ်။"],
+      dohwa:['桃花','도화',"‘မက်မွန်ပန်း’ လို့ အဓိပ္ပာယ်ရပြီး လူတွေကို ဆွဲဆောင်တဲ့ ကံပါ။ 子·午·卯·酉 အကိုင်းနဲ့ ဆိုင်ပါတယ်။ ကိုရီးယားမှာ ‘도화살 ရှိတယ်’ ဆိုရင် လူကြိုက်များတယ်၊ ချစ်ခြင်း ကံကောင်းတယ်လို့ ပြောလေ့ ရှိပါတယ်။"],
+      gunghap:['宮合','궁합',"နှစ်ယောက်ရဲ့ ဆာဂျူကို ယှဉ်ပြီး လိုက်ဖက်မှု ကြည့်တာပါ။ ကိုရီးယားမှာ လက်မထပ်ခင် မိဘတွေက 궁합 ကြည့်တာ ရိုးရာ ဓလေ့ပါ။ fated ရဲ့ ရမှတ်က ရိုးရာ အယူအဆကို အခြေခံထားပြီး ဖျော်ဖြေရေးအတွက်သာ ဖြစ်ပါတယ်။"],
+      tti:['띠 (十二支 動物)','띠',"မွေးနှစ်ရဲ့ မြေအကိုင်း တိရစ္ဆာန် ၁၂ ကောင်ပါ (ကြွက်၊ နွား၊ ကျား၊ ယုန်၊ နဂါး၊ မြွေ၊ မြင်း၊ ဆိတ်၊ မျောက်၊ ကြက်၊ ခွေး၊ ဝက်)။ ဆာဂျူမှာ နှစ်က 立春 (ဖေဖော်ဝါရီ ၄ ရက် ဝန်းကျင်) မှာ ပြောင်းလို့ ဇန်နဝါရီ မွေးသူတွေ အရင်နှစ် 띠 ဖြစ်နိုင်ပါတယ်။ မြန်မာ မွေးနေ့ တိရစ္ဆာန် (တနင်္ဂနွေ ဂဠုန် စသည်) နဲ့ မတူပါ။"],
+      hapchung:['合 · 沖','합 · 충',"合 = ဆွဲဆောင်ပြီး ပေါင်းစည်းတဲ့ ဆက်ဆံရေး (六合 = နှစ်လုံးတွဲ၊ 三合 = သုံးလုံးအုပ်စု)။ 沖 = ဆန့်ကျင်ပြီး တိုက်မိတဲ့ ဆက်ဆံရေး (စက်ဝိုင်းမှာ မျက်နှာချင်းဆိုင်)။ 天干合 က ကောင်းကင်ပင်စည် ချင်း ပေါင်းတာပါ (甲己·乙庚·丙辛·丁壬·戊癸)။"],
+      inman:['인만추 · 자만추','인만추 · 자만추',"ကိုရီးယား လူငယ် ဗန်းစကားပါ။ 인만추 = ‘인위적인 만남 추구’ (မိတ်ဆက်ပေးတာကနေ တွေ့ချင်တာ၊ ဥပမာ 소개팅 = blind date)။ 자만추 = ‘자연스러운 만남 추구’ (သဘာဝအတိုင်း တွေ့ချင်တာ)။"],
+      cheonsaeng:['天生緣分','천생연분',"‘ကောင်းကင်က စီစဉ်ပေးထားတဲ့ ဖူးစာ’ လို့ အဓိပ္ပာယ်ရပြီး အရမ်းလိုက်ဖက်တဲ့ စုံတွဲကို ပြောတဲ့ ကိုရီးယား စကားပါ။ 좋은 인연 = ကောင်းတဲ့ ဖူးစာ၊ 노력하는 인연 = ကြိုးစားရမယ့် ဖူးစာ။"],
+      deuk:['得令 · 得地 · 得勢','득령 · 득지 · 득세',"日干 အားကို ဆုံးဖြတ်တဲ့ ကိုရီးယား စံနည်း သုံးချက်ပါ။ 得令 = မွေးလ (月支) က 日干 ကို ကူညီလား၊ 得地 = 日支 မှာ အမြစ်ရှိလား၊ 得勢 = ကျန်စာလုံးတွေ ကူညီလား။ fated မှာ 月支 ကို ၃၀ မှတ်၊ 日支 ကို ၁၅ မှတ်၊ ကျန်စာလုံး ၁၀ မှတ်စီ ပေးပြီး တွက်ပါတယ်။"],
+      johu:['調候 · 抑扶','조후 · 억부',"用神 ရွေးနည်း နှစ်မျိုးပါ။ 抑扶 = 日干 အားကောင်းရင် လျှော့၊ အားနည်းရင် ဖြည့်တဲ့နည်း။ 調候 = ရာသီ ဟန်ချက် (နွေမွေး → ရေ၊ ဆောင်းမွေး → မီး)။ fated က ရာသီ အစွန်းရောက်ရင် 調候 ကို အရင်ကြည့်ပြီး မဟုတ်ရင် 抑扶 နဲ့ ရွေးပါတယ်။"],
+      spouse:['配偶者宮 · 配偶者星','배우자궁 · 배우자성',"配偶者宮 = 日支 (မွေးနေ့ရဲ့ မြေအကိုင်း)၊ အိမ်ထောင်ဖက်နဲ့ အိမ်ထောင်ရေး နေရာပါ။ 配偶者星 = ယောက်ျားအတွက် 財星 (正財 = ဇနီး၊ 偏財 = ရည်းစား)၊ မိန်းမအတွက် 官星 (正官 = ခင်ပွန်း၊ 偏官 = ရည်းစား)။ ကိုရီးယား အချစ်ဆာဂျူရဲ့ အခြေခံပါ။"],
+      honjap:['官殺混雜','관살혼잡',"မိန်းမ ဆာဂျူမှာ 正官 နဲ့ 偏官 နှစ်မျိုးလုံး ပါတာပါ။ ဆွဲဆောင်မှု မတူတဲ့ လူနှစ်မျိုးကြား စိတ်ရှုပ်တတ်တယ်လို့ ဖတ်ပါတယ်။ ယောက်ျားမှာ 正財·偏財 နှစ်မျိုးလုံး ပါရင်လည်း ဆင်တူ ဖတ်ပါတယ်။"],
+      lovesin:['桃花 · 紅艶 · 怨嗔 等','도화 · 홍염 · 원진 등',"အချစ်ဆာဂျူမှာ အသုံးများတဲ့ 神殺ပါ။ 桃花 = လူကြိုက်များ၊ 紅艶 = ရင်ခုန်စရာ ဆွဲဆောင်မှု (日干 အလိုက် 甲午·乙申·丙寅·丁未·戊辰·己辰·庚戌·辛酉·壬子·癸申)၊ 驛馬 = ရွေ့လျား၊ 華蓋 = ကိုယ်ပိုင်ကမ္ဘာ၊ 魁罡·白虎·羊刃 = စွမ်းအင်ပြင်း၊ 怨嗔 = စိတ်ကောက်တတ်တဲ့ ဆက်ဆံရေး (子未·丑午·寅酉·卯申·辰亥·巳戌)။ ကျောင်းအလိုက် ဇယား နည်းနည်း ကွာနိုင်ပါတယ်။"],
+      eumryeok:['陰曆 · 閏月','음력 · 윤달',"လပြက္ခဒိန်ပါ။ ကိုရီးယားမှာ 설날 (နှစ်သစ်ကူး)၊ 추석 (ဆောင်းဦး ပွဲတော်) နဲ့ အသက်ကြီးသူတွေရဲ့ မွေးနေ့ကို လပြက္ခဒိန်နဲ့ ကျင်းပလေ့ ရှိပါတယ်။ 윤달 (ဝါထပ်လ) က နှစ်အနည်းငယ်ကြာတိုင်း ထပ်ဝင်တဲ့လပါ။ မြန်မာ လပြက္ခဒိန်နဲ့ ရက်မတူလို့ မသေချာရင် နေပြက္ခဒိန် (ပုံမှန် ရက်စွဲ) ကို ရွေးပါ။"]
+    },
+    /* Share */
+    shareT:'သူငယ်ချင်းတွေကို မျှဝေမယ်',
+    /* Shared link, today's fortune, partner, map */
+    sharedT:n=>`${n} က သူ့ရဲ့ ရလဒ်ကို မျှဝေထားပါတယ်`,
+    sharedS:'သူငယ်ချင်းရဲ့ ရလဒ်ကို ကြည့်ပြီးပြီဆိုရင် ကိုယ့်ကံကိုလည်း စမ်းကြည့်ပါ။',
+    sharedAgain:'ရလဒ် ပြန်ကြည့်မယ်',
+    sharedBanner:n=>`${n} ရဲ့ ရလဒ်ကို ကြည့်နေပါတယ်`,
+    tryMine:'ကိုယ်တိုင် စမ်းကြည့်မယ်',
+    toastNet2:'ချိတ်ဆက်မှု ပြဿနာ ဖြစ်နေပါတယ်။ ခဏနေ ပြန်ကြိုးစားပါ',
+    badLink:'လင့်ခ် မှားနေပါတယ်',
+    shareP:'လင့်ခ်ကို ကူးပြီး Messenger၊ Viber၊ Facebook မှာ ပို့လိုက်ပါ။ သူငယ်ချင်းတွေက လင့်ခ်ကို နှိပ်ရင် ဒီရလဒ်ကို တန်းကြည့်ပြီး သူတို့လည်း စမ်းကြည့်နိုင်ပါတယ်။',
+    copyLink:'လင့်ခ် ကူးယူမယ်',
+    shareText:n=>`${n} ရဲ့ ကိုရီးယား အချစ်ဗေဒင် ရလဒ် (fated)`,
+    toastLinkCopied:'လင့်ခ် ကူးယူပြီးပါပြီ',
+    toastCopiedNoLink:'ကူးယူပြီးပါပြီ (fated ဝဘ်ဆိုက်မှာ လင့်ခ် အပြည့် ရပါမယ်)',
+    toastCopyFail:'ကူးယူလို့ မရပါ',
+    todayOf:n=>`${n} ရဲ့ ဒီနေ့ အချစ်ကံ`,
+    todayPillar:'ဒီနေ့ 日辰',
+    loveScore:'အချစ်ကံ အမှတ်',
+    tgToday:{
+      '比肩':["သူငယ်ချင်းလို ပေါ့ပေါ့ပါးပါး နေရတဲ့ နေ့","ပေါ့ပါးတဲ့ casual / sporty ပုံစံ၊ sneakers နဲ့ ဖွဲ့စည်းပါ","သူငယ်ချင်းလို တန်းတူ ဆက်ဆံပါ။ ဘယ်သူမှန်လဲ ငြင်းခုန်တာကိုတော့ ရှောင်ပါ။"],
+      '劫財':["လူမှုဆက်ဆံရေး ပွင့်ပေမယ့် ပြိုင်ဘက်လည်း ပေါ်တတ်တဲ့ နေ့","ယုံကြည်မှု ရှိပုံပေါ်တဲ့ jacket၊ ပြတ်သားတဲ့ ပုံစံ","ကိုယ့်ခံစားချက်ကို ရှင်းရှင်း ပြပါ။ မနာလိုစိတ် မပြဘဲ ယုံကြည်ပေးပါ။"],
+      '食神':["ကိုယ့်ကိုယ်ကို သဘာဝအတိုင်း ပြနိုင်ပြီး ဆွဲဆောင်မှု တက်လာတဲ့ နေ့","နူးညံ့တဲ့ ပန်းနုရောင်၊ နွေးထွေးတဲ့ natural ပုံစံ","အစားအသောက် အတူစားပြီး သူ့စကားကို စိတ်ရှည်ရှည် နားထောင်ပေးပါ။"],
+      '傷官':["စကားပြော ကောင်းပြီး ထူးခြားတဲ့ ဆွဲဆောင်မှု ပေါ်လာတဲ့ နေ့","ခေတ်ဆန်တဲ့ point accessory တစ်ခု (နားကပ်၊ နာရီ) ထည့်ပါ","ဟာသလေးနဲ့ ပြောပေမယ့် ဝေဖန်တာ၊ ထိုးနှက်တဲ့ စကားကို ရှောင်ပါ။"],
+      '偏財':["လူသစ်နဲ့ တွေ့ခွင့် များပြီး ပေါ့ပါးတဲ့ ချိန်းတွေ့မှု ကံကောင်းတဲ့ နေ့","တောက်ပတဲ့ အရောင်၊ ပွဲတက်လို ပုံစံ","ရုတ်တရက် surprise လေး (ကော်ဖီ၊ လက်ဆောင်ငယ်) ပေးကြည့်ပါ။"],
+      '正財':["တည်ငြိမ်ပြီး ယုံကြည်မှု တည်ဆောက်ရ ကောင်းတဲ့ နေ့","သပ်ရပ်တဲ့ classic ပုံစံ၊ ရှပ်အင်္ကျီ၊ ရိုးရိုး အဆင်","ချိန်းထားတဲ့ အချိန်ကို တိကျစွာ လိုက်နာပြီး ကတိကို ထိန်းပါ။"],
+      '偏官':["ပြင်းထန်တဲ့ ဆွဲဆောင်မှု ပေါ်ပြီး ရုတ်တရက် အချစ် ဝင်လာနိုင်တဲ့ နေ့","chic ဖြစ်တဲ့ အရောင်ရင့်၊ ပြတ်သားတဲ့ ပုံစံ","ယုံကြည်မှု ရှိရှိ ဦးဆောင်ပေမယ့် အမိန့်ပေးသလို မပြောပါနဲ့။"],
+      '正官':["ယုံကြည်ရတဲ့ လူကောင်းနဲ့ ဆုံနိုင်ပြီး ဂုဏ်သိက္ခာ မြင့်တဲ့ နေ့","formal / သန့်ရှင်းတဲ့ ပုံစံ၊ အဖြူ သို့မဟုတ် အပြာနု","ယဉ်ကျေးစွာ ဆက်ဆံပြီး သူ့အမြင်ကို လေးစားကြောင်း ပြပါ။"],
+      '偏印':["ကိုယ့်အတွင်းစိတ်ကို နားထောင်ပြီး အာရုံ ထက်တဲ့ နေ့","ထူးခြားတဲ့ vintage / အနုပညာဆန်တဲ့ ပုံစံ","သူ့ကိုယ်ပိုင် အချိန်ကို လေးစားပြီး ကပ်မနေဘဲ နေရာ ပေးပါ။"],
+      '正印':["ဂရုစိုက်ခံရပြီး စိတ်အေးချမ်းတဲ့ နေ့","နွေးထွေးတဲ့ knit၊ သက်တောင့်သက်သာ ပုံစံ","နွေးထွေးတဲ့ စကားလေး ပြောပြီး ‘ဘာကူညီရမလဲ’ လို့ မေးကြည့်ပါ။"]},
+    todayNote:{
+      star:()=>'ဒီနေ့ ကောင်းကင်ပင်စည်မှာ 配偶者星 (ချစ်သူကြယ်) ဝင်လို့ အချစ်ကံ ပွင့်ပါတယ်။',
+      hap:c=>`ဒီနေ့ မြေအကိုင်း ${c.tz} က သင့် 日支 ${c.dz} နဲ့ 六合 ဖြစ်လို့ စိတ်ချင်း နီးစပ်တဲ့ နေ့ပါ။`,
+      samhap:c=>`ဒီနေ့ ${c.tz} က သင့် 日支 နဲ့ 三合 ဖြစ်လို့ အဖွဲ့လိုက် တွေ့ဆုံမှုက ကံကောင်းပါတယ်။`,
+      clash:c=>`ဒီနေ့ ${c.tz} က သင့် 日支 ${c.dz} နဲ့ 沖 ဖြစ်လို့ စကားများတာ၊ အထင်လွဲတာ သတိထားပါ။`,
+      wonjin:()=>'ဒီနေ့ 怨嗔 ဖြစ်လို့ အသေးအဖွဲ ကိစ္စမှာ စိတ်ကောက်တတ်ပါတယ်။',
+      peach:()=>'ဒီနေ့ 桃花 (도화) ဝင်လို့ လူတွေရဲ့ အကြည့် ကျရောက်မယ့် နေ့ပါ။',
+      hong:()=>'ဒီနေ့ 紅艶 (홍염) ဝင်လို့ ရင်ခုန်စရာ ဆွဲဆောင်မှု ပြင်းပါတယ်။',
+      yong:()=>'ဒီနေ့ ဒြပ်စင်က သင့် 用神 နဲ့ ကိုက်လို့ ယုံကြည်မှု ပြည့်တဲ့ နေ့ပါ။',
+      gi:()=>'ဒီနေ့ ဒြပ်စင်က သင့် 忌神 ဖြစ်လို့ အရေးကြီးတဲ့ ဆုံးဖြတ်ချက်ကို နောက်ရက် ရွှေ့ပါ။'},
+    stToday:c=>`<section class="story"><h4>ဒီနေ့ သင့်ရဲ့ ကံ</h4><p class="sub">ဒီနေ့ 日辰 (일진) ${c.gj} (${c.gjk}) ကို သင့် ဆာဂျူနဲ့ ယှဉ်ကြည့်ထားပါတယ်</p>
+      <p>ဒီနေ့က သင့်အတွက် ${kw(c.god+' ('+SAJU.KO[c.god]+')')} ရဲ့ နေ့ ဖြစ်လို့ <b>${c.G[0]}</b> ဖြစ်ပါတယ်။ ${c.notes.join(' ')}</p></section>
+      <section class="story"><h4>ဒီနေ့ ဘယ်လို ဝတ်စားမလဲ</h4><p class="sub">用神 အရောင်နဲ့ ဒီနေ့ စွမ်းအင်ကို ပေါင်းထားပါတယ်</p>
+      <p>${c.G[1]}။ အဓိက အရောင်ကို ${kw(L.elColor[c.y])} (သင့် 用神 ${E(c.y)}) နဲ့ ရွေးပါ။${c.elIsGi?` ဒီနေ့ ${L.elColor[c.gi]} အရောင်ကိုတော့ အနည်းဆုံး ထားပါ။`:''}</p>
+      <ul><li>ကံကောင်းရာ နေရာ: ${L.elPlace[c.y]}</li><li>ကံကောင်းရာ ဦးတည်ရာ: ${L.elDir[c.y]}</li>${c.luckyH.length?`<li>ကံကောင်းချိန် (မြန်မာစံတော်ချိန်): ${c.luckyH.join('၊ ')}</li>`:''}</ul></section>
+      <section class="story"><h4>ဒီနေ့ တစ်ဖက်လူကို ဘယ်လို ဆက်ဆံမလဲ</h4><p class="sub">ချစ်သူ၊ ရင်ခုန်နေတဲ့သူ၊ တွေ့ခါစ လူအတွက်</p>
+      <p>${c.G[2]}${c.clash?' ဒီနေ့ 沖 ရှိလို့ အရေးကြီးတဲ့ စကား (ဝန်ခံတာ၊ ငြင်းခုန်တာ) ကို နောက်ရက်ကို ရွှေ့တာ ကောင်းပါတယ်။':c.high?' ဒီနေ့ အချစ်ကံ မြင့်လို့ ပြောချင်တဲ့ စကားကို ရဲရဲ ပြောကြည့်ပါ။':''}</p></section>`,
+    elPerson:["ဖြောင့်မတ်ပြီး ကြီးထွားချင်စိတ် ရှိတဲ့ နွေးထွေးသူ","ပွင့်လင်းပြီး စိတ်အားထက်သန်တဲ့ ပျော်ပျော်နေတတ်သူ","တည်ငြိမ်ပြီး ယုံကြည်ရတဲ့ သည်းခံသူ","ပြတ်သားပြီး စည်းကမ်းရှိတဲ့ သစ္စာရှိသူ","အေးဆေးပြီး ဉာဏ်ထက်တဲ့ နားလည်ပေးတတ်သူ"],
+    stPartner:c=>`<section class="story"><h4>သင့် ဆာဂျူရဲ့ ခံစားချက်</h4><p class="sub">ဘယ်လိုလူမျိုးလဲ</p><p>${kw(c.ds+' '+E(c.me))} 日干 ဖြစ်တဲ့ သင်က ${L.stemLove[c.dsi]}</p></section>
+      <section class="story"><h4>သင်နဲ့ လိုက်ဖက်မယ့်သူ</h4><p class="sub">用神·天干合·六合 နဲ့ ကြည့်ထားပါတယ်</p>
+      <p>သင့်ကို ဖြည့်ဆည်းပေးမယ့် ${kw(EF(c.yong))} စွမ်းအင် ပြင်းတဲ့ <b>${L.elPerson[c.yong]}</b> နဲ့ အလိုက်ဖက်ဆုံးပါ။ ${kw('天干合')} အရ 日干 ${c.gh} (${c.ghK}) ဖြစ်တဲ့သူနဲ့ သဘာဝအတိုင်း ဆွဲဆောင်မှု ရှိပြီး၊ 日支 ${c.goodZ.join('·')} ဖြစ်တဲ့သူနဲ့ နေ့စဉ်ဘဝ အဆင်ပြေပါတယ်။</p>
+      <p>${L.animal[c.hapZ]}၊ ${c.samZ.map(z=>L.animal[z]).join('၊ ')} 띠 နဲ့ လိုက်ဖက်ပြီး ${L.animal[c.clashZ]} 띠 နဲ့တော့ နားလည်မှု ပိုလိုပါတယ်။</p></section>`,
+    mapTitle:'ဗေဒင် ခရီးစဉ် မြေပုံ',
+    mapHint:'မြေပုံကို နှိပ်ပြီး ချဲ့ကြည့်ပါ',
+    mapHintZoomed:'ပြန်ချုံ့ရန် နှိပ်ပါ (လက်ချောင်းနဲ့ ဆွဲကြည့်နိုင်ပါတယ်)',
+    mapZoomAria:'မြေပုံ ချဲ့ရန်',
+    mapAlt:'အာရှ ဗေဒင် မြေပုံ: ကိုရီးယား၊ တရုတ်၊ ဂျပန်၊ မြန်မာ တံဆိပ်များ နှင့် မကြာမီ ဖွင့်မည့် နိုင်ငံများ',
+    mapNote:'တံဆိပ်ကို နှိပ်ပြီး အဲဒီနိုင်ငံရဲ့ ဗေဒင်ကို ကြည့်ပါ။ မြေပုံ ဒေတာ: Natural Earth',
+    stampCap:{KOR:'ကိုရီးယား ဆာဂျူ',CHN:'တရုတ် 八字',JPN:'ဂျပန် 九星',MMR:'မြန်မာ မဟာဘုတ်',THA:'ထိုင်း',VNM:'ဗီယက်နမ်',TWN:'ထိုင်ဝမ်',BGD:'ဘင်္ဂလားဒေ့ရှ်',IND:'အိန္ဒိယ'},
+    soon:'မကြာမီ ဖွင့်ပါမည်',
+    preparing:cap=>`${cap} ဗေဒင်ကို ပြင်ဆင်နေဆဲ ဖြစ်ပါတယ်`
+  };
+
+  /* ===== 한국어 ===== */
+  I18N.ko={
+    htmlLang:'ko',
+    back:'뒤로',search:'검색',glossTitle:'한국 사주 용어 풀이',searchPh:'무엇을 찾으세요?',close:'닫기',langAria:'언어 변경',
+    noResults:'검색 결과가 없어요',
+    invFriend:'게스트',
+    cardAria:'조선 점집 열기',badge:'한국 사주',charAlt:'한국 무당 캐릭터',
+    cardTitle:'조선 점집',cardK:'K-사주',cardSub:'한국 사주로 나의 운명을 알아보세요',
+    navHome:'홈',navFortune:'오늘의 운세',navMap:'지도',
+    loveTitle:'연애 사주',loveSub:'‘ 그 사람과 나, 운명일까 우연일까? ’',s0cta:'확인하러 가기',
+    s1quote:'“ 두 사람의 인연을 보기 전에,<br>몇 가지만 물어볼게요. ”',s1cta:'좋아요, 뭐가 궁금하세요?',
+    next:'다음',
+    fName:'이름',fNamePh:'이름을 입력하세요',fDate:'생년월일',solar:'양력',lunar:'음력',leap:'윤달',
+    lunarHint:'한국(중국)식 음력 기준이에요. 미얀마력이 아니에요. 잘 모르시면 양력(일반 날짜)을 선택하세요.',
+    errDate:'날짜를 올바르게 입력하세요',fTime:'태어난 시간',noTime:'시간 모름',fTimePh:'태어난 시간 입력 (예: 13:20)',
+    tzHint:'미얀마 표준시(UTC+6:30) 기준으로 입력하세요.',errTime:'시간을 올바르게 입력하세요 (00:00 – 23:59)',
+    fGender:'성별',male:'남성',female:'여성',
+    whoMe:'나의 정보',whoYou:'상대방 정보',submit:'사주 보기',
+    glossAll:'용어 전체 보기',
+    toastNet:'연결에 문제가 있어요. 인터넷을 확인하고 잠시 후 다시 시도하세요',
+    toastCalc:'계산 중 문제가 생겼어요. 날짜를 다시 확인하세요',
+    homeBtn:'홈으로 돌아가기',
+    quote:t=>'“ '+t+' ”',
+    /* Result pages */
+    el:['목','화','토','금','수'],
+    elF:i=>I18N.ko.el[i]+'('+ELH[i]+')',
+    elRow:i=>I18N.ko.el[i]+' '+ELH[i],
+    lvDesc:['매우 약한','많이 약한','약한 편인','균형 잡힌','강한 편인','많이 강한','매우 강한'],
+    pctLab:['부족','적음','적당','많음','과다'],
+    guide:[
+      "오늘의 연애운이에요. 오늘의 日辰(그날의 천간과 지지)을 내 사주와 견줘서, 옷차림과 상대를 대하는 방법을 알려 드려요. 매일 바뀌어요.",
+      "이게 바로 사주표예요. 태어난 해(年)·달(月)·날(日)·시(時), 이 네 기둥을 ‘사주’라고 불러요. 윗줄은 하늘의 기운인 천간, 아랫줄은 땅의 기운인 지지예요. 日 기둥의 윗글자(日干)가 바로 나 자신이에요.",
+      "사주의 글자마다 목·화·토·금·수, 다섯 가지 오행이 있어요. 파란 화살표는 하나가 다음을 낳아 주는 상생(生), 빨간 화살표는 누르는 상극(克)이에요. 숫자는 내 사주표에 그 오행이 몇 글자 있는지 보여 줘요.",
+      "글자 수보다 실제 힘을 본 거예요. 태어난 달(月)에 가장 큰 무게를 두고, 지지 속에 숨은 오행까지 더해 계산해서 글자 수와 다를 수 있어요. ‘내 오행’은 日干의 오행이에요.",
+      "용신은 나를 가장 많이 도와주는 오행, 희신은 용신을 받쳐 주는 오행, 기신은 조심해야 할 오행이에요. 한국에서는 색깔·방향·직업을 고를 때 용신을 참고하곤 해요.",
+      "日干(나 자신)의 힘을 일곱 단계로 보여 줘요. 강하면 자기 길을 스스로 개척하는 편이고, 약하면 주변과 잘 어우러지는 편이에요. 어느 단계도 좋고 나쁜 건 없어요.",
+      "대운은 10년마다 바뀌는 인생의 큰 운의 흐름이에요. 한국식으로는 태어나자마자 한 살로 세기 때문에 나이가 한 살 많게 보일 수 있어요.",
+      "앞으로 2년 안에 사랑을 만날 가능성이 높은 달이에요. 桃花(도화), 연애운 별, 일지와 合이 되는 달을 골랐어요.",
+      "마지막으로 내 사주의 분위기와 나와 잘 맞는 사람을 알려 드릴게요. 맨 아래 ‘링크 복사’로 친구들에게 공유할 수 있어요."
+    ],
+    sajuOf:n=>`${n}님의 사주`,
+    lunarLine:(d,lp)=>`음력 ${d}${lp?' (윤달)':''}`,
+    rowG:{ten:'십성',gan:'천간',zhi:'지지',stage:'십이운성',sinsal:'신살',gwiin:'귀인'},
+    none:'(없음)',
+    wheelAria:'오행 분포',
+    elOf:n=>`${n}님의 오행`,
+    distT:'오행 분포: 눈에 보이는 오행의 균형',gen:'상생 (生)',kek:'상극 (克)',
+    myEl:'내 오행',ratioT:'오행 비율: 사주 속 실제 힘',
+    yongOf:n=>`${n}님의 용신`,
+    yongCells:[['용신','나를 돕는 오행'],['희신','용신을 돕는 오행'],['기신','조심할 오행']],
+    yongNote:'* 日干의 강약(억부)을 기준으로 계산한 결과예요 *',
+    strOf:n=>`${n}님의 신강신약`,
+    verdict:(ds,dk,h,k,d)=>`日干 <em>‘${ds} (${dk})’</em>, <em>‘${h} (${k})’</em><br>${d} 사주예요.`,
+    daeOf:n=>`${n}님의 대운표`,
+    daeSub:(n,num)=>`${n}님의 대운은 <b>${num}세부터 10년마다</b> 바뀌어요.`,
+    age:a=>`${a}세`,
+    noonNote:'* 태어난 시간을 몰라 낮 12시로 계산했어요 *',
+    animal:['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'],
+    matchOf:n=>`${n}님과 잘 맞는 사람`,
+    m1q:(a,b)=>`日干 오행이 ${a} 또는 ${b}인 사람`,
+    m1why:'내 용신·희신 오행이라 나를 채워 줄 사람이에요.',
+    m2q:'日干끼리 合(합)이 되는 사람',
+    m2why:s=>`내 日干 ${s}에게 자연스럽게 끌리는 조합이에요.`,
+    m3q:'일지(日支)가 잘 맞는 사람',
+    m3why:z=>`日支는 배우자의 자리예요. ${z} 기준으로 六合·三合이 되는 지지들이에요.`,
+    m4q:'잘 맞는 띠',m4bad:'조심할 띠',
+    m4why:(an,z)=>`나는 ${an}띠(${z})예요.`,
+    matchNote:'* 한국 전통 궁합 관념을 바탕으로 한 것으로, 재미로만 봐 주세요 *',
+    /* Narrative */
+    pillar:{year:'年柱',month:'月柱',hour:'時柱'},unknown:'(모름)',
+    stemLove:[
+      "곧게 선 큰 나무처럼 반듯하고 믿음직한 사람이에요. 연애에서도 이끌고 싶어 하고 연인을 지켜 주는 편이에요.",
+      "덩굴꽃처럼 부드럽고 유연한 사람이에요. 겉으로는 조용해도 속으로는 사랑을 뜨겁게 확인받고 싶어 해요.",
+      "태양처럼 밝고 솔직한 사람이에요. 사랑하면 시원하게 표현하고 주변을 즐겁게 만들어요.",
+      "촛불처럼 따뜻하고 섬세하게 챙기는 사람이에요. 조용히 곁을 지켜 주는 사랑을 해요.",
+      "큰 산처럼 듬직하고 참을성이 많은 사람이에요. 사랑은 느리게 시작해도 한번 사랑하면 오래가요.",
+      "논밭처럼 보살피고 키워 주는 사람이에요. 연인이 뭘 원하는지 묻지 않아도 알아채요.",
+      "강철처럼 단호하고 의리 있는 사람이에요. 사랑하면 약속을 목숨처럼 지켜요.",
+      "보석처럼 단정하고 아름다움을 아는 사람이에요. 감정이 섬세해서 아낌받고 싶어 해요.",
+      "바다처럼 깊고 자유를 사랑하는 사람이에요. 매력이 강하고 연인에게 새로운 세상을 보여 줘요.",
+      "빗방울처럼 잔잔하고 감수성이 예민한 사람이에요. 말하기 전에 상대의 마음부터 읽어요."],
+    elMany:["성장하려는 마음이 강하고 마음씨가 착한","열정적이고 사랑을 솔직하게 표현하는","차분하고 믿음직한","단호하고 원칙을 지키는","감정이 깊고 영리한"],
+    elLack:["시작을 망설이는","감정 표현이 서툰","마음을 가라앉히는 데 시간이 걸리는","결정을 어려워하는","쉬는 걸 잊기 쉬운"],
+    sinTxt:{'年殺':"桃花(도화)라고도 불리며 사람들의 마음을 쉽게 끌어요",'驛馬殺':"여행하거나 이동하다가 사랑을 만나곤 해요",'華蓋殺':"자기만의 세계가 있고 예술적인 매력이 있어요",'將星殺':"리더십이 있어 사람들 사이에서 눈에 띄어요",'天殺':"운명처럼 갑작스러운 만남이 생기곤 해요",'月殺':"속이 단단하고 관계를 깊게 맺고 싶어 해요",'攀鞍殺':"안정된 상황을 좋아해요",'亡身殺':"속에 있는 매력을 숨겨 두는 편이에요",'地殺':"활동이 많아 새로운 사람을 만날 기회가 많아요"},
+    elColor:["초록","빨강·분홍","노랑·황토색","흰색·금색","검정·남색"],
+    elDir:["동쪽","남쪽","중앙","서쪽","북쪽"],
+    elPlace:["나무와 꽃이 있는 공원이나 카페","축제나 조명이 화려한 곳","집처럼 아늑한 식당","전시관이나 쇼핑몰","강가나 바닷가"],
+    godLove:{'比肩':"친구 같은 관계, 경쟁자도 나타나기 쉬운 시기",'劫財':"인간관계가 넓어지고 경쟁자를 조심해야 하는 시기",'食神':"자연스럽게 나를 드러내며 매력이 올라가는 시기",'傷官':"특별한 매력이 드러나 설레는 인연이 많은 시기",'偏財':"새로운 사람을 만날 기회가 많고 가벼운 데이트가 많은 시기",'正財':"안정적인 연인을 만나 동반자를 정하게 되는 시기",'偏官':"강렬한 끌림으로 갑자기 사랑이 찾아오는 시기",'正官':"믿을 수 있는 좋은 사람을 만나 결혼까지 생각하는 시기",'偏印':"내 마음을 들여다보며 나를 가다듬는 시기",'正印':"보살핌을 받고 도와줄 사람이 나타나는 시기"},
+    stTable:c=>`<section class="story"><h4>내 사주 원국 풀이</h4><p class="sub">타고난 성격과 상대가 보는 첫인상</p>
+      <p>${c.name}님은 <b>${c.ilju} (${c.iljuK})</b> ${kw('日柱')}예요. ${kw('日干')}인 ${c.ds}(${E(c.me)}), 이 글자가 바로 나 자신이에요. ${L.stemLove[c.dsi]}</p>
+      <p>${c.pil('year')}, ${c.pil('month')}, ${c.pil('hour')}까지 함께 보면 ${kw(EF(c.many))} 기운이 가장 많아서 ${L.elMany[c.many]} 성향이 두드러져요.${c.lack.length?` ${c.lack.map(i=>kw(EF(i))).join(', ')} 기운이 없어서 ${c.lack.map(i=>L.elLack[i]+' 편').join('이고, ')}이에요.`:''}</p>
+      <p>${kw('神殺')}에는 ${c.sins.map(x=>kw(x)).join(', ')}이 있어요. ${c.sins.filter(x=>L.sinTxt[x]).slice(0,2).map(x=>`${x}은 ${L.sinTxt[x]}.`).join(' ')}</p></section>`,
+    stDist:c=>`<section class="story"><h4>오행의 균형</h4><p class="sub">어떤 오행이 나를 이루고 있을까</p>
+      <p>내 사주표에는 ${c.order.filter(i=>c.count[i]).map(i=>`${kw(EF(i))} ${c.count[i]}개`).join(', ')}가 있어요. ${kw('生')}의 흐름으로 보면 ${E(c.o0)}${jo(E(c.o0),'이','가')} ${E(c.o1)}${jo(E(c.o1),'을','를')} 낳아 주니, ${E(c.o1)} 기운이 강한 사람을 만나면 내가 베푸는 쪽이 되기 쉬워요.</p></section>`,
+    stRatio:c=>`<section class="story"><h4>진짜 힘은 어디에 모여 있을까</h4><p class="sub">태어난 달(月令)과 숨은 오행(支藏干)까지 넣어 계산했어요</p>
+      <p>가장 강한 건 ${kw(EF(c.hi))} <b>${c.pHi}%</b>라서, 연애에서 ${L.elMany[c.hi]} 면이 먼저 드러나요. 가장 약한 ${kw(EF(c.lo))} <b>${c.pLo}%</b> 때문에 ${L.elLack[c.lo]} 편이에요. ${E(c.lo)} 기운이 강한 사람이 나를 채워 줄 수 있어요.</p></section>`,
+    yongWhy:{hot:"여름(巳午未월)에 태어나 불이 강하니, 식혀 줄 물을 調候用神으로 골랐어요.",
+      cold:"겨울(亥子丑월)에 태어나 물이 강하니, 따뜻하게 해 줄 불을 調候用神으로 골랐어요.",
+      weak_gwan:"日干이 약하고 官星(압박)이 많아서, 官을 바꿔 나를 낳아 주는 印星을 골랐어요(殺印相生).",
+      weak_jae:"日干이 약하고 財星이 많아서(財多身弱), 내 편이 되는 比劫을 골랐어요.",
+      weak_sik:"日干이 약하고 食傷(내보내는 힘)이 많아서, 나를 다시 채워 줄 印星을 골랐어요.",
+      strong_bi_gwan:"日干이 강하고 比劫이 많아서, 균형을 잡아 줄 官星을 골랐어요.",
+      strong_bi_sik:"日干이 강하고 官星이 적어서, 힘을 밖으로 풀어 줄 食傷을 골랐어요.",
+      strong_in:"日干이 강하고 印星이 많아서, 印을 눌러 줄 財星을 골랐어요."},
+    stYong:c=>`<section class="story"><h4>행운을 부르는 오행</h4><p class="sub">${c.method==='johu'?'調候(계절의 균형)':'抑扶(힘의 균형)'} 방식으로 골랐어요</p>
+      <p>${L.yongWhy[c.reason]} 그래서 내 ${kw('用神')}은 ${kw(EF(c.y))} 기운이에요.</p>
+      <p>중요한 데이트에는 ${kw(L.elColor[c.y])} 계열 옷을 입고, ${L.elDir[c.y]} 방향, ${L.elPlace[c.y]} 같은 곳에서 만나면 운이 좋아져요. ${kw('喜神')}인 ${E(c.hee)} 기운도 도와주고, ${kw('忌神')}인 ${E(c.gi)} 기운(${L.elColor[c.gi]})은 중요한 날엔 피해 보세요.</p></section>`,
+    yes:'○',no:'×',
+    stStrength:c=>{const t=c.lv<=2?"약한 편이라 나를 이해하고 받쳐 주는 사람과 더 잘 맞아요. 관계에서 내가 원하는 걸 분명하게 말하는 연습이 필요해요."
+        :c.lv===3?"균형 잡힌 사주라 주고받음이 고르고, 여러 사람과 두루 잘 어울릴 수 있어요."
+        :"강한 편이라 자기 길을 스스로 이끄는 편이에요. 연인의 의견에 귀 기울이면 관계가 더 아름다워져요.";
+      return `<section class="story"><h4>나의 힘과 연애 스타일</h4><p class="sub">得令 · 得地 · 得勢 세 가지로 판단했어요</p>
+      <p>${kw('得令')}(태어난 달이 돕나요): ${ok(c.dr)} · ${kw('得地')}(日支에 뿌리가 있나요): ${ok(c.dj)} · ${kw('得勢')}(나머지 글자가 돕나요): ${ok(c.dse)}</p>
+      <p>나를 돕는 오행(比劫·印星)의 힘이 <b>${c.help}%</b>라서, ${kw('日干')} ${c.ds}의 힘은 ${kw(LVH[c.lv]+' ('+LVKO[c.lv]+')')} 단계예요. ${t}</p></section>`},
+    stDae:c=>{let t=c.cur?`지금(${c.nowY}년)은 ${kw(c.cur.gj+' ('+c.cur.gjk+')')} 대운 안에 있어요. ${kw(c.cur.g+' ('+SAJU.KO[c.cur.g]+')')} 대운이라 ${L.godLove[c.cur.g]}예요.`:`첫 대운은 ${c.first}년부터 시작돼요.`;
+      if(c.nxt)t+=` ${c.nxt.year}년부터 ${kw(c.nxt.gj)} 대운이 오면 ${L.godLove[c.nxt.g]}로 바뀌어요.`;
+      return `<section class="story"><h4>지금의 대운과 사랑</h4><p class="sub">10년 단위로 흐르는 운</p><p>${t}</p></section>`},
+    yr:y=>`${y}년`,mo:(m,g)=>`${m}월 (${g})`,
+    charm:'매력 지수: ',meet:'인연을 만날 가능성: ',point:'포인트: ',tip:'전략: ',
+    whenH:'언제 만날까?',whenSub:`${kw('歲運')}과 ${kw('月運')}으로 본 다음 연애 시기`,whenEmpty:'앞으로 2년 안에는 눈에 띄는 달이 없어요.',
+    whenOf:n=>`${n}님의 연애 시기`,whenNote:'인연을 만날 가능성 (5점 만점)',
+    whyTxt:{peach:["桃花(도화)가 들어오는 달이라 매력이 최고조예요. 사람들의 시선이 나에게 모여요.","새로운 스타일에 도전하고, 사람 많은 모임에도 과감하게 나가 보세요."],
+      hong:["紅艶(홍염)이 들어오는 달이라 설레는 매력이 강해요.","마음을 솔직하게 표현하세요. 저녁 데이트에 운이 따라요."],
+      star:["配偶者星(배우자성)이 들어오는 달이라 새로운 관계가 시작될 가능성이 가장 높아요.","소개를 마다하지 말고, 마음을 용기 있게 표현하세요."],
+      ystar:["올해 歲運에 配偶者星이 있어서 한 해 내내 연애운이 열려 있어요.","연락이 끊긴 친구들에게 다시 연락해 보세요."],
+      hap:["配偶者宮(日支)과 六合이 되는 달이라 마음이 통하는 사람을 만날 수 있어요.","카페나 저녁 산책을 하며 대화를 많이 나눠 보세요."],
+      samhap:["日支와 三合이 되는 달이라 목표가 같은 사람이 나타날 수 있어요.","강좌, 동호회, 운동 모임에 들어가 보세요."],
+      yong:["用神 오행의 달이라 기분이 좋고 자신감이 넘쳐요.","用神 색깔 옷을 입고 데이트하세요."]},
+    palaceGod:{'比肩':"친구처럼 대등한 관계를 원해요. 자기 생각이 뚜렷해서 주고받음의 균형이 필요해요.",'劫財':"연인에 대한 소유욕이 강한 편이고, 경쟁자가 나타나면 마음이 흔들리기 쉬워요.",'食神':"연인을 잘 챙기고 즐거운 일상을 만들어 가요.",'傷官':"말솜씨가 좋고 매력적이지만, 연인을 지적하기 쉬우니 조심하세요.",'偏財':"인간관계가 넓고 통 큰 연인이 되는 편이에요.",'正財':"안정적이고 책임감 있는 결혼 생활을 소중히 여겨요.",'偏官':"강렬하고 매력적인 사람에게 끌리기 쉽고, 관계에 기복이 있을 수 있어요.",'正官':"믿음직하고 반듯한 연인을 좋아하고, 전통적인 결혼을 원해요.",'偏印':"자기만의 세계가 중요하고, 감정을 쉽게 드러내지 않아요.",'正印':"따뜻하고 잘 챙겨 주는 연인을 만나기 쉬워요."},
+    palaceStage:{'長生':"연인과 함께 성장하는 관계예요.",'沐浴':"설렘이 많고 사랑의 변화도 잦은 타입이에요.",'冠帶':"연인 앞에서 자신을 보여 주고 싶어 하는 타입이에요.",'建祿':"결혼 생활을 스스로 이끌어 가는 타입이에요.",'帝旺':"자기 생각이 뚜렷해 연인과 맞서기 쉬운 타입이에요.",'衰':"잔잔하고 안정적인 사랑이에요.",'病':"연인을 걱정하며 지나치게 챙기기 쉬운 타입이에요.",'死':"한 사람에게 집중하고 감정이 깊은 타입이에요.",'墓':"감정을 담아 두고 마음을 여는 데 시간이 걸리는 타입이에요.",'絶':"갑자기 사랑에 빠지고 갑자기 끝내기 쉬운 타입이에요.",'胎':"새로운 사랑을 큰 기대로 시작하는 타입이에요.",'養':"연인의 보살핌을 받고 싶어 하는 타입이에요."},
+    loveSin:{dohwa:['桃花殺','사람을 자연스럽게 끌어당겨 인기가 많은 운'],hongyeom:['紅艶殺','설레는 매력이 강하고 연애 이야기가 많은 운'],yeokma:['驛馬殺','여행·해외·이사 중에 인연을 만나기 쉬운 운'],hwagae:['華蓋殺','자기만의 세계, 예술적인 매력'],goegang:['魁罡殺','리더십이 강하고 자기 길을 가는 성격'],baekho:['白虎殺','에너지가 강하고 결단이 빠른 성격'],yangin:['羊刃殺','끈기가 있고 소유욕이 강한 성격'],wonjin:['怨嗔殺','사랑하면서도 토라지고 오해하기 쉬운 관계 스타일']},
+    zhiPos:{year:'年支',month:'月支',hour:'時支'},
+    relt:{clash:['沖','관계에 변화가 생기기 쉬우니 시간을 두고 이해하는 게 필요해요'],liuhe:['六合','한번 사랑하면 정이 깊고 관계가 오래가요'],wonjin:['怨嗔','사랑하면서도 사소한 일에 토라지기 쉬워요'],hyung:['刑','연인에게 부담을 주기 쉬우니 조금 놓아주는 게 필요해요']},
+    stLove:c=>{const starName=c.g==='f'?'官星(正官·偏官)':'財星(正財·偏財)';
+      const starTxt=c.n===0?`${kw('配偶者星')} ${starName}이 사주표에 없어요. 인연이 없다는 뜻이 아니라, 大運·歲運에서 ${EF(c.starEl)} 기운이 들어오는 시기에 사랑이 피어나기 쉽다고 읽어요.`
+        :c.n===1?`${kw('配偶者星')} ${kw(c.starGods[0])} 하나가 깔끔하게 있어서, 연애할 때 마음이 분명하고 한 사람에게 집중하는 편이에요.`
+        :`${kw('配偶者星')} ${c.starGods.map(kw).join(', ')}(${c.n}개)가 있어서 인연의 기회가 많고 인기가 많아요.`;
+      const hon=c.honjap?` ${kw(c.g==='f'?'官殺混雜':'正偏財混雜')}이라, 매력이 다른 두 유형의 사람 사이에서 마음이 흔들리기 쉬워요. 선택을 분명하게 하는 게 중요해요.`:'';
+      const relTxt=c.rel.map(x=>`${kw('日支')} ${c.dz}${jo(c.dzK,'과','와')} ${L.zhiPos[x.k]} ${x.z}${jo(x.zK,'이','가')} ${kw(L.relt[x.t][0])}이라 ${L.relt[x.t][1]}.`).join(' ');
+      const sinTxt=c.sin.length?`<p>연애와 관련된 ${kw('神殺')}: ${c.sin.map(k=>`${kw(L.loveSin[k][0])}(${L.loveSin[k][1]})`).join(', ')}.</p>`:'<p>연애와 관련된 특별한 神殺(桃花·紅艶 등)이 없어서, 매력이 갑자기 드러나기보다 천천히 쌓이는 믿음에서 생기는 편이에요.</p>';
+      return `<section class="story"><h4>연애 사주 한눈에 보기</h4><p class="sub">配偶者宮(日支)과 配偶者星으로 본 연인운</p>
+      <p>${kw('配偶者宮')}인 ${kw('日支')} ${c.dz}에 ${kw(c.palaceGod)}${jo(SAJU.KO[c.palaceGod],'이','가')} 있어서, ${L.palaceGod[c.palaceGod]} ${kw('十二運星')}은 ${kw(c.palaceStage)}${jo(SAJU.KO[c.palaceStage],'이라','라')} ${L.palaceStage[c.palaceStage]}</p>
+      <p>${starTxt}${hon}</p>${relTxt?`<p>${relTxt}</p>`:''}${sinTxt}</section>`},
+    /* Glossary */
+    termsT:'이 페이지의 사주 용어 (눌러서 보기)',
+    gloss:{
+      saju:['四柱 · 八字','사주팔자',"‘네 기둥’이라는 뜻이에요. 태어난 해·달·날·시 네 가지를 천간과 지지 여덟 글자(八字)로 나타내 운명을 읽는 한국의 전통 명리학이에요. 중국 역법에서 비롯됐지만, 한국에서는 지금도 진로나 배우자를 고를 때 많이 봐요."],
+      mudang:['巫堂','무당',"한국 전통 무속(巫俗)에서 신을 모시는 사람이에요. ‘굿’이라는 의식을 치르고, 손에 든 방울로 신을 부른다고 해요. fated의 캐릭터는 이 문화를 바탕으로 만들었어요."],
+      ganji:['天干 · 地支','천간 · 지지',"천간 10글자(甲乙丙丁戊己庚辛壬癸)와 지지 12글자(子丑寅卯辰巳午未申酉戌亥)를 짝지어 해·달·날·시를 60갑자 주기로 세는 방식이에요. 표 속 글자 위의 작은 글씨(임, 자 …)는 한국식 읽는 법이에요."],
+      ilgan:['日干','일간',"태어난 날(日) 기둥의 윗글자예요. 한국 사주에서는 이 글자를 ‘나 자신’으로 보고, 나머지 모든 글자를 이 글자와의 관계로 풀어요. 日柱(일주)는 日 기둥의 두 글자 전체를 말해요."],
+      sipseong:['十星 · 十神','십성',"日干과 다른 글자 사이의 열 가지 관계예요. 比肩·劫財 = 친구, 경쟁자. 食神·傷官 = 자기표현, 재능. 偏財·正財 = 재물, 남성에게는 연인. 偏官·正官 = 규율, 여성에게는 연인. 偏印·正印 = 학문, 도움."],
+      unseong:['十二運星','십이운성',"日干의 힘을 사람의 일생 12단계(長生 탄생, 沐浴 목욕, 冠帶 성년, 建祿 취업, 帝旺 전성기, 衰 쇠퇴, 病 병, 死 죽음, 墓 무덤, 絶 끊김, 胎 잉태, 養 양육)에 빗대어 나타낸 거예요."],
+      sinsal:['神殺','신살',"사주 속 특별한 표시들이에요. 여기서는 한국에서 많이 쓰는 12신살을 日支(일지) 기준으로 보여 줘요(年支 기준으로 보는 학파도 있어요). ‘살(殺)’이라고 해도 나쁜 게 아니라 하나의 성향으로 이해하면 돼요."],
+      gwiin:['貴人 · 天乙貴人','귀인 · 천을귀인',"나를 도와주는 귀한 사람의 운이에요. 天乙貴人은 길한 별 가운데 힘이 가장 세서, 사주에 있으면 어려울 때 도움을 받는다고 믿어요. ‘(없음)’은 이 사주에 없다는 뜻일 뿐, 운이 나쁜 게 아니에요."],
+      ohaeng:['五行 · 生克','오행 · 생극',"목(木)·화(火)·토(土)·금(金)·수(水) 다섯 기운이에요. 生(상생): 목→화→토→금→수→목. 克(상극): 목→토→수→화→금→목. 사주에서는 이 다섯 기운의 균형을 봐요."],
+      wolryeong:['月令 · 支藏干','월령 · 지장간',"태어난 달(月令)은 사주의 계절을 정하기 때문에 가장 중요하게 봐요. 支藏干은 지지 한 글자 속에 숨어 있는 천간 2~3개예요. 그래서 글자 수와 실제 힘의 비율이 다를 수 있어요."],
+      yongsin:['用神 · 喜神 · 忌神','용신 · 희신 · 기신',"用神 = 사주의 균형을 위해 가장 필요한 오행. 喜神 = 用神을 낳아 도와주는 오행. 忌神 = 用神을 누르기 때문에 피하는 게 좋은 오행. 한국에서는 이름을 짓거나 색깔·방향을 고를 때 참고하곤 해요."],
+      singang:['身强 · 身弱','신강 · 신약',"日干의 힘을 身强(강함)과 身弱(약함)으로 말해요. 여기서는 極弱(아주 약함)부터 極旺(아주 강함)까지 7단계로 나누고, 中和(중화)는 균형 잡힌 상태예요. 어느 단계도 좋고 나쁜 건 없어요."],
+      daeun:['大運','대운',"10년마다 바뀌는 인생의 운의 흐름이에요. 태어난 달의 기둥에서 앞으로(順行) 또는 뒤로(逆行) 한 칸씩 옮겨 가며 계산해요. 어느 방향인지는 성별과 태어난 해의 陰陽에 따라 정해져요."],
+      koreanAge:['세는나이','세는나이',"한국의 전통 나이 계산법이에요. 태어나자마자 한 살로 치고 새해마다 한 살씩 더해서, 만 나이보다 1~2살 많아요. 2023년부터 한국 정부는 공식 나이를 만 나이로 통일했지만, 대운에서는 여전히 전통 방식을 써요."],
+      seun:['歲運 · 月運','세운 · 월운',"歲運 = 해마다의 운, 月運 = 달마다의 운이에요. 그해·그달의 천간과 지지를 내 사주와 견줘 봐요. 이때 ‘달’은 달력의 1일이 아니라 節氣(절기, 매달 4~8일 무렵)에 시작돼요."],
+      dohwa:['桃花','도화',"‘복숭아꽃’이라는 뜻으로, 사람을 끌어당기는 운이에요. 子·午·卯·酉 지지와 관련 있어요. 한국에서 ‘도화살이 있다’고 하면 인기가 많고 연애운이 좋다는 뜻으로 써요."],
+      gunghap:['宮合','궁합',"두 사람의 사주를 견줘 잘 맞는지 보는 거예요. 한국에서는 결혼 전에 부모님이 궁합을 보는 풍습이 있어요. fated의 점수는 전통 관념을 바탕으로 한 것으로, 재미로만 봐 주세요."],
+      tti:['띠 (十二支 動物)','띠',"태어난 해의 지지에 해당하는 열두 동물이에요(쥐, 소, 호랑이, 토끼, 용, 뱀, 말, 양, 원숭이, 닭, 개, 돼지). 사주에서는 해가 立春(2월 4일 무렵)에 바뀌기 때문에 1월생은 전년도 띠일 수 있어요."],
+      hapchung:['合 · 沖','합 · 충',"合 = 서로 끌어당겨 하나로 묶이는 관계(六合 = 두 글자 짝, 三合 = 세 글자 묶음). 沖 = 서로 부딪히는 관계(원에서 마주 보는 자리). 天干合은 천간끼리 합하는 거예요(甲己·乙庚·丙辛·丁壬·戊癸)."],
+      inman:['인만추 · 자만추','인만추 · 자만추',"한국 젊은 층의 줄임말이에요. 인만추 = ‘인위적인 만남 추구’(소개로 만나고 싶은 것, 예: 소개팅). 자만추 = ‘자연스러운 만남 추구’(자연스럽게 만나고 싶은 것)."],
+      cheonsaeng:['天生緣分','천생연분',"‘하늘이 정해 준 인연’이라는 뜻으로, 아주 잘 어울리는 커플을 가리키는 말이에요. 좋은 인연 = 좋은 만남, 노력하는 인연 = 노력이 필요한 만남."],
+      deuk:['得令 · 得地 · 得勢','득령 · 득지 · 득세',"日干의 힘을 판단하는 한국식 기준 세 가지예요. 得令 = 태어난 달(月支)이 日干을 돕는가, 得地 = 日支에 뿌리가 있는가, 得勢 = 나머지 글자들이 돕는가. fated에서는 月支 30점, 日支 15점, 나머지 글자 10점씩으로 계산해요."],
+      johu:['調候 · 抑扶','조후 · 억부',"用神을 고르는 두 가지 방법이에요. 抑扶 = 日干이 강하면 덜어 내고, 약하면 채워 주는 방법. 調候 = 계절의 균형(여름생 → 물, 겨울생 → 불). fated는 계절이 극단적이면 調候를 먼저 보고, 아니면 抑扶로 골라요."],
+      spouse:['配偶者宮 · 配偶者星','배우자궁 · 배우자성',"配偶者宮 = 日支(태어난 날의 지지)로, 배우자와 결혼 생활의 자리예요. 配偶者星 = 남성은 財星(正財 = 아내, 偏財 = 연인), 여성은 官星(正官 = 남편, 偏官 = 연인). 한국 연애 사주의 기본이에요."],
+      honjap:['官殺混雜','관살혼잡',"여성 사주에 正官과 偏官이 모두 있는 경우예요. 매력이 다른 두 유형의 사람 사이에서 마음이 흔들리기 쉽다고 읽어요. 남성 사주에 正財·偏財가 모두 있어도 비슷하게 봐요."],
+      lovesin:['桃花 · 紅艶 · 怨嗔 等','도화 · 홍염 · 원진 등',"연애 사주에서 많이 보는 神殺이에요. 桃花 = 인기, 紅艶 = 설레는 매력(日干별 甲午·乙申·丙寅·丁未·戊辰·己辰·庚戌·辛酉·壬子·癸申), 驛馬 = 이동, 華蓋 = 자기만의 세계, 魁罡·白虎·羊刃 = 강한 에너지, 怨嗔 = 토라지기 쉬운 관계(子未·丑午·寅酉·卯申·辰亥·巳戌). 학파에 따라 표가 조금 다를 수 있어요."],
+      eumryeok:['陰曆 · 閏月','음력 · 윤달',"달의 차고 기욺을 따르는 달력이에요. 한국에서는 설날, 추석, 어르신 생신을 음력으로 지내곤 해요. 윤달은 몇 년에 한 번씩 끼어드는 달이에요. 미얀마력과는 날짜가 다르니, 잘 모르면 양력(일반 날짜)을 선택하세요."]
+    },
+    /* Share */
+    shareT:'친구에게 공유하기',
+    /* Shared link, today's fortune, partner, map */
+    sharedT:n=>`${n}님이 자신의 결과를 공유했어요`,
+    sharedS:'친구의 결과를 다 봤다면, 내 운세도 확인해 보세요.',
+    sharedAgain:'결과 다시 보기',
+    sharedBanner:n=>`${n}님의 결과를 보고 있어요`,
+    tryMine:'나도 해 보기',
+    toastNet2:'연결에 문제가 있어요. 잠시 후 다시 시도하세요',
+    badLink:'링크가 올바르지 않아요',
+    shareP:'링크를 복사해서 카카오톡이나 메신저로 보내 보세요. 친구가 링크를 누르면 이 결과를 바로 보고, 직접 해 볼 수도 있어요.',
+    copyLink:'링크 복사',
+    shareText:n=>`${n}님의 한국 연애 사주 결과 (fated)`,
+    toastLinkCopied:'링크를 복사했어요',
+    toastCopiedNoLink:'복사했어요 (fated 웹사이트에서는 전체 링크가 복사돼요)',
+    toastCopyFail:'복사하지 못했어요',
+    todayOf:n=>`${n}님의 오늘의 연애운`,
+    todayPillar:'오늘의 日辰',
+    loveScore:'연애운 점수',
+    tgToday:{
+      '比肩':["친구처럼 가볍게 지낼 수 있는 날","캐주얼이나 스포티한 스타일에 스니커즈로 가볍게","친구처럼 대등하게 대해 주세요. 누가 옳은지 따지는 말다툼은 피하세요."],
+      '劫財':["인간관계가 넓어지지만 경쟁자도 나타나기 쉬운 날","자신감 있어 보이는 재킷, 단호한 스타일","마음을 분명하게 표현하세요. 질투하기보다 믿어 주세요."],
+      '食神':["자연스러운 내 모습이 드러나 매력이 올라가는 날","부드러운 파스텔 핑크, 따뜻한 내추럴 스타일","함께 맛있는 걸 먹으며 상대의 이야기를 느긋하게 들어 주세요."],
+      '傷官':["말솜씨가 좋아지고 특별한 매력이 드러나는 날","트렌디한 포인트 액세서리(귀걸이, 시계)를 하나 더해","유머는 좋지만 지적하거나 찌르는 말은 피하세요."],
+      '偏財':["새로운 사람을 만날 기회가 많고 가벼운 데이트에 운이 따르는 날","밝은 색상, 파티에 가는 듯한 스타일","커피나 작은 선물로 깜짝 이벤트를 해 보세요."],
+      '正財':["안정적으로 믿음을 쌓기 좋은 날","단정한 클래식 스타일, 셔츠, 심플한 디자인","약속 시간을 정확히 지키고 한 말은 꼭 지키세요."],
+      '偏官':["강렬한 끌림이 생기고 갑자기 사랑이 찾아올 수 있는 날","시크한 짙은 색, 단호한 스타일","자신 있게 이끌되 명령하듯 말하지는 마세요."],
+      '正官':["믿을 만한 좋은 사람을 만날 수 있는, 품격 있는 날","포멀하고 깔끔한 스타일, 흰색이나 연한 파랑","예의 바르게 대하고 상대의 생각을 존중한다는 걸 보여 주세요."],
+      '偏印':["내 마음의 소리에 귀 기울이고 직감이 예리해지는 날","개성 있는 빈티지나 예술적인 스타일","상대의 개인 시간을 존중하고, 붙어 있기보다 여유를 주세요."],
+      '正印':["보살핌을 받으며 마음이 편안한 날","따뜻한 니트, 편안한 스타일","따뜻한 말을 건네고 ‘뭐 도와줄 거 없어?’라고 물어봐 주세요."]},
+    todayNote:{
+      star:()=>'오늘은 천간에 配偶者星(배우자성)이 들어와 연애운이 활짝 열려요.',
+      hap:c=>`오늘의 지지 ${c.tz}${jo(c.tzK,'이','가')} 내 日支 ${c.dz}${jo(c.dzK,'과','와')} 六合이라 마음이 잘 통하는 날이에요.`,
+      samhap:c=>`오늘의 ${c.tz}${jo(c.tzK,'이','가')} 내 日支와 三合이라 여럿이 함께하는 만남에 운이 따라요.`,
+      clash:c=>`오늘의 ${c.tz}${jo(c.tzK,'이','가')} 내 日支 ${c.dz}${jo(c.dzK,'과','와')} 沖이라 말다툼이나 오해를 조심하세요.`,
+      wonjin:()=>'오늘은 怨嗔이 있어 사소한 일에 토라지기 쉬워요.',
+      peach:()=>'오늘은 桃花(도화)가 들어와 사람들의 시선이 쏠리는 날이에요.',
+      hong:()=>'오늘은 紅艶(홍염)이 들어와 설레는 매력이 강해요.',
+      yong:()=>'오늘의 오행이 내 用神과 맞아 자신감이 넘치는 날이에요.',
+      gi:()=>'오늘의 오행이 내 忌神이라 중요한 결정은 다른 날로 미루세요.'},
+    stToday:c=>`<section class="story"><h4>오늘의 운세</h4><p class="sub">오늘의 日辰(일진) ${c.gj} (${c.gjk})${jo(c.gjk,'을','를')} 내 사주와 견줘 봤어요</p>
+      <p>오늘은 나에게 ${kw(c.god+' ('+SAJU.KO[c.god]+')')}의 날이라 <b>${c.G[0]}</b>이에요. ${c.notes.join(' ')}</p></section>
+      <section class="story"><h4>오늘은 이렇게 입어 보세요</h4><p class="sub">用神 색깔과 오늘의 기운을 함께 고려했어요</p>
+      <p>${c.G[1]}. 메인 색은 ${kw(L.elColor[c.y])}(내 用神 ${E(c.y)})${jo(L.elColor[c.y],'으로','로')} 골라 보세요.${c.elIsGi?` 오늘은 ${L.elColor[c.gi]} 계열은 최대한 줄이세요.`:''}</p>
+      <ul><li>행운의 장소: ${L.elPlace[c.y]}</li><li>행운의 방향: ${L.elDir[c.y]}</li>${c.luckyH.length?`<li>행운의 시간 (미얀마 표준시): ${c.luckyH.join(', ')}</li>`:''}</ul></section>
+      <section class="story"><h4>오늘 상대를 대하는 법</h4><p class="sub">연인, 썸 상대, 처음 만난 사람에게</p>
+      <p>${c.G[2]}${c.clash?' 오늘은 沖이 있으니 고백이나 따지는 대화처럼 중요한 이야기는 다른 날로 미루는 게 좋아요.':c.high?' 오늘은 연애운이 높으니 하고 싶은 말을 용기 있게 해 보세요.':''}</p></section>`,
+    elPerson:["반듯하고 성장하려는 마음이 있는 따뜻한 사람","솔직하고 열정적인, 늘 즐거운 사람","차분하고 믿음직한, 참을성 있는 사람","단호하고 원칙 있는, 의리 있는 사람","침착하고 영리한, 잘 이해해 주는 사람"],
+    stPartner:c=>`<section class="story"><h4>내 사주의 분위기</h4><p class="sub">나는 어떤 사람일까</p><p>${kw(c.ds+' '+E(c.me))} 日干인 나는 ${L.stemLove[c.dsi]}</p></section>
+      <section class="story"><h4>나와 잘 맞는 사람</h4><p class="sub">用神·天干合·六合으로 봤어요</p>
+      <p>나를 채워 줄 ${kw(EF(c.yong))} 기운이 강한 <b>${L.elPerson[c.yong]}</b>과 가장 잘 맞아요. ${kw('天干合')}으로 보면 日干이 ${c.gh} (${c.ghK})인 사람과 자연스럽게 끌리고, 日支가 ${c.goodZ.join('·')}인 사람과는 일상이 잘 맞아요.</p>
+      <p>${[c.hapZ,...c.samZ].map(z=>L.animal[z]).join(', ')}띠와 잘 맞고, ${L.animal[c.clashZ]}띠와는 조금 더 이해가 필요해요.</p></section>`,
+    mapTitle:'운세 여행 지도',
+    mapHint:'지도를 누르면 크게 볼 수 있어요',
+    mapHintZoomed:'다시 누르면 작아져요 (손가락으로 끌어서 볼 수 있어요)',
+    mapZoomAria:'지도 확대',
+    mapAlt:'아시아 운세 지도: 한국·중국·일본·미얀마 스탬프와 곧 열릴 나라들',
+    mapNote:'스탬프를 누르면 그 나라의 운세를 볼 수 있어요. 지도 데이터: Natural Earth',
+    stampCap:{KOR:'한국 사주',CHN:'중국 八字',JPN:'일본 九星',MMR:'미얀마 마하보테',THA:'태국',VNM:'베트남',TWN:'대만',BGD:'방글라데시',IND:'인도'},
+    soon:'곧 열려요',
+    preparing:cap=>`${cap} 운세는 준비 중이에요`
+  };
+
+  /* ===== 日本語 ===== */
+  I18N.ja={
+    htmlLang:'ja',
+    back:'戻る',search:'検索',glossTitle:'韓国四柱推命 用語集',searchPh:'何をお探しですか？',close:'閉じる',langAria:'言語を切り替える',
+    noResults:'検索結果がありません',
+    invFriend:'ゲスト',
+    cardAria:'朝鮮王朝占いを開く',badge:'韓国四柱推命',charAlt:'韓国の巫女（ムーダン）のキャラクター',
+    cardTitle:'朝鮮王朝占い',cardK:'K-占い',cardSub:'韓国の四柱推命で、あなたの運命をのぞいてみましょう',
+    navHome:'ホーム',navFortune:'今日の運勢',navMap:'マップ',
+    loveTitle:'恋愛占い',loveSub:'「あの人と私、運命？それとも偶然？」',s0cta:'占ってみる',
+    s1quote:'「ふたりのご縁を見る前に、<br>少しだけ質問させてくださいね。」',s1cta:'はい、何を聞きたいですか？',
+    next:'次へ',
+    fName:'名前',fNamePh:'名前を入力してください',fDate:'生年月日',solar:'新暦',lunar:'旧暦',leap:'閏月',
+    lunarHint:'韓国（中国）式の旧暦です。ミャンマー暦ではありません。わからない場合は新暦（通常の日付）を選んでください。',
+    errDate:'正しい日付を入力してください',fTime:'出生時間',noTime:'時間がわからない',fTimePh:'出生時間を入力（例：13:20）',
+    tzHint:'ミャンマー標準時（UTC+6:30）で入力してください。',errTime:'正しい時間を入力してください（00:00〜23:59）',
+    fGender:'性別',male:'男性',female:'女性',
+    whoMe:'あなたの情報',whoYou:'お相手の情報',submit:'命式を見る',
+    glossAll:'すべての用語を見る',
+    toastNet:'接続に問題があります。インターネットを確認して、しばらくしてからもう一度お試しください',
+    toastCalc:'計算中に問題が発生しました。日付をもう一度確認してください',
+    homeBtn:'ホームに戻る',
+    quote:t=>'「'+t+'」',
+    /* Result pages */
+    el:['木','火','土','金','水'],
+    elF:i=>ELH[i]+'（'+['もく','か','ど','ごん','すい'][i]+'）',
+    lvh:['極弱','太弱','身弱','中和','身強','太強','極旺'],
+    lvDesc:['とても弱い','かなり弱い','やや弱い','バランスのとれた','やや強い','かなり強い','とても強い'],
+    pctLab:['不足','少なめ','適度','多め','過多'],
+    guide:[
+      "今日のあなたの恋愛運です。今日の日辰（その日の天干と地支）をあなたの命式と照らし合わせて、服装や相手への接し方をアドバイスしています。毎日変わります。",
+      "これがあなたの命式です。生まれた年（年）・月（月）・日（日）・時間（時）の4つを「四本の柱」と呼びます。上の段が天干、下の段が地支。日柱の上の字（日干）があなた自身です。",
+      "命式の文字には、それぞれ木・火・土・金・水の五行があります。青い矢印はひとつが次を生み出す関係（生）、赤い矢印は抑える関係（克）。数字は、あなたの命式にその五行が何文字あるかを表します。",
+      "文字の数ではなく、実際の力を見たものです。生まれ月（月）を最も重視し、地支に隠れた五行まで加えて計算しているので、文字数とは違うことがあります。「自分の五行」は日干の五行です。",
+      "用神はあなたを最も助けてくれる五行、喜神は用神を支える五行、忌神は気をつけたい五行です。韓国では色や方角、仕事を選ぶときに用神を参考にすることがよくあります。",
+      "日干（あなた自身）の力を7段階で表しています。強ければ自分の道を切り開くタイプ、弱ければ周りと調和するタイプ。どの段階にも良い・悪いはありません。",
+      "大運は10年ごとに切り替わる、人生の大きな運の流れです。韓国式では生まれた時点で1歳と数えるので、年齢が1歳多く見えることがあります。",
+      "これから2年のうちに恋に出会う可能性が高い月です。桃花（とうか）、恋愛の星、日支と合になる月を選びました。",
+      "最後に、あなたの命式の雰囲気と、相性の良い人をお伝えします。いちばん下の「リンクをコピー」で、お友だちにシェアできます。"
+    ],
+    sajuOf:n=>`${n}さんの命式`,
+    lunarLine:(d,lp)=>`旧暦 ${d}${lp?'（閏月）':''}`,
+    rowG:{ten:'通変星',gan:'十干',zhi:'十二支',stage:'十二運',sinsal:'神殺',gwiin:'貴人星'},
+    none:'（なし）',
+    wheelAria:'五行の分布',
+    elOf:n=>`${n}さんの五行`,
+    distT:'五行の分布：目に見える五行のバランス',gen:'相生（生）',kek:'相剋（克）',
+    myEl:'自分の五行',ratioT:'五行の比率：命式の中の本当の力',
+    yongOf:n=>`${n}さんの用神`,
+    yongCells:[['用神','助けとなる五行'],['喜神','用神を支える五行'],['忌神','注意したい五行']],
+    yongNote:'※ 日干の強弱（扶抑）をもとに算出した結果です ※',
+    strOf:n=>`${n}さんの身強・身弱`,
+    verdict:(ds,dk,h,k,d)=>`日干 <em>「${ds}（${dk}）」</em>、<em>「${h}（${k}）」</em><br>${d}命式です。`,
+    daeOf:n=>`${n}さんの大運表`,
+    daeSub:(n,num)=>`${n}さんの大運は<b>${num}歳から10年ごとに</b>切り替わります。`,
+    age:a=>`${a}歳`,
+    noonNote:'※ 出生時間が不明のため、正午12時で計算しています ※',
+    animal:['ねずみ','うし','とら','うさぎ','たつ','へび','うま','ひつじ','さる','とり','いぬ','いのしし'],
+    matchOf:n=>`${n}さんと相性の良い人`,
+    m1q:(a,b)=>`日干の五行が${a}または${b}の人`,
+    m1why:'あなたの用神・喜神の五行なので、あなたを補ってくれる人です。',
+    m2q:'日干同士が合（ごう）になる人',
+    m2why:s=>`あなたの日干「${s}」と自然に惹かれ合う組み合わせです。`,
+    m3q:'日支が合う人',
+    m3why:z=>`日支は配偶者の座。「${z}」と六合・三合になる地支です。`,
+    m4q:'相性の良い干支（띠）',m4bad:'注意したい干支',
+    m4why:(an,z)=>`あなたは${an}年（${z}）生まれです。`,
+    matchNote:'※ 韓国の伝統的な相性（궁합）の考え方にもとづくもので、エンターテインメントとしてお楽しみください ※',
+    /* Narrative */
+    pillar:{year:'年柱',month:'月柱',hour:'時柱'},unknown:'（不明）',
+    stemLove:[
+      "まっすぐに立つ大樹のように、誠実で頼れる人です。恋愛でもリードしたがり、恋人を守ろうとします。",
+      "つる花のようにしなやかで柔軟な人です。表では物静かでも、心の中では愛情を熱く確かめたいと思っています。",
+      "太陽のように明るく、オープンな人です。好きになったらストレートに伝え、周りを楽しくさせます。",
+      "ろうそくの灯のように温かく、細やかに気づかう人です。そっと寄り添う愛し方をします。",
+      "大きな山のようにどっしりとして、忍耐強い人です。恋の始まりはゆっくりでも、一度好きになると長続きします。",
+      "田畑のように育み、世話をする人です。恋人が何を求めているか、聞かなくても察することができます。",
+      "鋼のようにきっぱりとして、義理堅い人です。恋をしたら約束を命のように大切にします。",
+      "宝石のように端正で、美を理解する人です。恋愛では感受性が繊細で、大切にされたいと願っています。",
+      "大海のように深く、自由を愛する人です。強い魅力があり、恋人に新しい世界を見せてくれます。",
+      "雨粒のように穏やかで、感受性の鋭い人です。言葉にする前に、相手の心をまず読み取ります。"],
+    elMany:["成長意欲が強く心根が優しい","情熱的で愛情をストレートに表現する","落ち着きがあって信頼できる","決断力があって規律正しい","感情が深く頭の回転が速い"],
+    elLack:["始めることをためらいがち","気持ちを言葉にするのが苦手","気持ちを落ち着けるのに時間がかかりがち","決断が苦手","休むことを忘れがち"],
+    sinTxt:{'年殺':"桃花（とうか）とも呼ばれ、人を惹きつけやすいです",'驛馬殺':"旅行や移動の途中で恋に出会いやすいです",'華蓋殺':"自分だけの世界を持ち、芸術的な魅力があります",'將星殺':"リーダーシップがあり、人の中で目立ちます",'天殺':"運命のような突然の出会いがあります",'月殺':"内面が強く、関係を深く築きたいと思っています",'攀鞍殺':"安定した状況を好みます",'亡身殺':"内に秘めた魅力を隠しがちです",'地殺':"行動的で、新しい人と出会う機会が多いです"},
+    elColor:["緑","赤・ピンク","黄色・ベージュ","白・ゴールド","黒・紺"],
+    elDir:["東","南","中央","西","北"],
+    elPlace:["木や花のある公園やカフェ","お祭りや明かりがきらめく場所","家のようにくつろげるレストラン","美術館やショッピングモール","川辺や海辺"],
+    godLove:{'比肩':"友だちのような関係で、ライバルも現れやすい時期",'劫財':"人間関係が広がり、ライバルに注意したい時期",'食神':"自然体の自分を出せて、魅力が高まる時期",'傷官':"個性的な魅力が表れ、ときめく出会いが多い時期",'偏財':"新しい出会いのチャンスが多く、気軽なデートが増える時期",'正財':"安定した恋人に恵まれ、パートナーを決める時期",'偏官':"強い惹かれ合いで、突然恋が訪れる時期",'正官':"信頼できる良い人と出会い、結婚まで考える時期",'偏印':"自分の内面を見つめ、自分を整える時期",'正印':"大切にされ、助けてくれる人が現れる時期"},
+    stTable:c=>`<section class="story"><h4>命式（原局）の読み解き</h4><p class="sub">生まれ持った性格と、相手が抱く第一印象</p>
+      <p>${c.name}さんの${kw('日柱')}は<b>${c.ilju}（${c.iljuK}）</b>です。${kw('日干')}の${c.ds}（${E(c.me)}）が、あなた自身です。${L.stemLove[c.dsi]}</p>
+      <p>${c.pil('year')}、${c.pil('month')}、${c.pil('hour')}とあわせて見ると、${kw(EF(c.many))}の五行が最も多いため、${L.elMany[c.many]}という資質が際立っています。${c.lack.length?`${c.lack.map(i=>kw(EF(i))).join('・')}がないため、${c.lack.map(i=>L.elLack[i]).join('で、')}な面があります。`:''}</p>
+      <p>${kw('神殺')}には${c.sins.map(x=>kw(x)).join('・')}があります。${c.sins.filter(x=>L.sinTxt[x]).slice(0,2).map(x=>`${x}は${L.sinTxt[x]}。`).join('')}</p></section>`,
+    stDist:c=>`<section class="story"><h4>五行のバランス</h4><p class="sub">どの五行があなたをつくっているのか</p>
+      <p>あなたの命式には${c.order.filter(i=>c.count[i]).map(i=>`${kw(EF(i))}が${c.count[i]}つ`).join('、')}あります。${kw('生')}の循環では${E(c.o0)}が${E(c.o1)}を生むため、${E(c.o1)}の気が強い人と出会うと、あなたが尽くす側になりやすいです。</p></section>`,
+    stRatio:c=>`<section class="story"><h4>本当の力はどこに集まっている？</h4><p class="sub">生まれ月（月令）と隠れた五行（蔵干）も計算に入れています</p>
+      <p>最も強いのは${kw(EF(c.hi))}の<b>${c.pHi}%</b>で、恋愛では${L.elMany[c.hi]}面が前に出やすいです。最も弱い${kw(EF(c.lo))}は<b>${c.pLo}%</b>なので、${L.elLack[c.lo]}な面があります。${E(c.lo)}の気が強い人が、あなたを補ってくれます。</p></section>`,
+    yongWhy:{hot:"夏（巳午未の月）生まれで火が強いため、冷ましてくれる水を調候用神に選びました。",
+      cold:"冬（亥子丑の月）生まれで水が強いため、温めてくれる火を調候用神に選びました。",
+      weak_gwan:"日干が弱く官星（プレッシャー）が多いため、官の力を変えてあなたを生み出す印星を選びました（殺印相生）。",
+      weak_jae:"日干が弱く財星が多いため（財多身弱）、あなたの味方となる比劫を選びました。",
+      weak_sik:"日干が弱く食傷（力を外に出す星）が多いため、あなたを再び満たす印星を選びました。",
+      strong_bi_gwan:"日干が強く比劫が多いため、バランスを整える官星を選びました。",
+      strong_bi_sik:"日干が強く官星が少ないため、力を外へ出す食傷を選びました。",
+      strong_in:"日干が強く印星が多いため、印を抑える財星を選びました。"},
+    stYong:c=>`<section class="story"><h4>運を呼ぶ五行</h4><p class="sub">${c.method==='johu'?'調候（季節のバランス）':'抑扶（強弱のバランス）'}の方法で選んでいます</p>
+      <p>${L.yongWhy[c.reason]}そのため、あなたの${kw('用神')}は${kw(EF(c.y))}です。</p>
+      <p>大切なデートでは${kw(L.elColor[c.y])}系の服を着て、${L.elDir[c.y]}の方角、${L.elPlace[c.y]}のような場所で会うと運気が上がります。${kw('喜神')}の${E(c.hee)}も味方してくれますが、${kw('忌神')}の${E(c.gi)}（${L.elColor[c.gi]}）は、大事な日には避けてみましょう。</p></section>`,
+    yes:'○',no:'×',
+    stStrength:c=>{const t=c.lv<=2?"やや弱めなので、あなたを理解して支えてくれる人とより相性が良いです。関係の中では、自分の望みをはっきり伝えることが大切です。"
+        :c.lv===3?"バランスのとれた命式なので、与えることと受け取ることのバランスが良く、いろいろな人となじめます。"
+        :"やや強めなので、自分の道を自分で切り開くタイプです。恋人の意見に耳を傾けると、関係がもっと素敵になります。";
+      return `<section class="story"><h4>あなたの力と恋愛スタイル</h4><p class="sub">得令・得地・得勢の3つで判定しています</p>
+      <p>${kw('得令')}（生まれ月が助けているか）：${ok(c.dr)} · ${kw('得地')}（日支に根があるか）：${ok(c.dj)} · ${kw('得勢')}（ほかの文字が助けているか）：${ok(c.dse)}</p>
+      <p>あなたを助ける五行（比劫・印星）の力が<b>${c.help}%</b>なので、${kw('日干')}の${c.ds}は${kw(L.lvh[c.lv]+'（'+LVKO[c.lv]+'）')}の段階です。${t}</p></section>`},
+    stDae:c=>{let t=c.cur?`今（${c.nowY}年）は${kw(c.cur.gj+'（'+c.cur.gjk+'）')}の大運の中にいます。${kw(c.cur.g+'（'+SAJU.KO[c.cur.g]+'）')}の大運なので、${L.godLove[c.cur.g]}です。`:`最初の大運は${c.first}年から始まります。`;
+      if(c.nxt)t+=`${c.nxt.year}年から${kw(c.nxt.gj)}の大運に入ると、${L.godLove[c.nxt.g]}へと移っていきます。`;
+      return `<section class="story"><h4>今の大運と恋愛</h4><p class="sub">10年ごとの運の流れ</p><p>${t}</p></section>`},
+    yr:y=>`${y}年`,mo:(m,g)=>`${m}月（${g}）`,
+    charm:'魅力度：',meet:'運命の人と出会う可能性：',point:'ポイント：',tip:'作戦：',
+    whenH:'いつ出会える？',whenSub:`${kw('歳運')}と${kw('月運')}で見る、次の恋の時期`,whenEmpty:'これから2年のうちに、特に目立つ月は見当たりません。',
+    whenOf:n=>`${n}さんの恋愛時期`,whenNote:'運命の人と出会う可能性（5点満点）',
+    whyTxt:{peach:["桃花（とうか）が巡る月なので、魅力が最高潮に。周りの視線があなたに集まります。","新しいスタイルに挑戦して、人が集まる場所にも思い切って出かけましょう。"],
+      hong:["紅艶（こうえん）が巡る月なので、ときめく魅力が強まります。","気持ちを素直に表現して。夕方のデートに運があります。"],
+      star:["配偶者星（恋人の星）が巡る月なので、新しい関係が始まる可能性が最も高まります。","紹介は断らずに受けて、気持ちを勇気を出して伝えましょう。"],
+      ystar:["今年の歳運に配偶者星があるので、一年を通して恋愛運が開いています。","しばらく連絡していない友だちに、もう一度連絡してみましょう。"],
+      hap:["配偶者宮（日支）と六合になる月なので、心が通じ合う人に出会えそうです。","カフェや夕方の散歩で、たくさん話をしてみましょう。"],
+      samhap:["日支と三合になる月なので、同じ目標を持つ人が現れそうです。","習い事やサークル、スポーツの集まりに参加してみましょう。"],
+      yong:["用神の五行の月なので、気分が良く自信に満ちあふれます。","用神のカラーの服を着てデートしましょう。"]},
+    palaceGod:{'比肩':"友だちのような対等な関係を望みます。自分の考えがはっきりしているので、ギブアンドテイクのバランスが大切です。",'劫財':"恋人への独占欲が強くなりがちで、ライバルが現れると心が乱れやすいです。",'食神':"恋人をよく世話し、楽しい毎日をつくっていきます。",'傷官':"話し上手で魅力的ですが、恋人を批判しがちなので気をつけましょう。",'偏財':"交友関係が広く、気前のいい恋人になりやすいです。",'正財':"安定した、責任感のある結婚生活を大切にします。",'偏官':"強烈で魅力的なタイプに惹かれやすく、関係に浮き沈みが出やすいです。",'正官':"信頼できて誠実な恋人を好み、伝統的な結婚を望みます。",'偏印':"自分の世界を大切にし、感情をなかなか表に出しません。",'正印':"温かく、よく気づかってくれる恋人に出会いやすいです。"},
+    palaceStage:{'長生':"恋人とともに成長していく関係です。",'沐浴':"ときめきが多く、恋の変化も多いタイプです。",'冠帶':"恋人の前で自分をアピールしたいタイプです。",'建祿':"結婚生活を自分でリードしていくタイプです。",'帝旺':"自分の考えが強く、恋人と張り合いがちなタイプです。",'衰':"穏やかで安定した恋愛です。",'病':"恋人を心配して、世話を焼きすぎるタイプです。",'死':"ひとりに集中し、気持ちが深いタイプです。",'墓':"気持ちをしまい込み、打ち明けるまでに時間がかかるタイプです。",'絶':"突然恋に落ちて、突然終わりやすいタイプです。",'胎':"新しい恋を大きな期待とともに始めるタイプです。",'養':"恋人に大切にされたいタイプです。"},
+    loveSin:{dohwa:['桃花殺','自然と人を惹きつけて、モテる運'],hongyeom:['紅艶殺','ときめく魅力が強く、恋愛のエピソードが多い運'],yeokma:['駅馬殺','旅行・海外・引っ越しの途中でご縁に出会いやすい運'],hwagae:['華蓋殺','自分だけの世界、芸術的な魅力'],goegang:['魁罡殺','リーダー気質が強く、我が道を行く性格'],baekho:['白虎殺','エネルギーが強く、決断が速い性格'],yangin:['羊刃殺','粘り強く、独占欲が強い性格'],wonjin:['怨嗔殺','好きなのにすねたり誤解したりしやすい関係']},
+    zhiPos:{year:'年支',month:'月支',hour:'時支'},
+    relt:{clash:['冲','関係に変化が起こりやすいので、時間をかけて理解し合うことが大切です'],liuhe:['六合','一度好きになると愛着が深く、関係が長続きします'],wonjin:['怨嗔','好きなのに、ささいなことですねがちです'],hyung:['刑','恋人にプレッシャーをかけがちなので、少し自由にさせてあげましょう']},
+    stLove:c=>{const starName=c.g==='f'?'官星（正官・偏官）':'財星（正財・偏財）';
+      const starTxt=c.n===0?`${kw('配偶者星')}の${starName}は命式にありません。ご縁がないという意味ではなく、大運・歳運で${EF(c.starEl)}が巡ってくる時期に恋が花開きやすいと読みます。`
+        :c.n===1?`${kw('配偶者星')}の${kw(c.starGods[0])}がひとつだけすっきりとあるので、恋愛では気持ちがはっきりしていて、ひとりに集中しやすいです。`
+        :`${kw('配偶者星')}が${c.starGods.map(kw).join('・')}（${c.n}つ）あるので、出会いのチャンスが多く、モテるタイプです。`;
+      const hon=c.honjap?`${kw(c.g==='f'?'官殺混雑':'正偏財混雑')}なので、魅力の異なる2タイプの人の間で心が揺れやすいです。選択をはっきりさせることが大切です。`:'';
+      const relTxt=c.rel.map(x=>`${kw('日支')}の${c.dz}が${L.zhiPos[x.k]}の${x.z}と${kw(L.relt[x.t][0])}になるため、${L.relt[x.t][1]}。`).join('');
+      const sinTxt=c.sin.length?`<p>恋愛に関わる${kw('神殺')}：${c.sin.map(k=>`${kw(L.loveSin[k][0])}（${L.loveSin[k][1]}）`).join('、')}。</p>`:'<p>恋愛に関わる特別な神殺（桃花・紅艶など）がないので、魅力は突然ではなく、少しずつ積み重なる信頼から生まれやすいです。</p>';
+      return `<section class="story"><h4>恋愛命式のまとめ</h4><p class="sub">配偶者宮（日支）と配偶者星で見る恋人運</p>
+      <p>${kw('配偶者宮')}である${kw('日支')}の${c.dz}に${kw(c.palaceGod)}があるので、${L.palaceGod[c.palaceGod]}${kw('十二運星')}は${kw(c.palaceStage)}で、${L.palaceStage[c.palaceStage]}</p>
+      <p>${starTxt}${hon}</p>${relTxt?`<p>${relTxt}</p>`:''}${sinTxt}</section>`},
+    /* Glossary */
+    termsT:'このページの用語（タップで表示）',
+    gloss:{
+      saju:['四柱・八字','사주팔자',"「四本の柱」という意味です。生まれた年・月・日・時間の4つを天干と地支の8文字（八字）で表し、運命を読み解く韓国の伝統的な占いです。中国の暦がルーツで、日本の四柱推命と同じ系統ですが、韓国では今も進路や結婚相手を選ぶときに広く親しまれています。"],
+      mudang:['巫堂','무당',"韓国の伝統信仰（巫俗）で神を祀る巫女です。「クッ（굿）」と呼ばれる儀式を行い、手に持った鈴（방울）で神を呼ぶといわれます。fatedのキャラクターは、この文化をもとに生まれました。"],
+      ganji:['天干・地支','천간 · 지지',"天干10文字（甲乙丙丁戊己庚辛壬癸）と地支12文字（子丑寅卯辰巳午未申酉戌亥）を組み合わせ、年・月・日・時間を60の周期で数えます。表の文字の上にある小さな字（임, 자 …）は韓国語の読み方です。"],
+      ilgan:['日干','일간',"生まれた日（日）の柱の上の文字です。韓国の四柱推命ではこれを「自分自身」とみなし、ほかのすべての文字をこの文字との関係で読み解きます。日柱は日の柱の2文字全体を指します。"],
+      sipseong:['十星・十神','십성',"日干とほかの文字との10通りの関係で、日本では通変星と呼ばれます。比肩・劫財＝友人、ライバル。食神・傷官＝自己表現、才能。偏財・正財＝お金、男性にとっての恋人。偏官・正官＝規律、女性にとっての恋人。偏印・正印＝学び、サポート。"],
+      unseong:['十二運星','십이운성',"日干の力を、人の一生の12段階（長生＝誕生、沐浴＝産湯、冠帯＝成人、建禄＝就職、帝旺＝全盛、衰＝衰え、病＝病、死＝死、墓＝墓、絶＝断絶、胎＝受胎、養＝養育）にたとえたものです。"],
+      sinsal:['神殺','신살',"命式の中にある特別なしるしです。ここでは韓国でよく使われる十二神殺を日支（日の地支）を基準に表示しています（年支を基準にする流派もあります）。「殺」とついていても悪い意味ではなく、ひとつの個性として捉えてください。"],
+      gwiin:['貴人・天乙貴人','귀인 · 천을귀인',"助けてくれる人に恵まれる運です。天乙貴人は吉星の中で最も力が強く、命式にあると困ったときに助けが得られるといわれます。「（なし）」はこの命式にないというだけで、運が悪いわけではありません。"],
+      ohaeng:['五行・生剋','오행 · 생극',"木・火・土・金・水の5つの気です。生（相生）：木→火→土→金→水→木。克（相剋）：木→土→水→火→金→木。四柱推命ではこの5つのバランスを見ます。"],
+      wolryeong:['月令・蔵干','월령 · 지장간',"生まれ月（月令）は命式の季節を決めるため、最も重視されます。蔵干（支藏干）は、地支1文字の中に隠れている天干2〜3文字のことです。そのため、文字数と実際の力の比率が違うことがあります。"],
+      yongsin:['用神・喜神・忌神','용신 · 희신 · 기신',"用神＝命式のバランスに最も必要な五行。喜神＝用神を生んで助ける五行。忌神＝用神を抑えるため、避けたほうがよい五行。韓国では名付けや、色・方角を選ぶときに参考にされます。"],
+      singang:['身強・身弱','신강 · 신약',"日干の強さを身強（強い）と身弱（弱い）で表します。ここでは極弱（とても弱い）から極旺（とても強い）まで7段階に分け、中和はバランスのとれた状態です。どの段階にも良い・悪いはありません。"],
+      daeun:['大運','대운',"10年ごとに切り替わる人生の運の流れです。生まれ月の柱から順行（前へ）または逆行（後ろへ）に1つずつ進めて計算します。どちらに進むかは、性別と生まれ年の陰陽で決まります。"],
+      koreanAge:['세는나이（数え年）','세는나이',"韓国の伝統的な年齢の数え方で、日本の数え年と同じく生まれた時点で1歳とし、新年ごとに1歳ずつ加えるため、満年齢より1〜2歳多くなります。韓国政府は2023年から公式な年齢を満年齢に統一しましたが、大運では今も伝統的な数え方を使っています。"],
+      seun:['歳運・月運','세운 · 월운',"歳運＝毎年の運、月運＝毎月の運です。その年・その月の天干と地支を自分の命式と照らし合わせて見ます。ここでの「月」はカレンダーの1日ではなく、節気（毎月4〜8日ごろ）から始まります。"],
+      dohwa:['桃花','도화',"「桃の花」という意味で、人を惹きつける運です。子・午・卯・酉の地支に関係します。韓国で「桃花殺（도화살）がある」と言えば、モテる、恋愛運が良いという意味で使われます。"],
+      gunghap:['宮合','궁합',"ふたりの命式を照らし合わせて相性を見ることです。韓国では結婚前に親が궁합（クンハプ）を見る風習があります。fatedのスコアは伝統的な考え方にもとづくもので、エンターテインメントとしてお楽しみください。"],
+      tti:['띠（十二支の動物）','띠',"生まれ年の地支にあたる12の動物です（ねずみ、うし、とら、うさぎ、たつ、へび、うま、ひつじ、さる、とり、いぬ、いのしし）。韓国では亥は「ぶた（돼지）」です。四柱推命では年が立春（2月4日ごろ）で切り替わるため、1月生まれの人は前年の干支になることがあります。"],
+      hapchung:['合・冲','합 · 충',"合＝引き合って結びつく関係（六合＝2文字のペア、三合＝3文字のグループ）。冲＝反発してぶつかる関係（円の上で向かい合う位置）。天干合は天干同士が合わさることです（甲己・乙庚・丙辛・丁壬・戊癸）。"],
+      inman:['인만추・자만추','인만추 · 자만추',"韓国の若者言葉です。인만추＝「인위적인 만남 추구（人為的な出会いを求める）」の略で、紹介で出会いたいこと（例：소개팅＝友人の紹介によるブラインドデート）。자만추＝「자연스러운 만남 추구（自然な出会いを求める）」の略です。"],
+      cheonsaeng:['天生縁分','천생연분',"「天が定めたご縁」という意味で、とてもお似合いのカップルを指す韓国語の表現です。좋은 인연＝良いご縁、노력하는 인연＝努力が必要なご縁。"],
+      deuk:['得令・得地・得勢','득령 · 득지 · 득세',"日干の強さを判断する、韓国式の3つの基準です。得令＝生まれ月（月支）が日干を助けているか、得地＝日支に根があるか、得勢＝ほかの文字が助けているか。fatedでは月支を30点、日支を15点、ほかの文字を10点ずつとして計算しています。"],
+      johu:['調候・抑扶','조후 · 억부',"用神を選ぶ2つの方法です。抑扶＝日干が強ければ弱め、弱ければ補う方法。調候＝季節のバランス（夏生まれ→水、冬生まれ→火）。fatedは季節が極端なときは調候を優先し、そうでなければ抑扶で選びます。"],
+      spouse:['配偶者宮・配偶者星','배우자궁 · 배우자성',"配偶者宮＝日支（生まれた日の地支）で、配偶者と結婚生活の座です。配偶者星＝男性は財星（正財＝妻、偏財＝恋人）、女性は官星（正官＝夫、偏官＝恋人）。韓国の恋愛四柱推命の基本です。"],
+      honjap:['官殺混雑','관살혼잡',"女性の命式に正官と偏官の両方がある状態です。魅力の異なる2タイプの人の間で心が揺れやすいと読みます。男性の命式に正財・偏財の両方がある場合も、同じように読みます。"],
+      lovesin:['桃花・紅艶・怨嗔など','도화 · 홍염 · 원진 등',"恋愛の四柱推命でよく使われる神殺です。桃花＝モテる、紅艶＝ときめく魅力（日干ごとに甲午・乙申・丙寅・丁未・戊辰・己辰・庚戌・辛酉・壬子・癸申）、駅馬＝移動、華蓋＝自分だけの世界、魁罡・白虎・羊刃＝強いエネルギー、怨嗔＝すねやすい関係（子未・丑午・寅酉・卯申・辰亥・巳戌）。流派によって表が少し異なることがあります。"],
+      eumryeok:['陰暦・閏月','음력 · 윤달',"月の満ち欠けにもとづく暦（旧暦）です。韓国では설날（旧正月）、추석（秋夕）、お年寄りの誕生日を旧暦で祝うことがよくあります。윤달（閏月）は数年に一度入る月です。ミャンマー暦とは日付が違うので、わからない場合は新暦（通常の日付）を選んでください。"]
+    },
+    /* Share */
+    shareT:'お友だちにシェア',
+    /* Shared link, today's fortune, partner, map */
+    sharedT:n=>`${n}さんが結果をシェアしました`,
+    sharedS:'お友だちの結果を見たら、自分の運勢も占ってみましょう。',
+    sharedAgain:'結果をもう一度見る',
+    sharedBanner:n=>`${n}さんの結果を表示しています`,
+    tryMine:'自分も占ってみる',
+    toastNet2:'接続に問題があります。しばらくしてからもう一度お試しください',
+    badLink:'リンクが正しくありません',
+    shareP:'リンクをコピーして、LINEやメッセンジャーで送ってみましょう。お友だちがリンクを開くと、この結果がすぐに表示され、自分でも占えます。',
+    copyLink:'リンクをコピー',
+    shareText:n=>`${n}さんの韓国恋愛占いの結果（fated）`,
+    toastLinkCopied:'リンクをコピーしました',
+    toastCopiedNoLink:'コピーしました（fatedのWebサイトでは完全なリンクがコピーされます）',
+    toastCopyFail:'コピーできませんでした',
+    todayOf:n=>`${n}さんの今日の恋愛運`,
+    todayPillar:'今日の日辰',
+    loveScore:'恋愛運スコア',
+    tgToday:{
+      '比肩':["友だちのように気軽に過ごせる日","軽やかなカジュアル／スポーティーなスタイルにスニーカーを合わせて","友だちのように対等に接しましょう。どちらが正しいかの言い合いは避けて。"],
+      '劫財':["人間関係が広がる一方、ライバルも現れやすい日","自信が感じられるジャケットに、きっぱりしたスタイル","気持ちをはっきり伝えましょう。嫉妬は見せずに信頼してあげて。"],
+      '食神':["自然体の自分を出せて、魅力が高まる日","やわらかなパステルピンクに、温かみのあるナチュラルスタイル","一緒においしいものを食べて、相手の話をゆっくり聞いてあげましょう。"],
+      '傷官':["話がはずみ、個性的な魅力が表れる日","トレンド感のあるアクセサリー（ピアス、時計）をひとつプラス","ユーモアは大歓迎。でも批判やとげのある言葉は避けましょう。"],
+      '偏財':["新しい出会いのチャンスが多く、気軽なデートに運がある日","明るい色で、パーティーに行くようなスタイル","コーヒーや小さなプレゼントで、ちょっとしたサプライズを。"],
+      '正財':["安定した信頼を築くのにぴったりの日","きちんとしたクラシックスタイル、シャツ、シンプルなデザイン","待ち合わせの時間を守り、約束はきちんと果たしましょう。"],
+      '偏官':["強く惹かれ合い、突然恋が訪れるかもしれない日","シックな濃い色で、きっぱりしたスタイル","自信を持ってリードしつつ、命令口調にならないように。"],
+      '正官':["信頼できる良い人に出会えそうな、品格のある日","フォーマルで清潔感のあるスタイル、白か淡いブルー","礼儀正しく接し、相手の考えを尊重していることを伝えましょう。"],
+      '偏印':["自分の心の声に耳を傾け、直感が冴える日","個性的なヴィンテージ／アート系のスタイル","相手のひとりの時間を尊重し、べったりせずに余裕をあげましょう。"],
+      '正印':["大切にされて、心穏やかに過ごせる日","温かなニットに、リラックスしたスタイル","温かい言葉をかけて、「何か手伝えることある？」と聞いてみましょう。"]},
+    todayNote:{
+      star:()=>'今日は天干に配偶者星（恋人の星）が巡り、恋愛運が開きます。',
+      hap:c=>`今日の地支「${c.tz}」があなたの日支「${c.dz}」と六合になり、心が通じ合いやすい日です。`,
+      samhap:c=>`今日の「${c.tz}」があなたの日支と三合になり、グループでの出会いに運があります。`,
+      clash:c=>`今日の「${c.tz}」があなたの日支「${c.dz}」と冲になるので、口げんかや誤解に注意しましょう。`,
+      wonjin:()=>'今日は怨嗔があるので、ささいなことですねやすい日です。',
+      peach:()=>'今日は桃花（とうか）が巡り、周りの視線が集まる日です。',
+      hong:()=>'今日は紅艶（こうえん）が巡り、ときめく魅力が強まります。',
+      yong:()=>'今日の五行があなたの用神と合い、自信に満ちた日です。',
+      gi:()=>'今日の五行はあなたの忌神なので、大事な決断は別の日に回しましょう。'},
+    stToday:c=>`<section class="story"><h4>今日のあなたの運勢</h4><p class="sub">今日の日辰（일진）${c.gj}（${c.gjk}）をあなたの命式と照らし合わせています</p>
+      <p>今日はあなたにとって${kw(c.god+'（'+SAJU.KO[c.god]+'）')}の日なので、<b>${c.G[0]}</b>です。${c.notes.join('')}</p></section>
+      <section class="story"><h4>今日はこんな服装で</h4><p class="sub">用神のカラーと今日のエネルギーを組み合わせています</p>
+      <p>${c.G[1]}。メインカラーは${kw(L.elColor[c.y])}（あなたの用神：${E(c.y)}）を選びましょう。${c.elIsGi?`今日は${L.elColor[c.gi]}系はなるべく控えめに。`:''}</p>
+      <ul><li>ラッキースポット：${L.elPlace[c.y]}</li><li>ラッキーな方角：${L.elDir[c.y]}</li>${c.luckyH.length?`<li>ラッキータイム（ミャンマー標準時）：${c.luckyH.join('、')}</li>`:''}</ul></section>
+      <section class="story"><h4>今日の相手との接し方</h4><p class="sub">恋人、気になる人、出会ったばかりの人へ</p>
+      <p>${c.G[2]}${c.clash?'今日は冲があるので、告白や言い合いなど大事な話は別の日に回すのがおすすめです。':c.high?'今日は恋愛運が高いので、伝えたいことを勇気を出して言ってみましょう。':''}</p></section>`,
+    elPerson:["まっすぐで成長意欲のある、温かい人","オープンで情熱的な、いつも楽しそうな人","落ち着いていて信頼できる、忍耐強い人","きっぱりとして規律正しい、誠実な人","穏やかで頭の回転が速い、理解のある人"],
+    stPartner:c=>`<section class="story"><h4>あなたの命式の雰囲気</h4><p class="sub">あなたはどんな人？</p><p>${kw(c.ds+' '+E(c.me))}の日干を持つあなたは、${L.stemLove[c.dsi]}</p></section>
+      <section class="story"><h4>あなたと相性の良い人</h4><p class="sub">用神・天干合・六合で見ています</p>
+      <p>あなたを補ってくれる${kw(EF(c.yong))}のエネルギーが強い、<b>${L.elPerson[c.yong]}</b>と最も相性が良いです。${kw('天干合')}で見ると、日干が${c.gh}（${c.ghK}）の人とは自然に惹かれ合い、日支が${c.goodZ.join('・')}の人とは日常生活で息が合います。</p>
+      <p>干支は${[c.hapZ,...c.samZ].map(z=>L.animal[z]).join('・')}年生まれと相性が良く、${L.animal[c.clashZ]}年生まれとはもう少し歩み寄りが必要です。</p></section>`,
+    mapTitle:'占いの旅マップ',
+    mapHint:'マップをタップすると拡大できます',
+    mapHintZoomed:'もう一度タップで縮小（指でドラッグして見られます）',
+    mapZoomAria:'マップを拡大',
+    mapAlt:'アジア占いマップ：韓国・中国・日本・ミャンマーのスタンプと、近日公開の国々',
+    mapNote:'スタンプをタップすると、その国の占いを見られます。地図データ：Natural Earth',
+    stampCap:{KOR:'韓国 四柱推命',CHN:'中国 八字',JPN:'日本 九星',MMR:'ミャンマー マハボテ',THA:'タイ',VNM:'ベトナム',TWN:'台湾',BGD:'バングラデシュ',IND:'インド'},
+    soon:'近日公開',
+    preparing:cap=>`${cap}の占いは準備中です`
+  };
+
+  /* ===== 中文（简体） ===== */
+  I18N.zh={
+    htmlLang:'zh-Hans',
+    back:'返回',search:'搜索',glossTitle:'韩国四柱术语表',searchPh:'想搜索什么？',close:'关闭',langAria:'切换语言',
+    noResults:'没有搜索结果',
+    invFriend:'朋友',
+    cardAria:'打开朝鲜王朝占卜',badge:'韩国四柱',charAlt:'韩国巫堂角色',
+    cardTitle:'朝鲜王朝占卜',cardK:'K-占卜',cardSub:'用韩国四柱八字，探寻你的命运',
+    navHome:'首页',navFortune:'今日运势',navMap:'地图',
+    loveTitle:'爱情占卜',loveSub:'“TA 和我，是命中注定，还是偶然相遇？”',s0cta:'去测一测',
+    s1quote:'“在看你们俩的缘分之前，<br>先问你几个小问题。”',s1cta:'好的，想知道什么？',
+    next:'继续',
+    fName:'姓名',fNamePh:'请输入姓名',fDate:'出生日期',solar:'公历',lunar:'农历',leap:'闰月',
+    lunarHint:'这里是韩国（中国）农历，不是缅历。不确定的话，请选择公历（普通日期）。',
+    errDate:'请输入正确的日期',fTime:'出生时间',noTime:'不知道时间',fTimePh:'输入出生时间（例：13:20）',
+    tzHint:'请按缅甸标准时间（UTC+6:30）填写。',errTime:'请输入正确的时间（00:00 – 23:59）',
+    fGender:'性别',male:'男',female:'女',
+    whoMe:'我的信息',whoYou:'对方的信息',submit:'查看八字',
+    glossAll:'查看全部术语',
+    toastNet:'网络连接有问题，请检查网络后稍后再试',
+    toastCalc:'计算时出现问题，请重新检查日期',
+    homeBtn:'返回首页',
+    quote:t=>'“'+t+'”',
+    /* Result pages */
+    el:['木','火','土','金','水'],
+    elF:i=>ELH[i],
+    lvh:['极弱','太弱','身弱','中和','身强','太强','极旺'],
+    lvDesc:['非常弱','很弱','偏弱','均衡','偏强','很强','非常强'],
+    pctLab:['不足','偏少','适中','偏多','过多'],
+    guide:[
+      "这是你今天的爱情运。把今天的日辰（当天的天干地支）和你的八字对照，给出穿搭和与对方相处的建议。每天都会变化。",
+      "这是你的八字命盘。出生的年（年）、月（月）、日（日）、时（時）四项称为“四柱”。上排是天干，下排是地支。日柱上面的字（日干）就是你自己。",
+      "命盘里的每个字都属于木、火、土、金、水五行之一。蓝色箭头表示一个生出下一个（生），红色箭头表示克制（克）。数字表示你的命盘里有几个该五行的字。",
+      "这里看的不是字数，而是实际力量。出生月（月）的权重最大，还加上了藏在地支里的五行，所以可能和字数不同。“我的五行”就是日干的五行。",
+      "用神是最能帮助你的五行，喜神是支持用神的五行，忌神是需要注意的五行。在韩国，人们选颜色、方位、职业时常常会参考用神。",
+      "这里用七个等级显示日干（你自己）的力量。强的人善于开辟自己的道路，弱的人善于与周围融合。没有哪个等级是好或坏。",
+      "大运是每十年变化一次的人生大运势。韩国传统算法从出生起就算一岁，所以年龄可能会多一岁。",
+      "这是未来两年内遇到爱情可能性较高的月份。挑选的是桃花月、恋爱星月，以及与日支相合的月份。",
+      "最后，告诉你你的八字给人的感觉，以及和你合拍的人。可以用最下方的“复制链接”分享给朋友。"
+    ],
+    sajuOf:n=>`${n}的八字`,
+    lunarLine:(d,lp)=>`农历 ${d}${lp?'（闰月）':''}`,
+    rowG:{ten:'十神',gan:'十天干',zhi:'十二地支',stage:'长生十二宫',sinsal:'神煞',gwiin:'贵人'},
+    none:'（无）',
+    wheelAria:'五行分布',
+    elOf:n=>`${n}的五行`,
+    distT:'五行分布：看得见的五行平衡',gen:'相生（生）',kek:'相克（克）',
+    myEl:'我的五行',ratioT:'五行比例：八字里的真实力量',
+    yongOf:n=>`${n}的用神`,
+    yongCells:[['用神','最需要的五行'],['喜神','辅助用神的五行'],['忌神','需要注意的五行']],
+    yongNote:'* 以日干强弱（扶抑）为基准计算的结果 *',
+    strOf:n=>`${n}的身强身弱`,
+    verdict:(ds,dk,h,k,d)=>`日干 <em>“${ds}（${dk}）”</em>，<em>“${h}（${k}）”</em><br>是${d}的八字。`,
+    daeOf:n=>`${n}的大运表`,
+    daeSub:(n,num)=>`${n}的大运<b>从 ${num} 岁起，每 10 年</b>交替一次。`,
+    age:a=>`${a}岁`,
+    noonNote:'* 因出生时间不详，按中午 12 点计算 *',
+    animal:['鼠','牛','虎','兔','龙','蛇','马','羊','猴','鸡','狗','猪'],
+    matchOf:n=>`和${n}合拍的人`,
+    m1q:(a,b)=>`日干五行为${a}或${b}的人`,
+    m1why:'是你的用神、喜神五行，能补足你的人。',
+    m2q:'日干相合（合）的人',
+    m2why:s=>`与你的日干${s}天然互相吸引的组合。`,
+    m3q:'日支相配的人',
+    m3why:z=>`日支是配偶宫，这些地支与${z}构成六合、三合。`,
+    m4q:'合拍的生肖（띠）',m4bad:'需要注意的生肖',
+    m4why:(an,z)=>`你属${an}（${z}）。`,
+    matchNote:'* 基于韩国传统合婚（궁합）观念，仅供娱乐 *',
+    /* Narrative */
+    pillar:{year:'年柱',month:'月柱',hour:'时柱'},unknown:'（不详）',
+    stemLove:[
+      "像笔直的大树一样正直可靠。恋爱中也想主导，会保护恋人。",
+      "像藤花一样温柔、懂得变通。外表安静，内心却渴望被热烈地爱着。",
+      "像太阳一样开朗坦率。爱上了就会大方表达，让身边的人都快乐。",
+      "像烛火一样温暖细心。会给出默默守护的爱。",
+      "像大山一样稳重、有耐心。恋爱起步慢，但一旦爱上就能长久。",
+      "像田地一样懂得照顾和培育。不用问也知道恋人需要什么。",
+      "像钢铁一样果断、重情义。爱上了就把承诺看得比命还重。",
+      "像宝石一样精致，懂得欣赏美。感情细腻，希望被珍惜。",
+      "像大海一样深邃，热爱自由。魅力很强，会带恋人看见新世界。",
+      "像雨滴一样温柔，感受力敏锐。开口之前，会先读懂对方的心。"],
+    elMany:["上进心强、心地善良","热情、敢于坦率示爱","稳重可靠","果断、有原则","感情深、头脑聪明"],
+    elLack:["在开始时犹豫","不善表达感情","需要较长时间平复心情","做决定时犹豫不决","忘记休息"],
+    sinTxt:{'年殺':"又称桃花，容易吸引别人",'驛馬殺':"常在旅行、搬迁途中遇到爱情",'華蓋殺':"有自己的世界，带着艺术气质的魅力",'將星殺':"有领导力，在人群中很显眼",'天殺':"常有命运般的突然相遇",'月殺':"内心坚定，希望建立深厚的关系",'攀鞍殺':"喜欢安定的状态",'亡身殺':"常把内在的魅力藏起来",'地殺':"活动多，结识新朋友的机会多"},
+    elColor:["绿色","红色、粉色","黄色、卡其色","白色、金色","黑色、深蓝色"],
+    elDir:["东","南","中央","西","北"],
+    elPlace:["有树有花的公园、咖啡馆","节庆活动、灯光闪亮的地方","像家一样温馨的餐厅","展览馆、购物中心","河边、海边"],
+    godLove:{'比肩':"像朋友一样相处、也容易出现竞争者的时期",'劫財':"人际圈扩大、要提防竞争者的时期",'食神':"能自然地展现自己、魅力上升的时期",'傷官':"独特魅力显现、心动缘分多的时期",'偏財':"认识新人的机会多、轻松约会多的时期",'正財':"能遇到稳定的恋人、确定伴侣的时期",'偏官':"强烈吸引、爱情突然降临的时期",'正官':"遇到可靠的好人、考虑到结婚的时期",'偏印':"审视内心、调整自己的时期",'正印':"被人照顾、有贵人相助的时期"},
+    stTable:c=>`<section class="story"><h4>我的八字原局解读</h4><p class="sub">天生的性格，以及别人对你的第一印象</p>
+      <p>${c.name}，你的${kw('日柱')}是<b>${c.ilju}（${c.iljuK}）</b>。${kw('日干')}${c.ds}（${E(c.me)}）就是你自己。${L.stemLove[c.dsi]}</p>
+      <p>结合${c.pil('year')}、${c.pil('month')}、${c.pil('hour')}来看，${kw(EF(c.many))}最多，所以${L.elMany[c.many]}的特质很突出。${c.lack.length?`缺少${c.lack.map(i=>kw(EF(i))).join('、')}，所以往往${c.lack.map(i=>L.elLack[i]).join('、')}。`:''}</p>
+      <p>${kw('神煞')}里有${c.sins.map(x=>kw(x)).join('、')}。${c.sins.filter(x=>L.sinTxt[x]).slice(0,2).map(x=>`${x}：${L.sinTxt[x]}。`).join('')}</p></section>`,
+    stDist:c=>`<section class="story"><h4>五行平衡</h4><p class="sub">是哪些五行塑造了你</p>
+      <p>你的命盘里有${c.order.filter(i=>c.count[i]).map(i=>`${kw(EF(i))} ${c.count[i]} 个`).join('、')}。按${kw('生')}的循环，${E(c.o0)}生${E(c.o1)}，所以遇到${E(c.o1)}旺的人时，你往往是付出的一方。</p></section>`,
+    stRatio:c=>`<section class="story"><h4>真正的力量聚在哪里？</h4><p class="sub">已计入出生月（月令）和地支藏干（支藏干）</p>
+      <p>力量最强的是${kw(EF(c.hi))}，占 <b>${c.pHi}%</b>，所以恋爱中往往先表现出${L.elMany[c.hi]}的一面。最弱的${kw(EF(c.lo))}只有 <b>${c.pLo}%</b>，所以往往${L.elLack[c.lo]}。${E(c.lo)}旺的人能补足你。</p></section>`,
+    yongWhy:{hot:"生于夏季（巳午未月），火旺，所以取能降温的水为调候用神。",
+      cold:"生于冬季（亥子丑月），水旺，所以取能取暖的火为调候用神。",
+      weak_gwan:"日干弱、官星（压力）多，所以取能化官、生扶自己的印星（杀印相生）。",
+      weak_jae:"日干弱、财星多（财多身弱），所以取站在自己一边的比劫。",
+      weak_sik:"日干弱、食伤（输出）多，所以取能重新补充自己的印星。",
+      strong_bi_gwan:"日干强、比劫多，所以取能制衡的官星。",
+      strong_bi_sik:"日干强、官星少，所以取能疏泄力量的食伤。",
+      strong_in:"日干强、印星多，所以取能制印的财星。"},
+    stYong:c=>`<section class="story"><h4>带来好运的五行</h4><p class="sub">用${c.method==='johu'?'调候（季节平衡）':'抑扶（强弱平衡）'}的方法选取</p>
+      <p>${L.yongWhy[c.reason]}所以你的${kw('用神')}是${kw(EF(c.y))}。</p>
+      <p>重要的约会穿${kw(L.elColor[c.y])}系的衣服，朝${L.elDir[c.y]}方，在${L.elPlace[c.y]}这样的地方见面，会带来好运。${kw('喜神')}${E(c.hee)}也会帮你；${kw('忌神')}${E(c.gi)}（${L.elColor[c.gi]}）在重要的日子里尽量避开。</p></section>`,
+    yes:'是',no:'否',
+    stStrength:c=>{const t=c.lv<=2?"偏弱，所以和理解你、支持你的人更合拍。在感情里，要学会清楚说出自己的需要。"
+        :c.lv===3?"是均衡的八字，付出与收获平衡，和各种各样的人都能相处融洽。"
+        :"偏强，属于自己开路、主导方向的类型。多听听恋人的意见，感情会更美好。";
+      return `<section class="story"><h4>我的力量与恋爱风格</h4><p class="sub">由得令、得地、得势三项来判断</p>
+      <p>${kw('得令')}（出生月是否相助）：${ok(c.dr)} · ${kw('得地')}（日支是否有根）：${ok(c.dj)} · ${kw('得势')}（其他字是否相助）：${ok(c.dse)}</p>
+      <p>帮助你的五行（比劫·印星）力量占 <b>${c.help}%</b>，所以${kw('日干')}${c.ds}处于${kw(L.lvh[c.lv]+'（'+LVKO[c.lv]+'）')}等级。${t}</p></section>`},
+    stDae:c=>{let t=c.cur?`现在（${c.nowY}年）你正处在${kw(c.cur.gj+'（'+c.cur.gjk+'）')}大运中。这是${kw(c.cur.g+'（'+SAJU.KO[c.cur.g]+'）')}大运，是${L.godLove[c.cur.g]}。`:`第一步大运从 ${c.first} 年开始。`;
+      if(c.nxt)t+=`从 ${c.nxt.year} 年起进入${kw(c.nxt.gj)}大运后，会转向${L.godLove[c.nxt.g]}。`;
+      return `<section class="story"><h4>当前大运与爱情</h4><p class="sub">十年一轮的运势走向</p><p>${t}</p></section>`},
+    yr:y=>`${y}年`,mo:(m,g)=>`${m}月（${g}）`,
+    charm:'魅力指数：',meet:'遇到缘分的可能性：',point:'亮点：',tip:'策略：',
+    whenH:'什么时候会遇到？',whenSub:`从${kw('岁运')}和${kw('月运')}看下一段恋爱期`,whenEmpty:'未来两年内没有特别突出的月份。',
+    whenOf:n=>`${n}的恋爱时期`,whenNote:'遇到缘分的可能性（满分 5 分）',
+    whyTxt:{peach:["桃花入命的月份，魅力值达到顶峰，大家的目光都会落在你身上。","尝试新造型，大胆去参加热闹的聚会。"],
+      hong:["红艳入命的月份，令人心动的魅力很强。","坦率地表达自己的心意，傍晚的约会运气好。"],
+      star:["配偶星（恋人星）到来的月份，开始新恋情的可能性最高。","接受别人的介绍，勇敢说出自己的心意。"],
+      ystar:["今年的岁运里有配偶星，一整年桃花运都很旺。","联系一下很久没联络的朋友吧。"],
+      hap:["与配偶宫（日支）六合的月份，能遇到心意相通的人。","在咖啡馆、傍晚散步时多聊聊天。"],
+      samhap:["与日支三合的月份，可能出现目标一致的人。","去报个课程、加入社团或运动俱乐部吧。"],
+      yong:["用神五行的月份，心情好，信心满满。","穿用神颜色的衣服去约会吧。"]},
+    palaceGod:{'比肩':"希望像朋友一样平等相处。自己的主见很强，需要在付出与收获之间保持平衡。",'劫財':"对恋人的占有欲容易很强，一出现竞争者就容易心神不宁。",'食神':"会照顾恋人，营造快乐的日常生活。",'傷官':"能说会道、很有魅力，但容易挑剔恋人，要多注意。",'偏財':"交际圈广，往往是出手大方的恋人。",'正財':"重视稳定、有责任感的婚姻生活。",'偏官':"容易被强烈又有魅力的人吸引，感情起伏可能较多。",'正官':"喜欢可靠、有原则的恋人，向往传统的婚姻。",'偏印':"很看重自己的世界，不轻易流露感情。",'正印':"容易遇到温暖、会照顾人的恋人。"},
+    palaceStage:{'長生':"是和恋人一起成长的关系。",'沐浴':"是心动多、感情变化也多的类型。",'冠帶':"是想在恋人面前展现自己的类型。",'建祿':"是在婚姻中自己主导的类型。",'帝旺':"是主见强、容易和恋人较劲的类型。",'衰':"是平静安稳的爱情。",'病':"是容易为恋人操心、照顾过头的类型。",'死':"是专注于一个人、感情深沉的类型。",'墓':"是把感情藏在心里、需要时间才会敞开的类型。",'絶':"是突然爱上、也容易突然分开的类型。",'胎':"是带着很大期待开始新恋情的类型。",'養':"是希望被恋人照顾的类型。"},
+    loveSin:{dohwa:['桃花煞','自然吸引人、人缘好的运'],hongyeom:['红艳煞','令人心动的魅力强、恋爱故事多的运'],yeokma:['驿马煞','容易在旅行、出国、搬家途中遇到缘分的运'],hwagae:['华盖煞','有自己的世界、带艺术气质的魅力'],goegang:['魁罡煞','领导欲强、走自己道路的性格'],baekho:['白虎煞','能量强烈、决断迅速的性格'],yangin:['羊刃煞','有毅力、占有欲强的性格'],wonjin:['怨嗔煞','相爱却爱闹别扭、容易误会的相处模式']},
+    zhiPos:{year:'年支',month:'月支',hour:'时支'},
+    relt:{clash:['冲','感情容易有变动，需要花时间互相理解'],liuhe:['六合','一旦爱上就很依恋，感情长久稳定'],wonjin:['怨嗔','相爱却容易为小事闹别扭'],hyung:['刑','容易给恋人压力，需要适当放手']},
+    stLove:c=>{const starName=c.g==='f'?'官星（正官·偏官）':'财星（正财·偏财）';
+      const starTxt=c.n===0?`${kw('配偶星')}${starName}不在命盘中。这并不代表没有缘分，而是在大运、岁运走到${EF(c.starEl)}的时期，爱情更容易开花。`
+        :c.n===1?`${kw('配偶星')}只有一个${kw(c.starGods[0])}，干净利落，所以恋爱时目标明确，容易专注于一个人。`
+        :`${kw('配偶星')}有${c.starGods.map(kw).join('、')}（${c.n} 个），所以缘分机会多，人缘也好。`;
+      const hon=c.honjap?`属于${kw(c.g==='f'?'官杀混杂':'正偏财混杂')}，容易在两种魅力不同的人之间纠结。做出清楚的选择很重要。`:'';
+      const relTxt=c.rel.map(x=>`${kw('日支')}${c.dz}与${L.zhiPos[x.k]}${x.z}${kw(L.relt[x.t][0])}，所以${L.relt[x.t][1]}。`).join('');
+      const sinTxt=c.sin.length?`<p>与恋爱相关的${kw('神煞')}：${c.sin.map(k=>`${kw(L.loveSin[k][0])}（${L.loveSin[k][1]}）`).join('、')}。</p>`:'<p>没有与恋爱相关的特殊神煞（桃花、红艳等），所以你的吸引力往往不是突然爆发，而是从慢慢积累的信任中产生。</p>';
+      return `<section class="story"><h4>恋爱八字总览</h4><p class="sub">从配偶宫（日支）和配偶星看恋人运</p>
+      <p>作为${kw('配偶宫')}的${kw('日支')}${c.dz}里有${kw(c.palaceGod)}，所以${L.palaceGod[c.palaceGod]}${kw('十二运星')}是${kw(c.palaceStage)}，${L.palaceStage[c.palaceStage]}</p>
+      <p>${starTxt}${hon}</p>${relTxt?`<p>${relTxt}</p>`:''}${sinTxt}</section>`},
+    /* Glossary */
+    termsT:'本页术语（点击查看）',
+    gloss:{
+      saju:['四柱 · 八字','사주팔자',"意为“四根柱子”。用天干地支八个字（八字）表示出生的年、月、日、时，以此解读命运，是韩国传统的命理学。它源自中国历法，与中国的四柱八字同源，在韩国至今仍常用于选择职业和配偶。"],
+      mudang:['巫堂','무당',"韩国传统巫俗中侍奉神灵的人，类似萨满。会举行叫做“굿”的祭神仪式，手中的铃铛（방울）用来召唤神灵。fated 的角色就是以这种文化为原型创作的。"],
+      ganji:['天干 · 地支','천간 · 지지',"把 10 个天干（甲乙丙丁戊己庚辛壬癸）和 12 个地支（子丑寅卯辰巳午未申酉戌亥）配对，以 60 为一个循环来记年、月、日、时。表格中字上方的小字（임、자……）是韩语读音。"],
+      ilgan:['日干','일간',"出生日（日）那一柱上面的字。韩国四柱把它当作“自己”，其余所有字都根据与它的关系来解读。日柱指日那一柱的两个字。"],
+      sipseong:['十星 · 十神','십성',"日干与其他字之间的 10 种关系，在中国称为十神。比肩·劫财＝朋友、竞争者。食神·伤官＝自我表达、才华。偏财·正财＝钱财，对男性来说是恋人。偏官·正官＝规矩，对女性来说是恋人。偏印·正印＝学问、支持。"],
+      unseong:['十二运星','십이운성',"把日干的力量比作人生的 12 个阶段（长生＝出生、沐浴＝洗浴、冠带＝成年、建禄＝就业、帝旺＝鼎盛、衰＝衰退、病＝生病、死＝死亡、墓＝坟墓、绝＝断绝、胎＝受孕、养＝养育），中国常称“长生十二宫”。"],
+      sinsal:['神煞','신살',"八字里的特殊标记。这里以日支为基准，显示韩国常用的十二神煞（也有以年支为基准的流派）。虽然带个“煞”字，但并不是坏事，可以理解为一种个性特征。"],
+      gwiin:['贵人 · 天乙贵人','귀인 · 천을귀인',"有贵人相助的运。天乙贵人是吉星中力量最强的，命里有它，困难时往往能得到帮助。显示“（无）”只是说命盘中没有，并不代表运气差。"],
+      ohaeng:['五行 · 生克','오행 · 생극',"木、火、土、金、水五种气。生（相生）：木→火→土→金→水→木。克（相克）：木→土→水→火→金→木。八字看的就是这五种气的平衡。"],
+      wolryeong:['月令 · 支藏干','월령 · 지장간',"出生月（月令）决定八字的季节，所以最受重视。支藏干是藏在一个地支里的 2～3 个天干。因此字数与实际力量的比例可能不同。"],
+      yongsin:['用神 · 喜神 · 忌神','용신 · 희신 · 기신',"用神＝让八字平衡最需要的五行。喜神＝生扶用神的五行。忌神＝克制用神、最好避开的五行。在韩国，起名、选颜色和方位时常常会参考。"],
+      singang:['身强 · 身弱','신강 · 신약',"用身强（强）和身弱（弱）来描述日干的力量。这里从极弱到极旺分为 7 级，中和表示平衡。没有哪个等级是好或坏。"],
+      daeun:['大运','대운',"每十年变化一次的人生运势。从出生月柱开始，顺行（往前）或逆行（往后）一步步推算。往哪个方向走，取决于性别和出生年的阴阳。"],
+      koreanAge:['세는나이（虚岁）','세는나이',"韩国传统的算年龄方式，和中国的虚岁类似：一出生就算 1 岁，每过一个新年加 1 岁，所以比周岁大 1～2 岁。韩国政府从 2023 年起把法定年龄统一为周岁，但大运仍沿用传统算法。"],
+      seun:['岁运 · 月运','세운 · 월운',"岁运＝每年的运，月运＝每月的运。把当年、当月的天干地支与自己的八字对照来看。这里的“月”不是从日历上的 1 号开始，而是从节气（每月 4～8 号左右）开始。"],
+      dohwa:['桃花','도화',"意为“桃花”，是吸引人的运，与子、午、卯、酉地支有关。在韩国，说一个人“有桃花煞（도화살）”，意思是人缘好、桃花运旺。"],
+      gunghap:['宫合（合婚）','궁합',"把两个人的八字放在一起比较，看是否合拍，相当于中国的合婚。在韩国，结婚前由父母去看궁합是传统习俗。fated 的分数基于传统观念，仅供娱乐。"],
+      tti:['띠（十二生肖）','띠',"出生年地支对应的 12 种动物，即生肖（鼠、牛、虎、兔、龙、蛇、马、羊、猴、鸡、狗、猪）。八字以立春（2 月 4 日左右）换年，所以 1 月出生的人可能属上一年的生肖。"],
+      hapchung:['合 · 冲','합 · 충',"合＝互相吸引、结合在一起的关系（六合＝两字配对，三合＝三字成组）。冲＝相互对立、碰撞的关系（在圆上正对面的位置）。天干合是天干之间的相合（甲己、乙庚、丙辛、丁壬、戊癸）。"],
+      inman:['인만추 · 자만추','인만추 · 자만추',"韩国年轻人的流行缩略语。인만추＝“인위적인 만남 추구”（追求人为安排的相遇，即想通过介绍认识，例如 소개팅＝朋友介绍的相亲约会）。자만추＝“자연스러운 만남 추구”（追求自然而然的相遇）。"],
+      cheonsaeng:['天生缘分','천생연분',"意为“上天注定的缘分”，是形容非常般配的情侣的韩语说法。좋은 인연＝好缘分，노력하는 인연＝需要努力的缘分。"],
+      deuk:['得令 · 得地 · 得势','득령 · 득지 · 득세',"判断日干强弱的三项韩式标准。得令＝出生月（月支）是否帮助日干；得地＝日支里是否有根；得势＝其余的字是否相助。fated 按月支 30 分、日支 15 分、其余每字 10 分来计算。"],
+      johu:['调候 · 抑扶','조후 · 억부',"选取用神的两种方法。抑扶＝日干强就泄、弱就补。调候＝季节平衡（夏天出生→水，冬天出生→火）。fated 在季节极端时先看调候，否则用抑扶来选。"],
+      spouse:['配偶宫 · 配偶星','배우자궁 · 배우자성',"配偶宫＝日支（出生日的地支），代表配偶与婚姻的位置。配偶星＝男性看财星（正财＝妻子，偏财＝女友），女性看官星（正官＝丈夫，偏官＝男友）。这是韩国恋爱八字的基础。"],
+      honjap:['官杀混杂','관살혼잡',"女性八字中正官和偏官同时出现。一般解读为容易在两种魅力不同的人之间纠结。男性八字中正财、偏财同时出现，也做类似解读。"],
+      lovesin:['桃花 · 红艳 · 怨嗔 等','도화 · 홍염 · 원진 등',"恋爱八字中常用的神煞。桃花＝人缘好；红艳＝令人心动的魅力（按日干：甲午·乙申·丙寅·丁未·戊辰·己辰·庚戌·辛酉·壬子·癸申）；驿马＝走动；华盖＝自己的世界；魁罡·白虎·羊刃＝能量强；怨嗔＝爱闹别扭的关系（子未·丑午·寅酉·卯申·辰亥·巳戌），是韩国命理常用的说法。不同流派的表格可能略有差异。"],
+      eumryeok:['阴历 · 闰月','음력 · 윤달',"按月亮圆缺制定的历法，即农历。在韩国，설날（春节）、추석（中秋）和长辈的生日常按农历过。윤달（闰月）是每隔几年插入的一个月。它和缅历的日期不同，不确定的话请选择公历（普通日期）。"]
+    },
+    /* Share */
+    shareT:'分享给朋友',
+    /* Shared link, today's fortune, partner, map */
+    sharedT:n=>`${n} 分享了 TA 的结果`,
+    sharedS:'看完朋友的结果，也来测测自己的运势吧。',
+    sharedAgain:'再看一次结果',
+    sharedBanner:n=>`正在查看${n}的结果`,
+    tryMine:'我也来测一测',
+    toastNet2:'网络连接有问题，请稍后再试',
+    badLink:'链接有误',
+    shareP:'复制链接，发到微信、Viber 或 Facebook。朋友点开链接就能直接看到这个结果，也可以自己测一测。',
+    copyLink:'复制链接',
+    shareText:n=>`${n}的韩国爱情占卜结果（fated）`,
+    toastLinkCopied:'链接已复制',
+    toastCopiedNoLink:'已复制（在 fated 网站上可以复制完整链接）',
+    toastCopyFail:'复制失败',
+    todayOf:n=>`${n}今天的爱情运`,
+    todayPillar:'今日日辰',
+    loveScore:'爱情运指数',
+    tgToday:{
+      '比肩':["像朋友一样轻松相处的一天","轻松的休闲 / 运动风，搭配运动鞋","像朋友一样平等相处，避免争论谁对谁错。"],
+      '劫財':["社交运旺，但也容易出现竞争者的一天","显得自信的夹克，干脆利落的风格","清楚表达自己的心意。别表现出嫉妒，多给对方信任。"],
+      '食神':["能自然展现自己、魅力上升的一天","柔和的粉色，温暖的自然风","一起吃点好吃的，耐心听 TA 说话。"],
+      '傷官':["口才好、独特魅力显现的一天","加一件时髦的点睛配饰（耳环、手表）","可以幽默，但避免挑剔和伤人的话。"],
+      '偏財':["认识新人的机会多、轻松约会运佳的一天","明亮的颜色，像去派对一样的造型","来个小惊喜吧（一杯咖啡、一份小礼物）。"],
+      '正財':["适合稳稳建立信任的一天","整洁的经典风，衬衫，简约款式","准时赴约，说到做到。"],
+      '偏官':["吸引力强烈、爱情可能突然降临的一天","有型的深色系，干练的风格","自信地主导，但别用命令的口气说话。"],
+      '正官':["可能遇到可靠的好人、格调满满的一天","正式 / 干净的风格，白色或浅蓝色","礼貌相待，表现出你尊重 TA 的想法。"],
+      '偏印':["倾听内心、直觉敏锐的一天","独特的复古 / 文艺风格","尊重 TA 的个人时间，别黏太紧，给对方空间。"],
+      '正印':["被人照顾、内心平静的一天","温暖的针织衫，舒适的风格","说些温暖的话，问问 TA“有什么需要我帮忙的吗？”"]},
+    todayNote:{
+      star:()=>'今天天干有配偶星（恋人星）到来，桃花运大开。',
+      hap:c=>`今天的地支${c.tz}与你的日支${c.dz}六合，是心意相通的一天。`,
+      samhap:c=>`今天的${c.tz}与你的日支三合，多人一起的聚会运气好。`,
+      clash:c=>`今天的${c.tz}与你的日支${c.dz}相冲，要小心拌嘴和误会。`,
+      wonjin:()=>'今天有怨嗔，容易为小事闹别扭。',
+      peach:()=>'今天桃花入命，会吸引众人的目光。',
+      hong:()=>'今天红艳入命，令人心动的魅力很强。',
+      yong:()=>'今天的五行与你的用神相合，是信心满满的一天。',
+      gi:()=>'今天的五行是你的忌神，重要的决定请改天再做。'},
+    stToday:c=>`<section class="story"><h4>你今天的运势</h4><p class="sub">把今天的日辰（일진）${c.gj}（${c.gjk}）和你的八字对照来看</p>
+      <p>今天对你来说是${kw(c.god+'（'+SAJU.KO[c.god]+'）')}之日，<b>${c.G[0]}</b>。${c.notes.join('')}</p></section>
+      <section class="story"><h4>今天怎么穿</h4><p class="sub">结合用神颜色和今天的能量</p>
+      <p>${c.G[1]}。主色选${kw(L.elColor[c.y])}（你的用神${E(c.y)}）。${c.elIsGi?`今天尽量少用${L.elColor[c.gi]}。`:''}</p>
+      <ul><li>幸运地点：${L.elPlace[c.y]}</li><li>幸运方位：${L.elDir[c.y]}</li>${c.luckyH.length?`<li>幸运时段（缅甸标准时间）：${c.luckyH.join('、')}</li>`:''}</ul></section>
+      <section class="story"><h4>今天怎么和 TA 相处</h4><p class="sub">写给恋人、暧昧对象、刚认识的人</p>
+      <p>${c.G[2]}${c.clash?'今天有冲，表白、争论这类重要的话最好改天再说。':c.high?'今天爱情运很高，想说的话就勇敢说出来吧。':''}</p></section>`,
+    elPerson:["正直上进、温暖的人","开朗热情、总是乐呵呵的人","稳重可靠、有耐心的人","果断有原则、重情义的人","沉稳聪明、善解人意的人"],
+    stPartner:c=>`<section class="story"><h4>你的八字给人的感觉</h4><p class="sub">你是怎样的人</p><p>${kw(c.ds+' '+E(c.me))}日干的你，${L.stemLove[c.dsi]}</p></section>
+      <section class="story"><h4>和你合拍的人</h4><p class="sub">从用神、天干合、六合来看</p>
+      <p>和能补足你的、${kw(EF(c.yong))}能量强的<b>${L.elPerson[c.yong]}</b>最合拍。按${kw('天干合')}来看，你和日干为${c.gh}（${c.ghK}）的人天然互相吸引；和日支为${c.goodZ.join('·')}的人日常生活很合拍。</p>
+      <p>生肖方面，和属${[c.hapZ,...c.samZ].map(z=>L.animal[z]).join('、')}的人合拍，和属${L.animal[c.clashZ]}的人则需要多一些理解。</p></section>`,
+    mapTitle:'占卜之旅地图',
+    mapHint:'点击地图可放大查看',
+    mapHintZoomed:'再点一次缩小（可用手指拖动查看）',
+    mapZoomAria:'放大地图',
+    mapAlt:'亚洲占卜地图：韩国、中国、日本、缅甸的印章，以及即将开放的国家',
+    mapNote:'点击印章即可查看该国的占卜。地图数据：Natural Earth',
+    stampCap:{KOR:'韩国 四柱',CHN:'中国 八字',JPN:'日本 九星',MMR:'缅甸 Mahabote',THA:'泰国',VNM:'越南',TWN:'台湾',BGD:'孟加拉国',IND:'印度'},
+    soon:'即将开放',
+    preparing:cap=>`${cap}占卜正在准备中`
+  };
+
+  let L=I18N.my,LANG='my';
+
+  /* Search: any query shows "no results" */
+  const barD=$('#bar-default'),barS=$('#bar-search'),q=$('#q'),results=$('#results'),home=$('#home');
+  function openSearch(){setMenu(false);barD.hidden=true;barS.hidden=false;q.value='';q.focus();nav('/search')}
+  function closeSearch(){barS.hidden=true;barD.hidden=false;results.hidden=true;home.hidden=false}
+  $('#open-search').onclick=openSearch;
+  $('#close-search').onclick=back;
+  $('#search-back').onclick=back;
+  $('#home-back').onclick=closeSearch;
+  barS.addEventListener('submit',e=>{e.preventDefault();q.blur();update();ev('search')});
+  q.addEventListener('input',update);
+  function update(){const has=q.value.trim().length>0;results.hidden=!has;home.hidden=has}
+
+  /* Flow */
+  const flow=$('#flow'),steps=[...flow.querySelectorAll('.step')];
+  let step=0;
+  function show(i){
+    nav(i<2?'/s'+(i+1):i===3?'/form':location.pathname);
+    step=i;flow.dataset.step=i;
+    flow.classList.toggle('blur',i>=3);flow.classList.toggle('res',i===5);
+    steps.forEach(s=>{const k=+s.dataset.s;s.hidden=k!==i;if(k===i){s.scrollTop=0}});
+  }
+  function openFlow(){setMenu(false);closeSearch();shared=null;forms.forEach(f=>f.reset());flow.hidden=false;show(0)}
+  function closeFlow(){flow.hidden=true;setNav('home')}
+  $('#card').onclick=openFlow;
+  flow.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
+  flow.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
+  let shared=null;
+  function uiBack(){if(!mapv.hidden){closeMap();return}if(!flow.hidden){if(step===5){if(rp>0){rp--;renderPage()}else if(shared)closeFlow();else show(3);return}step===0?closeFlow():show(step===3?1:step-1)}else if(!barS.hidden)closeSearch()}
+  $('#back').onclick=back;
+
+  /* Birth info forms (me, partner) */
+  const tpl=$('#form-tpl');
+  const forms=['me'].map((who,idx)=>{
+    const root=flow.querySelector(`[data-who="${who}"]`);
+    root.appendChild(tpl.content.cloneNode(true));
+    const q=k=>root.querySelector(`[data-k="${k}"]`);
+    root.querySelectorAll('input').forEach(el=>{el.id=who+'-'+el.dataset.k+(el.value&&el.type==='radio'?'-'+el.value:'');if(el.type==='radio')el.name=who+'-cal'});
+    root.querySelectorAll('[data-for]').forEach(l=>l.htmlFor=who+'-'+l.dataset.for);
+    root.querySelector('.f-who').dataset.i=who==='me'?'whoMe':'whoYou';
+    const submit=root.querySelector('[data-submit]');
+    let gender='';
+    const name=q('name'),date=q('date'),time=q('time'),notime=q('notime'),leap=q('leap'),leapWrap=root.querySelector('[data-leap]');
+    const errD=root.querySelector('[data-err="date"]'),errT=root.querySelector('[data-err="time"]');
+    const fmt=(v,parts)=>{const dgt=v.replace(/\D/g,'');let o='',i=0;parts.forEach((n,k)=>{const seg=dgt.slice(i,i+n);if(!seg)return;o+=(k?parts.sep:'')+seg;i+=n});return o};
+    const dParts=[4,2,2];dParts.sep='.';const tParts=[2,2];tParts.sep=':';
+    function cal(){return root.querySelector('input[data-k="cal"]:checked').value}
+    function parseDate(){
+      const m=date.value.match(/^(\d{4})\.(\d{2})\.(\d{2})$/);if(!m)return null;
+      const y=+m[1],mo=+m[2],d=+m[3];if(y<1901||y>2099||mo<1||mo>12||d<1||d>31)return null;
+      try{
+        if(cal()==='lunar'){Lunar.fromYmd(y,leap.checked?-mo:mo,d).getSolar();if(d>30)return null}
+        else{const t=new Date(Date.UTC(y,mo-1,d));if(t.getUTCMonth()!==mo-1)return null}
+      }catch(e){return null}
+      return {y,m:mo,d};
+    }
+    function parseTime(){if(notime.checked)return '';const m=time.value.match(/^(\d{2}):(\d{2})$/);if(!m||+m[1]>23||+m[2]>59)return null;return time.value}
+    function validate(){
+      const pd=parseDate(),pt=parseTime();
+      errD.hidden=!(date.value.length===10&&!pd);
+      errT.hidden=!(time.value.length===5&&pt===null);
+      submit.disabled=!(name.value.trim()&&pd&&pt!==null&&gender);
+    }
+    date.addEventListener('input',()=>{date.value=fmt(date.value,dParts);validate()});
+    time.addEventListener('input',()=>{time.value=fmt(time.value,tParts);validate()});
+    name.addEventListener('input',validate);
+    root.querySelectorAll('input[data-k="cal"]').forEach(r=>r.addEventListener('change',()=>{leapWrap.hidden=cal()!=='lunar';root.querySelector('[data-lhint]').hidden=leapWrap.hidden;if(leapWrap.hidden)leap.checked=false;validate()}));
+    leap.addEventListener('change',validate);
+    notime.addEventListener('change',()=>{time.disabled=notime.checked;if(notime.checked)time.value='';validate()});
+    root.querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>{gender=b.dataset.g;root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));validate()});
+    submit.onclick=()=>{if(typeof Solar==='undefined'||typeof Lunar==='undefined'){toast(L.toastNet);return}
+      try{renderResult()}catch(e){toast(L.toastCalc);return}
+      ev('saju_done',{cal:cal(),time:notime.checked?'unknown':'known',gender,lang:LANG});show(5)};
+    return {
+      reset(){name.value='';date.value='';time.value='';time.disabled=false;notime.checked=false;leap.checked=false;leapWrap.hidden=true;root.querySelector('[data-lhint]').hidden=true;
+        root.querySelector('input[value="solar"]').checked=true;gender='';root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed','false'));errD.hidden=errT.hidden=true;submit.disabled=true},
+      data(){const pd=parseDate();return {name:name.value.trim(),...pd,lunar:cal()==='lunar',leap:leap.checked,time:parseTime()||null,gender,tz:390,lmt:-5}}
+    };
+  });
+
+  /* Result sheets */
+  function chip(ch,ko,el,yang){return `<div class="chip el${el}"><i>${ko}</i><b>${ch}</b><span>${yang?'陽':'陰'}${ELN[el]}</span></div>`}
+  function word(h){return h?`<b>${h}</b><small>(${SAJU.KO[h]})</small>`:''}
+  /* Result pager: guide character explains each page */
+  let rp=0,R=[];
+  function pageTable(p,r){
+    const C=['hour','day','month','year'].map(k=>r.cols[k]),g=L.rowG;
+    const row=(label,gloss,fn)=>`<tr><th>${label}<small>${gloss}</small></th>${C.map(c=>`<td>${c?fn(c):''}</td>`).join('')}</tr>`;
+    return `<section class="sheet">
+      <h3>${L.sajuOf(esc(p.name))}</h3>
+      <p class="r-date">${r.solar.y} . ${pad(r.solar.m)} . ${pad(r.solar.d)}${p.time?` &nbsp;${p.time}`:''}</p>
+      ${p.lunar?`<p class="r-lunar">${L.lunarLine(`${p.y}.${pad(p.m)}.${pad(p.d)}`,p.leap)}</p>`:''}
+      <div class="tbl-wrap"><table class="saju">
+        <thead><tr><th></th><th>時</th><th>日</th><th>月</th><th>年</th></tr></thead>
+        <tbody>
+          ${row('十星',g.ten,c=>word(c.godS))}
+          ${row('天干',g.gan,c=>chip(SAJU.GAN[c.s],SAJU.GAN_KO[c.s],SAJU.GAN_EL[c.s],c.s%2===0))}
+          ${row('地支',g.zhi,c=>chip(SAJU.ZHI[c.z],SAJU.ZHI_KO[c.z],SAJU.ZHI_EL[c.z],c.z%2===0))}
+          ${row('十星',g.ten,c=>word(c.godZ))}
+          ${row('十二運星',g.stage,c=>word(c.stage))}
+          ${row('神殺',g.sinsal,c=>word(c.sinsal))}
+          ${row('貴人',g.gwiin,c=>c.gwiin?'<b>天乙</b><small>(천을귀인)</small>':`<span class="none">${L.none}</span>`)}
+        </tbody>
+      </table></div>
+    </section>`;
+  }
+  function wheel(count){
+    const cx=170,cy=178,R0=124,ang=[-90,-18,54,126,198].map(a=>a*Math.PI/180);
+    const pt=i=>[cx+R0*Math.cos(ang[i]),cy+R0*Math.sin(ang[i])];
+    const FILL=['#e3eeee','#f6e3e1','#f5edd4','#ffffff','#e4e2de'],STROKE=['#5f9596','#bb4a44','#c9a43c','#3a3a3a','#4a4a4a'],TXT=['#4f8a8b','#b5413b','#b8932f','#6f6a62','#2a2a2a'];
+    const shorten=(a,b,r1,r2)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);return [a[0]+dx/L*r1,a[1]+dy/L*r1,b[0]-dx/L*r2,b[1]-dy/L*r2]};
+    let gen='',kek='';
+    for(let i=0;i<5;i++){
+      const a=pt(i),b=pt((i+1)%5),[x1,y1,x2,y2]=shorten(a,b,44,46);
+      const mx=(x1+x2)/2,my=(y1+y2)/2,ox=mx-cx,oy=my-cy,ol=Math.hypot(ox,oy);
+      gen+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${(mx+ox/ol*26).toFixed(1)} ${(my+oy/ol*26).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#9dbdf2" stroke-width="3" stroke-linecap="round" marker-end="url(#ag)"/>`;
+      const c=pt((i+2)%5),[k1,k2,k3,k4]=shorten(a,c,40,42);
+      kek+=`<line x1="${k1.toFixed(1)}" y1="${k2.toFixed(1)}" x2="${k3.toFixed(1)}" y2="${k4.toFixed(1)}" stroke="#d65a6e" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ak)"/>`;
+    }
+    const nodes=[0,1,2,3,4].map(i=>{const [x,y]=pt(i);return `<circle cx="${x}" cy="${y}" r="34" fill="${FILL[i]}" stroke="${STROKE[i]}" stroke-width="1.6"/>
+      <text x="${x}" y="${y+11}" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="800" font-size="30" fill="${TXT[i]}">${ELH[i]}</text>
+      <text x="${x}" y="${y+56}" text-anchor="middle" font-size="14" font-weight="700" fill="${TXT[i]}">${count[i]}</text>`}).join('');
+    return `<svg class="wheel" viewBox="0 0 340 350" role="img" aria-label="${L.wheelAria}">
+      <defs><marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="#9dbdf2" stroke-width="2"/></marker>
+      <marker id="ak" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9z" fill="#d65a6e"/></marker></defs>
+      ${kek}${gen}${nodes}</svg>`;
+  }
+  function pageDist(p,r,a){
+    return `<section class="sheet"><h3>${L.elOf(esc(p.name))}</h3>
+      <p class="sec-t" style="margin-top:14px">${L.distT}</p>
+      <div class="legend"><span><svg width="18" height="10"><path d="M1 5h14M11 1l4 4-4 4" stroke="#9dbdf2" stroke-width="2" fill="none"/></svg>${L.gen}</span>
+        <span><svg width="18" height="10"><path d="M1 5h14M11 1l4 4-4 4" stroke="#d65a6e" stroke-width="2" fill="none"/></svg>${L.kek}</span></div>
+      ${wheel(a.count)}</section>`;
+  }
+  function pageRatio(p,r,a){
+    const mx=Math.max(...a.pct)||1,lab=v=>L.pctLab[v<5?0:v<12?1:v<28?2:v<38?3:4],row=i=>L.elRow?L.elRow(i):EF(i);
+    const bars=a.pct.map((v,i)=>`<div class="bar el${i}" style="height:${(v/mx*100).toFixed(1)}%;${i===3?'background:#bdb6a8':''}">${i===a.me?`<span class="tip">${L.myEl}</span>`:''}</div>`).join('');
+    const rows=a.pct.map((v,i)=>`<div class="prow${i===a.me?' me':''}"><span class="c${i}" style="font-weight:700">${row(i)}</span><span><b>${v.toFixed(1)}%</b> : ${lab(v)}</span></div>`).join('');
+    return `<section class="sheet"><h3>${L.elOf(esc(p.name))}</h3>
+      <p class="sec-t" style="margin-top:14px">${L.ratioT}</p>
+      <div class="bars">${bars}</div><div class="bar-l">${[0,1,2,3,4].map(i=>`<span class="c${i}">${ELH[i]}</span>`).join('')}</div>
+      <div class="plist">${rows}</div></section>`;
+  }
+  function pageYong(p,r,a){
+    const cell=(lab,gloss,e)=>`<div><span class="lab">${lab}<small>${gloss}</small></span><span class="orb o${e}">${ELH[e]}</span><span class="nm c${e}">${EF(e)}</span></div>`;
+    const els=[a.yong,a.hee,a.gi];
+    return `<section class="sheet"><h3>${L.yongOf(esc(p.name))}</h3>
+      <div class="ys" style="margin-top:16px">${L.yongCells.map((c,i)=>cell(c[0],c[1],els[i])).join('')}</div>
+      <p class="r-note" style="margin-top:10px">${L.yongNote}</p></section>`;
+  }
+  function pageStrength(p,r,a){
+    const lvh=L.lvh||LVH;
+    const dots=lvh.map((h,i)=>`<div class="lv${i===a.level?' on':''}"><i style="background:${LVCOL[i]}"></i>${h}</div>`).join('');
+    const ds=SAJU.GAN[r.dS],dk=SAJU.GAN_KO[r.dS];
+    return `<section class="sheet"><h3>${L.strOf(esc(p.name))}</h3>
+      <div class="scale">${dots}</div>
+      <div class="verdict">${L.verdict(ds,dk,lvh[a.level],LVKO[a.level],L.lvDesc[a.level])}</div></section>`;
+  }
+  function pageDae(p,r,a){
+    const n=esc(p.name);
+    return `<section class="sheet"><h3>${L.daeOf(n)}</h3>
+      <p class="dsub">${L.daeSub(n,a.num)}</p>
+      <div class="tbl-wrap"><table class="dtbl">
+        <tr>${a.dae.map(d=>`<th>${d.year}</th>`).join('')}</tr>
+        <tr>${a.dae.map(d=>`<td class="gj"><span class="c${SAJU.GAN_EL[d.s]}">${SAJU.GAN[d.s]}</span><span class="c${SAJU.ZHI_EL[d.z]}">${SAJU.ZHI[d.z]}</span></td>`).join('')}</tr>
+        <tr>${a.dae.map(d=>`<td>${L.age(d.age)}</td>`).join('')}</tr>
+      </table></div>
+      ${p.time?'':`<p class="r-note" style="margin-top:10px">${L.noonNote}</p>`}</section>`;
+  }
+  /* Match type */
+  const liuhe=z=>(13-z)%12, samhap=z=>[0,1,2,3,4,5,6,7,8,9,10,11].filter(x=>x!==z&&x%4===z%4), clash=z=>(z+6)%12;
+  const stemTag=i=>`<span class="tag c${SAJU.GAN_EL[i]}">${SAJU.GAN[i]}<small>${SAJU.GAN_KO[i]}</small></span>`;
+  const zhiTag=(i,animal)=>`<span class="tag c${SAJU.ZHI_EL[i]}">${SAJU.ZHI[i]}<small>${animal?L.animal[i]:SAJU.ZHI_KO[i]}</small></span>`;
+  function pageMatch(p,r,a){
+    const ds=r.dS,dz=r.P.day.z,yz=r.P.year.z;
+    const elStems=e=>[0,1,2,3,4,5,6,7,8,9].filter(i=>SAJU.GAN_EL[i]===e).map(stemTag).join('');
+    const goodZ=[liuhe(yz),...samhap(yz)];
+    return `<section class="sheet"><h3>${L.matchOf(esc(p.name))}</h3>
+      <div class="mlist">
+        <div class="mrow"><p class="mq">${L.m1q(`<b class="c${a.yong}">${EF(a.yong)}</b>`,`<b class="c${a.hee}">${EF(a.hee)}</b>`)}</p>
+          <div class="tags">${elStems(a.yong)}${elStems(a.hee)}</div><p class="mwhy">${L.m1why}</p></div>
+        <div class="mrow"><p class="mq">${L.m2q}</p>
+          <div class="tags">${stemTag((ds+5)%10)}</div><p class="mwhy">${L.m2why(SAJU.GAN[ds])}</p></div>
+        <div class="mrow"><p class="mq">${L.m3q}</p>
+          <div class="tags">${zhiTag(liuhe(dz))}${samhap(dz).map(z=>zhiTag(z)).join('')}</div><p class="mwhy">${L.m3why(SAJU.ZHI[dz])}</p></div>
+        <div class="mrow"><p class="mq">${L.m4q}</p>
+          <div class="tags">${goodZ.map(z=>zhiTag(z,1)).join('')}</div>
+          <p class="mq" style="margin-top:10px">${L.m4bad}</p><div class="tags">${zhiTag(clash(yz),1)}</div>
+          <p class="mwhy">${L.m4why(L.animal[yz],SAJU.ZHI[yz])}</p></div>
+      </div>
+      <p class="r-note" style="margin-top:12px">${L.matchNote}</p></section>`;
+  }
+  /* Narrative under each figure: the app computes the facts, the language pack writes the sentences */
+  function tenGodOf(ds,s){const rel=(SAJU.GAN_EL[s]-SAJU.GAN_EL[ds]+5)%5,same=ds%2===s%2;return [['比肩','劫財'],['食神','傷官'],['偏財','正財'],['偏官','正官'],['偏印','正印']][rel][same?0:1]}
+  function stTable(p,r,a){
+    const P=r.P,ds=r.dS,dz=P.day.z;
+    const many=a.count.indexOf(Math.max(...a.count)),lack=a.count.map((c,i)=>c===0?i:-1).filter(i=>i>=0);
+    const sins=[...new Set(['day','month','year','hour'].filter(k=>r.cols[k]).map(k=>r.cols[k].sinsal))];
+    const pil=k=>P[k]?`${kw(L.pillar[k])} ${gj(P[k].s,P[k].z)} (${gjk(P[k].s,P[k].z)})`:`${kw(L.pillar.hour)} ${L.unknown}`;
+    return L.stTable({name:esc(p.name),ilju:gj(ds,dz),iljuK:gjk(ds,dz),ds:SAJU.GAN[ds],dsi:ds,me:SAJU.GAN_EL[ds],many,lack,sins,pil});
+  }
+  function stDist(p,r,a){
+    const order=[0,1,2,3,4].sort((x,y)=>a.count[y]-a.count[x]);
+    return L.stDist({order,count:a.count,o0:order[0],o1:(order[0]+1)%5});
+  }
+  function stRatio(p,r,a){
+    const hi=a.pct.indexOf(Math.max(...a.pct)),lo=a.pct.indexOf(Math.min(...a.pct));
+    return L.stRatio({hi,lo,pHi:a.pct[hi].toFixed(1),pLo:a.pct[lo].toFixed(1)});
+  }
+  function stYong(p,r,a){return L.stYong({y:a.yong,hee:a.hee,gi:a.gi,method:a.method,reason:a.reason})}
+  function stStrength(p,r,a){return L.stStrength({ds:SAJU.GAN[r.dS],lv:a.level,help:a.help.toFixed(0),dr:a.deukryeong,dj:a.deukji,dse:a.deukse})}
+  function stDae(p,r,a){
+    const nowY=new Date().getFullYear(),age=nowY-r.solar.y+1;
+    const cur=[...a.dae].reverse().find(d=>d.age<=age),nxt=a.dae.find(d=>d.age>age);
+    return L.stDae({nowY,first:a.dae[0].year,
+      cur:cur&&{gj:gj(cur.s,cur.z),gjk:gjk(cur.s,cur.z),g:tenGodOf(r.dS,cur.s)},
+      nxt:nxt&&{year:nxt.year,gj:gj(nxt.s,nxt.z),g:tenGodOf(r.dS,nxt.s)}});
+  }
+  const STAR='<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z" fill="#e8b23a"/></svg>';
+  function loveMonths(r,a,g){
+    const dz=r.P.day.z,yz=r.P.year.z,star=a.love.starEl,peach=[SAJU.PEACH[dz%4],SAJU.PEACH[yz%4]],hong=SAJU.HONG[r.dS];
+    const now=new Date();let y=now.getFullYear(),m=now.getMonth()+2;const out=[];
+    for(let i=0;i<24;i++){if(m>12){m=1;y++}
+      const P=SAJU.compute({y,m,d:15,lunar:false,time:'12:00',tz:390,lmt:-5}).P,c=P.month,Y=P.year;
+      let charm=3,meet=2.5;const why=[];
+      if(peach.includes(c.z)){charm+=1.2;meet+=.3;why.push('peach')}
+      if(c.z===hong){charm+=.8;why.push('hong')}
+      const st=SAJU.GAN_EL[c.s]===star?SAJU.tenGod(r.dS,c.s):(SAJU.ZHI_EL[c.z]===star?'z':null);
+      if(st){meet+=1.3;why.push('star')}
+      if(SAJU.GAN_EL[Y.s]===star||SAJU.ZHI_EL[Y.z]===star){meet+=.4;if(!why.length)why.push('ystar')}
+      if(SAJU.isLiuhe(dz,c.z)){meet+=1;charm+=.4;why.push('hap')}
+      else if(SAJU.isSamhap(dz,c.z)){meet+=.5;why.push('samhap')}
+      if(SAJU.isClash(dz,c.z)){meet-=1;charm-=.4}
+      if(SAJU.GAN_EL[c.s]===a.yong||SAJU.ZHI_EL[c.z]===a.yong){charm+=.4;why.push('yong')}
+      out.push({y,m,s:c.s,z:c.z,charm:Math.max(1,Math.min(5,charm)),meet:Math.max(1,Math.min(5,meet)),why,score:charm+meet});m++}
+    const byY={};out.forEach(o=>(byY[o.y]=byY[o.y]||[]).push(o));
+    return Object.keys(byY).map(Y=>({y:+Y,list:byY[Y].filter(o=>o.why.length).sort((p,q)=>q.score-p.score).slice(0,2).sort((p,q)=>p.m-q.m)})).filter(x=>x.list.length).slice(0,3);
+  }
+  const f1=v=>v.toFixed(1).replace('.0','');
+  function stWhen(p,r,a){
+    const yrs=loveMonths(r,a,p.gender);
+    const body=yrs.map(Y=>`<p class="yr">${L.yr(Y.y)}</p>`+Y.list.map(o=>{const w=L.whyTxt[o.why[0]];return `<p class="mo">${STAR}${L.mo(o.m,gj(o.s,o.z)+' '+gjk(o.s,o.z))}</p>
+      <ul><li>${L.charm}<b>${f1(o.charm)}/5</b></li><li>${L.meet}<b>${f1(o.meet)}/5</b></li>
+      <li>${L.point}${w[0]}</li><li>${L.tip}${w[1]}</li></ul>`}).join('')).join('');
+    return `<section class="story"><h4>${L.whenH}</h4><p class="sub">${L.whenSub}</p>${body||`<p>${L.whenEmpty}</p>`}</section>`;
+  }
+  function pageWhen(p,r,a){
+    const yrs=loveMonths(r,a,p.gender),all=yrs.flatMap(Y=>Y.list);
+    return `<section class="sheet"><h3>${L.whenOf(esc(p.name))}</h3>
+      <div class="bars" style="height:150px;margin-top:30px;grid-template-columns:repeat(${Math.max(all.length,1)},1fr)">${all.map(o=>`<div class="bar" style="height:${(o.meet/5*100).toFixed(0)}%;background:linear-gradient(180deg,#e58fc0,#b5413b)"><span class="tip" style="background:#5a1d1d">${f1(o.meet)}</span></div>`).join('')}</div>
+      <div class="bar-l" style="grid-template-columns:repeat(${Math.max(all.length,1)},1fr);font:600 11px var(--font)">${all.map(o=>`<span>${String(o.y).slice(2)}.${o.m}</span>`).join('')}</div>
+      <p class="r-note" style="margin-top:10px">${L.whenNote}</p></section>`;
+  }
+  function stLove(p,r,a){
+    const lv=a.love,dz=r.P.day.z;
+    return L.stLove({g:p.gender,n:lv.starGods.length,starEl:lv.starEl,starGods:lv.starGods,honjap:lv.honjap,palaceGod:lv.palaceGod,palaceStage:lv.palaceStage,
+      dz:SAJU.ZHI[dz],dzK:SAJU.ZHI_KO[dz],rel:lv.rel.map(x=>({k:x.k,t:x.t,z:SAJU.ZHI[x.z],zK:SAJU.ZHI_KO[x.z]})),sin:lv.sin});
+  }
+  function stPartner(p,r,a){
+    const ds=r.dS,dz=r.P.day.z,yz=r.P.year.z;
+    const goodZ=[(13-dz)%12,...[0,1,2,3,4,5,6,7,8,9,10,11].filter(x=>x!==dz&&x%4===dz%4)];
+    return L.stPartner({ds:SAJU.GAN[ds],dsi:ds,me:SAJU.GAN_EL[ds],yong:a.yong,gh:SAJU.GAN[(ds+5)%10],ghK:SAJU.GAN_KO[(ds+5)%10],goodZ:goodZ.map(z=>SAJU.ZHI[z]),
+      hapZ:(13-yz)%12,samZ:[0,1,2,3,4,5,6,7,8,9,10,11].filter(x=>x!==yz&&x%4===yz%4),clashZ:(yz+6)%12});
+  }
+  /* Today's fortune: today's day pillar (Myanmar date) read against the natal chart */
+  const HOURS=['23:00-01:00','01:00-03:00','03:00-05:00','05:00-07:00','07:00-09:00','09:00-11:00','11:00-13:00','13:00-15:00','15:00-17:00','17:00-19:00','19:00-21:00','21:00-23:00'];
+  function todayInfo(r,a){
+    const mm=new Date(Date.now()+390*6e4),y=mm.getUTCFullYear(),m=mm.getUTCMonth()+1,d=mm.getUTCDate();
+    const T=SAJU.compute({y,m,d,lunar:false,time:'12:00',tz:390,lmt:-5}).P.day;
+    const dz=r.P.day.z,god=SAJU.tenGod(r.dS,T.s),el=SAJU.GAN_EL[T.s],zel=SAJU.ZHI_EL[T.z];
+    let sc=62;const notes=[];
+    if(a.love.starEl===el){sc+=10;notes.push('star')}
+    if(SAJU.isLiuhe(dz,T.z)){sc+=10;notes.push('hap')}
+    else if(SAJU.isSamhap(dz,T.z)){sc+=5;notes.push('samhap')}
+    if(SAJU.isClash(dz,T.z)){sc-=12;notes.push('clash')}
+    else if(SAJU.isWonjin(dz,T.z)){sc-=6;notes.push('wonjin')}
+    if(T.z===SAJU.PEACH[dz%4]||T.z===SAJU.PEACH[r.P.year.z%4]){sc+=8;notes.push('peach')}
+    if(T.z===SAJU.HONG[r.dS]){sc+=6;notes.push('hong')}
+    if(el===a.yong||zel===a.yong){sc+=6;notes.push('yong')}
+    else if(el===a.gi){sc-=5;notes.push('gi')}
+    sc=Math.max(20,Math.min(98,sc));
+    const luckyH=[0,1,2,3,4,5,6,7,8,9,10,11].filter(z=>SAJU.ZHI_EL[z]===a.yong).map(z=>HOURS[z]);
+    return {y,m,d,T,dz,god,el,sc,notes,luckyH};
+  }
+  function pageToday(p,r,a){
+    const t=todayInfo(r,a),stars=Math.round(t.sc/20);
+    return `<section class="sheet"><h3>${L.todayOf(esc(p.name))}</h3>
+      <p class="r-date">${t.y} . ${pad(t.m)} . ${pad(t.d)}</p>
+      <div class="today-row"><div>${chip(SAJU.GAN[t.T.s],SAJU.GAN_KO[t.T.s],SAJU.GAN_EL[t.T.s],t.T.s%2===0)}<small>${L.todayPillar}</small></div>
+        <div>${chip(SAJU.ZHI[t.T.z],SAJU.ZHI_KO[t.T.z],SAJU.ZHI_EL[t.T.z],t.T.z%2===0)}<small>&nbsp;</small></div>
+        <div class="today-score"><b>${t.sc}</b><span>/100</span><i aria-label="${stars} / 5">${'★'.repeat(stars)}${'☆'.repeat(5-stars)}</i><small>${L.loveScore}</small></div></div>
+      <div class="gauge"><span style="width:${t.sc}%"></span></div></section>`;
+  }
+  function stToday(p,r,a){
+    const t=todayInfo(r,a),nc={tz:SAJU.ZHI[t.T.z],tzK:SAJU.ZHI_KO[t.T.z],dz:SAJU.ZHI[t.dz],dzK:SAJU.ZHI_KO[t.dz]};
+    return L.stToday({god:t.god,gj:gj(t.T.s,t.T.z),gjk:gjk(t.T.s,t.T.z),G:L.tgToday[t.god],notes:t.notes.map(k=>L.todayNote[k](nc)),
+      y:a.yong,gi:a.gi,elIsGi:t.el===a.gi,luckyH:t.luckyH,clash:t.notes.includes('clash'),high:t.sc>=80});
+  }
+  const STORY=[stToday,stTable,stDist,stRatio,stYong,stStrength,stDae,stWhen,(p,r,a)=>stLove(p,r,a)+stPartner(p,r,a)];
+  /* Glossary of Korean-only terms and culture */
+  const gloss=$('#gloss'),glist=$('#gloss-list'),gall=$('#gloss-all');let glossKeys=null;
+  function openGloss(keys){
+    glossKeys=keys;const G=L.gloss,ks=keys||Object.keys(G);
+    glist.innerHTML=ks.map(k=>`<div class="gitem"><h3>${G[k][0]}<small>${G[k][1]}</small></h3><p>${G[k][2]}</p></div>`).join('');
+    gall.hidden=!keys;gloss.hidden=false;gloss.querySelector('.gloss-panel').scrollTop=0;
+  }
+  gloss.querySelectorAll('[data-gclose]').forEach(b=>b.onclick=()=>{gloss.hidden=true});
+  gall.onclick=()=>openGloss(null);
+  $('#open-gloss').onclick=()=>{setMenu(false);openGloss(null)};
+  function termsBox(i){const t=PAGE_TERMS[i];if(!t)return '';return `<div class="terms"><p>${L.termsT}</p><div>${t.map(k=>`<button type="button" class="tchip" data-term="${k}">${L.gloss[k][0]}</button>`).join('')}</div></div>`}
+  $('#rpage').addEventListener('click',e=>{const b=e.target.closest('[data-term]');if(b)openGloss([b.dataset.term])});
+
+  /* Sharing: one link-copy button. The link carries the birth input (and name on the hosted site), so friends open the same result */
+  function encodeInput(p){const pad2=n=>String(n).padStart(2,'0');
+    return `${p.y}${pad2(p.m)}${pad2(p.d)}-${p.time?p.time.replace(':',''):'x'}-${p.lunar?(p.leap?'l2':'l1'):'s'}-${p.gender}`}
+  function decodeInput(v){const m=String(v||'').match(/^(\d{4})(\d{2})(\d{2})-(\d{4}|x)-(s|l1|l2)-(m|f)$/);if(!m)return null;
+    return {y:+m[1],m:+m[2],d:+m[3],time:m[4]==='x'?null:m[4].slice(0,2)+':'+m[4].slice(2),lunar:m[5]!=='s',leap:m[5]==='l2',gender:m[6],tz:390,lmt:-5}}
+  function shareBlock(p){
+    const code=encodeInput(p);
+    const url=HOSTED?`${location.origin}/?r=${code}&n=${encodeURIComponent(p.name)}&utm_source=share`:'';
+    return `<section class="share" id="share-box" data-url="${esc(url)}">
+      <h4>${L.shareT}</h4>
+      <p>${L.shareP}</p>
+      <div class="sbtns"><button type="button" class="sbtn main" data-share="copy">${L.copyLink}</button></div></section>`;
+  }
+  function shareText(box){const it=R[0];return L.shareText(it.p.name)+(box.dataset.url?'\n'+box.dataset.url:'')}
+  async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){
+    try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e2){return false}}}
+  $('#rpage').addEventListener('click',async e=>{
+    const b=e.target.closest('[data-share]');if(!b)return;const box=$('#share-box');ev('share',{method:'copy'});
+    toast(await copyText(box.dataset.url||shareText(box))?(box.dataset.url?L.toastLinkCopied:L.toastCopiedNoLink):L.toastCopyFail);
+  });
+  const PAGES=[pageToday,pageTable,pageDist,pageRatio,pageYong,pageStrength,pageDae,pageWhen,pageMatch];
+  const rdots=$('#rdots'),rnext=$('#r-next'),bubble=$('#bubble'),rpage=$('#rpage');
+  rdots.innerHTML=PAGES.map(()=>'<i></i>').join('');
+  function renderPage(){
+    nav('/r'+(rp+1));
+    const it=R[0],p=it.p.name?it.p:{...it.p,name:L.invFriend};
+    rpage.innerHTML=(shared&&rp===0?`<p class="shared-banner">${L.sharedBanner(esc(p.name))}</p>`:'')+PAGES[rp](p,it.r,it.a)+(STORY[rp]?STORY[rp](p,it.r,it.a):'')+termsBox(rp)+(rp===PAGES.length-1?(shared?'':shareBlock(it.p)):'');
+    bubble.textContent=L.quote(L.guide[rp]);
+    [...rdots.children].forEach((d,i)=>d.classList.toggle('on',i===rp));
+    rnext.textContent=rp===PAGES.length-1?(shared?L.tryMine:L.homeBtn):L.next;
+    flow.querySelector('[data-s="5"]').scrollTop=0;
+  }
+  rnext.onclick=()=>{if(rp<PAGES.length-1){rp++;renderPage()}else if(shared){shared=null;hardHome();forms.forEach(f=>f.reset());show(3)}else{hardHome();closeFlow()}};
+  function renderFrom(p){const r=SAJU.compute(p);R=[{p,r,a:SAJU.analyze(r,p.gender)}];rdots.innerHTML=PAGES.map(()=>'<i></i>').join('');rp=0;renderPage()}
+  /* A shared link opens the sharer's result directly */
+  let sharedInp=null,sharedName='';
+  function goShared(){if(typeof Solar==='undefined'){toast(L.toastNet2);return}
+    try{shared={...sharedInp,name:sharedName};flow.hidden=false;renderFrom(shared);show(5);ev('shared_view')}catch(e){toast(L.badLink)}}
+  function renderShared(){if(sharedInp)$('#shared-t').textContent=L.sharedT(sharedName||L.invFriend)}
+  (function readShared(){
+    try{if(HOSTED){const q=new URLSearchParams(location.search);sharedInp=decodeInput(q.get('r'));sharedName=(q.get('n')||'').slice(0,20)}
+      else{const m=location.hash.match(/^#r-(.+)$/);if(m)sharedInp=decodeInput(m[1])}}catch(e){}
+    if(!sharedInp)return;
+    $('#shared-note').hidden=false;$('#shared-again').onclick=goShared;
+    if(typeof Solar!=='undefined')goShared();else addEventListener('load',goShared,{once:true});
+  })();
+  function renderResult(){
+    R=forms.map(f=>{const p=f.data(),r=SAJU.compute(p);return {p,r,a:SAJU.analyze(r,p.gender)}});
+    rdots.innerHTML=PAGES.map(()=>'<i></i>').join('');
+    rp=0;renderPage();
+  }
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!flow.hidden)closeFlow()});
+
+  /* Fortune map: Asia drawn from Natural Earth data (pre-projected Web Mercator), stamps drawn in SVG so nothing can break */
+  const STAMPS=[
+    {id:'KOR',label:'KOREA',title:'사주',color:'#D9553F',font:'"Noto Serif KR",serif',at:[290,96],state:'open'},
+    {id:'CHN',label:'CHINA',title:'八字',color:'#2E9E7A',font:'"Noto Serif KR",serif',at:[205,165],state:'stamped'},
+    {id:'JPN',label:'JAPAN',title:'九星',color:'#5B7BE0',font:'"Noto Serif KR",serif',at:[363,124],state:'stamped'},
+    {id:'MMR',label:'MYANMAR',title:'မဟာဘုတ်',color:'#D9A63F',font:'"Noto Sans Myanmar",sans-serif',at:[133,307],state:'stamped'},
+    {id:'THA',label:'THAILAND',at:[183,358],state:'soon'},
+    {id:'VNM',label:'VIETNAM',at:[258,312],state:'soon'},
+    {id:'TWN',label:'TAIWAN',at:[332,246],state:'soon'},
+    {id:'BGD',label:'BANGLADESH',at:[100,168],state:'soon'},
+    {id:'IND',label:'INDIA',at:[52,222],state:'soon'}];
+  const ROT={KOR:-7,CHN:5,JPN:-4,MMR:6,THA:-5,VNM:4,TWN:-6,BGD:5,IND:-4};
+  function stampSVG(st,cx,cy,r){
+    const soon=st.state==='soon',k=r/46,rot=ROT[st.id]||0,c=soon?'#A9B0C4':st.color;
+    const bottom=soon?'COMING SOON':st.state==='stamped'?'STAMPED':'START',title=soon?'?':st.title,ts=(soon?28:(st.title.length>3?13:23))*k;
+    const outer=soon?` stroke-dasharray="${(5*k).toFixed(1)} ${(3.5*k).toFixed(1)}"`:'',inner=soon?` stroke-dasharray="${(2*k).toFixed(1)} ${(2.5*k).toFixed(1)}"`:'';
+    return `<g transform="rotate(${rot} ${cx} ${cy})" opacity="${soon?.6:.9}">
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" fill-opacity="${soon?.04:.08}" stroke="${c}" stroke-width="${(2.4*k).toFixed(2)}"${outer}/>
+      <circle cx="${cx}" cy="${cy}" r="${(r-6*k).toFixed(1)}" fill="none" stroke="${c}" stroke-width="${(0.9*k).toFixed(2)}"${inner} opacity=".8"/>
+      <text x="${cx}" y="${(cy-19*k).toFixed(1)}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="${((st.label.length>8?5.6:6.6)*k).toFixed(1)}" letter-spacing="${(0.9*k).toFixed(1)}" fill="${c}">${st.label}</text>
+      <text x="${cx}" y="${(cy+ts*0.36).toFixed(1)}" text-anchor="middle" font-family='${soon?'Inter,system-ui,sans-serif':st.font}' font-weight="800" font-size="${ts.toFixed(1)}" fill="${c}">${title}</text>
+      <text x="${cx}" y="${(cy+26*k).toFixed(1)}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="${((soon?5:5.4)*k).toFixed(1)}" letter-spacing="${(0.7*k).toFixed(1)}" fill="${c}">${bottom}</text></g>`;
+  }
+  function renderMap(){
+    $('#stamprow').innerHTML=STAMPS.map(st=>`<button type="button" data-st="${st.id}" aria-label="${st.label}"><svg viewBox="0 0 100 100" aria-hidden="true">${stampSVG(st,50,50,44)}</svg><span class="${st.state==='soon'?'soon':''}">${L.stampCap[st.id]}</span></button>`).join('');
+  }
+  function onStamp(id){const st=STAMPS.find(x=>x.id===id);if(!st)return;ev('map_stamp',{country:id});
+    if(id==='KOR'){closeMap();openFlow();return}
+    toast(st.state==='soon'?L.soon:L.preparing(L.stampCap[id]))}
+  const mapv=$('#mapv'),mapcard=$('#mapcard'),mapHint=$('#mapv-hint');
+  function setHint(){mapHint.textContent=mapcard.classList.contains('zoom')?L.mapHintZoomed:L.mapHint}
+  function toggleZoom(){const z=!mapcard.classList.contains('zoom');mapcard.classList.toggle('zoom',z);setHint();
+    if(z){mapcard.scrollLeft=(mapcard.scrollWidth-mapcard.clientWidth)*0.55;mapcard.scrollTop=(mapcard.scrollHeight-mapcard.clientHeight)*0.3}}
+  let downX=0,downY=0;mapcard.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY});
+  mapcard.addEventListener('click',e=>{if(Math.hypot(e.clientX-downX,e.clientY-downY)<8)toggleZoom()});
+  mapcard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleZoom()}});
+  function openMap(){setMenu(false);renderMap();mapcard.classList.remove('zoom');setHint();mapv.hidden=false;mapv.scrollTop=0;nav('/map')}
+  function closeMap(){mapv.hidden=true;setNav('home')}
+  $('#mapv-back').onclick=()=>{if(HOSTED&&depth>0)history.back();else closeMap()};
+  mapv.addEventListener('click',e=>{const g=e.target.closest('[data-st]');if(g)onStamp(g.dataset.st)});
+  mapv.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-st]')){e.preventDefault();onStamp(e.target.closest('[data-st]').dataset.st)}});
+
+  /* Language switch: KO / JA / ZH / MY. Choice is kept per viewer in localStorage. */
+  const LANG_CODE={ko:'KO',ja:'JA',zh:'ZH',my:'MY'};
+  const FONT_CSS={ko:'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap',
+    ja:'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;800&display=swap',
+    zh:'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;800&display=swap'},fontOn={};
+  const langBtn=$('#lang-btn'),langMenu=$('#lang-menu'),langCur=$('#lang-cur'),appEl=$('.app');
+  function loadFont(c){const u=FONT_CSS[c];if(!u||fontOn[c])return;fontOn[c]=1;const l=document.createElement('link');l.rel='stylesheet';l.href=u;document.head.appendChild(l)}
+  function setMenu(open){langMenu.hidden=!open;langBtn.setAttribute('aria-expanded',String(open));if(open)(langMenu.querySelector('[aria-checked="true"]')||langMenu.querySelector('button')).focus()}
+  function applyLang(c){
+    if(!I18N[c])c='my';
+    LANG=c;L=I18N[c];
+    const root=document.documentElement;root.lang=L.htmlLang;root.dataset.lang=c;appEl.lang=L.htmlLang;
+    loadFont(c);
+    document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=L[el.dataset.i]});
+    document.querySelectorAll('[data-ih]').forEach(el=>{el.innerHTML=L[el.dataset.ih]});
+    document.querySelectorAll('[data-ia]').forEach(el=>el.dataset.ia.split(',').forEach(pr=>{const [at,k]=pr.split(':');el.setAttribute(at,L[k])}));
+    langCur.textContent=LANG_CODE[c];
+    langMenu.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.lang===c)));
+    renderShared();setHint();
+    if(!mapv.hidden)renderMap();
+    if(!flow.hidden&&step===5&&R.length)renderPage();
+    if(!gloss.hidden)openGloss(glossKeys);
+    try{localStorage.setItem('fated-lang',c)}catch(e){}
+  }
+  function pickLang(){
+    let c=null;
+    try{c=new URLSearchParams(location.search).get('lang')}catch(e){}
+    if(!I18N[c]){try{c=localStorage.getItem('fated-lang')}catch(e){c=null}}
+    if(!I18N[c]){c=null;const ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
+      for(const l of ls){const k=String(l).toLowerCase().slice(0,2);if(I18N[k]){c=k;break}}}
+    return I18N[c]?c:'my';
+  }
+  langBtn.onclick=e=>{e.stopPropagation();setMenu(langMenu.hidden)};
+  langMenu.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;e.stopPropagation();applyLang(b.dataset.lang);setMenu(false);langBtn.focus();ev('lang',{lang:b.dataset.lang})});
+  langMenu.addEventListener('keydown',e=>{const bs=[...langMenu.querySelectorAll('button')],i=bs.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();bs[(i+(e.key==='ArrowDown'?1:bs.length-1))%bs.length].focus()}
+    else if(e.key==='Escape'){setMenu(false);langBtn.focus()}});
+  document.addEventListener('click',e=>{if(!langMenu.hidden&&!e.target.closest('#lang'))setMenu(false)});
+
+  /* Bottom nav */
+  navBtns.forEach(b=>b.onclick=()=>{
+    const k=b.dataset.nav;
+    if(k==='home'){setNav('home');closeSearch()}
+    else if(k==='fortune'){setNav('fortune');openFlow()}
+    else if(k==='map'){ev('map_click');setNav('map');openMap()}
+  });
+
+  applyLang(pickLang());
+})();
+</script>
+<script id="lunar-lib" onerror="var x=document.createElement('script');x.src='https://unpkg.com/lunar-javascript@1.7.3/lunar.js';x.integrity=this.integrity;x.crossOrigin='anonymous';document.head.appendChild(x)" src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.7.3/lunar.js" integrity="sha384-ObK7VTR4Z3vw/dgPuU+7N2+IJA8y2fmxf+p9gyG5pHA93JB5Q4xkdgX4+MLlNa3f" crossorigin="anonymous"></script>
