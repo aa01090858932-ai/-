@@ -5,6 +5,7 @@
   /* Titles, subtitles and character images for each Korean fortune page: fill these in later.
      An empty title/sub falls back to the name/description in the language pack; an empty img shows a dashed placeholder. */
   const KCOPY={
+    saju:   {img:'',bg:'',face:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
     yut:    {img:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
     samjae: {img:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
     dang:   {img:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
@@ -26,6 +27,9 @@
   const catIdx=c=>Math.max(0,CATS.indexOf(c));
   function catGrid(sel){return CATS.map((c,i)=>`<button type="button" class="kcat${c===sel?' on':''}" data-cat="${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAT_ICON[i]}</svg><b>${L.kf.cats[i]}</b><small>${L.kf.catD[i]}</small></button>`).join('')}
   let CAT='love';
+  /* saju flow artwork comes from KCOPY.saju (background bg, guide face); empty = none */
+  {const bg=$('#scene-img');if(KCOPY.saju.bg){bg.src=KCOPY.saju.bg;bg.hidden=false}else bg.hidden=true;
+   const av=document.querySelector('.guide .avatar');if(KCOPY.saju.face)av.src=KCOPY.saju.face;else{const ph=document.createElement('span');ph.className='avatar kph-av';ph.setAttribute('aria-hidden','true');av.replaceWith(ph)}}
 
   /* --- Saju flow, step 0: pick a category, then the usual intro and birth form --- */
   const catFlow=$('#catgrid-flow');
@@ -102,7 +106,7 @@
   const kTitle=id=>(KCOPY[id].title[LANG]||'').trim()||L.kf.m[id].n,kSub=id=>(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
   const kImg=(id,cls)=>KCOPY[id].img?`<img class="${cls}" src="${esc(KCOPY[id].img)}" alt="" onerror="this.hidden=true">`:`<span class="${cls} kph">${L.kf.imgPh}</span>`;
   function renderHomeK(){
-    klist.innerHTML=`<button type="button" class="kcard" data-km="saju"><img class="kcard-img" src="mudang-face.webp" alt="" onerror="this.hidden=true">
+    klist.innerHTML=`<button type="button" class="kcard" data-km="saju">${kImg('saju','kcard-img')}
       <span class="kcard-t"><b>${esc(L.kf.sajuN)}</b><small>${esc(L.kf.sajuD)}</small><em>${L.kf.sajuTag}${KDONE.includes('saju')?' · ✓':''}</em></span></button>`+KMETHODS.map(id=>`<button type="button" class="kcard${KOPEN[id]?'':' off'}" data-km="${id}">${kImg(id,'kcard-img')}
       <span class="kcard-t"><b>${esc(kTitle(id))}</b><small>${esc(kSub(id))}</small><em>${KOPEN[id]?L.kf.m[id].tag:L.kf.soon}${KDONE.includes(id)?' · ✓':''}</em></span></button>`).join('')}
   klist.addEventListener('click',e=>{const b=e.target.closest('[data-km]');if(!b)return;const id=b.dataset.km;ev('kmethod',{m:id});

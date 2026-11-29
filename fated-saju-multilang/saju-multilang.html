@@ -626,6 +626,46 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .cv-nav[hidden],.cv-idx[hidden],#cv-back[hidden]{display:none}
 .cv-idx{flex:none;font-size:12px;font-weight:700;color:#7b8197;font-variant-numeric:tabular-nums;margin-right:4px}
 .landing{display:none}
+/* home: one large card per country, faint side arrows flip to the next country; tapping the card enters */
+.cv.home .cv-body{padding-top:14px}
+.kv-head[hidden]{display:none}
+.ccar{position:relative}
+.ccard{position:relative;display:flex;align-items:flex-end;width:100%;height:min(66vh,560px);min-height:400px;padding:0;border:0;border-radius:22px;overflow:hidden;cursor:pointer;text-align:center;
+  background:#fff8e8;box-shadow:0 10px 30px rgba(29,43,79,.16);font:inherit;color:var(--fn-navy)}
+.ccard.kor{background:#2a1418;color:#fff}
+.ccard-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.ccard-badge{position:absolute;top:12px;left:12px;width:64px;height:64px;transform:rotate(-8deg);filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.ccard-badge img{width:100%;height:100%;object-fit:contain;filter:brightness(1.6) saturate(.4)}
+.ccard.done .ccard-badge img{filter:none}
+.ccard-st{position:absolute;top:13%;left:50%;width:58%;aspect-ratio:1;transform:translateX(-50%) rotate(-6deg)}
+.ccard-st img{width:100%;height:100%;object-fit:contain;filter:grayscale(.85) opacity(.5)}
+.ccard.done .ccard-st img{filter:none}
+.ccard-st .stamp-ph.big b{font-size:22px}
+.ccard-copy{position:relative;display:block;width:100%;box-sizing:border-box;padding:40px 22px 26px}
+.ccard.kor .ccard-copy{background:linear-gradient(180deg,transparent,rgba(0,0,0,.55) 45%)}
+.ccard-k{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;color:#c2860f}
+.ccard.kor .ccard-k{color:#f3c98b}
+.ccard-t{display:block;margin-top:2px;font-size:34px;font-weight:900;line-height:1.4;text-wrap:balance}
+.ccard.kor .ccard-t{text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.ccard-s{display:block;margin-top:6px;font-size:15px;line-height:1.6;opacity:.92;text-wrap:balance}
+.carr{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;
+  background:rgba(255,255,255,.28);color:#fff;opacity:.62;cursor:pointer;backdrop-filter:blur(3px);transition:opacity .2s}
+.carr svg{width:22px;height:22px}
+.carr.l{left:8px}.carr.r{right:8px}
+.carr:hover,.carr:focus-visible{opacity:1;outline:none}
+.ccard:not(.kor)~.carr{background:rgba(29,43,79,.10);color:var(--fn-navy)}
+.cdots{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.cdots i{width:6px;height:6px;border-radius:3px;background:#d8cfbb;transition:width .2s}
+.cdots i.on{width:18px;background:var(--fn-navy)}
+.chint{margin:8px 0 0;text-align:center;font-size:13px;color:#7b8197}
+.ccar.slideR .ccard{animation:cslideR .32s ease-out}
+.ccar.slideL .ccard{animation:cslideL .32s ease-out}
+@keyframes cslideR{from{transform:translateX(36px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes cslideL{from{transform:translateX(-36px);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ccar .ccard{animation:none!important}}
+/* guide avatar placeholder (saju artwork to be supplied) */
+.kph-av{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px dashed #c9b48a;background:#fbf4e3;box-sizing:border-box}
+.ccard.kor~.carr{background:rgba(0,0,0,.24);opacity:.72}
 
 </style>
 
@@ -713,7 +753,7 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
   </nav>
 
   <div class="flow" id="flow" data-step="0" hidden role="dialog" aria-modal="true" data-ia="aria-label:loveTitle">
-    <img class="bg" id="scene-img" onerror="this.hidden=true" src="mudang-kr.webp" alt="">
+    <img class="bg" id="scene-img" hidden alt="">
     <button class="back" id="back" data-ia="aria-label:back">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
@@ -737,7 +777,7 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
         <div class="rdots" id="rdots" aria-hidden="true"></div>
       </div>
       <div class="guide">
-        <img class="avatar" onerror="this.style.visibility='hidden'" src="mudang-face.webp" alt="">
+        <img class="avatar" alt="">
         <p class="bubble" id="bubble" aria-live="polite"></p>
       </div>
       <div id="rpage" class="rpage"></div>
@@ -1251,6 +1291,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`တံဆိပ်အသစ် ရပါပြီ! ${n} / ${t}`
   };
   I18N.my.kf={
+    cardHint:"ကတ်ကို နှိပ်ပြီး ဝင်ကြည့်ပါ",
     prevC:"အရင် နိုင်ငံ",nextC:"နောက် နိုင်ငံ",
     rpT:"ကိုရီးယားက ဖတ်ပေးတဲ့ ကိုယ့်ကံကြမ္မာ",rpCardT:"ကိုရီးယား ခြုံငုံ အစီရင်ခံစာ",rpOpen:"အစီရင်ခံစာ ကြည့်မယ်",rpReady:"ခြုံငုံ အစီရင်ခံစာ ဖွင့်လို့ရပါပြီ",rpUnlocked:"ကိုရီးယား ခြုံငုံ အစီရင်ခံစာ ဖွင့်လို့ရပါပြီ!",rpShare:"အစီရင်ခံစာ မျှဝေမယ်",rpCopied:"အစီရင်ခံစာကို ကူးယူပြီးပါပြီ",rpLine:["ကိုရီးယား အမြင်နဲ့ဆိုရင် သင်က ရေစက်က အရင် ရောက်လာတဲ့သူပါ။", "ကိုရီးယား အမြင်နဲ့ဆိုရင် သင်က ငွေစုပြီး ထိန်းသိမ်းနိုင်စွမ်း ပါလာသူပါ။", "ကိုရီးယား အမြင်နဲ့ဆိုရင် သင်က အလုပ်နဲ့ နာမည်ထွက်မယ့်သူပါ။", "ကိုရီးယား အမြင်နဲ့ဆိုရင် သင်က စွမ်းအင် ညီညီမျှမျှ ခိုင်ခိုင်မာမာ ရှိသူပါ။", "ကိုရီးယား အမြင်နဲ့ဆိုရင် သင်က ကိုယ်ပိုင် အရောင် ထင်ရှားသူပါ။"],rpLow:["ဒါပေမယ့် အချစ်ကို မလောဘဲ ဖြည်းဖြည်း ဖွင့်ပါ။", "ဒါပေမယ့် ဝင်တဲ့ငွေကို ထိန်းတဲ့ အကျင့် လိုတယ်။", "ဒါပေမယ့် အလုပ်မှာ စိတ်မရှည်တာ လျှော့လေ လမ်းပွင့်လေပါ။", "ဒါပေမယ့် ကျန်းမာရေးကို အနားယူချိန် သေချာထားမှ ထိန်းနိုင်မယ်။", "ဒါပေမယ့် ကိုယ့်ကိုယ်ကို ဖော်ပြဖို့ သတ္တိ နည်းနည်း ပိုလိုတယ်။"],rpNextT:"နောက် ခရီးစဉ်",rpNext:"ဂျပန်၊ တရုတ်၊ အိန္ဒိယ အပါအဝင် နိုင်ငံ ၉ ခုရဲ့ ဗေဒင်တွေ မကြာခင် ဖွင့်မယ်။ မြေပုံမှာ တံဆိပ်တွေကို ကြိုကြည့်ထားပါ။",setLang:"ဘာသာစကား",setBirth:"မွေးဖွားမှု အချက်အလက်",setBirthNone:"မထည့်ရသေးပါ",setClear:"မွေးဖွားမှု အချက်အလက် ဖျက်မယ်",setCleared:"မွေးဖွားမှု အချက်အလက် ဖျက်ပြီးပါပြီ",setData:"မှတ်တမ်း",setReset:"မှတ်တမ်း အားလုံး ဖျက်မယ်",setResetQ:"စုထားတဲ့ တံဆိပ်၊ ဗေဒင်ရလဒ်၊ မွေးဖွားမှု အချက်အလက် အားလုံးကို ဖျက်မလား?",ppStamps:"စုထားတဲ့ တံဆိပ်",ppReports:"ခြုံငုံ အစီရင်ခံစာ",ppDone:"ပြီးခဲ့တဲ့ ဗေဒင်",ppNone:"ပြီးခဲ့တဲ့ ဗေဒင် မရှိသေးပါ။ မြေပုံမှာ နိုင်ငံ ရွေးကြည့်ပါ။",rpLock:(n,t)=>`${t} ခုထဲက ${n} ခု ပြီးပြီ · နောက် ${t-n} ခု လုပ်ရင် ဖွင့်မယ်`,rpProg:(n,t)=>`ခြုံငုံ အစီရင်ခံစာအထိ ${n} / ${t}`,rpFromT:n=>`ဗေဒင် ${n} ခုကို ပေါင်းထားတယ်`,rpShareText:(a,b)=>`ကိုရီးယားက ဖတ်ပေးတဲ့ ကိုယ့်ကံ: ${a} ${b} (Fortunaut)`,
     ttiYearT:"မွေးနှစ်ကို ပြောပြပါ",ttiYear:"မွေးနှစ်",ttiHead:(y,g)=>`${y} (${g}) နှစ်အတွက် နှစ်သင်္ကေတ ကံ`,ttiRel:["六合 · အကောင်းဆုံး အတွဲ", "三合 · ယုံကြည်ရတဲ့ မဟာမိတ်", "ကိုယ့်နှစ်သင်္ကေတ နှစ်", "တည်ငြိမ်တဲ့ နှစ်", "元辰 · စိတ်နာတာ သတိ", "沖 · ပြောင်းလဲမှု များတဲ့နှစ်"],ttiLine:["ဒီနှစ်ရဲ့ သင်္ကေတက ကိုယ်နဲ့ အတွဲဖြစ်တယ်။ လူနဲ့ အခွင့်အလမ်းတွေ အလိုလို စုလာမယ်။", "ဒီနှစ်ရဲ့ သင်္ကေတက ကိုယ်နဲ့ အသင်းဖွဲ့တယ်။ အတူလုပ်တဲ့ကိစ္စ အဆင်ပြေမယ်။", "ကိုယ့်နှစ်သင်္ကေတ ပြန်ရောက်တဲ့နှစ်ပါ။ စွမ်းအင် အားကောင်းလို့ ခေါင်းမာတာ နည်းနည်း လျှော့ပါ။", "အတက်အကျ ကြီးကြီး မရှိတဲ့နှစ်ပါ။ အစီအစဉ်ကို တစ်ဆင့်ချင်း လုပ်ဖို့ ကောင်းတယ်။", "စကားအသေးလေးက စိတ်နာစရာ ဖြစ်လွယ်တဲ့နှစ်ပါ။ နားလည်မှုလွဲတာ ချက်ချင်း ရှင်းပါ။", "ပြောင်းလဲမှုနဲ့ ရွှေ့ပြောင်းမှု များတဲ့နှစ်ပါ။ အတင်းဆုံးဖြတ်မယ့်အစား ပြင်ဆင်မှုကို အားစိုက်ပါ။"],ttiTip:["စုဝေးပွဲအသစ်တွေ ဒါမှမဟုတ် မိတ်ဆက်ပေးတာကို သွားကြည့်ပါ။", "အသင်းလိုက် ပရောဂျက် ဒါမှမဟုတ် ပူးတွဲလုပ်ဖို့ ကမ်းလှမ်းချက်ကို လက်ခံကြည့်ပါ။", "ဆေးစစ်တာနဲ့ အနားယူတာနဲ့ အားကောင်းတဲ့ စွမ်းအင်ကို ထိန်းပါ။", "ပန်းတိုင် အသေးလေးတွေ ချပြီး တစ်ခုချင်း ပြည့်မီအောင် လုပ်ပါ။", "နီးစပ်သူတွေကို ကျေးဇူးတင်ကြောင်း အရင် ပြောပါ။", "အိမ်ပြောင်းတာ၊ အလုပ်ပြောင်းတာကို သေချာ စုံစမ်းပြီးမှ ဆုံးဖြတ်ပါ။"],tipT:"ဒီလို လုပ်ကြည့်ပါ",ghPartnerT:"တစ်ဖက်လူရဲ့ မွေးနေ့ကို ပြောပြပါ",ghPName:"တစ်ဖက်လူ အမည် (မထည့်လည်း ရ)",ghPDate:"တစ်ဖက်လူ မွေးနေ့ (နေပြက္ခဒိန်)",ghMe:"ကိုယ်",ghThey:"သူ",ghAnd:(a,b)=>`${a} ♥ ${b}`,ghLine:["တစ်ယောက်ကို တစ်ယောက် ဆွဲဆောင်ပြီး ဖြည့်ဆည်းပေးတဲ့ ရေစက်ပါ။", "ကြိုးစားလေ နက်ရှိုင်းလေ ဖြစ်တဲ့ တည်ငြိမ်တဲ့ ရေစက်ပါ။", "ထိပ်တိုက်တွေ့လွယ်တဲ့ ရေစက်ပါ။ ကွဲပြားမှုကို လက်ခံရင် အပြန်အလှန် သင်စရာ အများကြီး ရှိတယ်။"],ghWhyT:"ဒီလို ကြည့်ထားပါတယ်",ghWhy:{"stem": "နှစ်ယောက်ရဲ့ 日干 ပေါင်းနေလို့ (合) စိတ်ချင်း ဆက်သွယ်ရလွယ်တယ်။", "bh": "နှစ်ယောက်ရဲ့ နေ့အကိုင်း 六合 ဖြစ်လို့ အတူရှိရင် စိတ်အေးတယ်။", "bs": "နှစ်ယောက်ရဲ့ နေ့အကိုင်း 三合 ဖြစ်လို့ ဦးတည်ချက် တူတယ်။", "bc": "နှစ်ယောက်ရဲ့ နေ့အကိုင်း တိုက်နေလို့ (沖) နေ့စဉ် အကျင့်တွေ ထိပ်တိုက်တွေ့နိုင်တယ်။", "bw": "နှစ်ယောက်ရဲ့ နေ့အကိုင်း 元辰 ဖြစ်လို့ စိတ်နာစရာ အသေးလေးတွေ စုလွယ်တယ်။", "c1": "တစ်ဖက်လူက ကိုယ်လိုတဲ့ ဒြပ်စင် (용신) ကို အများဆုံး ပိုင်တယ်။", "c2": "ကိုယ်က တစ်ဖက်လူလိုတဲ့ ဒြပ်စင် (용신) ကို အများဆုံး ပိုင်တယ်။", "none": "合 ဒါမှမဟုတ် 沖 ထင်ထင်ရှားရှား မရှိတဲ့ ရိုးရိုးလေး ဆက်ဆံရေးပါ။"},ghInvite:"သူငယ်ချင်းကို ဖူးစာ ကြည့်ဖို့ ဖိတ်မယ်",ghInviteP:"လင့်ခ် ပို့လိုက်ရင် သူငယ်ချင်းက ကိုယ့်မွေးနေ့ပဲ ထည့်ပြီး လိုက်ဖက်မှုကို ချက်ချင်း ကြည့်နိုင်တယ်။",ghInviteText:n=>`${n||'သူငယ်ချင်း'} က ဖူးစာ လိုက်ဖက်မှု ကြည့်ဖို့ ဖိတ်ထားတယ်။ နှိပ်ပြီး ကြည့်ပါ`,ghInvT:n=>`${n} က ဖူးစာ ကြည့်ဖို့ ဖိတ်ထားတယ်`,nyHead:y=>`${y} 丁未 နှစ်သစ်ကံ`,nyLine:["ကိုယ်နဲ့ တူတဲ့ စွမ်းအင် ဝင်လာတဲ့နှစ်ပါ။ ယုံကြည်မှု တိုးပေမယ့် အသုံးစရိတ်နဲ့ ပြိုင်ဆိုင်မှု သတိထားပါ။", "ဖော်ပြပြီး ဖန်တီးတဲ့ နှစ်ပါ။ အချစ်နဲ့ ဖန်တီးမှုမှာ အတောင်ပံ ပေါက်မယ်။", "ငွေကြေးနှစ်ပါ။ ကြိုးစားသလောက် ငွေနဲ့ ရလဒ် ပြန်ရမယ်။", "အလုပ်နဲ့ တာဝန်နှစ်ပါ။ ရာထူးတိုး၊ စာမေးပွဲ ကံ ရှိပေမယ့် ကျန်းမာရေး ဂရုစိုက်ပါ။", "သင်ယူမှုနဲ့ အကူအညီ နှစ်ပါ။ စာလေ့လာဖို့နဲ့ ကူညီမယ့်သူ တွေ့ဖို့ ကောင်းတယ်။"],nyBrT:"ကိုယ်နဲ့ ဒီနှစ်ရဲ့ ဆက်ဆံပုံ",nyBr:{"hap": "ဒီနှစ်ရဲ့ 未 နဲ့ ကိုယ့်နေ့အကိုင်း ပေါင်းလို့ ရေစက်သစ် ဝင်လာမယ်။", "sam": "ဒီနှစ်ရဲ့ 未 နဲ့ ကိုယ့်နေ့အကိုင်း 三合 ဖြစ်လို့ ကိစ္စတွေ အံဝင်ခွင်ကျ ဖြစ်မယ်။", "clash": "ဒီနှစ်ရဲ့ 未 နဲ့ ကိုယ့်နေ့အကိုင်း တိုက်လို့ ရွှေ့ပြောင်းမှု များမယ်။ ကျန်းမာရေး ဂရုစိုက်ပါ။", "won": "ဒီနှစ်ရဲ့ 未 နဲ့ ကိုယ့်နေ့အကိုင်း 元辰 ဖြစ်လို့ ဆက်ဆံရေးမှာ စိတ်နာတာ သတိထားပါ။", "none": "ဒီနှစ်ရဲ့ 未 နဲ့ ကိုယ့်နေ့အကိုင်း အထူးတလည် မတိုက်ပါ။"},nyMonthsT:"၂၀၂၇ ရဲ့ ကောင်းတဲ့ လတွေ",nyMonth:m=>`${m} လ`,nyNoMonth:"ထူးထူးခြားခြား လ မရှိဘဲ တစ်နှစ်လုံး ညီညီမျှမျှ စီးဆင်းမယ်။",
@@ -1577,6 +1618,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`새 도장을 받았어요! ${n} / ${t}`
   };
   I18N.ko.kf={
+    cardHint:"카드를 눌러 들어가 보세요",
     prevC:"이전 나라",nextC:"다음 나라",
     rpT:"한국이 읽은 나의 운명",rpCardT:"한국 종합 리포트",rpOpen:"종합 리포트 보기",rpReady:"종합 리포트가 열렸어요",rpUnlocked:"한국 종합 리포트가 열렸어요!",rpShare:"리포트 공유하기",rpCopied:"리포트를 복사했어요",rpLine:["한국의 눈으로 보면, 당신은 인연이 먼저 찾아오는 사람이에요.", "한국의 눈으로 보면, 당신은 재물을 모으고 지키는 힘을 타고났어요.", "한국의 눈으로 보면, 당신은 일로 이름을 남기는 사람이에요.", "한국의 눈으로 보면, 당신은 기운이 고르고 단단한 사람이에요.", "한국의 눈으로 보면, 당신은 자기만의 색이 뚜렷한 사람이에요."],rpLow:["다만 연애는 서두르지 말고, 마음을 천천히 열어 가세요.", "다만 재물은 들어오는 만큼 지키는 습관이 필요해요.", "다만 일에서는 조급함을 내려놓을수록 길이 열려요.", "다만 건강은 쉬는 시간을 꼭 챙겨야 지킬 수 있어요.", "다만 나를 드러내는 데에는 조금 더 용기가 필요해요."],rpNextT:"다음 여행지",rpNext:"일본·중국·인도 등 9개 나라의 운세가 곧 열려요. 지도에서 도장을 미리 둘러보세요.",setLang:"언어",setBirth:"출생 정보",setBirthNone:"아직 입력하지 않았어요",setClear:"출생 정보 지우기",setCleared:"출생 정보를 지웠어요",setData:"기록",setReset:"모든 기록 지우기",setResetQ:"모은 도장, 운세 결과, 출생 정보를 모두 지울까요?",ppStamps:"모은 도장",ppReports:"종합 리포트",ppDone:"완료한 운세",ppNone:"아직 완료한 운세가 없어요. 지도에서 나라를 골라 보세요.",rpLock:(n,t)=>`${t}개 중 ${n}개 완료 · ${t-n}개 더 하면 열려요`,rpProg:(n,t)=>`종합 리포트까지 ${n} / ${t}`,rpFromT:n=>`운세 ${n}개를 합쳤어요`,rpShareText:(a,b)=>`한국이 읽은 나의 운명: ${a} ${b} (Fortunaut)`,
     ttiYearT:"태어난 해를 알려 주세요",ttiYear:"출생 연도",ttiHead:(y,g)=>`${y}년(${g})의 내 띠 운세`,ttiRel:["육합 · 최고의 짝", "삼합 · 든든한 우군", "내 띠의 해", "무난한 해", "원진 · 서운함 주의", "충 · 변화가 큰 해"],ttiLine:["올해의 띠와 짝을 이루는 해예요. 사람과 기회가 저절로 모여요.", "올해의 띠와 한 팀을 이루는 해예요. 함께하는 일이 잘 풀려요.", "내 띠가 돌아온 해예요. 기운이 강해지는 만큼 고집은 조금 내려놓으세요.", "큰 굴곡 없이 흘러가는 해예요. 계획한 일을 차근차근 하기 좋아요.", "작은 말이 서운함으로 번지기 쉬운 해예요. 오해는 바로 풀어 주세요.", "변화와 이동이 많은 해예요. 무리한 결정보다 준비에 힘을 쓰세요."],ttiTip:["새로운 모임이나 소개팅에 나가 보세요.", "팀 프로젝트나 동업 제안을 반갑게 받아 보세요.", "건강 검진과 휴식으로 강한 기운을 잘 다스리세요.", "작은 목표를 세워 하나씩 이뤄 가세요.", "가까운 사람에게 고마움을 먼저 표현하세요.", "이사·이직은 충분히 알아본 뒤에 결정하세요."],tipT:"이렇게 해 보세요",ghPartnerT:"상대방의 생년월일을 알려 주세요",ghPName:"상대 이름 (선택)",ghPDate:"상대 생년월일 (양력)",ghMe:"나",ghThey:"그 사람",ghAnd:(a,b)=>`${a} ♥ ${b}`,ghLine:["서로를 끌어당기고 채워 주는 인연이에요.", "노력할수록 깊어지는 무난한 인연이에요.", "부딪치기 쉬운 인연이에요. 다름을 인정하면 오히려 배울 게 많아요."],ghWhyT:"이렇게 봤어요",ghWhy:{"stem": "두 사람의 일간이 합(合)을 이뤄 마음이 잘 통해요.", "bh": "두 사람의 일지가 육합이라 함께 있으면 편안해요.", "bs": "두 사람의 일지가 삼합이라 같은 방향을 바라봐요.", "bc": "두 사람의 일지가 충(沖)이라 생활 습관이 부딪칠 수 있어요.", "bw": "두 사람의 일지가 원진이라 서운함이 쌓이기 쉬워요.", "c1": "상대가 내게 필요한 오행(용신)을 가장 많이 갖고 있어요.", "c2": "내가 상대에게 필요한 오행(용신)을 가장 많이 갖고 있어요.", "none": "눈에 띄는 합이나 충이 없는 담백한 사이예요."},ghInvite:"친구에게 궁합 청하기",ghInviteP:"링크를 보내면, 친구가 자기 생년월일만 넣고 나와의 궁합을 바로 볼 수 있어요.",ghInviteText:n=>`${n?n+'님이':'친구가'} 궁합을 청했어요. 눌러서 확인해 보세요`,ghInvT:n=>`${n}님이 궁합을 청했어요`,nyHead:y=>`${y} 정미년 신년운`,nyLine:["나와 같은 기운이 들어오는 해예요. 자신감이 붙지만 지출과 경쟁은 조심하세요.", "표현하고 만드는 기운의 해예요. 연애와 창작에 날개가 달려요.", "재물의 해예요. 노력한 만큼 돈과 결과물로 돌아와요.", "일과 책임의 해예요. 승진·합격 운이 따르지만 몸을 챙기세요.", "배움과 도움의 해예요. 공부하고 귀인을 만나기 좋아요."],nyBrT:"나와 올해의 관계",nyBr:{"hap": "올해의 未와 내 일지가 합을 이뤄 인연이 들어와요.", "sam": "올해의 未와 내 일지가 삼합이라 일이 잘 맞물려요.", "clash": "올해의 未와 내 일지가 충이라 이동과 변화가 많아요. 건강을 챙기세요.", "won": "올해의 未와 내 일지가 원진이라 관계에서 서운함을 조심하세요.", "none": "올해의 未와 내 일지는 특별히 부딪치지 않아요."},nyMonthsT:"2027년 좋은 달",nyMonth:m=>`${m}월`,nyNoMonth:"특별히 튀는 달 없이 고르게 흘러가요.",
@@ -1909,6 +1951,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`新しいスタンプをゲット！ ${n} / ${t}`
   };
   I18N.ja.kf={
+    cardHint:"カードをタップして入る",
     prevC:"前の国",nextC:"次の国",
     rpT:"韓国が読み解く、わたしの運命",rpCardT:"韓国の総合レポート",rpOpen:"総合レポートを見る",rpReady:"総合レポートが開きました",rpUnlocked:"韓国の総合レポートが開きました！",rpShare:"レポートをシェア",rpCopied:"レポートをコピーしました",rpLine:["韓国の目で見ると、あなたはご縁が先にやって来る人です。", "韓国の目で見ると、あなたはお金を集めて守る力を持って生まれました。", "韓国の目で見ると、あなたは仕事で名を残す人です。", "韓国の目で見ると、あなたは気がバランスよく丈夫な人です。", "韓国の目で見ると、あなたは自分らしさがはっきりした人です。"],rpLow:["ただ恋愛は急がず、ゆっくり心を開いて。", "ただお金は入った分を守る習慣が必要です。", "ただ仕事では焦りを手放すほど道が開けます。", "ただ健康は休む時間をきちんと取ってこそ守れます。", "ただ自分を見せるには、もう少し勇気が必要です。"],rpNextT:"次の旅先",rpNext:"日本・中国・インドなど9か国の占いがもうすぐ公開。地図でスタンプを見てみて。",setLang:"言語",setBirth:"出生情報",setBirthNone:"まだ入力していません",setClear:"出生情報を削除",setCleared:"出生情報を削除しました",setData:"記録",setReset:"すべての記録を削除",setResetQ:"集めたスタンプ、占い結果、出生情報をすべて削除しますか？",ppStamps:"集めたスタンプ",ppReports:"総合レポート",ppDone:"完了した占い",ppNone:"まだ完了した占いはありません。地図で国を選んでみて。",rpLock:(n,t)=>`${t}個中${n}個完了・あと${t-n}個で開きます`,rpProg:(n,t)=>`総合レポートまで ${n} / ${t}`,rpFromT:n=>`${n}つの占いをまとめました`,rpShareText:(a,b)=>`韓国が読み解くわたしの運命：${a} ${b}（Fortunaut）`,
     ttiYearT:"生まれた年を教えてください",ttiYear:"生まれ年",ttiHead:(y,g)=>`${y}年（${g}）の干支運`,ttiRel:["六合・最高の相手", "三合・頼れる味方", "自分の干支の年", "穏やかな年", "元辰・すれ違いに注意", "沖・変化の大きい年"],ttiLine:["今年の干支と対になる年。人とチャンスが自然に集まります。", "今年の干支とチームを組む年。一緒にすることがうまくいきます。", "自分の干支が巡ってきた年。気が強まる分、こだわりは少し手放して。", "大きな波のない年。計画を一歩ずつ進めるのに向いています。", "小さな言葉がすれ違いになりやすい年。誤解はすぐに解きましょう。", "変化と移動の多い年。無理な決断より準備に力を。"],ttiTip:["新しい集まりや紹介に出かけてみて。", "チームの企画や共同の誘いを前向きに。", "健康診断と休息で強い気を整えましょう。", "小さな目標を立てて一つずつ。", "身近な人にまず感謝を伝えて。", "引っ越しや転職はよく調べてから。"],tipT:"こうしてみて",ghPartnerT:"相手の生年月日を教えてください",ghPName:"相手の名前（任意）",ghPDate:"相手の生年月日（新暦）",ghMe:"わたし",ghThey:"あの人",ghAnd:(a,b)=>`${a} ♥ ${b}`,ghLine:["引き寄せ合い、補い合うご縁です。", "努力するほど深まる穏やかなご縁です。", "ぶつかりやすいご縁。違いを認めれば学ぶことが多いはず。"],ghWhyT:"こう読みました",ghWhy:{"stem": "二人の日干が合になり、気持ちが通じやすいです。", "bh": "二人の日支が六合で、一緒にいると落ち着きます。", "bs": "二人の日支が三合で、同じ方向を見ています。", "bc": "二人の日支が沖で、生活習慣がぶつかるかも。", "bw": "二人の日支が元辰で、小さな不満がたまりやすいです。", "c1": "相手があなたに必要な五行（用神）を一番多く持っています。", "c2": "あなたが相手に必要な五行（用神）を一番多く持っています。", "none": "目立つ合も沖もない、あっさりした関係です。"},ghInvite:"友だちに相性を頼む",ghInviteP:"リンクを送れば、友だちは自分の生年月日を入れるだけで相性を見られます。",ghInviteText:n=>`${n?n+'さん':'友だち'}が相性占いに誘っています。タップして確認`,ghInvT:n=>`${n}さんが相性を頼んでいます`,nyHead:y=>`${y} 丁未年の新年運`,nyLine:["自分と同じ気が入る年。自信がつきますが、出費と競争に注意。", "表現し生み出す年。恋愛と創作に翼が生えます。", "財の年。努力がお金と成果になって返ってきます。", "仕事と責任の年。昇進・合格運があるので体は大切に。", "学びと助けの年。勉強や貴人との出会いに向いています。"],nyBrT:"あなたと今年の関係",nyBr:{"hap": "今年の未とあなたの日支が合になり、ご縁が入ってきます。", "sam": "今年の未とあなたの日支が三合で、物事がかみ合います。", "clash": "今年の未とあなたの日支が沖で、移動や変化が多め。健康に気をつけて。", "won": "今年の未とあなたの日支が元辰で、人間関係のすれ違いに注意。", "none": "今年の未とあなたの日支に特別なぶつかりはありません。"},nyMonthsT:"2027年の良い月",nyMonth:m=>`${m}月`,nyNoMonth:"目立つ月はなく、穏やかに流れます。",
@@ -2235,6 +2278,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`获得新印章！${n} / ${t}`
   };
   I18N.zh.kf={
+    cardHint:"点击卡片进入",
     prevC:"上一个国家",nextC:"下一个国家",
     rpT:"韩国眼中的你的命运",rpCardT:"韩国综合报告",rpOpen:"查看综合报告",rpReady:"综合报告已解锁",rpUnlocked:"韩国综合报告已解锁！",rpShare:"分享报告",rpCopied:"已复制报告",rpLine:["从韩国的角度看，你是缘分会先找上门的人。", "从韩国的角度看，你天生有聚财守财的本事。", "从韩国的角度看，你会靠工作留下名声。", "从韩国的角度看，你气场均衡、底子扎实。", "从韩国的角度看，你有自己鲜明的色彩。"],rpLow:["只是爱情别着急，慢慢敞开心扉。", "只是钱财要养成守住进账的习惯。", "只是工作上越放下急躁，路越宽。", "只是健康要靠认真休息来守护。", "只是展现自己还需要多一点勇气。"],rpNextT:"下一站",rpNext:"日本、中国、印度等9个国家的占卜即将开放。先在地图上看看它们的印章吧。",setLang:"语言",setBirth:"出生信息",setBirthNone:"尚未填写",setClear:"删除出生信息",setCleared:"已删除出生信息",setData:"记录",setReset:"删除所有记录",setResetQ:"要删除所有印章、占卜结果和出生信息吗？",ppStamps:"已收集的印章",ppReports:"综合报告",ppDone:"已完成的占卜",ppNone:"还没有完成的占卜。去地图上选个国家吧。",rpLock:(n,t)=>`${t}个中已完成${n}个 · 再完成${t-n}个即可解锁`,rpProg:(n,t)=>`综合报告进度 ${n} / ${t}`,rpFromT:n=>`综合了${n}项占卜`,rpShareText:(a,b)=>`韩国眼中的我的命运：${a} ${b}（Fortunaut）`,
     ttiYearT:"请告诉我你的出生年份",ttiYear:"出生年份",ttiHead:(y,g)=>`${y}年（${g}）的生肖运势`,ttiRel:["六合·最佳搭档", "三合·可靠盟友", "本命年", "平稳之年", "元辰·小心心生嫌隙", "冲·变动大的一年"],ttiLine:["今年的生肖和你配成一对。人和机会自然聚来。", "今年的生肖和你组成一队。一起做的事都顺利。", "本命年到了。气场变强，固执可以放下一点。", "没有大起伏的一年。适合按部就班完成计划。", "小话容易变成心结的一年。误会要马上解开。", "变动和奔波多的一年。与其硬做决定，不如多做准备。"],ttiTip:["去参加新的聚会或相亲吧。", "爽快接受团队项目或合作邀请。", "用体检和休息调节旺盛的气。", "定下小目标，一个个完成。", "先向身边的人表达感谢。", "搬家、跳槽要充分了解后再决定。"],tipT:"试试这样做",ghPartnerT:"请告诉我对方的出生日期",ghPName:"对方名字（可选）",ghPDate:"对方出生日期（公历）",ghMe:"我",ghThey:"TA",ghAnd:(a,b)=>`${a} ♥ ${b}`,ghLine:["互相吸引、彼此补足的缘分。", "越用心越深厚的平稳缘分。", "容易碰撞的缘分。接受差异，反而能互相学到很多。"],ghWhyT:"我是这样看的",ghWhy:{"stem": "两人的日干相合，心意容易相通。", "bh": "两人的日支六合，在一起很自在。", "bs": "两人的日支三合，看向同一个方向。", "bc": "两人的日支相冲，生活习惯可能会碰撞。", "bw": "两人的日支元辰，小委屈容易累积。", "c1": "对方拥有你最需要的五行（用神）。", "c2": "你拥有对方最需要的五行（用神）。", "none": "没有明显的合或冲，是平淡自在的关系。"},ghInvite:"邀请朋友来合婚",ghInviteP:"把链接发给朋友，对方只要填自己的生日就能看到和你的合婚结果。",ghInviteText:n=>`${n||'朋友'}邀请你来合婚，点开看看吧`,ghInvT:n=>`${n}邀请你合婚`,nyHead:y=>`${y} 丁未年新年运`,nyLine:["和你同类的气进来的一年。自信增强，但要注意开支和竞争。", "表达与创造的一年。爱情和创作如虎添翼。", "财运之年。付出会变成钱和成果回来。", "事业与责任之年。有升职、考试运，但要照顾身体。", "学习与贵人之年。适合读书、遇贵人。"],nyBrT:"你和今年的关系",nyBr:{"hap": "今年的未和你的日支相合，缘分到来。", "sam": "今年的未和你的日支三合，事情环环相扣。", "clash": "今年的未和你的日支相冲，变动奔波多，注意健康。", "won": "今年的未和你的日支元辰，留意人际中的嫌隙。", "none": "今年的未和你的日支没有特别冲突。"},nyMonthsT:"2027年的好月份",nyMonth:m=>`${m}月`,nyNoMonth:"没有特别突出的月份，全年平稳。",
@@ -2561,6 +2605,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     progToast:(n,t)=>`New stamp! ${n} / ${t} fortunes collected`
   };
   I18N.en.kf={
+    cardHint:"Tap the card to enter",
     prevC:"Previous country",nextC:"Next country",
     rpT:"Your destiny, read by Korea",rpCardT:"Korea overall report",rpOpen:"Open the report",rpReady:"Your overall report is ready",rpUnlocked:"Your Korea report is unlocked!",rpShare:"Share the report",rpCopied:"Report copied",rpLine:["Through Korean eyes, you are someone love finds first.", "Through Korean eyes, you were born with a knack for gathering and keeping wealth.", "Through Korean eyes, you make your name through your work.", "Through Korean eyes, your energy is balanced and solid.", "Through Korean eyes, you have a clear color all your own."],rpLow:["Just don’t rush love; open your heart slowly.", "Just build the habit of keeping what comes in.", "At work, the less you hurry, the more doors open.", "Protect your health by making real time to rest.", "Showing who you are takes a little more courage."],rpNextT:"Next destination",rpNext:"Fortunes from Japan, China, India and six more countries are coming soon. Peek at their stamps on the map.",setLang:"Language",setBirth:"Birth info",setBirthNone:"Not entered yet",setClear:"Delete birth info",setCleared:"Birth info deleted",setData:"Records",setReset:"Delete all records",setResetQ:"Delete all stamps, fortune results and birth info?",ppStamps:"Stamps collected",ppReports:"Overall reports",ppDone:"Fortunes done",ppNone:"No fortunes yet. Pick a country on the map.",rpLock:(n,t)=>`${n} of ${t} done · ${t-n} more to unlock`,rpProg:(n,t)=>`Overall report: ${n} / ${t}`,rpFromT:n=>`Built from ${n} fortunes`,rpShareText:(a,b)=>`My destiny, read by Korea: ${a} ${b} (Fortunaut)`,
     ttiYearT:"Tell me your birth year",ttiYear:"Birth year",ttiHead:(y,g)=>`Your zodiac fortune for ${y} (${g})`,ttiRel:["Liuhe · perfect pair", "Samhap · strong allies", "Your own sign’s year", "A steady year", "Wonjin · watch for hurt feelings", "Clash · a year of change"],ttiLine:["This year’s sign pairs with yours. People and chances gather around you.", "This year’s sign teams up with yours. Things done together go well.", "Your sign returns this year. Your energy is strong, so let go of a little stubbornness.", "A year without big ups and downs. Good for working through your plans step by step.", "Small words can turn into hurt this year. Clear up misunderstandings right away.", "A year of change and movement. Put energy into preparing rather than forcing decisions."],ttiTip:["Go to new gatherings or a blind date.", "Say yes to team projects or partnership offers.", "Use check-ups and rest to manage your strong energy.", "Set small goals and reach them one by one.", "Thank the people close to you first.", "Decide on moving or changing jobs only after thorough research."],tipT:"Try this",ghPartnerT:"Tell me your partner’s birthday",ghPName:"Partner’s name (optional)",ghPDate:"Partner’s birth date (solar)",ghMe:"Me",ghThey:"Them",ghAnd:(a,b)=>`${a} ♥ ${b}`,ghLine:["A bond where you draw each other in and fill each other’s gaps.", "A steady bond that deepens the more you both put in.", "A bond that clashes easily. Accept your differences and you’ll learn a lot from each other."],ghWhyT:"How I read it",ghWhy:{"stem": "Your day stems unite (合), so your hearts connect easily.", "bh": "Your day branches form a liuhe pair, so you feel at ease together.", "bs": "Your day branches form a samhap, so you look in the same direction.", "bc": "Your day branches clash (沖), so daily habits may collide.", "bw": "Your day branches are wonjin, so small hurts can pile up.", "c1": "They have the most of the element you need (your yongsin).", "c2": "You have the most of the element they need (their yongsin).", "none": "No strong unions or clashes: an easy-going match."},ghInvite:"Ask a friend for a compatibility reading",ghInviteP:"Send the link; your friend just adds their birthday to see your compatibility.",ghInviteText:n=>`${n||'A friend'} wants to check your compatibility. Tap to see`,ghInvT:n=>`${n} asked for a compatibility reading`,nyHead:y=>`${y} Jeongmi New Year Fortune`,nyLine:["Energy like yours comes in. Confidence grows, but watch spending and rivalry.", "A year of expressing and creating. Love and creative work take off.", "A year of wealth. Effort turns into money and results.", "A year of work and responsibility. Promotion and exam luck, but take care of your health.", "A year of learning and support. Good for study and meeting helpful people."],nyBrT:"You and this year",nyBr:{"hap": "The year’s 未 unites with your day branch: new bonds come in.", "sam": "The year’s 未 forms a samhap with your day branch: things fit together.", "clash": "The year’s 未 clashes with your day branch: lots of movement and change. Look after your health.", "won": "The year’s 未 is wonjin with your day branch: watch for hurt feelings in relationships.", "none": "The year’s 未 doesn’t clash with your day branch."},nyMonthsT:"Best months of 2027",nyMonth:m=>['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1],nyNoMonth:"No month stands out; the year flows evenly.",
@@ -3099,6 +3144,15 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   const cv=$('#cv'),cvT=$('#cv-t'),cvHero=$('#cv-hero'),cvKor=$('#cv-kor'),cvOther=$('#cv-other'),cvJJ=$('#cv-jj');let CV=null,CVS=null;
   function renderCountry(){if(!CV)return;const st=STAMPS.find(x=>x.id===CV),c=L.kf.cty[CV],done=VISITED.includes(CV);
     cvJJ.hidden=CVS!=='jj';
+    if(!CVS){/* country card (home carousel) */
+      cvT.textContent=c.n;cvKor.hidden=cvOther.hidden=cvJJ.hidden=true;const i=CORDER.indexOf(CV),kor=CV==='KOR';
+      cvHero.innerHTML=`<div class="ccar${cvDir?' slide'+cvDir:''}"><button type="button" class="ccard${kor?' kor':''}${done?' done':''}" data-copen aria-label="${esc(kor?L.cardTitle:c.n)}">
+          ${kor?`<img class="ccard-bg" src="mudang-kr.webp" alt="" onerror="this.hidden=true"><span class="ccard-badge">${stampFace(st)}</span>`:`<span class="ccard-st">${stampFace(st,1)}</span>`}
+          <span class="ccard-copy"><span class="ccard-k">${esc(kor?c.n:L.soon)}</span><span class="ccard-t">${esc(kor?L.cardTitle:c.n)}</span><span class="ccard-s">${esc(kor?L.cardSub:c.t)}</span></span></button>
+        <button type="button" class="carr l" data-cstep="-1" aria-label="${esc(L.kf.prevC)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="carr r" data-cstep="1" aria-label="${esc(L.kf.nextC)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <div class="cdots" aria-hidden="true">${CORDER.map((x,j)=>`<i${j===i?' class="on"':''}></i>`).join('')}</div><p class="chint">${L.kf.cardHint}</p>`;
+      cvDir='';cvNavState();return}
     if(CVS==='report'){cvT.textContent=L.kf.rpCardT;cvKor.hidden=cvOther.hidden=true;cvJJ.hidden=true;
       cvHero.innerHTML=`<div class="cv-stamp done">${stampFace(st,1)}</div>`+reportHTML('KOR');cvNavState();return}
     if(CVS==='jj'){/* inside 조선 점집: saju + Korean fortunes */
@@ -3108,7 +3162,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
         <p class="cv-prog">${u?L.kf.rpReady:L.kf.rpProg(n,REPORT_N)}</p><div class="prog-bar cv-bar"><span style="width:${(n/REPORT_N*100).toFixed(0)}%"></span></div>
         <button type="button" class="kcard rpcard${u?'':' off'}" data-rpcard><span class="kcard-t"><b>${esc(L.kf.rpCardT)}</b><small>${u?L.kf.rpOpen:L.kf.rpLock(n,REPORT_N)}</small></span><em class="rp-lock">${u?'→':'🔒'}</em></button>`;
       renderHomeK();cvNavState();return}
-    cvT.textContent=c.n;cvNavState();
+    cvT.textContent=c.n;cvNavState();/* CVS==='page': a country's own page */
     cvHero.innerHTML=`<div class="cv-stamp${done?' done':''}${st.state==='open'?' open':''}">${stampFace(st,1)}</div><h3>${esc(c.n)}</h3><p>${esc(c.t)}</p>`+
       (CV==='KOR'?(()=>{const n=Math.min(rpDone('KOR').length,REPORT_N),u=isUnlocked('KOR');return `<p class="cv-prog">${u?L.kf.rpReady:L.kf.rpProg(n,REPORT_N)}</p><div class="prog-bar cv-bar"><span style="width:${(n/REPORT_N*100).toFixed(0)}%"></span></div>
         <button type="button" class="kcard rpcard${u?'':' off'}" data-rpcard><span class="kcard-t"><b>${esc(L.kf.rpCardT)}</b><small>${u?L.kf.rpOpen:L.kf.rpLock(n,REPORT_N)}</small></span><em class="rp-lock">${u?'→':'🔒'}</em></button>`})():`<p class="cv-prog soon">${L.soon}</p>`);
@@ -3116,15 +3170,17 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     if(CV!=='KOR')cvOther.innerHTML=`<p class="cv-sec">${L.cvSoonT}</p><div class="klist">${c.m.map((x,i)=>`<button type="button" class="kcard off" data-soon="${i}"><span class="kcard-img kph">${esc(L.kf.imgPh)}</span><span class="kcard-t"><b>${esc(x[0])}</b><small>${esc(x[1])}</small><em>${L.soon}</em></span></button>`).join('')}</div>`;
   }
   const CORDER=STAMPS.map(x=>x.id);
-  const cvRoot=()=>CV==='KOR'?CVS==='jj':!CVS;
-  function cvNavState(){const root=cvRoot(),i=CORDER.indexOf(CV);$('#cv-back').hidden=root;$('#cv-prev').hidden=$('#cv-next').hidden=$('#cv-idx').hidden=!root;
+  const cvRoot=()=>!CVS;let cvDir='';
+  function cvNavState(){const root=cvRoot(),i=CORDER.indexOf(CV);cv.querySelector('.kv-head').hidden=root;$('#cv-back').hidden=root;$('#cv-prev').hidden=$('#cv-next').hidden=$('#cv-idx').hidden=true;
     $('#cv-idx').textContent=`${i+1} / ${CORDER.length}`;$('#cv-prev').setAttribute('aria-label',L.kf.prevC);$('#cv-next').setAttribute('aria-label',L.kf.nextC)}
-  function stepCountry(d){const i=CORDER.indexOf(CV),j=(i+d+CORDER.length)%CORDER.length;ev('country_step',{from:CV,to:CORDER[j]});openCountry(CORDER[j])}
+  function stepCountry(d){const i=CORDER.indexOf(CV),j=(i+d+CORDER.length)%CORDER.length;ev('country_step',{from:CV,to:CORDER[j]});cvDir=d>0?'R':'L';openCountry(CORDER[j])}
   $('#cv-prev').onclick=()=>stepCountry(-1);$('#cv-next').onclick=()=>stepCountry(1);
   {let sx=0,sy=0;cv.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
    cv.addEventListener('touchend',e=>{if(!cvRoot())return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<45)stepCountry(dx<0?1:-1)},{passive:true})}
-  function openCountry(id){closeMenus();closeSearch();CV=id;CVS=id==='KOR'?'jj':null;renderCountry();cv.hidden=false;cv.scrollTop=0;nav('/c/'+id.toLowerCase());ev('country_open',{country:id})}
-  function closeCountry(){if(cvRoot())return;CVS=CV==='KOR'?'jj':null;renderCountry();cv.scrollTop=0}
+  function openCountry(id){closeMenus();closeSearch();CV=id;CVS=null;renderCountry();cv.hidden=false;cv.scrollTop=0;nav('/c/'+id.toLowerCase());ev('country_open',{country:id})}
+  function closeCountry(){if(cvRoot())return;CVS=CVS==='report'?'jj':null;renderCountry();cv.scrollTop=0}
+  cv.addEventListener('click',e=>{const st=e.target.closest('[data-cstep]');if(st){stepCountry(+st.dataset.cstep);return}
+    if(e.target.closest('[data-copen]')){ev('country_enter',{country:CV});if(CV==='KOR')openJeomjip();else{CVS='page';renderCountry();cv.scrollTop=0;nav('/c/'+CV.toLowerCase()+'/page')}}});
   function openJeomjip(){if(CV!=='KOR'){CV='KOR';cv.hidden=false}CVS='jj';renderCountry();cv.scrollTop=0;nav('/c/kor/jeomjip');ev('jeomjip_open')}
   $('#cv-back').onclick=back;
   cvOther.addEventListener('click',e=>{const b=e.target.closest('[data-soon]');if(!b)return;const i=+b.dataset.soon,c=L.kf.cty[CV];
@@ -3146,6 +3202,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   /* Titles, subtitles and character images for each Korean fortune page: fill these in later.
      An empty title/sub falls back to the name/description in the language pack; an empty img shows a dashed placeholder. */
   const KCOPY={
+    saju:   {img:'',bg:'',face:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
     yut:    {img:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
     samjae: {img:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
     dang:   {img:'',title:{ko:'',my:'',en:'',ja:'',zh:''},sub:{ko:'',my:'',en:'',ja:'',zh:''}},
@@ -3167,6 +3224,9 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   const catIdx=c=>Math.max(0,CATS.indexOf(c));
   function catGrid(sel){return CATS.map((c,i)=>`<button type="button" class="kcat${c===sel?' on':''}" data-cat="${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CAT_ICON[i]}</svg><b>${L.kf.cats[i]}</b><small>${L.kf.catD[i]}</small></button>`).join('')}
   let CAT='love';
+  /* saju flow artwork comes from KCOPY.saju (background bg, guide face); empty = none */
+  {const bg=$('#scene-img');if(KCOPY.saju.bg){bg.src=KCOPY.saju.bg;bg.hidden=false}else bg.hidden=true;
+   const av=document.querySelector('.guide .avatar');if(KCOPY.saju.face)av.src=KCOPY.saju.face;else{const ph=document.createElement('span');ph.className='avatar kph-av';ph.setAttribute('aria-hidden','true');av.replaceWith(ph)}}
 
   /* --- Saju flow, step 0: pick a category, then the usual intro and birth form --- */
   const catFlow=$('#catgrid-flow');
@@ -3243,7 +3303,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   const kTitle=id=>(KCOPY[id].title[LANG]||'').trim()||L.kf.m[id].n,kSub=id=>(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
   const kImg=(id,cls)=>KCOPY[id].img?`<img class="${cls}" src="${esc(KCOPY[id].img)}" alt="" onerror="this.hidden=true">`:`<span class="${cls} kph">${L.kf.imgPh}</span>`;
   function renderHomeK(){
-    klist.innerHTML=`<button type="button" class="kcard" data-km="saju"><img class="kcard-img" src="mudang-face.webp" alt="" onerror="this.hidden=true">
+    klist.innerHTML=`<button type="button" class="kcard" data-km="saju">${kImg('saju','kcard-img')}
       <span class="kcard-t"><b>${esc(L.kf.sajuN)}</b><small>${esc(L.kf.sajuD)}</small><em>${L.kf.sajuTag}${KDONE.includes('saju')?' · ✓':''}</em></span></button>`+KMETHODS.map(id=>`<button type="button" class="kcard${KOPEN[id]?'':' off'}" data-km="${id}">${kImg(id,'kcard-img')}
       <span class="kcard-t"><b>${esc(kTitle(id))}</b><small>${esc(kSub(id))}</small><em>${KOPEN[id]?L.kf.m[id].tag:L.kf.soon}${KDONE.includes(id)?' · ✓':''}</em></span></button>`).join('')}
   klist.addEventListener('click',e=>{const b=e.target.closest('[data-km]');if(!b)return;const id=b.dataset.km;ev('kmethod',{m:id});
