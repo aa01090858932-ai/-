@@ -1,0 +1,8 @@
+{
+  "appId": "app.fortunaut",
+  "appName": "Fortunaut",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "ios": { "contentInset": "never" },
+  "plugins": { "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#fbf7ef" } }
+}

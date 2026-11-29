@@ -1,0 +1,22 @@
+{
+  "name": "fortunaut",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Fortunaut web + app (one codebase). Web: deploy www/. Apps: Capacitor wraps www/.",
+  "scripts": {
+    "build": "node tools/build.js && node tools/verify.js .",
+    "app:sync": "npm run build && npx cap sync",
+    "app:ios": "npm run app:sync && npx cap open ios",
+    "app:android": "npm run app:sync && npx cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2",
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/share": "^6.0.2",
+    "@capacitor/browser": "^6.0.2"
+  }
+}

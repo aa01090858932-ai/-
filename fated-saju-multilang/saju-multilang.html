@@ -1130,6 +1130,22 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   const $=s=>document.querySelector(s);
   /* Analytics (hosted build only): each screen gets its own URL so Vercel Web Analytics counts it; UTM query is kept on every screen */
   const HOSTED=!!document.querySelector('meta[name="chill-hosted"]');
+  /* ===== Platform layer: one codebase for the website, the installed web app (PWA) and the store apps (Capacitor) =====
+     Everything that differs by platform goes through these helpers, so packaging the app later changes nothing else. */
+  const CAP=window.Capacitor||null;
+  const PLATFORM=CAP&&CAP.isNativePlatform&&CAP.isNativePlatform()?(CAP.getPlatform?CAP.getPlatform():'app'):'web';
+  const IS_APP=PLATFORM!=='web';
+  const IS_STANDALONE=IS_APP||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  document.documentElement.classList.toggle('is-app',IS_APP);document.documentElement.classList.toggle('is-standalone',!!IS_STANDALONE);
+  const capPlugin=n=>CAP&&CAP.Plugins&&CAP.Plugins[n]||null;
+  /* share sheet in apps and installed web apps; returns false when the caller should fall back to copying */
+  async function nativeShare(text,url){try{const sh=capPlugin('Share');if(IS_APP&&sh){await sh.share({title:'Fortunaut',text,url:url||undefined});return true}
+      if(IS_STANDALONE&&navigator.share){await navigator.share({title:'Fortunaut',text,url:url||undefined});return true}}catch(e){if(e&&e.name==='AbortError')return true}return false}
+  function openExternal(url){const br=capPlugin('Browser');if(IS_APP&&br){br.open({url});return}window.open(url,'_blank','noopener')}
+  /* "add to home screen": Android/desktop Chrome give a prompt event; iOS needs Share → Add to Home Screen */
+  let INSTALL_EVT=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL_EVT=e});
+  const IS_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+
   let depth=0,popping=false,ignorePop=false;
   function nav(path){if(!HOSTED||popping||location.pathname===path)return;history.pushState({d:++depth},'',path+location.search)}
   function ev(name,data){if(HOSTED&&window.va)try{window.va('event',data?{name,data}:{name})}catch(e){}}
@@ -3182,7 +3198,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       <div class="sbtns"><button type="button" class="sbtn main" data-share="copy">${L.copyLink}</button></div></section>`;
   }
   function shareText(box){const it=R[0];return L.shareText(it.p.name)+(box.dataset.url?'\n'+box.dataset.url:'')}
-  async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){
+  async function copyText(t){const um=String(t).match(/https?:\/\/\S+/);if(await nativeShare(t,um?um[0]:''))return true;try{await navigator.clipboard.writeText(t);return true}catch(e){
     try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e2){return false}}}
   $('#rpage').addEventListener('click',async e=>{
     const b=e.target.closest('[data-share]');if(!b)return;const box=$('#share-box');ev('share',{method:'copy',country:'KOR',fortune:'saju'});
@@ -4539,6 +4555,10 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     mktDone:NM('설정을 바꿨어요. 처리 결과: 즉시 반영','Updated: applied immediately','変更しました（即時反映）','已更新，立即生效','ပြောင်းပြီးပါပြီ'),
     setMyData:NM('내 데이터','My data','マイデータ','我的数据','ကိုယ့်ဒေတာ'),exp:NM('내 기록 내려받기(JSON)','Download my data (JSON)','データをダウンロード（JSON）','下载我的数据（JSON）','ဒေတာ ဒေါင်းလုဒ်'),expDone:NM('내 기록 파일을 내려받았어요.','Your data file was downloaded.','データをダウンロードしました。','已下载数据文件。','ဒေါင်းလုဒ် ပြီးပါပြီ။'),
     setAbout:NM('정보','About','情報','关于','အကြောင်း'),oss:NM('오픈소스 라이선스','Open-source licences','オープンソースライセンス','开源许可','Open-source လိုင်စင်'),contact:NM('문의하기','Contact us','お問い合わせ','联系我们','ဆက်သွယ်ရန်'),ver:NM('버전','Version','バージョン','版本','ဗားရှင်း'),
+    setApp:NM('앱','App','アプリ','应用','အက်ပ်'),install:NM('홈 화면에 추가하기','Add to home screen','ホーム画面に追加','添加到主屏幕','ပင်မ မျက်နှာပြင်သို့ ထည့်မယ်'),
+    iosHow:NM('Safari의 공유 버튼 → ‘홈 화면에 추가’를 누르면 앱처럼 쓸 수 있어요.','In Safari, tap Share → “Add to Home Screen” to use it like an app.','Safariの共有ボタン→「ホーム画面に追加」でアプリのように使えます。','在 Safari 点击分享 →“添加到主屏幕”，即可像应用一样使用。','Safari ၏ Share → “Add to Home Screen” ကို နှိပ်ပါ။'),
+    installed:NM('홈 화면 앱으로 쓰고 있어요.','You’re using the home-screen app.','ホーム画面アプリとして使っています。','正在以主屏幕应用方式使用。','ပင်မ မျက်နှာပြင် အက်ပ်အဖြစ် သုံးနေပါတယ်။'),
+    noInstall:NM('이 브라우저에서는 메뉴의 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 눌러 주세요.','In this browser, use the menu’s “Add to Home screen” or “Install app”.','このブラウザではメニューの「ホーム画面に追加」または「アプリをインストール」を使ってください。','请在此浏览器菜单中选择“添加到主屏幕”或“安装应用”。','ဘရောက်ဇာ မီနူးမှ ထည့်ပါ။'),
     legalLang:NM('','','この文書は韓国語版が正本で、以下は英語版です。日本語版は準備中です。','本文件以韩文版为准，以下为英文版，中文版正在准备中。','ဤစာတမ်းကို ကိုရီးယား ဗားရှင်းက အဓိကဖြစ်ပြီး အောက်တွင် အင်္ဂလိပ်ဗားရှင်း ဖြစ်ပါတယ်။')};
   const t=o=>T(o);
   const PROV=[['google','Google','#fff','#1f1f1f','<svg viewBox="0 0 24 24" width="18" height="18"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1 .7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.7V6.6h-4a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.5 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>'],
@@ -4688,9 +4708,11 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
         <label class="au-c"><input type="checkbox" data-smotion${PREF.motion?' checked':''}><span>${t(AT.motion)}</span></label></div>
       <p class="cv-sec">${t(AT.setNews)}</p><div class="kcatline">${ACC?`<label class="au-c"><input type="checkbox" data-smkt${mk?' checked':''}><span>${mk?t(AT.mktOn(String(mkAt).slice(0,10))):t(AT.mktOff)}</span><button type="button" class="au-v" data-sdoc="mconsent">${t(AT.view)}</button></label>${mk?`<p class="r-note">${t(AT.mktRe(addYears(mkAt,2)))}</p>`:''}`:`<p class="r-note">${t(AT.mktNeedLogin)}</p>`}</div>
       <p class="cv-sec">${t(AT.setMyData)}</p><div class="kcatline"><button type="button" class="kghost" data-sexp>${t(AT.exp)}</button>${ACC?`<button type="button" class="kghost sdanger" data-sau="del">${t(AT.delAcc)}</button>`:''}</div>
+      ${IS_APP?'':`<p class="cv-sec">${t(AT.setApp)}</p><div class="kcatline">${IS_STANDALONE?`<p>${t(AT.installed)}</p>`:IS_IOS?`<p>${t(AT.iosHow)}</p>`:`<button type="button" class="kghost" data-sinstall>${t(AT.install)}</button>`}</div>`}
       <p class="cv-sec">${t(AT.setAbout)}</p><div class="kcatline slinks"><button type="button" class="kghost" data-sdoc="policy"><b>${t(AT.policy)}</b></button><button type="button" class="kghost" data-sdoc="terms">${t(AT.terms)}</button><button type="button" class="kghost" data-sdoc="oss">${t(AT.oss)}</button><p class="r-note">${t(AT.contact)}: ${esc(LEGAL.email)} · ${t(AT.ver)} ${LEGAL.ver}</p></div>`)};
   svBody.addEventListener('click',e=>{const x=e.target;
     const a=x.closest('[data-sau]');if(a){const k=a.dataset.sau;if(k==='login'||k==='info')openAuth();else if(k==='out')confirmLogout();else if(k==='del'){if(!confirm(t(AT.delQ)))return;saveAcc(null);ev('account_deleted');toast(t(AT.deleted));renderSet()}return}
+    if(x.closest('[data-sinstall]')){if(INSTALL_EVT){INSTALL_EVT.prompt();INSTALL_EVT.userChoice.then(c=>{ev('pwa_install',{outcome:c&&c.outcome});INSTALL_EVT=null;renderSet()}).catch(()=>{})}else toast(t(AT.noInstall));return}
     const f=x.closest('[data-sfs]');if(f){PREF.fs=+f.dataset.sfs;savePref();renderSet();return}
     const d=x.closest('[data-sdoc]');if(d){e.preventDefault();ST.step='set';docScreen(d.dataset.sdoc);return}
     if(x.closest('[data-sexp]')){const out={exported:new Date().toISOString(),service:LEGAL.org};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(fn-|fated-)/.test(k)){try{out[k]=JSON.parse(localStorage.getItem(k))}catch(_){out[k]=localStorage.getItem(k)}}}}catch(_){}

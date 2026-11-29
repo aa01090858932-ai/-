@@ -2,6 +2,7 @@
   const $=s=>document.querySelector(s);
   /* Analytics (hosted build only): each screen gets its own URL so Vercel Web Analytics counts it; UTM query is kept on every screen */
   const HOSTED=!!document.querySelector('meta[name="chill-hosted"]');
+/*@@PLATFORM@@*/
   let depth=0,popping=false,ignorePop=false;
   function nav(path){if(!HOSTED||popping||location.pathname===path)return;history.pushState({d:++depth},'',path+location.search)}
   function ev(name,data){if(HOSTED&&window.va)try{window.va('event',data?{name,data}:{name})}catch(e){}}
@@ -407,7 +408,7 @@
       <div class="sbtns"><button type="button" class="sbtn main" data-share="copy">${L.copyLink}</button></div></section>`;
   }
   function shareText(box){const it=R[0];return L.shareText(it.p.name)+(box.dataset.url?'\n'+box.dataset.url:'')}
-  async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){
+  async function copyText(t){const um=String(t).match(/https?:\/\/\S+/);if(await nativeShare(t,um?um[0]:''))return true;try{await navigator.clipboard.writeText(t);return true}catch(e){
     try{const ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e2){return false}}}
   $('#rpage').addEventListener('click',async e=>{
     const b=e.target.closest('[data-share]');if(!b)return;const box=$('#share-box');ev('share',{method:'copy',country:'KOR',fortune:'saju'});
