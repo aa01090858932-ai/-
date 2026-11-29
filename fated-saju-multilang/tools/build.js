@@ -29,6 +29,7 @@ if(!app.includes('/*@@KFORT@@*/'))throw new Error('KFORT marker missing in src/a
 app=app.replace('/*@@KFORT@@*/',()=>read('src/kfort.js'));
 app=app.replace('/*@@CORE@@*/',()=>read('src/core.js'));
 app=app.replace('/*@@WORLD@@*/',()=>read('src/world.js'));
+app=app.replace('/*@@AUTH@@*/',()=>read('src/auth.js'));
 
 const page='<title>Fortunaut</title>\n'+head+'\n'+read('src/extra.css')+'\n</style>\n\n'+
   read('src/markup.html')+'\n<script>\n'+saju+'\n\n'+app+'</script>\n'+lunar+'\n';

@@ -617,6 +617,7 @@
   });
   $('.logo').onclick=goHome;
 
+/*@@AUTH@@*/
   applyLang(pickLang());
   cv.classList.add('home');openCountry(firstCountry());
 })();
