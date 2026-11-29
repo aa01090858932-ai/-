@@ -1,7 +1,7 @@
   /* ===== 中文（简体） ===== */
   I18N.zh={
     htmlLang:'zh-Hans',
-    brandLine:"让世界为你解读命运",brandSub:"体验各国不同的占卜方式，在护照上收集印章",startBtn:"开始",openNow:"已开放：韩国 · 另有9个国家准备中",fPlace:"出生地",placeOther:"列表中没有（按UTC时差选择）",placeHint:"根据出生地的时区和经度计算出生时辰。",cvOpenT:"现在可以体验的占卜",cvSoonT:"准备中的占卜",mapZoomOut:'恢复原大小',tabMap:"世界地图",tabPass:"我的护照",tabSet:"设置",worldT:"世界地图",cvDone:(n,t)=>`${t}个中已完成${n}个`,cvSoonToast:n=>`“${n}”正在准备中`,
+    brandLine:"让世界为你解读命运",brandSub:"体验各国不同的占卜方式，在护照上收集印章",startBtn:"开始",openNow:"已开放：韩国 · 另有9个国家准备中",fPlace:"出生地",placeOther:"列表中没有（按UTC时差选择）",placeHint:"根据出生地的时区和经度计算出生时辰。",geoT:"出生地经纬度（可选）",geoLat:"纬度",geoLon:"经度",geoHint:"选择城市后会自动填入。列表中没有的地方请手动输入（北纬、东经为正，南纬、西经为负）。用于需要准确位置的占卜，如印度占星的上升星座。",geoErr:"纬度请输入 −66 至 66，经度请输入 −180 至 180 之间的数字。",cvOpenT:"现在可以体验的占卜",cvSoonT:"准备中的占卜",mapZoomOut:'恢复原大小',tabMap:"世界地图",tabPass:"我的护照",tabSet:"设置",worldT:"世界地图",cvDone:(n,t)=>`${t}个中已完成${n}个`,cvSoonToast:n=>`“${n}”正在准备中`,
     back:'返回',search:'搜索',glossTitle:'韩国四柱术语表',searchPh:'想搜索什么？',close:'关闭',langAria:'切换语言',
     noResults:'没有搜索结果',
     invFriend:'朋友',

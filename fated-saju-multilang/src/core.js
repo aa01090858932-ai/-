@@ -6,7 +6,11 @@
   const clamp=v=>Math.max(5,Math.min(98,Math.round(v)));
   const RKEY='fn-results';let RES={};
   try{const v=JSON.parse(localStorage.getItem(RKEY)||'{}');if(v&&typeof v==='object')RES=v}catch(e){}
-  function saveRes(country,id,out){const prev=RES[country]&&RES[country][id],same=prev&&JSON.stringify(prev.s)===JSON.stringify(out.s);
+  /* Score shape: keep each method's own ranking of the axes, but widen narrow spreads around the mean (×2.2 at most, never below an 8-point gap),
+     so bars keep the method's own order but don't look identical; wide spreads (12+) are left as they are, so a reading never shows five near-identical bars. */
+  function shapeS(sc){const ks=Object.keys(sc).filter(k=>sc[k]!=null);if(ks.length<3)return sc;const v=ks.map(k=>sc[k]),m=v.reduce((a,b)=>a+b,0)/v.length,r=Math.max(...v)-Math.min(...v);
+    if(r>=12||r<0.5)return sc;let f=Math.min(2.2,14/r);if(r*f<8)f=Math.min(4,8/r);const o={...sc};ks.forEach(k=>o[k]=clamp(m+(sc[k]-m)*f));return o}
+  function saveRes(country,id,out){out.s=shapeS(out.s);const prev=RES[country]&&RES[country][id],same=prev&&JSON.stringify(prev.s)===JSON.stringify(out.s);
     (RES[country]=RES[country]||{})[id]={...out,at:Date.now()};try{localStorage.setItem(RKEY,JSON.stringify(RES))}catch(e){}
     if(!same){ev('fortune_done',{country,method:id});if(typeof checkUnlock==='function')checkUnlock(country)}}
   function lineOf(o){const m=o.ln&&o.ln.m,a=(o.ln&&o.ln.a)||[];

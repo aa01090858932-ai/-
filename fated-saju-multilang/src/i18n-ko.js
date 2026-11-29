@@ -1,7 +1,7 @@
   /* ===== 한국어 ===== */
   I18N.ko={
     htmlLang:'ko',
-    brandLine:"세계가 읽어주는 나의 운명",brandSub:"나라마다 다른 운세 방식을 체험하고, 여권에 도장을 모아 보세요",startBtn:"시작하기",openNow:"지금 열린 나라: 한국 · 9개 나라 준비 중",fPlace:"태어난 곳",placeOther:"목록에 없어요 (UTC 시차로 고르기)",placeHint:"태어난 곳의 시간대와 경도로 시(時)를 계산해요.",cvOpenT:"지금 볼 수 있는 운세",cvSoonT:"준비 중인 운세",mapZoomOut:'지도 원래 크기로',tabMap:"세계 지도",tabPass:"내 여권",tabSet:"설정",worldT:"세계 지도",cvDone:(n,t)=>`${t}개 중 ${n}개 완료`,cvSoonToast:n=>`‘${n}’ 운세는 준비 중이에요`,
+    brandLine:"세계가 읽어주는 나의 운명",brandSub:"나라마다 다른 운세 방식을 체험하고, 여권에 도장을 모아 보세요",startBtn:"시작하기",openNow:"지금 열린 나라: 한국 · 9개 나라 준비 중",fPlace:"태어난 곳",placeOther:"목록에 없어요 (UTC 시차로 고르기)",placeHint:"태어난 곳의 시간대와 경도로 시(時)를 계산해요.",geoT:"출생지 좌표 (선택)",geoLat:"위도",geoLon:"경도",geoHint:"도시를 고르면 자동으로 채워져요. 목록에 없는 곳이면 직접 입력하세요(북위·동경은 +, 남위·서경은 −). 인도 점성술의 상승궁처럼 정확한 위치가 필요한 운세에 써요.",geoErr:"위도는 −66~66, 경도는 −180~180 사이 숫자로 입력해 주세요.",cvOpenT:"지금 볼 수 있는 운세",cvSoonT:"준비 중인 운세",mapZoomOut:'지도 원래 크기로',tabMap:"세계 지도",tabPass:"내 여권",tabSet:"설정",worldT:"세계 지도",cvDone:(n,t)=>`${t}개 중 ${n}개 완료`,cvSoonToast:n=>`‘${n}’ 운세는 준비 중이에요`,
     back:'뒤로',search:'검색',glossTitle:'한국 사주 용어 풀이',searchPh:'무엇을 찾으세요?',close:'닫기',langAria:'언어 변경',
     noResults:'검색 결과가 없어요',
     invFriend:'게스트',

@@ -406,3 +406,4 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .ic-l{display:flex;gap:14px;height:9px}
 .ic-l i{flex:1;background:var(--ink,#2a2320);border-radius:2px}
 .ic-l.ch i{background:#b8892c}
+.geo-row{margin-top:10px}.geo-in{display:flex;gap:8px}.geo-in input{flex:1;min-width:0}

@@ -1,7 +1,7 @@
   /* ===== 日本語 ===== */
   I18N.ja={
     htmlLang:'ja',
-    brandLine:"世界が読み解く、わたしの運命",brandSub:"国ごとに違う占いを体験して、パスポートにスタンプを集めよう",startBtn:"はじめる",openNow:"公開中の国：韓国 ・ 9か国を準備中",fPlace:"出生地",placeOther:"リストにない（UTCとの時差で選ぶ）",placeHint:"生まれた場所のタイムゾーンと経度から生まれた時刻を計算します。",cvOpenT:"いま体験できる占い",cvSoonT:"準備中の占い",mapZoomOut:'元のサイズに戻す',tabMap:"世界地図",tabPass:"マイパスポート",tabSet:"設定",worldT:"世界地図",cvDone:(n,t)=>`${t}個中${n}個完了`,cvSoonToast:n=>`「${n}」は準備中です`,
+    brandLine:"世界が読み解く、わたしの運命",brandSub:"国ごとに違う占いを体験して、パスポートにスタンプを集めよう",startBtn:"はじめる",openNow:"公開中の国：韓国 ・ 9か国を準備中",fPlace:"出生地",placeOther:"リストにない（UTCとの時差で選ぶ）",placeHint:"生まれた場所のタイムゾーンと経度から生まれた時刻を計算します。",geoT:"出生地の緯度・経度（任意）",geoLat:"緯度",geoLon:"経度",geoHint:"都市を選ぶと自動で入ります。一覧にない場所は直接入力してください（北緯・東経は＋、南緯・西経は−）。インド占星術のアセンダントなど、正確な位置が必要な占いに使います。",geoErr:"緯度は−66〜66、経度は−180〜180の数字で入力してください。",cvOpenT:"いま体験できる占い",cvSoonT:"準備中の占い",mapZoomOut:'元のサイズに戻す',tabMap:"世界地図",tabPass:"マイパスポート",tabSet:"設定",worldT:"世界地図",cvDone:(n,t)=>`${t}個中${n}個完了`,cvSoonToast:n=>`「${n}」は準備中です`,
     back:'戻る',search:'検索',glossTitle:'韓国四柱推命 用語集',searchPh:'何をお探しですか？',close:'閉じる',langAria:'言語を切り替える',
     noResults:'検索結果がありません',
     invFriend:'ゲスト',

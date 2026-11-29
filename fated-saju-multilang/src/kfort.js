@@ -163,6 +163,7 @@
       ${(['dang','ny','gung'].includes(id)||(WF[id]&&WF[id].need==='time'))?`<div class="krow"><label class="klab" for="k-time">${L.kf.fTime}</label><label class="kopt"><input type="checkbox" id="k-notime"${pre.notime?' checked':''}><span>${L.noTime}</span></label></div>
       <input id="k-time" type="text" inputmode="numeric" maxlength="5" placeholder="${esc(L.fTimePh)}" autocomplete="off" value="${esc(pre.time)}"${pre.notime?' disabled':''}><p class="kerr" id="k-terr" hidden>${L.errTime}</p>`:''}
       <label class="klab" for="k-place">${L.fPlace}</label><select id="k-place" class="kselect">${placeOptions(pre.place)}</select>
+      ${(WF[id]&&WF[id].need==='time')?(()=>{const g=birthGeo(BIRTH)||placeGeo(pre.place);return `<div class="geo-row"><span class="klab">${L.geoT}</span><div class="geo-in"><input id="k-lat" type="text" inputmode="decimal" maxlength="9" placeholder="${esc(L.geoLat)}" aria-label="${esc(L.geoLat)}" value="${g?g.lat:''}"${g&&g.src!=='manual'?' data-auto="1"':''}><input id="k-lon" type="text" inputmode="decimal" maxlength="10" placeholder="${esc(L.geoLon)}" aria-label="${esc(L.geoLon)}" value="${g?g.lon:''}"${g&&g.src!=='manual'?' data-auto="1"':''}></div><p class="khint">${L.geoHint}</p><p class="kerr" id="k-gerr" hidden>${L.geoErr}</p></div>`})():''}
       <button type="button" class="cta" id="k-go">${L.kf.calc}</button></div>`;
   }
   function bindKForm(){
@@ -172,10 +173,11 @@
     const ptm=()=>{if(!ti||nt.checked)return '';const m=ti.value.match(/^(\d{2}):(\d{2})$/);return m&&+m[1]<24&&+m[2]<60?ti.value:null};
     const val=()=>{const a=pd(),b=ptm();$('#k-derr').hidden=!(di.value.length===10&&!a);if(ti)$('#k-terr').hidden=!(ti.value.length===5&&b===null);go.disabled=!(a&&b!==null);return a&&b!==null};
     di.addEventListener('input',()=>{di.value=fmt(di.value,[4,2,2],'.');val()});
+    const la=$('#k-lat'),lo=$('#k-lon');if(la){$('#k-place').addEventListener('change',e=>{const g=placeGeo(e.target.value);la.value=g?g.lat:'';lo.value=g?g.lon:'';la.dataset.auto=lo.dataset.auto='1'});[la,lo].forEach(x=>x.addEventListener('input',()=>{x.dataset.auto='';$('#k-gerr').hidden=geoOK(la.value,lo.value)||(!la.value&&!lo.value)}))}
     if(ti){ti.addEventListener('input',()=>{ti.value=fmt(ti.value,[2,2],':');val()});nt.addEventListener('change',()=>{ti.disabled=nt.checked;if(nt.checked)ti.value='';val()})}
     val();
     go.onclick=()=>{if(!val())return;if(typeof Solar==='undefined'){toast(L.toastNet);return}
-      const a=pd(),keepTime=!ti&&BIRTH&&BIRTH.time;saveBirth({y:a.y,m:a.m,d:a.d,lunar:false,leap:false,time:ti?(ptm()||null):(keepTime||null),place:$('#k-place').value});
+      const a=pd(),keepTime=!ti&&BIRTH&&BIRTH.time;saveBirth({y:a.y,m:a.m,d:a.d,lunar:false,leap:false,time:ti?(ptm()||null):(keepTime||null),place:$('#k-place').value,...(la?(geoOK(la.value,lo.value)?{lat:+la.value,lon:+lo.value,geoSrc:la.dataset.auto&&lo.dataset.auto?'city':'manual'}:{lat:null,lon:null,geoSrc:null}):{})});
       try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}
       if(K.m==='gung'&&!K.inviter){renderK();return}WF[K.m]?markW(K.m):markK(K.m);kGo('res')};
   }

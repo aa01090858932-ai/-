@@ -32,17 +32,21 @@
 
   /* Birthplace: time zone (IANA, so historical DST is handled by the browser) and longitude for local mean time.
      Old links and inputs without a place keep the original Yangon setting (tz 390, lmt -5). */
-  const PLACES=[['rgn','Yangon','Asia/Yangon',96.16],['mdl','Mandalay','Asia/Yangon',96.08],['sel','Seoul','Asia/Seoul',126.98],['pus','Busan','Asia/Seoul',129.08],
-    ['tyo','Tokyo','Asia/Tokyo',139.69],['osa','Osaka','Asia/Tokyo',135.5],['bjs','Beijing','Asia/Shanghai',116.4],['sha','Shanghai','Asia/Shanghai',121.47],
-    ['hkg','Hong Kong','Asia/Hong_Kong',114.17],['tpe','Taipei','Asia/Taipei',121.56],['bkk','Bangkok','Asia/Bangkok',100.5],['han','Hanoi','Asia/Ho_Chi_Minh',105.85],
-    ['sgn','Ho Chi Minh City','Asia/Ho_Chi_Minh',106.7],['mnl','Manila','Asia/Manila',120.98],['sin','Singapore','Asia/Singapore',103.82],['kul','Kuala Lumpur','Asia/Kuala_Lumpur',101.69],
-    ['jkt','Jakarta','Asia/Jakarta',106.85],['dac','Dhaka','Asia/Dhaka',90.41],['ccu','Kolkata','Asia/Kolkata',88.36],['del','Delhi','Asia/Kolkata',77.21],
-    ['bom','Mumbai','Asia/Kolkata',72.88],['dxb','Dubai','Asia/Dubai',55.27],['ist','Istanbul','Europe/Istanbul',28.98],['mow','Moscow','Europe/Moscow',37.62],
-    ['lon','London','Europe/London',-0.13],['par','Paris','Europe/Paris',2.35],['ber','Berlin','Europe/Berlin',13.4],['cai','Cairo','Africa/Cairo',31.24],
-    ['los','Lagos','Africa/Lagos',3.38],['nyc','New York','America/New_York',-74.01],['chi','Chicago','America/Chicago',-87.63],['den','Denver','America/Denver',-104.99],
-    ['lax','Los Angeles','America/Los_Angeles',-118.24],['yto','Toronto','America/Toronto',-79.38],['mex','Mexico City','America/Mexico_City',-99.13],
-    ['sao','São Paulo','America/Sao_Paulo',-46.63],['syd','Sydney','Australia/Sydney',151.21],['akl','Auckland','Pacific/Auckland',174.76]];
+  const PLACES=[['rgn','Yangon','Asia/Yangon',96.16,16.87],['mdl','Mandalay','Asia/Yangon',96.08,21.97],['sel','Seoul','Asia/Seoul',126.98,37.57],['pus','Busan','Asia/Seoul',129.08,35.18],
+    ['tyo','Tokyo','Asia/Tokyo',139.69,35.68],['osa','Osaka','Asia/Tokyo',135.5,34.69],['bjs','Beijing','Asia/Shanghai',116.4,39.9],['sha','Shanghai','Asia/Shanghai',121.47,31.23],
+    ['hkg','Hong Kong','Asia/Hong_Kong',114.17,22.32],['tpe','Taipei','Asia/Taipei',121.56,25.03],['bkk','Bangkok','Asia/Bangkok',100.5,13.76],['han','Hanoi','Asia/Ho_Chi_Minh',105.85,21.03],
+    ['sgn','Ho Chi Minh City','Asia/Ho_Chi_Minh',106.7,10.82],['mnl','Manila','Asia/Manila',120.98,14.6],['sin','Singapore','Asia/Singapore',103.82,1.35],['kul','Kuala Lumpur','Asia/Kuala_Lumpur',101.69,3.14],
+    ['jkt','Jakarta','Asia/Jakarta',106.85,-6.21],['dac','Dhaka','Asia/Dhaka',90.41,23.81],['ccu','Kolkata','Asia/Kolkata',88.36,22.57],['del','Delhi','Asia/Kolkata',77.21,28.61],
+    ['bom','Mumbai','Asia/Kolkata',72.88,19.08],['dxb','Dubai','Asia/Dubai',55.27,25.2],['ist','Istanbul','Europe/Istanbul',28.98,41.01],['mow','Moscow','Europe/Moscow',37.62,55.76],
+    ['lon','London','Europe/London',-0.13,51.51],['par','Paris','Europe/Paris',2.35,48.86],['ber','Berlin','Europe/Berlin',13.4,52.52],['cai','Cairo','Africa/Cairo',31.24,30.04],
+    ['los','Lagos','Africa/Lagos',3.38,6.52],['nyc','New York','America/New_York',-74.01,40.71],['chi','Chicago','America/Chicago',-87.63,41.88],['den','Denver','America/Denver',-104.99,39.74],
+    ['lax','Los Angeles','America/Los_Angeles',-118.24,34.05],['yto','Toronto','America/Toronto',-79.38,43.65],['mex','Mexico City','America/Mexico_City',-99.13,19.43],
+    ['sao','São Paulo','America/Sao_Paulo',-46.63,-23.55],['syd','Sydney','Australia/Sydney',151.21,-33.87],['akl','Auckland','Pacific/Auckland',174.76,-36.85]];
   const placeById=id=>PLACES.find(x=>x[0]===id);
+  /* birthplace coordinates, reusable by any fortune: manual lat/lon wins, else the chosen city; null when unknown */
+  const placeGeo=code=>{const c=code&&code.startsWith('c:')&&placeById(code.slice(2));return c?{lat:c[4],lon:c[3]}:null};
+  const nv=x=>x!=null&&String(x).trim()!==''&&isFinite(x),geoOK=(la,lo)=>nv(la)&&nv(lo)&&Math.abs(+la)<=66&&Math.abs(+lo)<=180;
+  function birthGeo(b){if(!b)return null;if(geoOK(b.lat,b.lon))return {lat:+b.lat,lon:+b.lon,src:b.geoSrc||'manual'};const g=placeGeo(b.place||'');return g?{...g,src:'city'}:null}
   /* UTC offset (minutes) of a wall-clock time in an IANA zone */
   function tzOff(iana,y,m,d,hh,mi){try{const f=new Intl.DateTimeFormat('en-US',{timeZone:iana,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
     const g=Date.UTC(y,m-1,d,hh,mi);let off=0;for(let i=0;i<3;i++){const ps={};f.formatToParts(new Date(g-off*6e4)).forEach(x=>ps[x.type]=x.value);
@@ -102,6 +106,7 @@
     root.appendChild(tpl.content.cloneNode(true));
     const q=k=>root.querySelector(`[data-k="${k}"]`);
     const placeSel=root.querySelector('[data-k="place"]');placeSel.id=who+'-place';placeSel.innerHTML=placeOptions(defaultPlace());
+    const latI=root.querySelector('[data-k="lat"]'),lonI=root.querySelector('[data-k="lon"]'),geoFill=()=>{const g=placeGeo(placeSel.value);latI.value=g?g.lat:'';lonI.value=g?g.lon:'';latI.dataset.auto=lonI.dataset.auto='1'};geoFill();placeSel.addEventListener('change',geoFill);[latI,lonI].forEach(x=>x.addEventListener('input',()=>{x.dataset.auto='';root.querySelector('[data-err="geo"]').hidden=geoOK(latI.value,lonI.value)||(!latI.value&&!lonI.value)}));
     root.querySelectorAll('input').forEach(el=>{el.id=who+'-'+el.dataset.k+(el.value&&el.type==='radio'?'-'+el.value:'');if(el.type==='radio')el.name=who+'-cal'});
     root.querySelectorAll('[data-for]').forEach(l=>l.htmlFor=who+'-'+l.dataset.for);
     root.querySelector('.f-who').dataset.i=who==='me'?'whoMe':'whoYou';
@@ -137,20 +142,20 @@
     root.querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>{gender=b.dataset.g;root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));validate()});
     const go=()=>{if(typeof Solar==='undefined'||typeof Lunar==='undefined'){toast(L.toastNet);return}
       try{renderResult()}catch(e){toast(L.toastCalc);return}
-      {const d=R[0].p;saveBirth({name:d.name,y:d.y,m:d.m,d:d.d,lunar:d.lunar,leap:d.leap,time:d.time,gender:d.gender,place:d.place});saveRes('KOR','saju',sajuOut(d,R[0].r,R[0].a))}
+      {const d=R[0].p;saveBirth({name:d.name,y:d.y,m:d.m,d:d.d,lunar:d.lunar,leap:d.leap,time:d.time,gender:d.gender,place:d.place,lat:d.lat,lon:d.lon,geoSrc:d.geoSrc});saveRes('KOR','saju',sajuOut(d,R[0].r,R[0].a))}
       ev('saju_done',{cal:cal(),time:notime.checked?'unknown':'known',gender,lang:LANG,cat:CAT});show(5);markK('saju')};
     submit.onclick=go;
     return {
       reset(){name.value='';date.value='';time.value='';time.disabled=false;notime.checked=false;leap.checked=false;leapWrap.hidden=true;root.querySelector('[data-lhint]').hidden=true;
-        root.querySelector('input[value="solar"]').checked=true;gender='';placeSel.value=defaultPlace();root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed','false'));errD.hidden=errT.hidden=true;submit.disabled=true},
+        root.querySelector('input[value="solar"]').checked=true;gender='';placeSel.value=defaultPlace();geoFill();root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed','false'));errD.hidden=errT.hidden=true;submit.disabled=true},
       data(){const pd=parseDate(),t=parseTime()||null,pl=placeSel.value;let sy=pd.y,sm=pd.m,sd=pd.d;
         if(cal()==='lunar'){const so=Lunar.fromYmd(pd.y,leap.checked?-pd.m:pd.m,pd.d).getSolar();sy=so.getYear();sm=so.getMonth();sd=so.getDay()}
-        return {name:name.value.trim(),...pd,lunar:cal()==='lunar',leap:leap.checked,time:t,gender,place:pl,...placeTZ(pl,sy,sm,sd,t)}},
+        const gk=geoOK(latI.value,lonI.value);return {name:name.value.trim(),...pd,lunar:cal()==='lunar',leap:leap.checked,time:t,gender,place:pl,lat:gk?+latI.value:null,lon:gk?+lonI.value:null,geoSrc:gk?(latI.dataset.auto&&lonI.dataset.auto?'city':'manual'):null,...placeTZ(pl,sy,sm,sd,t)}},
       relabel(){const v=placeSel.value;placeSel.innerHTML=placeOptions(v)},
       go,
       fill(b){if(!b)return;name.value=b.name||'';date.value=`${b.y}.${pad(b.m)}.${pad(b.d)}`;root.querySelector(`input[value="${b.lunar?'lunar':'solar'}"]`).checked=true;
         leapWrap.hidden=!b.lunar;root.querySelector('[data-lhint]').hidden=!b.lunar;leap.checked=!!b.leap;
-        notime.checked=!b.time;time.disabled=!b.time;time.value=b.time||'';if(b.place)placeSel.value=b.place;
+        notime.checked=!b.time;time.disabled=!b.time;time.value=b.time||'';if(b.place)placeSel.value=b.place;{const g=birthGeo(b);latI.value=g?g.lat:'';lonI.value=g?g.lon:'';latI.dataset.auto=lonI.dataset.auto=g&&g.src==='city'?'1':''}
         gender=b.gender||'';root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.g===gender)));validate()}
     };
   });
