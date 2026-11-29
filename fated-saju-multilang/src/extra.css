@@ -19,3 +19,30 @@
 .lang-menu button[aria-checked="true"] svg{visibility:visible}
 .lang-menu [lang="my"]{font-family:"Noto Sans Myanmar",system-ui,sans-serif}
 .lang-menu [lang="ko"]{font-family:"Noto Sans KR",system-ui,sans-serif}
+:root[data-lang="en"]{--font:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;--serif:Georgia,"Noto Serif KR",serif}
+/* Main menu (hamburger): Home / Today's fortune / Map / Search / Choose a country / Glossary */
+.mm{position:relative}
+.icon-btn[aria-expanded="true"]{background:var(--field)}
+.main-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:8;width:min(260px,calc(100vw - 32px));max-height:min(70vh,560px);overflow-y:auto;padding:6px;display:flex;flex-direction:column;gap:2px;
+  background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(20,10,30,.18)}
+.main-menu>button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border:0;border-radius:9px;background:none;color:inherit;font-size:15px;line-height:1.4;text-align:left;cursor:pointer}
+.main-menu>button>svg{flex:none;width:20px;height:20px;color:var(--muted)}
+.main-menu>button>span{flex:1}
+.main-menu>button:hover,.main-menu>button:focus-visible,.mm-countries button:hover,.mm-countries button:focus-visible{background:var(--field)}
+.main-menu .chev{transition:transform .2s}
+.main-menu [aria-expanded="true"] .chev{transform:rotate(180deg)}
+.main-menu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.mm-countries{display:flex;flex-direction:column;gap:1px;margin:0 0 4px 22px;padding-left:10px;border-left:2px solid var(--line)}
+.mm-countries button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font-size:14px;text-align:left;cursor:pointer}
+.mm-countries .tag-s{flex:none;font:700 10.5px/1 system-ui,sans-serif;padding:4px 7px;border-radius:999px;background:var(--field);color:var(--muted)}
+.mm-countries .tag-s.open{background:#5a1d1d;color:#fff}
+.mm-countries .tag-s.done{background:#2f7d4e;color:#fff}
+/* Stamp progress (distinct fortunes tried, out of 10) */
+.prog{margin:4px 2px 0;padding:12px 14px;border-radius:12px;background:#17263c;box-shadow:0 0 0 1px #22314a}
+.prog-t{margin:0 0 8px;font-size:14px;color:#c8cfdc}
+.prog-t b{color:#e8b23a;font-size:20px;font-variant-numeric:tabular-nums}
+.prog-bar{height:6px;border-radius:3px;background:#1f2a3d;overflow:hidden}
+.prog-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#D9553F,#D9A63F);transition:width .4s}
+.prog-h{margin:8px 0 0;font-size:11.5px;line-height:1.7;color:#7d8699}
+@media (prefers-reduced-motion: reduce){.prog-bar span,.main-menu .chev{transition:none}}
+@media (max-width:360px){.icons{gap:0}.icons .icon-btn{width:36px}.lang-btn{padding:0 5px}.logo-word{letter-spacing:.08em}}

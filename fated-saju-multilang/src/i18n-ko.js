@@ -230,7 +230,11 @@
     mapZoomAria:'지도 확대',
     mapAlt:'아시아 운세 지도: 한국·중국·일본·미얀마 스탬프와 곧 열릴 나라들',
     mapNote:'스탬프를 누르면 그 나라의 운세를 볼 수 있어요. 지도 데이터: Natural Earth',
-    stampCap:{KOR:'한국 사주',CHN:'중국 八字',JPN:'일본 九星',MMR:'미얀마 마하보테',THA:'태국',VNM:'베트남',TWN:'대만',BGD:'방글라데시',IND:'인도'},
+    stampCap:{KOR:'한국 사주',CHN:'중국 八字',JPN:'일본 九星',MMR:'미얀마 마하보테',THA:'태국',VNM:'베트남',TWN:'대만',BGD:'방글라데시',IND:'인도',PHL:'필리핀'},
     soon:'곧 열려요',
-    preparing:cap=>`${cap} 운세는 준비 중이에요`
+    preparing:cap=>`${cap} 운세는 준비 중이에요`,
+    menuAria:'메뉴',menuCountry:'나라 선택하기',
+    progLabel:(n,t)=>`모은 운세 도장 <b>${n}</b> / ${t}`,
+    progHint:'다른 나라의 운세를 볼 때마다 하나씩 늘어나요. 같은 운세를 다시 보면 늘지 않아요.',
+    progToast:(n,t)=>`새 도장을 받았어요! ${n} / ${t}`
   };

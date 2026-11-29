@@ -5,9 +5,9 @@ const KO={'比肩':'비견','劫財':'겁재','食神':'식신','傷官':'상관
 const ctx={I18N:{},ELH:'木火土金水',SAJU:{KO},kw:t=>t,
   jo:(w,a,b)=>{const s=String(w),c=s.charCodeAt(s.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?a:b}};
 vm.createContext(ctx);
-for(const l of ['my','ko','ja','zh'])vm.runInContext(fs.readFileSync(path.join(dir,'src','i18n-'+l+'.js'),'utf8'),ctx);
+for(const l of ['my','ko','ja','zh','en'])vm.runInContext(fs.readFileSync(path.join(dir,'src','i18n-'+l+'.js'),'utf8'),ctx);
 const bad=t=>/undefined|NaN|\[object|null/.test(t);let fails=0;
-for(const l of ['my','ko','ja','zh']){
+for(const l of ['my','ko','ja','zh','en']){
   const L=ctx.I18N[l];ctx.L=L;ctx.E=i=>L.el[i];ctx.EF=i=>L.elF(i);ctx.ok=b=>b?L.yes:L.no;
   vm.runInContext('',ctx);
   const nc={tz:'丑',tzK:'축',dz:'子',dzK:'자'};

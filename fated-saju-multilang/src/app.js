@@ -32,7 +32,7 @@
 
   /* Search: any query shows "no results" */
   const barD=$('#bar-default'),barS=$('#bar-search'),q=$('#q'),results=$('#results'),home=$('#home');
-  function openSearch(){setMenu(false);barD.hidden=true;barS.hidden=false;q.value='';q.focus();nav('/search')}
+  function openSearch(){closeMenus();barD.hidden=true;barS.hidden=false;q.value='';q.focus();nav('/search')}
   function closeSearch(){barS.hidden=true;barD.hidden=false;results.hidden=true;home.hidden=false}
   $('#open-search').onclick=openSearch;
   $('#close-search').onclick=back;
@@ -51,7 +51,7 @@
     flow.classList.toggle('blur',i>=3);flow.classList.toggle('res',i===5);
     steps.forEach(s=>{const k=+s.dataset.s;s.hidden=k!==i;if(k===i){s.scrollTop=0}});
   }
-  function openFlow(){setMenu(false);closeSearch();shared=null;forms.forEach(f=>f.reset());flow.hidden=false;show(0)}
+  function openFlow(){closeMenus();closeSearch();shared=null;forms.forEach(f=>f.reset());flow.hidden=false;show(0)}
   function closeFlow(){flow.hidden=true;setNav('home')}
   $('#card').onclick=openFlow;
   flow.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
@@ -101,7 +101,7 @@
     root.querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>{gender=b.dataset.g;root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));validate()});
     submit.onclick=()=>{if(typeof Solar==='undefined'||typeof Lunar==='undefined'){toast(L.toastNet);return}
       try{renderResult()}catch(e){toast(L.toastCalc);return}
-      ev('saju_done',{cal:cal(),time:notime.checked?'unknown':'known',gender,lang:LANG});show(5)};
+      ev('saju_done',{cal:cal(),time:notime.checked?'unknown':'known',gender,lang:LANG});show(5);markVisited('KOR')};
     return {
       reset(){name.value='';date.value='';time.value='';time.disabled=false;notime.checked=false;leap.checked=false;leapWrap.hidden=true;root.querySelector('[data-lhint]').hidden=true;
         root.querySelector('input[value="solar"]').checked=true;gender='';root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed','false'));errD.hidden=errT.hidden=true;submit.disabled=true},
@@ -337,7 +337,6 @@
   }
   gloss.querySelectorAll('[data-gclose]').forEach(b=>b.onclick=()=>{gloss.hidden=true});
   gall.onclick=()=>openGloss(null);
-  $('#open-gloss').onclick=()=>{setMenu(false);openGloss(null)};
   function termsBox(i){const t=PAGE_TERMS[i];if(!t)return '';return `<div class="terms"><p>${L.termsT}</p><div>${t.map(k=>`<button type="button" class="tchip" data-term="${k}">${L.gloss[k][0]}</button>`).join('')}</div></div>`}
   $('#rpage').addEventListener('click',e=>{const b=e.target.closest('[data-term]');if(b)openGloss([b.dataset.term])});
 
@@ -404,20 +403,30 @@
     {id:'VNM',label:'VIETNAM',at:[258,312],state:'soon'},
     {id:'TWN',label:'TAIWAN',at:[332,246],state:'soon'},
     {id:'BGD',label:'BANGLADESH',at:[100,168],state:'soon'},
-    {id:'IND',label:'INDIA',at:[52,222],state:'soon'}];
-  const ROT={KOR:-7,CHN:5,JPN:-4,MMR:6,THA:-5,VNM:4,TWN:-6,BGD:5,IND:-4};
+    {id:'IND',label:'INDIA',at:[52,222],state:'soon'},
+    {id:'PHL',label:'PHILIPPINES',at:[330,330],state:'soon'}];
+  const ROT={KOR:-7,CHN:5,JPN:-4,MMR:6,THA:-5,VNM:4,TWN:-6,BGD:5,IND:-4,PHL:6};
   function stampSVG(st,cx,cy,r){
-    const soon=st.state==='soon',k=r/46,rot=ROT[st.id]||0,c=soon?'#A9B0C4':st.color;
-    const bottom=soon?'COMING SOON':st.state==='stamped'?'STAMPED':'START',title=soon?'?':st.title,ts=(soon?28:(st.title.length>3?13:23))*k;
+    const soon=st.state==='soon',done=VISITED.includes(st.id),k=r/46,rot=ROT[st.id]||0,c=soon?'#A9B0C4':st.color;
+    const bottom=soon?'COMING SOON':done?'STAMPED':st.state==='open'?'START':'OPENING SOON',title=soon?'?':st.title,ts=(soon?28:(st.title.length>3?13:23))*k;
     const outer=soon?` stroke-dasharray="${(5*k).toFixed(1)} ${(3.5*k).toFixed(1)}"`:'',inner=soon?` stroke-dasharray="${(2*k).toFixed(1)} ${(2.5*k).toFixed(1)}"`:'';
-    return `<g transform="rotate(${rot} ${cx} ${cy})" opacity="${soon?.6:.9}">
+    return `<g transform="rotate(${rot} ${cx} ${cy})" opacity="${soon?.6:done?1:.9}">
       <circle cx="${cx}" cy="${cy}" r="${r}" fill="${c}" fill-opacity="${soon?.04:.08}" stroke="${c}" stroke-width="${(2.4*k).toFixed(2)}"${outer}/>
       <circle cx="${cx}" cy="${cy}" r="${(r-6*k).toFixed(1)}" fill="none" stroke="${c}" stroke-width="${(0.9*k).toFixed(2)}"${inner} opacity=".8"/>
       <text x="${cx}" y="${(cy-19*k).toFixed(1)}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="${((st.label.length>8?5.6:6.6)*k).toFixed(1)}" letter-spacing="${(0.9*k).toFixed(1)}" fill="${c}">${st.label}</text>
       <text x="${cx}" y="${(cy+ts*0.36).toFixed(1)}" text-anchor="middle" font-family='${soon?'Inter,system-ui,sans-serif':st.font}' font-weight="800" font-size="${ts.toFixed(1)}" fill="${c}">${title}</text>
       <text x="${cx}" y="${(cy+26*k).toFixed(1)}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="700" font-size="${((soon?5:5.4)*k).toFixed(1)}" letter-spacing="${(0.7*k).toFixed(1)}" fill="${c}">${bottom}</text></g>`;
   }
+  /* Stamp progress: distinct fortune methods this viewer has completed, out of all stamps. Kept per device in localStorage. */
+  const VKEY='fated-stamps';let VISITED=[];
+  try{const v=JSON.parse(localStorage.getItem(VKEY)||'[]');if(Array.isArray(v))VISITED=v.filter(id=>STAMPS.some(s=>s.id===id))}catch(e){}
+  function markVisited(id){if(VISITED.includes(id))return;VISITED.push(id);
+    try{localStorage.setItem(VKEY,JSON.stringify(VISITED))}catch(e){}
+    ev('stamp_new',{country:id,count:VISITED.length});toast(L.progToast(VISITED.length,STAMPS.length));renderProg()}
+  function renderProg(){const n=VISITED.length,t=STAMPS.length;
+    $('#prog-t').innerHTML=L.progLabel(n,t);$('#prog-fill').style.width=(n/t*100).toFixed(1)+'%'}
   function renderMap(){
+    renderProg();
     $('#stamprow').innerHTML=STAMPS.map(st=>`<button type="button" data-st="${st.id}" aria-label="${st.label}"><svg viewBox="0 0 100 100" aria-hidden="true">${stampSVG(st,50,50,44)}</svg><span class="${st.state==='soon'?'soon':''}">${L.stampCap[st.id]}</span></button>`).join('');
   }
   function onStamp(id){const st=STAMPS.find(x=>x.id===id);if(!st)return;ev('map_stamp',{country:id});
@@ -430,14 +439,14 @@
   let downX=0,downY=0;mapcard.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY});
   mapcard.addEventListener('click',e=>{if(Math.hypot(e.clientX-downX,e.clientY-downY)<8)toggleZoom()});
   mapcard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleZoom()}});
-  function openMap(){setMenu(false);renderMap();mapcard.classList.remove('zoom');setHint();mapv.hidden=false;mapv.scrollTop=0;nav('/map')}
+  function openMap(){closeMenus();renderMap();mapcard.classList.remove('zoom');setHint();mapv.hidden=false;mapv.scrollTop=0;nav('/map')}
   function closeMap(){mapv.hidden=true;setNav('home')}
   $('#mapv-back').onclick=()=>{if(HOSTED&&depth>0)history.back();else closeMap()};
   mapv.addEventListener('click',e=>{const g=e.target.closest('[data-st]');if(g)onStamp(g.dataset.st)});
   mapv.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-st]')){e.preventDefault();onStamp(e.target.closest('[data-st]').dataset.st)}});
 
   /* Language switch: KO / JA / ZH / MY. Choice is kept per viewer in localStorage. */
-  const LANG_CODE={ko:'KO',ja:'JA',zh:'ZH',my:'MY'};
+  const LANG_CODE={ko:'KO',ja:'JA',zh:'ZH',en:'EN',my:'MY'};
   const FONT_CSS={ko:'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap',
     ja:'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;800&display=swap',
     zh:'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;800&display=swap'},fontOn={};
@@ -456,6 +465,7 @@
     langMenu.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.lang===c)));
     renderShared();setHint();
     if(!mapv.hidden)renderMap();
+    renderProg();if(!mmList.hidden)renderCountries();
     if(!flow.hidden&&step===5&&R.length)renderPage();
     if(!gloss.hidden)openGloss(glossKeys);
     try{localStorage.setItem('fated-lang',c)}catch(e){}
@@ -465,7 +475,8 @@
     try{c=new URLSearchParams(location.search).get('lang')}catch(e){}
     if(!I18N[c]){try{c=localStorage.getItem('fated-lang')}catch(e){c=null}}
     if(!I18N[c]){c=null;const ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
-      for(const l of ls){const k=String(l).toLowerCase().slice(0,2);if(I18N[k]){c=k;break}}}
+      /* English is chosen only by hand or ?lang=en: many Myanmar phones are set to English, and Burmese stays the default for them */
+      for(const l of ls){const k=String(l).toLowerCase().slice(0,2);if(I18N[k]&&k!=='en'){c=k;break}}}
     return I18N[c]?c:'my';
   }
   langBtn.onclick=e=>{e.stopPropagation();setMenu(langMenu.hidden)};
@@ -473,7 +484,32 @@
   langMenu.addEventListener('keydown',e=>{const bs=[...langMenu.querySelectorAll('button')],i=bs.indexOf(document.activeElement);
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();bs[(i+(e.key==='ArrowDown'?1:bs.length-1))%bs.length].focus()}
     else if(e.key==='Escape'){setMenu(false);langBtn.focus()}});
-  document.addEventListener('click',e=>{if(!langMenu.hidden&&!e.target.closest('#lang'))setMenu(false)});
+  document.addEventListener('click',e=>{if(!langMenu.hidden&&!e.target.closest('#lang'))setMenu(false);if(!mainMenu.hidden&&!e.target.closest('#mm'))setMain(false)});
+
+  /* Main menu (hamburger): Home, Today's fortune, Map, Search, Choose a country (expands a list), Glossary */
+  const menuBtn=$('#menu-btn'),mainMenu=$('#main-menu'),mmList=$('#mm-countries'),mmCountry=mainMenu.querySelector('[data-mm="country"]');
+  function setMain(open){mainMenu.hidden=!open;menuBtn.setAttribute('aria-expanded',String(open));
+    if(!open){mmList.hidden=true;mmCountry.setAttribute('aria-expanded','false')}else mainMenu.querySelector('button').focus()}
+  function closeMenus(){setMenu(false);setMain(false)}
+  function renderCountries(){
+    mmList.innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),cls=done?'done':st.state==='open'?'open':'';
+      return `<button type="button" role="menuitem" data-cty="${st.id}"><span>${L.stampCap[st.id]}</span><span class="tag-s ${cls}">${done?'✓':st.state==='open'?'▶':L.soon}</span></button>`}).join('')}
+  function goHome(){closeMenus();if(!mapv.hidden)closeMap();if(!flow.hidden)closeFlow();gloss.hidden=true;closeSearch();hardHome();setNav('home')}
+  menuBtn.onclick=e=>{e.stopPropagation();setMenu(false);setMain(mainMenu.hidden)};
+  mainMenu.addEventListener('click',e=>{e.stopPropagation();
+    const c=e.target.closest('[data-cty]');if(c){const id=c.dataset.cty;closeMenus();if(id==='KOR')setNav('fortune');onStamp(id);return}
+    const b=e.target.closest('[data-mm]');if(!b)return;const k=b.dataset.mm;
+    if(k==='country'){const open=mmList.hidden;if(open)renderCountries();mmList.hidden=!open;b.setAttribute('aria-expanded',String(open));return}
+    closeMenus();
+    if(k==='home')goHome();
+    else if(k==='fortune'){setNav('fortune');openFlow()}
+    else if(k==='map'){ev('map_click');setNav('map');openMap()}
+    else if(k==='search')openSearch();
+    else if(k==='gloss')openGloss(null);
+  });
+  mainMenu.addEventListener('keydown',e=>{const bs=[...mainMenu.querySelectorAll('button')].filter(b=>b.offsetParent),i=bs.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();bs[(i+(e.key==='ArrowDown'?1:bs.length-1))%bs.length].focus()}
+    else if(e.key==='Escape'){setMain(false);menuBtn.focus()}});
 
   /* Bottom nav */
   navBtns.forEach(b=>b.onclick=()=>{

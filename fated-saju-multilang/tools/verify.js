@@ -9,10 +9,10 @@ console.log('inline scripts checked:',scripts.length);
 // 2) key parity of language packs
 const ctx={I18N:{},ELH:'木火土金水',kw:t=>t,console};
 vm.createContext(ctx);
-for(const l of ['my','ko','ja','zh'])vm.runInContext(fs.readFileSync(path.join(dir,'src','i18n-'+l+'.js'),'utf8'),ctx);
+for(const l of ['my','ko','ja','zh','en'])vm.runInContext(fs.readFileSync(path.join(dir,'src','i18n-'+l+'.js'),'utf8'),ctx);
 const base=ctx.I18N.my,shape=v=>Array.isArray(v)?'array:'+v.length:typeof v;
 const optional=new Set(['elRow','lvh']);
-for(const l of ['ko','ja','zh']){
+for(const l of ['ko','ja','zh','en']){
   const p=ctx.I18N[l],issues=[];
   for(const k of Object.keys(base)){
     if(!(k in p)){if(!optional.has(k))issues.push('missing '+k);continue}

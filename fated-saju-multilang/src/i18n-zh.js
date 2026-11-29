@@ -59,11 +59,11 @@
     matchOf:n=>`和${n}合拍的人`,
     m1q:(a,b)=>`日干五行为${a}或${b}的人`,
     m1why:'是你的用神、喜神五行，能补足你的人。',
-    m2q:'日干相合（合）的人',
+    m2q:'日干相合的人',
     m2why:s=>`与你的日干${s}天然互相吸引的组合。`,
     m3q:'日支相配的人',
     m3why:z=>`日支是配偶宫，这些地支与${z}构成六合、三合。`,
-    m4q:'合拍的生肖（띠）',m4bad:'需要注意的生肖',
+    m4q:'合拍的生肖',m4bad:'需要注意的生肖',
     m4why:(an,z)=>`你属${an}（${z}）。`,
     matchNote:'* 基于韩国传统合婚（궁합）观念，仅供娱乐 *',
     /* Narrative */
@@ -230,7 +230,11 @@
     mapZoomAria:'放大地图',
     mapAlt:'亚洲占卜地图：韩国、中国、日本、缅甸的印章，以及即将开放的国家',
     mapNote:'点击印章即可查看该国的占卜。地图数据：Natural Earth',
-    stampCap:{KOR:'韩国 四柱',CHN:'中国 八字',JPN:'日本 九星',MMR:'缅甸 Mahabote',THA:'泰国',VNM:'越南',TWN:'台湾',BGD:'孟加拉国',IND:'印度'},
+    stampCap:{KOR:'韩国 四柱',CHN:'中国 八字',JPN:'日本 九星',MMR:'缅甸 Mahabote',THA:'泰国',VNM:'越南',TWN:'台湾',BGD:'孟加拉国',IND:'印度',PHL:'菲律宾'},
     soon:'即将开放',
-    preparing:cap=>`${cap}占卜正在准备中`
+    preparing:cap=>`${cap}占卜正在准备中`,
+    menuAria:'菜单',menuCountry:'选择国家',
+    progLabel:(n,t)=>`已集印章 <b>${n}</b> / ${t}`,
+    progHint:'每体验一个不同国家的占卜，就会多一个印章。重复同一种不会增加。',
+    progToast:(n,t)=>`获得新印章！${n} / ${t}`
   };
