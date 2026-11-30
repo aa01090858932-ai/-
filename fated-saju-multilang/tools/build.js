@@ -45,7 +45,7 @@ const META=['<meta name="description" content="Try fortune-telling from countrie
 fs.writeFileSync(path.join(root,'meta-og.html'),META);
 // standalone: full document, images inlined as data URIs
 let solo=page;
-for(const img of ['logo-full.webp','mudang-kr.webp','mudang-face.webp','asia-map.webp','world-map.webp','stamp-kor.webp','stamp-jpn.webp','stamp-mmr.webp','stamp-ind.webp']){
+for(const img of ['logo-full.webp','mudang-kr.webp','mudang-face.webp','asia-map.webp','world-map.webp','stamp-kor.webp','stamp-jpn.webp','stamp-mmr.webp','stamp-ind.webp','stamp-chn.webp','stamp-tha.webp','stamp-vnm.webp','stamp-twn.webp','stamp-bgd.webp','stamp-phl.webp']){
   const uri='data:image/webp;base64,'+fs.readFileSync(path.join(root,img)).toString('base64');
   solo=solo.split(`src="${img}"`).join(`src="${uri}"`);
 }
@@ -55,7 +55,7 @@ console.log(`built saju-multilang.html (${page.length} chars) and saju-standalon
 
 // www/: the deployable web root (Vercel) and the Capacitor webDir for the store apps. Same page, images as files, PWA manifest + service worker.
 const www=path.join(root,'www');fs.mkdirSync(www,{recursive:true});
-const ASSETS=['logo-full.webp','logo-mark.webp','mudang-kr.webp','mudang-face.webp','asia-map.webp','world-map.webp','stamp-kor.webp','stamp-jpn.webp','stamp-mmr.webp','stamp-ind.webp','og-image.png','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
+const ASSETS=['logo-full.webp','logo-mark.webp','mudang-kr.webp','mudang-face.webp','asia-map.webp','world-map.webp','stamp-kor.webp','stamp-jpn.webp','stamp-mmr.webp','stamp-ind.webp','stamp-chn.webp','stamp-tha.webp','stamp-vnm.webp','stamp-twn.webp','stamp-bgd.webp','stamp-phl.webp','og-image.png','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 for(const f of ASSETS)fs.copyFileSync(path.join(root,f),path.join(www,f));
 const PWA=['<meta name="chill-hosted" content="1">','<link rel="manifest" href="/manifest.webmanifest">','<meta name="theme-color" content="#fbf7ef">',
   '<meta name="apple-mobile-web-app-capable" content="yes">','<meta name="mobile-web-app-capable" content="yes">','<meta name="apple-mobile-web-app-title" content="Fortunaut">',
