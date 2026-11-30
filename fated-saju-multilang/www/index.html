@@ -881,6 +881,31 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .ck-skip{font-size:13px;color:#6f6656;padding:6px 0 0}
 .fn-cf-box.ck{max-height:86vh;overflow-y:auto;padding:18px 16px 14px}
 
+/* map: stamps by country */
+.cprog{margin-top:14px}.cprog .prog-h{margin:2px 0 8px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cpc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:9px 11px;border-radius:12px;border:1px dashed #cbbfa6;background:#fff;color:#1d1b22;text-align:left;cursor:pointer;font:inherit}
+.cpc-n{font-weight:700;font-size:13.5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cpc-c{font-size:12px;color:#8a7f66}
+.cpc i{display:block;width:100%;height:4px;border-radius:4px;background:#efe8d8;overflow:hidden}.cpc i em{display:block;height:100%;background:#D9553F;border-radius:4px}
+.cpc.done{border:1px solid var(--fn-navy,#1d2a52);background:var(--fn-navy,#1d2a52);color:#fff}.cpc.done .cpc-c{color:#f3d9a0}.cpc.done i{background:rgba(255,255,255,.2)}.cpc.done i em{background:#c9973a}
+
+/* share sheets (my data) */
+.shs-w{place-items:end center;padding:0}
+.fn-cf-box.shs{box-sizing:border-box;max-width:430px;max-height:88vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.shs-h{display:flex;align-items:center;justify-content:space-between;gap:8px}.shs-h h3{margin:0;font:900 19px/1.35 var(--serif);color:var(--fn-maroon,#5a1d1d)}
+.shs-x{width:40px;height:40px;border:0;border-radius:50%;background:#efe8d8;color:#1d1b22;font-size:22px;line-height:1;cursor:pointer}
+.fn-cf-box.shs .ck-s{margin:6px 0 12px;font-size:13.5px}
+.shs-c{margin-top:12px}.shs-c h4{margin:0 0 6px;font:800 15px var(--font);color:#1d1b22}.shs-c h4 small{margin-left:4px;color:#8a7f66;font-weight:700;font-size:12px}
+.shs-c ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.shs-i{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:11px 13px;border:1px solid #ece2cc;border-radius:12px;background:#fff;color:#1d1b22;text-align:left;font:inherit;cursor:pointer}
+.shs-i b{font-size:14.5px}.shs-i span{font-size:13px;color:#6f6656;line-height:1.5}
+.shs-i[aria-expanded="true"]{border-color:#b4362b;box-shadow:0 0 0 1px #b4362b inset}.shs-i.off{cursor:default;background:#f6f1e6;color:#8a7f66}
+.shs-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:10px 2px 4px}
+.shs-t{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:64px;border:0;background:none;color:#4b4558;font:600 11.5px var(--font);cursor:pointer;padding:0}
+.shs-t i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff}
+.shs-ins i{background:linear-gradient(45deg,#f9a03f,#d62976 55%,#7a3dd8)}.shs-fb i{background:#1877f2}.shs-kakao i{background:#fee500;color:#191600}.shs-line i{background:#06c755}.shs-copy i{background:#efe8d8;color:#1d1b22}
+.shs-empty{padding:18px 4px;color:#6f6656}
+
 </style>
 
 <div class="app" lang="en">
@@ -1062,6 +1087,7 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
       <button type="button" class="mapzoom" id="mapzoom"></button>
       <div class="prog" id="stampprog"><p class="prog-t" id="prog-t"></p><div class="prog-bar"><span id="prog-fill"></span></div><p class="prog-h" data-i="progHint"></p></div>
       <div class="prog kprog" id="kprog"></div>
+      <div class="prog cprog" id="cprog"></div>
       <p class="mapv-note" data-i="mapNote"></p>
     </div>
   </div>
@@ -1540,7 +1566,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     preparing:cap=>`${cap} ဗေဒင်ကို ပြင်ဆင်နေဆဲ ဖြစ်ပါတယ်`,
     menuAria:'မီနူး',menuCountry:'နိုင်ငံ ရွေးမယ်',
     progLabel:(n,t)=>`စုထားတဲ့ ဗေဒင် တံဆိပ် <b>${n}</b> / ${t}`,
-    progHint:'မတူတဲ့ နိုင်ငံရဲ့ ဗေဒင်ကို ကြည့်တိုင်း တစ်ခုစီ တိုးလာပါမယ်။ တစ်ခုတည်းကို ထပ်ကြည့်ရင် မတိုးပါဘူး။',
+    progHint:'နိုင်ငံတစ်ခုရဲ့ ဗေဒင် ၃ မျိုး ကြည့်ရင် အဲဒီနိုင်ငံရဲ့ တံဆိပ်တစ်ခု ရပါမယ်။ တစ်မျိုးတည်းကို ထပ်ကြည့်ရင် မတိုးပါဘူး။',
     progToast:(n,t)=>`တံဆိပ်အသစ် ရပါပြီ! ${n} / ${t}`
   };
   I18N.my.kf={
@@ -1627,7 +1653,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       happy:['ဒီနေ့ ခံစားချက်ကို ဖော်ပြလေ စိတ်ကြည်လေပါ။','ဒီနေ့ တိတ်တိတ်လေး အနားယူပြီး အား ဖြည့်ပါ။'],
       family:['ဒီနေ့ မိသားစုဆီက အကူအညီ ရလွယ်တယ်။ စိတ်ပူတာကို မျှဝေကြည့်ပါ။','ဒီနေ့ မိသားစုရဲ့ စကားကို အဆုံးထိ နားထောင်ပေးပါ။'],
       future:['ဒီနေ့ ကိုယ့်ကို ကူညီတဲ့ စွမ်းအင် ဝင်လာတယ်။ အစီအစဉ်အသစ်ကို ချရေးကြည့်ပါ။','ဒီနေ့ ဆုံးဖြတ်ချက် ကြီးတွေထက် သတင်းအချက်အလက် စုပါ။']},
-    krLabel:(n,t)=>`ကိုရီးယား ဗေဒင် တံဆိပ် <b>${n}</b> / ${t}`,krToast:(n,t)=>`ကိုရီးယား ဗေဒင် တံဆိပ် ရပါပြီ (${n}/${t})`
+    krLabel:(n,t)=>`ကြည့်ပြီးသား ကိုရီးယား ဗေဒင် <b>${n}</b> / ${t}`,krToast:(n,t)=>`ကိုရီးယား ဗေဒင် တစ်ခု ထပ်ကြည့်ပြီးပါပြီ (${n}/${t})`
   };
 
   /* ===== 한국어 ===== */
@@ -1868,7 +1894,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     preparing:cap=>`${cap} 운세는 준비 중이에요`,
     menuAria:'메뉴',menuCountry:'나라 선택하기',
     progLabel:(n,t)=>`모은 운세 도장 <b>${n}</b> / ${t}`,
-    progHint:'다른 나라의 운세를 볼 때마다 하나씩 늘어나요. 같은 운세를 다시 보면 늘지 않아요.',
+    progHint:'한 나라의 운세를 서로 다른 방식으로 3개 보면 그 나라 도장 1개를 받아요. 같은 운세를 다시 보면 늘지 않아요.',
     progToast:(n,t)=>`새 도장을 받았어요! ${n} / ${t}`
   };
   I18N.ko.kf={
@@ -1961,7 +1987,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       family:['오늘은 가족에게 도움을 받기 좋은 날이에요. 고민을 나눠 보세요.','오늘은 가족의 말을 끝까지 들어 주세요.'],
       future:['오늘은 나를 돕는 기운이 들어와요. 새 계획을 적어 보세요.','오늘은 큰 결정보다 정보를 모으세요.']},
     /* 지도 */
-    krLabel:(n,t)=>`한국 운세 도장 <b>${n}</b> / ${t}`,krToast:(n,t)=>`한국 운세 도장을 찍었어요 (${n}/${t})`
+    krLabel:(n,t)=>`체험한 한국 운세 <b>${n}</b> / ${t}`,krToast:(n,t)=>`한국 운세를 하나 더 봤어요 (${n}/${t})`
   };
 
   /* ===== 日本語 ===== */
@@ -2202,7 +2228,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     preparing:cap=>`${cap}の占いは準備中です`,
     menuAria:'メニュー',menuCountry:'国を選ぶ',
     progLabel:(n,t)=>`集めた占いスタンプ <b>${n}</b> / ${t}`,
-    progHint:'違う国の占いを試すたびに1つ増えます。同じ占いをもう一度しても増えません。',
+    progHint:'一つの国の占いを3種類試すと、その国のスタンプが1つもらえます。同じ占いをもう一度しても増えません。',
     progToast:(n,t)=>`新しいスタンプをゲット！ ${n} / ${t}`
   };
   I18N.ja.kf={
@@ -2289,7 +2315,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       happy:['今日は気持ちを表すほど気分が良くなる日です。','今日は静かに休んで気を満たしましょう。'],
       family:['今日は家族の助けを得やすい日。悩みを分かち合ってみましょう。','今日は家族の話を最後まで聞いてあげましょう。'],
       future:['今日は自分を助ける気が入ってきます。新しい計画を書き出してみましょう。','今日は大きな決断より情報集めを。']},
-    krLabel:(n,t)=>`韓国の占いスタンプ <b>${n}</b> / ${t}`,krToast:(n,t)=>`韓国の占いスタンプを押しました（${n}/${t}）`
+    krLabel:(n,t)=>`体験した韓国の占い <b>${n}</b> / ${t}`,krToast:(n,t)=>`韓国の占いを体験しました（${n}/${t}）`
   };
 
   /* ===== 中文（简体） ===== */
@@ -2530,7 +2556,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     preparing:cap=>`${cap}占卜正在准备中`,
     menuAria:'菜单',menuCountry:'选择国家',
     progLabel:(n,t)=>`已集印章 <b>${n}</b> / ${t}`,
-    progHint:'每体验一个不同国家的占卜，就会多一个印章。重复同一种不会增加。',
+    progHint:'同一个国家体验3种不同的占卜，就能获得该国的印章。重复同一种不会增加。',
     progToast:(n,t)=>`获得新印章！${n} / ${t}`
   };
   I18N.zh.kf={
@@ -2617,7 +2643,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       happy:['今天越表达心情越好。','今天安静休息，补充能量。'],
       family:['今天容易得到家人帮助。分享你的烦恼吧。','今天把家人的话听完。'],
       future:['今天帮助你的气进来了。写下新的计划吧。','今天先收集信息，别做大决定。']},
-    krLabel:(n,t)=>`韩国占卜印章 <b>${n}</b> / ${t}`,krToast:(n,t)=>`盖上了韩国占卜印章（${n}/${t}）`
+    krLabel:(n,t)=>`体验过的韩国占卜 <b>${n}</b> / ${t}`,krToast:(n,t)=>`又体验了一种韩国占卜（${n}/${t}）`
   };
 
   /* ===== English ===== */
@@ -2858,7 +2884,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     preparing:cap=>`${cap} is still being prepared`,
     menuAria:'Menu',menuCountry:'Choose a country',
     progLabel:(n,t)=>`Fortune stamps collected: <b>${n}</b> / ${t}`,
-    progHint:'Goes up each time you try a different country’s fortune. Doing the same one again doesn’t count.',
+    progHint:'Try 3 different fortunes from one country to earn its stamp. Doing the same one again doesn’t count.',
     progToast:(n,t)=>`New stamp! ${n} / ${t} fortunes collected`
   };
   I18N.en.kf={
@@ -2945,7 +2971,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       happy:['The more you express yourself today, the better you feel.','Rest quietly today and recharge.'],
       family:['A good day to get help from family. Share what worries you.','Listen to your family all the way through today.'],
       future:['Helpful energy comes in today. Write down a new plan.','Gather information today rather than making big decisions.']},
-    krLabel:(n,t)=>`Korean fortune stamps <b>${n}</b> / ${t}`,krToast:(n,t)=>`Korean fortune stamp added (${n}/${t})`
+    krLabel:(n,t)=>`Korean fortunes tried <b>${n}</b> / ${t}`,krToast:(n,t)=>`Korean fortune tried (${n}/${t})`
   };
 
   /* ===== More languages: Russian, European and Southeast Asian (interface layer) =====
@@ -3460,13 +3486,21 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   /* Stamp progress: distinct fortune methods this viewer has completed, out of all stamps. Kept per device in localStorage. */
   const VKEY='fated-stamps';let VISITED=[];
   try{const v=JSON.parse(localStorage.getItem(VKEY)||'[]');if(Array.isArray(v))VISITED=v.filter(id=>STAMPS.some(s=>s.id===id))}catch(e){}
-  function markVisited(id){if(VISITED.includes(id))return;VISITED.push(id);
+  /* A country's stamp needs STAMP_N different fortunes of that country (fewer if it has fewer open fortunes yet). */
+  const STAMP_N=3,WDKEY='fn-wdone';let WDONE={};
+  try{const v=JSON.parse(localStorage.getItem(WDKEY)||'{}');if(v&&typeof v==='object')WDONE=v}catch(e){}
+  function cOpen(c){return countryMethodsAll(c).filter(k=>WF[k]?!WF[k].soon:(k==='saju'||!!KOPEN[k]))}
+  function cDone(c){const o=cOpen(c),s=new Set(c==='KOR'?KDONE:(WDONE[c]||[]));if(RES[c])Object.keys(RES[c]).forEach(k=>s.add(k));return o.filter(k=>s.has(k))}
+  function cNeed(c){return Math.max(1,Math.min(STAMP_N,cOpen(c).length))}
+  function markWDone(c,id){const a=WDONE[c]=WDONE[c]||[];if(a.includes(id))return false;a.push(id);try{localStorage.setItem(WDKEY,JSON.stringify(WDONE))}catch(e){}return true}
+  function revalStamps(){const v=VISITED.filter(c=>cDone(c).length>=cNeed(c));if(v.length!==VISITED.length){VISITED=v;try{localStorage.setItem(VKEY,JSON.stringify(VISITED))}catch(e){}}}
+  function markVisited(id){if(VISITED.includes(id))return;if(cDone(id).length<cNeed(id)){renderCProg();return}VISITED.push(id);
     try{localStorage.setItem(VKEY,JSON.stringify(VISITED))}catch(e){}
-    ev('stamp_new',{country:id,count:VISITED.length});toast(L.progToast(VISITED.length,STAMPS.length));renderProg()}
+    ev('stamp_new',{country:id,count:VISITED.length});toast(L.progToast(VISITED.length,STAMPS.length));renderProg();renderCProg()}
   function renderProg(){const n=VISITED.length,t=STAMPS.length;
     $('#prog-t').innerHTML=L.progLabel(n,t);$('#prog-fill').style.width=(n/t*100).toFixed(1)+'%'}
   function renderMap(){
-    renderProg();renderKProg();
+    renderProg();renderKProg();renderCProg();
     $('#mlead').innerHTML=STAMPS.map(st=>{const [ax,ay]=st.anchor,[sx,sy]=st.at,dx=sx-ax,dy=sy-ay,Ln=Math.hypot(dx,dy),r=st.img?30:24;
       return (Ln>r+2?`<line x1="${ax}" y1="${ay}" x2="${(sx-dx/Ln*r).toFixed(1)}" y2="${(sy-dy/Ln*r).toFixed(1)}"/>`:'')+`<circle cx="${ax}" cy="${ay}" r="3.2"/>`}).join('');
     $('#mstamps').innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),sz=st.img?64:50,nm=(L.kf.cty[st.id]||{}).n||st.id;
@@ -3622,8 +3656,8 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   /* --- Korean fortune stamps: saju + the four methods, kept per device --- */
   const KKEY='fated-kr',KSTAMPS=['saju','tti','gung','ny','yut','samjae','dang','son'];let KDONE=[];
   try{const v=JSON.parse(localStorage.getItem(KKEY)||'[]');if(Array.isArray(v))KDONE=v.filter(x=>KSTAMPS.includes(x))}catch(e){}
-  function markK(id){markVisited('KOR');if(KDONE.includes(id))return;KDONE.push(id);try{localStorage.setItem(KKEY,JSON.stringify(KDONE))}catch(e){}
-    ev('kstamp',{m:id,count:KDONE.length});setTimeout(()=>toast(L.kf.krToast(KDONE.length,KSTAMPS.length)),VISITED.length===1&&id==='saju'?2300:0);renderKProg();renderHomeK();if(CV)renderCountry()}
+  function markK(id){if(KDONE.includes(id)){markVisited('KOR');return}KDONE.push(id);try{localStorage.setItem(KKEY,JSON.stringify(KDONE))}catch(e){}markVisited('KOR');
+    ev('kstamp',{m:id,count:KDONE.length});if(!VISITED.includes('KOR')){const n=cDone('KOR').length,need=cNeed('KOR');setTimeout(()=>toast(T(CPT.toast)((L.kf.cty.KOR||{}).n||'KOR',n,need)),id==='saju'?2300:0)}else if(cDone('KOR').length>cNeed('KOR'))setTimeout(()=>toast(L.kf.krToast(KDONE.length,KSTAMPS.length)),0);renderCProg();renderKProg();renderHomeK();if(CV)renderCountry()}
   function kName(id){return id==='saju'?L.kf.sajuN:L.kf.m[id].n}
   function renderKProg(){const el=$('#kprog');if(!el)return;
     el.innerHTML=`<p class="prog-t">${L.kf.krLabel(KDONE.length,KSTAMPS.length)}</p><div class="kchips">${KSTAMPS.map(id=>`<span class="${KDONE.includes(id)?'done':''}">${KDONE.includes(id)?'✓ ':''}${kName(id)}</span>`).join('')}</div>`}
@@ -3672,7 +3706,18 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     w.innerHTML=`<div class="fn-cf-box ck">${checkCard('saju').replace('data-kconfirm','data-cgo').replace('data-kedit','data-cedit')}</div>`;document.body.appendChild(w);
     w.addEventListener('click',e=>{if(e.target.closest('[data-cgo]')){w.remove();onGo()}else if(e.target.closest('[data-cedit]')){w.remove();onEdit()}else if(e.target===w)w.remove()});
     w.addEventListener('change',e=>{if(e.target.matches('[data-kskip]'))try{localStorage.setItem(CKKEY,e.target.checked?'1':'0')}catch(_){}})}
-  function markW(id){markVisited(WF[id].c);if(CV)renderCountry()}
+  function markW(id){const c=WF[id].c,isNew=markWDone(c,id),had=VISITED.includes(c);markVisited(c);
+    if(isNew&&!had&&!VISITED.includes(c)){const n=cDone(c).length,need=cNeed(c);setTimeout(()=>toast(T(CPT.toast)((L.kf.cty[c]||{}).n||c,n,need)),300)}
+    renderCProg();if(CV)renderCountry()}
+  /* Map: stamp progress for every country (n of the fortunes its stamp needs) */
+  let CPT_=null;const CPT={get t(){return cpt().t},get h(){return cpt().h},get toast(){return cpt().toast},get got(){return cpt().got}};
+  function cpt(){return CPT_||(CPT_={t:NM('나라별 도장 모으기','Stamps by country','国別スタンプ','各国印章','နိုင်ငံအလိုက် တံဆိပ်'),
+    h:NM('운세 3개를 보면 그 나라 도장 1개','3 fortunes from a country = 1 stamp','占い3つでその国のスタンプ1つ','体验3种占卜＝1枚该国印章','ဗေဒင် ၃ မျိုး = တံဆိပ် ၁ ခု'),
+    got:NM('도장 받음','Stamped','スタンプ獲得','已盖章','တံဆိပ်ရပြီ'),
+    toast:NM((c,n,t)=>`${c} 운세 ${n}/${t} · 도장까지 ${t-n}개 남았어요`,(c,n,t)=>`${c} fortunes ${n}/${t} · ${t-n} more for the stamp`,(c,n,t)=>`${c}の占い ${n}/${t}・スタンプまであと${t-n}つ`,(c,n,t)=>`${c}占卜 ${n}/${t} · 再体验${t-n}种即可盖章`,(c,n,t)=>`${c} ဗေဒင် ${n}/${t} · တံဆိပ်ရဖို့ ${t-n} ခု ကျန်`)})}
+  function renderCProg(){const el=$('#cprog');if(!el)return;
+    el.innerHTML=`<p class="prog-t">${T(CPT.t)} <b>${VISITED.length}</b> / ${STAMPS.length}</p><p class="prog-h">${T(CPT.h)}</p><div class="cgrid">${STAMPS.map(st=>{const c=st.id,n=Math.min(cDone(c).length,cNeed(c)),need=cNeed(c),ok=VISITED.includes(c);
+      return `<button type="button" class="cpc${ok?' done':''}" data-st="${c}"><span class="cpc-n">${esc((L.kf.cty[c]||{}).n||c)}</span><span class="cpc-c">${ok?'✓ '+T(CPT.got):n+' / '+need}</span><i><em style="width:${(n/need*100).toFixed(0)}%"></em></i></button>`}).join('')}</div>`}
   function kBack(){const s=stepsOf(K.m),i=s.indexOf(K.step);if(i<=0){closeK();return}
     if(K.step==='res'&&K.m==='yut'){K.yut=null;K.step='intro'}else if((K.step==='res'||K.step==='in')&&BIRTH&&s.includes('ok')&&!skipCheck())K.step='ok';else if(K.step==='in'||K.step==='ok'){K.step='intro'}else K.step=s[i-1];renderK()}
   $('#kv-back').onclick=back;
@@ -4986,6 +5031,62 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     const em=$('#au-email');if(em)ST.email=em.value;loginScreen()});
   /* --- settings: account, display, news, my data, about --- */
   const PKEY='fn-prefs';let PREF={fs:0,motion:false};try{PREF={...PREF,...JSON.parse(localStorage.getItem(PKEY)||'{}')}}catch(e){}
+  /* ===== Share my fortunes: (c) each country's fortunes I've done, (r) each country's overall report.
+     Tap an item to show Instagram / Facebook / KakaoTalk / LINE / Copy.
+     Facebook and LINE have public share URLs; KakaoTalk needs a Kakao JS key (not set yet) and Instagram has no web share URL,
+     so those two use the phone's share sheet when there is one, otherwise copy the text with a hint. */
+  let SH_=null;const SH=new Proxy({},{get:(_,k)=>(SH_||(SH_={
+    btnC:NM('나라 운세 공유하기','Share country fortunes','国別の占いをシェア','分享各国运势','နိုင်ငံ ဗေဒင် မျှဝေမယ်'),
+    btnR:NM('종합리포트 공유하기','Share overall reports','総合レポートをシェア','分享综合报告','စုစုပေါင်း အစီရင်ခံစာ မျှဝေမယ်'),
+    subC:NM('내가 본 운세를 나라별로 모았어요. 공유할 운세를 눌러 주세요.','Your fortunes, grouped by country. Tap one to share it.','これまでの占いを国別にまとめました。シェアしたい占いをタップしてください。','按国家整理了你看过的运势，点一下即可分享。','ကြည့်ခဲ့တဲ့ ဗေဒင်တွေကို နိုင်ငံအလိုက် စုထားပါတယ်။ မျှဝေချင်တာကို နှိပ်ပါ။'),
+    subR:NM('나라마다 운세 3개를 모으면 종합 리포트가 열려요. 공유할 리포트를 눌러 주세요.','Each country’s report opens after 3 of its fortunes. Tap one to share it.','国ごとに占いを3つ集めると総合レポートが開きます。シェアしたいレポートをタップしてください。','每个国家集齐3种占卜即可开启综合报告，点一下即可分享。','နိုင်ငံတစ်ခုစီမှာ ဗေဒင် ၃ ခု စုရင် အစီရင်ခံစာ ပွင့်ပါတယ်။'),
+    empty:NM('아직 본 운세가 없어요. 세계 지도에서 운세를 먼저 봐 주세요.','No fortunes yet. Try one from the world map first.','まだ占いがありません。まず世界地図から占ってみましょう。','还没有看过运势，先从世界地图开始吧。','ဗေဒင် မကြည့်ရသေးပါ။ ကမ္ဘာ့မြေပုံကနေ စကြည့်ပါ။'),
+    cnt:NM(n=>`${n}개`,n=>`${n}`,n=>`${n}件`,n=>`${n}种`,n=>`${n} ခု`),
+    lock:NM((n,r)=>`운세 ${r-n}개를 더 보면 열려요`,(n,r)=>`Opens after ${r-n} more`,(n,r)=>`あと${r-n}つで開きます`,(n,r)=>`再看${r-n}种即可开启`,(n,r)=>`နောက်ထပ် ${r-n} ခု ကြည့်ရင် ပွင့်မယ်`),
+    ins:NM('인스타그램','Instagram','Instagram','Instagram','Instagram'),fb:NM('페이스북','Facebook','Facebook','Facebook','Facebook'),
+    kakao:NM('카카오톡','KakaoTalk','カカオトーク','KakaoTalk','KakaoTalk'),line:NM('라인','LINE','LINE','LINE','LINE'),copy:NM('복사하기','Copy','コピー','复制','ကူးမယ်'),
+    copied:NM('복사했어요. 원하는 곳에 붙여 넣어 주세요.','Copied. Paste it anywhere.','コピーしました。好きな場所に貼り付けてください。','已复制，可以粘贴到任何地方。','ကူးပြီးပါပြီ။'),
+    pasteK:NM('복사했어요. 카카오톡 대화창에 붙여 넣어 주세요.','Copied. Paste it into a KakaoTalk chat.','コピーしました。カカオトークのトークに貼り付けてください。','已复制，请粘贴到KakaoTalk聊天中。','ကူးပြီးပါပြီ။ KakaoTalk မှာ ကပ်ပါ။'),
+    pasteI:NM('복사했어요. 인스타그램 DM이나 스토리에 붙여 넣어 주세요.','Copied. Paste it into an Instagram DM or story.','コピーしました。InstagramのDMやストーリーズに貼り付けてください。','已复制，请粘贴到Instagram私信或快拍中。','ကူးပြီးပါပြီ။ Instagram DM ထဲ ကပ်ပါ။'),
+    fbNo:NM('페이스북은 링크가 있어야 공유돼요. 대신 내용을 복사했어요.','Facebook needs a link to share, so the text was copied instead.','Facebookはリンクがないとシェアできないため、内容をコピーしました。','Facebook需要链接才能分享，已改为复制内容。','Facebook အတွက် လင့်ခ် လိုပါတယ်။ စာသားကို ကူးထားပါတယ်။'),
+    mText:NM((c,m,l,k)=>`내가 본 ${c} 운세 · ${m}\n“${l}”\n${k}`,(c,m,l,k)=>`My ${c} fortune · ${m}\n“${l}”\n${k}`,(c,m,l,k)=>`私の${c}の占い・${m}\n「${l}」\n${k}`,(c,m,l,k)=>`我的${c}运势 · ${m}\n“${l}”\n${k}`,(c,m,l,k)=>`ကျွန်ုပ်ရဲ့ ${c} ဗေဒင် · ${m}\n“${l}”\n${k}`)
+  }))[k]});
+  const plain=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  const mName=id=>id==='saju'?natName('saju',L.kf.sajuN):kTitle(id),cName=c=>(L.kf.cty[c]||{}).n||c;
+  const kwTags=o=>(o&&o.kw||[]).map(k=>'#'+(L.kf.kw[k]||k).replace(/\s+/g,'')).join(' ');
+  const shUrl=(kind,tg)=>HOSTED?`${location.origin}/?utm_source=share_${kind}&utm_medium=${tg}`:'';
+  const SHI={ins:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    fb:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg>',
+    kakao:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7S17 4 12 4z"/></svg>',
+    line:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3.5c-5 0-9 3.3-9 7.3 0 3.6 3.2 6.6 7.5 7.2.3.1.7.2.8.5.1.2.1.6 0 .8l-.1.8c0 .2-.2.9.8.5s5.4-3.2 7.4-5.5C20.8 13.6 21 12.2 21 10.8c0-4-4-7.3-9-7.3z"/></svg>',
+    copy:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>'};
+  const shRow=()=>`<div class="shs-row">${['ins','fb','kakao','line','copy'].map(k=>`<button type="button" class="shs-t shs-${k}" data-sht="${k}"><i>${SHI[k]}</i><span>${t(SH[k])}</span></button>`).join('')}</div>`;
+  function shItemsC(){return STAMPS.map(st=>{const c=st.id,ids=cDone(c);if(!ids.length)return '';
+    return `<section class="shs-c"><h4>${esc(cName(c))} <small>${t(SH.cnt)(ids.length)}</small></h4><ul>${ids.map(id=>{const o=RES[c]&&RES[c][id],ln=o?plain(lineOf(o)):'';
+      return `<li><button type="button" class="shs-i" data-shi="${c}|${id}" aria-expanded="false"><b>${esc(mName(id))}</b>${ln?`<span>${esc(ln)}</span>`:''}</button></li>`}).join('')}</ul></section>`}).join('')}
+  function shItemsR(){return STAMPS.map(st=>{const c=st.id;if(!cDone(c).length)return '';const r=rpReq(c),n=Math.min(rpDone(c).length,r),u=isUnlocked(c);
+    if(!u)return `<section class="shs-c"><h4>${esc(cName(c))}</h4><ul><li><div class="shs-i off"><b>${esc(cf(L.kf.rpCardT,c))}</b><span>🔒 ${t(SH.lock)(n,r)}</span></div></li></ul></section>`;
+    const R2=buildReport(c);return `<section class="shs-c"><h4>${esc(cName(c))}</h4><ul><li><button type="button" class="shs-i" data-shr="${c}" aria-expanded="false"><b>${esc(cf(L.kf.rpCardT,c))}</b><span>${esc(plain(cf(L.kf.rpLine[R2.top],c)))}</span></button></li></ul></section>`}).join('')}
+  function shText(it){if(it.dataset.shr){const c=it.dataset.shr,R2=buildReport(c);return plain(cf(L.kf.rpShareText(cf(L.kf.rpLine[R2.top],c),kwTags(R2.o)),c))}
+    const [c,id]=it.dataset.shi.split('|'),o=RES[c]&&RES[c][id];return t(SH.mText)(cName(c),mName(id),o?plain(lineOf(o)):'',kwTags(o))+'\nFortunaut'}
+  async function clip(s){try{await navigator.clipboard.writeText(s);return true}catch(e){try{const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(_){return false}}}
+  async function sheetShare(text,url){if(await nativeShare(text,url))return true;
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Fortunaut',text,url:url||undefined});return true}catch(e){if(e&&e.name==='AbortError')return true}}return false}
+  async function shareTo(tg,text,kind){const url=shUrl(kind,tg),full=url?text+'\n'+url:text;ev('share',{method:kind==='r'?'report_all':'country_method',target:tg});
+    if(tg==='fb'){if(url){openExternal('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url));return}toast(await clip(full)?t(SH.fbNo):L.toastCopyFail);return}
+    if(tg==='line'){openExternal('https://line.me/R/share?text='+encodeURIComponent(full));return}
+    if(tg==='kakao'||tg==='ins'){if(await sheetShare(text,url))return;toast(await clip(full)?t(tg==='kakao'?SH.pasteK:SH.pasteI):L.toastCopyFail);return}
+    toast(await clip(full)?t(SH.copied):L.toastCopyFail)}
+  function openShare(kind){const body=kind==='r'?shItemsR():shItemsC(),w=document.createElement('div');w.className='fn-cf shs-w';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+    w.innerHTML=`<div class="fn-cf-box shs"><div class="shs-h"><h3>${t(kind==='r'?SH.btnR:SH.btnC)}</h3><button type="button" class="shs-x" data-shx aria-label="${esc(L.close||'Close')}">×</button></div>
+      <p class="ck-s">${t(kind==='r'?SH.subR:SH.subC)}</p><div class="shs-list">${body||`<p class="shs-empty">${t(SH.empty)}</p>`}</div></div>`;
+    document.body.appendChild(w);ev('share_sheet',{kind});
+    const close=()=>{w.remove();document.removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc_);
+    w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-shx]')){close();return}
+      const tb=e.target.closest('[data-sht]');if(tb){const it=tb.closest('li').querySelector('.shs-i');shareTo(tb.dataset.sht,shText(it),kind);return}
+      const it=e.target.closest('button.shs-i');if(!it)return;const li=it.closest('li'),open=li.querySelector('.shs-row');
+      w.querySelectorAll('.shs-row').forEach(r=>{r.remove()});w.querySelectorAll('.shs-i[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));
+      if(!open){li.insertAdjacentHTML('beforeend',shRow());it.setAttribute('aria-expanded','true')}})}
   const applyPrefs=()=>{document.body.style.zoom=['',1.1,1.22][PREF.fs]||'';document.documentElement.classList.toggle('reduce-motion',!!PREF.motion)};applyPrefs();
   const savePref=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PREF))}catch(e){}applyPrefs()};
   const addYears=(iso,n)=>{const d=new Date(iso);d.setFullYear(d.getFullYear()+n);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
@@ -5000,10 +5101,11 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
         <label class="au-c"><input type="checkbox" data-smotion${PREF.motion?' checked':''}><span>${t(AT.motion)}</span></label>
         <label class="au-c"><input type="checkbox" data-sskip${(()=>{try{return localStorage.getItem('fn-skipcheck')==='1'}catch(e){return false}})()?' checked':''}><span>${t(AT.skipck)}</span></label></div>
       <p class="cv-sec">${t(AT.setNews)}</p><div class="kcatline">${ACC?`<label class="au-c"><input type="checkbox" data-smkt${mk?' checked':''}><span>${mk?t(AT.mktOn(String(mkAt).slice(0,10))):t(AT.mktOff)}</span><button type="button" class="au-v" data-sdoc="mconsent">${t(AT.view)}</button></label>${mk?`<p class="r-note">${t(AT.mktRe(addYears(mkAt,2)))}</p>`:''}`:`<p class="r-note">${t(AT.mktNeedLogin)}</p>`}</div>
-      <p class="cv-sec">${t(AT.setMyData)}</p><div class="kcatline"><button type="button" class="kghost" data-sexp>${t(AT.exp)}</button>${ACC?`<button type="button" class="kghost sdanger" data-sau="del">${t(AT.delAcc)}</button>`:''}</div>
+      <p class="cv-sec">${t(AT.setMyData)}</p><div class="kcatline"><button type="button" class="kghost" data-shopen="c">${t(SH.btnC)}</button><button type="button" class="kghost" data-shopen="r">${t(SH.btnR)}</button><button type="button" class="kghost" data-sexp>${t(AT.exp)}</button>${ACC?`<button type="button" class="kghost sdanger" data-sau="del">${t(AT.delAcc)}</button>`:''}</div>
       ${IS_APP?'':`<p class="cv-sec">${t(AT.setApp)}</p><div class="kcatline">${IS_STANDALONE?`<p>${t(AT.installed)}</p>`:IS_IOS?`<p>${t(AT.iosHow)}</p>`:`<button type="button" class="kghost" data-sinstall>${t(AT.install)}</button>`}</div>`}
       <p class="cv-sec">${t(AT.setAbout)}</p><div class="kcatline slinks"><button type="button" class="kghost" data-sdoc="policy"><b>${t(AT.policy)}</b></button><button type="button" class="kghost" data-sdoc="terms">${t(AT.terms)}</button><button type="button" class="kghost" data-sdoc="oss">${t(AT.oss)}</button><p class="r-note">${t(AT.contact)}: ${esc(LEGAL.email)} · ${t(AT.ver)} ${LEGAL.ver}</p></div>`)};
   svBody.addEventListener('click',e=>{const x=e.target;
+    const so=x.closest('[data-shopen]');if(so){openShare(so.dataset.shopen);return}
     const a=x.closest('[data-sau]');if(a){const k=a.dataset.sau;if(k==='login'||k==='info')openAuth();else if(k==='out')confirmLogout();else if(k==='del'){askConfirm(t(AT.delQ),true).then(ok=>{if(!ok)return;saveAcc(null);ev('account_deleted');toast(t(AT.deleted));renderSet()})}return}
     if(x.closest('[data-sinstall]')){if(INSTALL_EVT){INSTALL_EVT.prompt();INSTALL_EVT.userChoice.then(c=>{ev('pwa_install',{outcome:c&&c.outcome});INSTALL_EVT=null;renderSet()}).catch(()=>{})}else toast(t(AT.noInstall));return}
     const f=x.closest('[data-sfs]');if(f){PREF.fs=+f.dataset.sfs;savePref();renderSet();return}
@@ -5021,6 +5123,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   mainMenu.addEventListener('click',e=>{const b=e.target.closest('[data-mm="login"],[data-mm="logout"]');if(!b)return;e.stopImmediatePropagation();closeMenus();b.dataset.mm==='login'?(ev('menu_login',{acct:!!ACC}),openAuth()):confirmLogout()},true);
   })();
 
+  revalStamps();
   applyLang(pickLang());
   cv.classList.add('home');openCountry(firstCountry());
 })();

@@ -236,7 +236,7 @@
     preparing:cap=>`${cap} is still being prepared`,
     menuAria:'Menu',menuCountry:'Choose a country',
     progLabel:(n,t)=>`Fortune stamps collected: <b>${n}</b> / ${t}`,
-    progHint:'Goes up each time you try a different country’s fortune. Doing the same one again doesn’t count.',
+    progHint:'Try 3 different fortunes from one country to earn its stamp. Doing the same one again doesn’t count.',
     progToast:(n,t)=>`New stamp! ${n} / ${t} fortunes collected`
   };
   I18N.en.kf={
@@ -323,5 +323,5 @@
       happy:['The more you express yourself today, the better you feel.','Rest quietly today and recharge.'],
       family:['A good day to get help from family. Share what worries you.','Listen to your family all the way through today.'],
       future:['Helpful energy comes in today. Write down a new plan.','Gather information today rather than making big decisions.']},
-    krLabel:(n,t)=>`Korean fortune stamps <b>${n}</b> / ${t}`,krToast:(n,t)=>`Korean fortune stamp added (${n}/${t})`
+    krLabel:(n,t)=>`Korean fortunes tried <b>${n}</b> / ${t}`,krToast:(n,t)=>`Korean fortune tried (${n}/${t})`
   };

@@ -186,6 +186,62 @@
     const em=$('#au-email');if(em)ST.email=em.value;loginScreen()});
   /* --- settings: account, display, news, my data, about --- */
   const PKEY='fn-prefs';let PREF={fs:0,motion:false};try{PREF={...PREF,...JSON.parse(localStorage.getItem(PKEY)||'{}')}}catch(e){}
+  /* ===== Share my fortunes: (c) each country's fortunes I've done, (r) each country's overall report.
+     Tap an item to show Instagram / Facebook / KakaoTalk / LINE / Copy.
+     Facebook and LINE have public share URLs; KakaoTalk needs a Kakao JS key (not set yet) and Instagram has no web share URL,
+     so those two use the phone's share sheet when there is one, otherwise copy the text with a hint. */
+  let SH_=null;const SH=new Proxy({},{get:(_,k)=>(SH_||(SH_={
+    btnC:NM('나라 운세 공유하기','Share country fortunes','国別の占いをシェア','分享各国运势','နိုင်ငံ ဗေဒင် မျှဝေမယ်'),
+    btnR:NM('종합리포트 공유하기','Share overall reports','総合レポートをシェア','分享综合报告','စုစုပေါင်း အစီရင်ခံစာ မျှဝေမယ်'),
+    subC:NM('내가 본 운세를 나라별로 모았어요. 공유할 운세를 눌러 주세요.','Your fortunes, grouped by country. Tap one to share it.','これまでの占いを国別にまとめました。シェアしたい占いをタップしてください。','按国家整理了你看过的运势，点一下即可分享。','ကြည့်ခဲ့တဲ့ ဗေဒင်တွေကို နိုင်ငံအလိုက် စုထားပါတယ်။ မျှဝေချင်တာကို နှိပ်ပါ။'),
+    subR:NM('나라마다 운세 3개를 모으면 종합 리포트가 열려요. 공유할 리포트를 눌러 주세요.','Each country’s report opens after 3 of its fortunes. Tap one to share it.','国ごとに占いを3つ集めると総合レポートが開きます。シェアしたいレポートをタップしてください。','每个国家集齐3种占卜即可开启综合报告，点一下即可分享。','နိုင်ငံတစ်ခုစီမှာ ဗေဒင် ၃ ခု စုရင် အစီရင်ခံစာ ပွင့်ပါတယ်။'),
+    empty:NM('아직 본 운세가 없어요. 세계 지도에서 운세를 먼저 봐 주세요.','No fortunes yet. Try one from the world map first.','まだ占いがありません。まず世界地図から占ってみましょう。','还没有看过运势，先从世界地图开始吧。','ဗေဒင် မကြည့်ရသေးပါ။ ကမ္ဘာ့မြေပုံကနေ စကြည့်ပါ။'),
+    cnt:NM(n=>`${n}개`,n=>`${n}`,n=>`${n}件`,n=>`${n}种`,n=>`${n} ခု`),
+    lock:NM((n,r)=>`운세 ${r-n}개를 더 보면 열려요`,(n,r)=>`Opens after ${r-n} more`,(n,r)=>`あと${r-n}つで開きます`,(n,r)=>`再看${r-n}种即可开启`,(n,r)=>`နောက်ထပ် ${r-n} ခု ကြည့်ရင် ပွင့်မယ်`),
+    ins:NM('인스타그램','Instagram','Instagram','Instagram','Instagram'),fb:NM('페이스북','Facebook','Facebook','Facebook','Facebook'),
+    kakao:NM('카카오톡','KakaoTalk','カカオトーク','KakaoTalk','KakaoTalk'),line:NM('라인','LINE','LINE','LINE','LINE'),copy:NM('복사하기','Copy','コピー','复制','ကူးမယ်'),
+    copied:NM('복사했어요. 원하는 곳에 붙여 넣어 주세요.','Copied. Paste it anywhere.','コピーしました。好きな場所に貼り付けてください。','已复制，可以粘贴到任何地方。','ကူးပြီးပါပြီ။'),
+    pasteK:NM('복사했어요. 카카오톡 대화창에 붙여 넣어 주세요.','Copied. Paste it into a KakaoTalk chat.','コピーしました。カカオトークのトークに貼り付けてください。','已复制，请粘贴到KakaoTalk聊天中。','ကူးပြီးပါပြီ။ KakaoTalk မှာ ကပ်ပါ။'),
+    pasteI:NM('복사했어요. 인스타그램 DM이나 스토리에 붙여 넣어 주세요.','Copied. Paste it into an Instagram DM or story.','コピーしました。InstagramのDMやストーリーズに貼り付けてください。','已复制，请粘贴到Instagram私信或快拍中。','ကူးပြီးပါပြီ။ Instagram DM ထဲ ကပ်ပါ။'),
+    fbNo:NM('페이스북은 링크가 있어야 공유돼요. 대신 내용을 복사했어요.','Facebook needs a link to share, so the text was copied instead.','Facebookはリンクがないとシェアできないため、内容をコピーしました。','Facebook需要链接才能分享，已改为复制内容。','Facebook အတွက် လင့်ခ် လိုပါတယ်။ စာသားကို ကူးထားပါတယ်။'),
+    mText:NM((c,m,l,k)=>`내가 본 ${c} 운세 · ${m}\n“${l}”\n${k}`,(c,m,l,k)=>`My ${c} fortune · ${m}\n“${l}”\n${k}`,(c,m,l,k)=>`私の${c}の占い・${m}\n「${l}」\n${k}`,(c,m,l,k)=>`我的${c}运势 · ${m}\n“${l}”\n${k}`,(c,m,l,k)=>`ကျွန်ုပ်ရဲ့ ${c} ဗေဒင် · ${m}\n“${l}”\n${k}`)
+  }))[k]});
+  const plain=h=>String(h||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  const mName=id=>id==='saju'?natName('saju',L.kf.sajuN):kTitle(id),cName=c=>(L.kf.cty[c]||{}).n||c;
+  const kwTags=o=>(o&&o.kw||[]).map(k=>'#'+(L.kf.kw[k]||k).replace(/\s+/g,'')).join(' ');
+  const shUrl=(kind,tg)=>HOSTED?`${location.origin}/?utm_source=share_${kind}&utm_medium=${tg}`:'';
+  const SHI={ins:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    fb:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg>',
+    kakao:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9l-.9 3.3c-.1.3.3.6.6.4l3.9-2.6c.4 0 .8.1 1.2.1 5 0 9-3.1 9-7S17 4 12 4z"/></svg>',
+    line:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 3.5c-5 0-9 3.3-9 7.3 0 3.6 3.2 6.6 7.5 7.2.3.1.7.2.8.5.1.2.1.6 0 .8l-.1.8c0 .2-.2.9.8.5s5.4-3.2 7.4-5.5C20.8 13.6 21 12.2 21 10.8c0-4-4-7.3-9-7.3z"/></svg>',
+    copy:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>'};
+  const shRow=()=>`<div class="shs-row">${['ins','fb','kakao','line','copy'].map(k=>`<button type="button" class="shs-t shs-${k}" data-sht="${k}"><i>${SHI[k]}</i><span>${t(SH[k])}</span></button>`).join('')}</div>`;
+  function shItemsC(){return STAMPS.map(st=>{const c=st.id,ids=cDone(c);if(!ids.length)return '';
+    return `<section class="shs-c"><h4>${esc(cName(c))} <small>${t(SH.cnt)(ids.length)}</small></h4><ul>${ids.map(id=>{const o=RES[c]&&RES[c][id],ln=o?plain(lineOf(o)):'';
+      return `<li><button type="button" class="shs-i" data-shi="${c}|${id}" aria-expanded="false"><b>${esc(mName(id))}</b>${ln?`<span>${esc(ln)}</span>`:''}</button></li>`}).join('')}</ul></section>`}).join('')}
+  function shItemsR(){return STAMPS.map(st=>{const c=st.id;if(!cDone(c).length)return '';const r=rpReq(c),n=Math.min(rpDone(c).length,r),u=isUnlocked(c);
+    if(!u)return `<section class="shs-c"><h4>${esc(cName(c))}</h4><ul><li><div class="shs-i off"><b>${esc(cf(L.kf.rpCardT,c))}</b><span>🔒 ${t(SH.lock)(n,r)}</span></div></li></ul></section>`;
+    const R2=buildReport(c);return `<section class="shs-c"><h4>${esc(cName(c))}</h4><ul><li><button type="button" class="shs-i" data-shr="${c}" aria-expanded="false"><b>${esc(cf(L.kf.rpCardT,c))}</b><span>${esc(plain(cf(L.kf.rpLine[R2.top],c)))}</span></button></li></ul></section>`}).join('')}
+  function shText(it){if(it.dataset.shr){const c=it.dataset.shr,R2=buildReport(c);return plain(cf(L.kf.rpShareText(cf(L.kf.rpLine[R2.top],c),kwTags(R2.o)),c))}
+    const [c,id]=it.dataset.shi.split('|'),o=RES[c]&&RES[c][id];return t(SH.mText)(cName(c),mName(id),o?plain(lineOf(o)):'',kwTags(o))+'\nFortunaut'}
+  async function clip(s){try{await navigator.clipboard.writeText(s);return true}catch(e){try{const a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(_){return false}}}
+  async function sheetShare(text,url){if(await nativeShare(text,url))return true;
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'Fortunaut',text,url:url||undefined});return true}catch(e){if(e&&e.name==='AbortError')return true}}return false}
+  async function shareTo(tg,text,kind){const url=shUrl(kind,tg),full=url?text+'\n'+url:text;ev('share',{method:kind==='r'?'report_all':'country_method',target:tg});
+    if(tg==='fb'){if(url){openExternal('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url));return}toast(await clip(full)?t(SH.fbNo):L.toastCopyFail);return}
+    if(tg==='line'){openExternal('https://line.me/R/share?text='+encodeURIComponent(full));return}
+    if(tg==='kakao'||tg==='ins'){if(await sheetShare(text,url))return;toast(await clip(full)?t(tg==='kakao'?SH.pasteK:SH.pasteI):L.toastCopyFail);return}
+    toast(await clip(full)?t(SH.copied):L.toastCopyFail)}
+  function openShare(kind){const body=kind==='r'?shItemsR():shItemsC(),w=document.createElement('div');w.className='fn-cf shs-w';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+    w.innerHTML=`<div class="fn-cf-box shs"><div class="shs-h"><h3>${t(kind==='r'?SH.btnR:SH.btnC)}</h3><button type="button" class="shs-x" data-shx aria-label="${esc(L.close||'Close')}">×</button></div>
+      <p class="ck-s">${t(kind==='r'?SH.subR:SH.subC)}</p><div class="shs-list">${body||`<p class="shs-empty">${t(SH.empty)}</p>`}</div></div>`;
+    document.body.appendChild(w);ev('share_sheet',{kind});
+    const close=()=>{w.remove();document.removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc_);
+    w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-shx]')){close();return}
+      const tb=e.target.closest('[data-sht]');if(tb){const it=tb.closest('li').querySelector('.shs-i');shareTo(tb.dataset.sht,shText(it),kind);return}
+      const it=e.target.closest('button.shs-i');if(!it)return;const li=it.closest('li'),open=li.querySelector('.shs-row');
+      w.querySelectorAll('.shs-row').forEach(r=>{r.remove()});w.querySelectorAll('.shs-i[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));
+      if(!open){li.insertAdjacentHTML('beforeend',shRow());it.setAttribute('aria-expanded','true')}})}
   const applyPrefs=()=>{document.body.style.zoom=['',1.1,1.22][PREF.fs]||'';document.documentElement.classList.toggle('reduce-motion',!!PREF.motion)};applyPrefs();
   const savePref=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PREF))}catch(e){}applyPrefs()};
   const addYears=(iso,n)=>{const d=new Date(iso);d.setFullYear(d.getFullYear()+n);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
@@ -200,10 +256,11 @@
         <label class="au-c"><input type="checkbox" data-smotion${PREF.motion?' checked':''}><span>${t(AT.motion)}</span></label>
         <label class="au-c"><input type="checkbox" data-sskip${(()=>{try{return localStorage.getItem('fn-skipcheck')==='1'}catch(e){return false}})()?' checked':''}><span>${t(AT.skipck)}</span></label></div>
       <p class="cv-sec">${t(AT.setNews)}</p><div class="kcatline">${ACC?`<label class="au-c"><input type="checkbox" data-smkt${mk?' checked':''}><span>${mk?t(AT.mktOn(String(mkAt).slice(0,10))):t(AT.mktOff)}</span><button type="button" class="au-v" data-sdoc="mconsent">${t(AT.view)}</button></label>${mk?`<p class="r-note">${t(AT.mktRe(addYears(mkAt,2)))}</p>`:''}`:`<p class="r-note">${t(AT.mktNeedLogin)}</p>`}</div>
-      <p class="cv-sec">${t(AT.setMyData)}</p><div class="kcatline"><button type="button" class="kghost" data-sexp>${t(AT.exp)}</button>${ACC?`<button type="button" class="kghost sdanger" data-sau="del">${t(AT.delAcc)}</button>`:''}</div>
+      <p class="cv-sec">${t(AT.setMyData)}</p><div class="kcatline"><button type="button" class="kghost" data-shopen="c">${t(SH.btnC)}</button><button type="button" class="kghost" data-shopen="r">${t(SH.btnR)}</button><button type="button" class="kghost" data-sexp>${t(AT.exp)}</button>${ACC?`<button type="button" class="kghost sdanger" data-sau="del">${t(AT.delAcc)}</button>`:''}</div>
       ${IS_APP?'':`<p class="cv-sec">${t(AT.setApp)}</p><div class="kcatline">${IS_STANDALONE?`<p>${t(AT.installed)}</p>`:IS_IOS?`<p>${t(AT.iosHow)}</p>`:`<button type="button" class="kghost" data-sinstall>${t(AT.install)}</button>`}</div>`}
       <p class="cv-sec">${t(AT.setAbout)}</p><div class="kcatline slinks"><button type="button" class="kghost" data-sdoc="policy"><b>${t(AT.policy)}</b></button><button type="button" class="kghost" data-sdoc="terms">${t(AT.terms)}</button><button type="button" class="kghost" data-sdoc="oss">${t(AT.oss)}</button><p class="r-note">${t(AT.contact)}: ${esc(LEGAL.email)} · ${t(AT.ver)} ${LEGAL.ver}</p></div>`)};
   svBody.addEventListener('click',e=>{const x=e.target;
+    const so=x.closest('[data-shopen]');if(so){openShare(so.dataset.shopen);return}
     const a=x.closest('[data-sau]');if(a){const k=a.dataset.sau;if(k==='login'||k==='info')openAuth();else if(k==='out')confirmLogout();else if(k==='del'){askConfirm(t(AT.delQ),true).then(ok=>{if(!ok)return;saveAcc(null);ev('account_deleted');toast(t(AT.deleted));renderSet()})}return}
     if(x.closest('[data-sinstall]')){if(INSTALL_EVT){INSTALL_EVT.prompt();INSTALL_EVT.userChoice.then(c=>{ev('pwa_install',{outcome:c&&c.outcome});INSTALL_EVT=null;renderSet()}).catch(()=>{})}else toast(t(AT.noInstall));return}
     const f=x.closest('[data-sfs]');if(f){PREF.fs=+f.dataset.sfs;savePref();renderSet();return}

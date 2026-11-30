@@ -470,13 +470,21 @@
   /* Stamp progress: distinct fortune methods this viewer has completed, out of all stamps. Kept per device in localStorage. */
   const VKEY='fated-stamps';let VISITED=[];
   try{const v=JSON.parse(localStorage.getItem(VKEY)||'[]');if(Array.isArray(v))VISITED=v.filter(id=>STAMPS.some(s=>s.id===id))}catch(e){}
-  function markVisited(id){if(VISITED.includes(id))return;VISITED.push(id);
+  /* A country's stamp needs STAMP_N different fortunes of that country (fewer if it has fewer open fortunes yet). */
+  const STAMP_N=3,WDKEY='fn-wdone';let WDONE={};
+  try{const v=JSON.parse(localStorage.getItem(WDKEY)||'{}');if(v&&typeof v==='object')WDONE=v}catch(e){}
+  function cOpen(c){return countryMethodsAll(c).filter(k=>WF[k]?!WF[k].soon:(k==='saju'||!!KOPEN[k]))}
+  function cDone(c){const o=cOpen(c),s=new Set(c==='KOR'?KDONE:(WDONE[c]||[]));if(RES[c])Object.keys(RES[c]).forEach(k=>s.add(k));return o.filter(k=>s.has(k))}
+  function cNeed(c){return Math.max(1,Math.min(STAMP_N,cOpen(c).length))}
+  function markWDone(c,id){const a=WDONE[c]=WDONE[c]||[];if(a.includes(id))return false;a.push(id);try{localStorage.setItem(WDKEY,JSON.stringify(WDONE))}catch(e){}return true}
+  function revalStamps(){const v=VISITED.filter(c=>cDone(c).length>=cNeed(c));if(v.length!==VISITED.length){VISITED=v;try{localStorage.setItem(VKEY,JSON.stringify(VISITED))}catch(e){}}}
+  function markVisited(id){if(VISITED.includes(id))return;if(cDone(id).length<cNeed(id)){renderCProg();return}VISITED.push(id);
     try{localStorage.setItem(VKEY,JSON.stringify(VISITED))}catch(e){}
-    ev('stamp_new',{country:id,count:VISITED.length});toast(L.progToast(VISITED.length,STAMPS.length));renderProg()}
+    ev('stamp_new',{country:id,count:VISITED.length});toast(L.progToast(VISITED.length,STAMPS.length));renderProg();renderCProg()}
   function renderProg(){const n=VISITED.length,t=STAMPS.length;
     $('#prog-t').innerHTML=L.progLabel(n,t);$('#prog-fill').style.width=(n/t*100).toFixed(1)+'%'}
   function renderMap(){
-    renderProg();renderKProg();
+    renderProg();renderKProg();renderCProg();
     $('#mlead').innerHTML=STAMPS.map(st=>{const [ax,ay]=st.anchor,[sx,sy]=st.at,dx=sx-ax,dy=sy-ay,Ln=Math.hypot(dx,dy),r=st.img?30:24;
       return (Ln>r+2?`<line x1="${ax}" y1="${ay}" x2="${(sx-dx/Ln*r).toFixed(1)}" y2="${(sy-dy/Ln*r).toFixed(1)}"/>`:'')+`<circle cx="${ax}" cy="${ay}" r="3.2"/>`}).join('');
     $('#mstamps').innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),sz=st.img?64:50,nm=(L.kf.cty[st.id]||{}).n||st.id;
@@ -622,6 +630,7 @@
   $('.logo').onclick=goHome;
 
 /*@@AUTH@@*/
+  revalStamps();
   applyLang(pickLang());
   cv.classList.add('home');openCountry(firstCountry());
 })();

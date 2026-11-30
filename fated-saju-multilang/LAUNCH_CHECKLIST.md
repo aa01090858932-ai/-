@@ -33,3 +33,5 @@
 
 - [ ] **[대표]** main 반영 및 Vercel 배포 시점.
 - [ ] **[Claude]** 출시 직전 전체 QA(5개 언어 × 3개 화면 폭) 재실행.
+
+- [ ] 카카오톡 공유: Kakao Developers 앱 생성 → JavaScript 키 + 사이트 도메인 등록 → 공유 버튼을 Kakao.Share로 교체 (지금은 공유 시트/복사로 대체)

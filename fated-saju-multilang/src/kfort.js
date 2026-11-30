@@ -95,8 +95,8 @@
   /* --- Korean fortune stamps: saju + the four methods, kept per device --- */
   const KKEY='fated-kr',KSTAMPS=['saju','tti','gung','ny','yut','samjae','dang','son'];let KDONE=[];
   try{const v=JSON.parse(localStorage.getItem(KKEY)||'[]');if(Array.isArray(v))KDONE=v.filter(x=>KSTAMPS.includes(x))}catch(e){}
-  function markK(id){markVisited('KOR');if(KDONE.includes(id))return;KDONE.push(id);try{localStorage.setItem(KKEY,JSON.stringify(KDONE))}catch(e){}
-    ev('kstamp',{m:id,count:KDONE.length});setTimeout(()=>toast(L.kf.krToast(KDONE.length,KSTAMPS.length)),VISITED.length===1&&id==='saju'?2300:0);renderKProg();renderHomeK();if(CV)renderCountry()}
+  function markK(id){if(KDONE.includes(id)){markVisited('KOR');return}KDONE.push(id);try{localStorage.setItem(KKEY,JSON.stringify(KDONE))}catch(e){}markVisited('KOR');
+    ev('kstamp',{m:id,count:KDONE.length});if(!VISITED.includes('KOR')){const n=cDone('KOR').length,need=cNeed('KOR');setTimeout(()=>toast(T(CPT.toast)((L.kf.cty.KOR||{}).n||'KOR',n,need)),id==='saju'?2300:0)}else if(cDone('KOR').length>cNeed('KOR'))setTimeout(()=>toast(L.kf.krToast(KDONE.length,KSTAMPS.length)),0);renderCProg();renderKProg();renderHomeK();if(CV)renderCountry()}
   function kName(id){return id==='saju'?L.kf.sajuN:L.kf.m[id].n}
   function renderKProg(){const el=$('#kprog');if(!el)return;
     el.innerHTML=`<p class="prog-t">${L.kf.krLabel(KDONE.length,KSTAMPS.length)}</p><div class="kchips">${KSTAMPS.map(id=>`<span class="${KDONE.includes(id)?'done':''}">${KDONE.includes(id)?'✓ ':''}${kName(id)}</span>`).join('')}</div>`}
@@ -145,7 +145,18 @@
     w.innerHTML=`<div class="fn-cf-box ck">${checkCard('saju').replace('data-kconfirm','data-cgo').replace('data-kedit','data-cedit')}</div>`;document.body.appendChild(w);
     w.addEventListener('click',e=>{if(e.target.closest('[data-cgo]')){w.remove();onGo()}else if(e.target.closest('[data-cedit]')){w.remove();onEdit()}else if(e.target===w)w.remove()});
     w.addEventListener('change',e=>{if(e.target.matches('[data-kskip]'))try{localStorage.setItem(CKKEY,e.target.checked?'1':'0')}catch(_){}})}
-  function markW(id){markVisited(WF[id].c);if(CV)renderCountry()}
+  function markW(id){const c=WF[id].c,isNew=markWDone(c,id),had=VISITED.includes(c);markVisited(c);
+    if(isNew&&!had&&!VISITED.includes(c)){const n=cDone(c).length,need=cNeed(c);setTimeout(()=>toast(T(CPT.toast)((L.kf.cty[c]||{}).n||c,n,need)),300)}
+    renderCProg();if(CV)renderCountry()}
+  /* Map: stamp progress for every country (n of the fortunes its stamp needs) */
+  let CPT_=null;const CPT={get t(){return cpt().t},get h(){return cpt().h},get toast(){return cpt().toast},get got(){return cpt().got}};
+  function cpt(){return CPT_||(CPT_={t:NM('나라별 도장 모으기','Stamps by country','国別スタンプ','各国印章','နိုင်ငံအလိုက် တံဆိပ်'),
+    h:NM('운세 3개를 보면 그 나라 도장 1개','3 fortunes from a country = 1 stamp','占い3つでその国のスタンプ1つ','体验3种占卜＝1枚该国印章','ဗေဒင် ၃ မျိုး = တံဆိပ် ၁ ခု'),
+    got:NM('도장 받음','Stamped','スタンプ獲得','已盖章','တံဆိပ်ရပြီ'),
+    toast:NM((c,n,t)=>`${c} 운세 ${n}/${t} · 도장까지 ${t-n}개 남았어요`,(c,n,t)=>`${c} fortunes ${n}/${t} · ${t-n} more for the stamp`,(c,n,t)=>`${c}の占い ${n}/${t}・スタンプまであと${t-n}つ`,(c,n,t)=>`${c}占卜 ${n}/${t} · 再体验${t-n}种即可盖章`,(c,n,t)=>`${c} ဗေဒင် ${n}/${t} · တံဆိပ်ရဖို့ ${t-n} ခု ကျန်`)})}
+  function renderCProg(){const el=$('#cprog');if(!el)return;
+    el.innerHTML=`<p class="prog-t">${T(CPT.t)} <b>${VISITED.length}</b> / ${STAMPS.length}</p><p class="prog-h">${T(CPT.h)}</p><div class="cgrid">${STAMPS.map(st=>{const c=st.id,n=Math.min(cDone(c).length,cNeed(c)),need=cNeed(c),ok=VISITED.includes(c);
+      return `<button type="button" class="cpc${ok?' done':''}" data-st="${c}"><span class="cpc-n">${esc((L.kf.cty[c]||{}).n||c)}</span><span class="cpc-c">${ok?'✓ '+T(CPT.got):n+' / '+need}</span><i><em style="width:${(n/need*100).toFixed(0)}%"></em></i></button>`}).join('')}</div>`}
   function kBack(){const s=stepsOf(K.m),i=s.indexOf(K.step);if(i<=0){closeK();return}
     if(K.step==='res'&&K.m==='yut'){K.yut=null;K.step='intro'}else if((K.step==='res'||K.step==='in')&&BIRTH&&s.includes('ok')&&!skipCheck())K.step='ok';else if(K.step==='in'||K.step==='ok'){K.step='intro'}else K.step=s[i-1];renderK()}
   $('#kv-back').onclick=back;
