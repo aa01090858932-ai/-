@@ -532,3 +532,8 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .sr-hub-row.soon b{color:#6f6656}
 .art-dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px}.art-dl dt{font-weight:800;color:var(--fn-maroon,#5a1d1d);white-space:nowrap}.art-dl dd{margin:0;font-size:14px;line-height:1.6}
 @media (max-width:380px){.art-dl{grid-template-columns:1fr}.art-dl dd{margin-bottom:6px}}
+/* checkboxes everywhere: white box, red check (replaces the browser's dark default) */
+.app input[type=checkbox],.art input[type=checkbox],.fn-cf input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:20px;height:20px;margin:2px 0 0;border:1.5px solid #cbbfa6;border-radius:6px;background:#fff center/14px 14px no-repeat;cursor:pointer;vertical-align:middle;transition:border-color .15s,box-shadow .15s}
+.app input[type=checkbox]:checked,.art input[type=checkbox]:checked,.fn-cf input[type=checkbox]:checked{border-color:#d0352b;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.4l3.2 3.1L13 4.6' fill='none' stroke='%23d0352b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.app input[type=checkbox]:focus-visible,.art input[type=checkbox]:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(208,53,43,.22)}
+.app input[type=checkbox]:disabled,.art input[type=checkbox]:disabled{opacity:.5;cursor:not-allowed}
