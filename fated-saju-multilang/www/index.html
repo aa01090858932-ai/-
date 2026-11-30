@@ -869,6 +869,18 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .app input[type=checkbox]:focus-visible,.art input[type=checkbox]:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(208,53,43,.22)}
 .app input[type=checkbox]:disabled,.art input[type=checkbox]:disabled{opacity:.5;cursor:not-allowed}
 
+/* saved-info check card */
+.ck{display:flex;flex-direction:column;gap:10px}.ck h3{margin:4px 0 0;font:900 21px/1.35 var(--serif);color:var(--fn-maroon,#5a1d1d)}
+.ck-s{margin:0;color:#6f6656;font-size:14px;line-height:1.6}
+.ck-box{background:#fff;border-radius:14px;padding:4px 14px}
+.ck-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #f1eadb;font-size:14.5px}.ck-row:first-child{border-top:0}
+.ck-row span{color:#6f6656;flex:none}.ck-row b{text-align:right;color:#1d1b22;font-weight:700;overflow-wrap:anywhere}
+.ck-row.warn b{color:#b4362b}
+.ck-tip{margin:0;padding:10px 12px;border-radius:12px;background:#fbf3e2;border:1px solid #efdfb8;color:#6a5426;font-size:13px;line-height:1.6}
+.ck .cta{margin-top:6px;background:linear-gradient(180deg,#7a2a26,#5a1d1d);color:#fff}.ck-edit{width:100%}
+.ck-skip{font-size:13px;color:#6f6656;padding:6px 0 0}
+.fn-cf-box.ck{max-height:86vh;overflow-y:auto;padding:18px 16px 14px}
+
 </style>
 
 <div class="app" lang="en">
@@ -3550,7 +3562,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   const catFlow=$('#catgrid-flow');
   function renderCatFlow(){catFlow.innerHTML=catGrid(null);$('#saju-org').innerHTML=orgChip('saju')}
   catFlow.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;CAT=b.dataset.cat;ev('fortune_start',{country:'KOR',method:'saju',cat:CAT});
-    if(BIRTH&&BIRTH.gender){forms[0].fill(BIRTH);forms[0].go()}else show(3)});
+    if(BIRTH&&BIRTH.gender){if(skipCheck()){forms[0].fill(BIRTH);forms[0].go()}else checkSheet(()=>{forms[0].fill(BIRTH);forms[0].go()},()=>{forms[0].fill(BIRTH);show(3)})}else show(3)});
 
   /* --- Saju result for the five non-love categories: one category page, then the common chart pages --- */
   const GRP={'比肩':0,'劫財':0,'食神':1,'傷官':1,'偏財':2,'正財':2,'偏官':3,'正官':3,'偏印':4,'正印':4};
@@ -3631,14 +3643,38 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
   /* --- Method page (dialog): intro + category → (input) → result --- */
   const kv=$('#kv'),kvBody=$('#kv-body'),kvT=$('#kv-t');
   let K={m:null,step:'intro',inp:null,yut:null};
-  const STEPS={tti:['intro','in','res'],gung:['intro','in','res'],ny:['intro','in','res'],yut:['intro','throw','res'],samjae:['intro','in','res'],dang:['intro','in','res'],son:['intro','res']};
+  const STEPS={tti:['intro','ok','in','res'],gung:['intro','in','res'],ny:['intro','ok','in','res'],yut:['intro','throw','res'],samjae:['intro','ok','in','res'],dang:['intro','ok','in','res'],son:['intro','res']};
   function openK(id){closeMenus();closeSearch();K={m:id,step:'intro',inp:null,yut:null};kv.hidden=false;renderK()}
   function closeK(){kv.hidden=true;K.m=null}
   function kGo(step){K.step=step;nav('/k/'+K.m+(step==='intro'?'':'/'+step));renderK()}
-  const stepsOf=id=>WF[id]?(WF[id].need==='none'?['intro','res']:['intro','in','res']):STEPS[id];
+  const stepsOf=id=>WF[id]?(WF[id].need==='none'?['intro','res']:['intro','ok','in','res']):STEPS[id];
+  /* --- saved-info check: when birth info is already saved (login or an earlier fortune), show it for a quick check instead of a blank form --- */
+  let CK_=null;const ckT=()=>CK_||(CK_={t:NM('이 정보로 볼까요?','Use these details?','この情報で占いますか？','用这些信息来看吗？','ဒီအချက်အလက်နဲ့ ကြည့်မလား?'),
+    s:NM('저장해 둔 내 정보예요. 맞는지 한 번만 확인해 주세요.','These are your saved details. Please check them once.','保存してある情報です。一度だけ確認してください。','这是你保存的信息，请确认一下。','သိမ်းထားတဲ့ အချက်အလက်ပါ။ တစ်ချက် စစ်ပေးပါ။'),
+    go:NM('이 정보로 보기','Use these details','この情報で占う','用这些信息查看','ဒီအချက်အလက်နဲ့ ကြည့်မယ်'),edit:NM('정보 수정하기','Edit details','情報を修正する','修改信息','ပြင်မယ်'),
+    skip:NM('다음부터는 확인 없이 바로 보기','Skip this check next time','次からは確認せずに占う','下次不再确认，直接查看','နောက်တစ်ခါ မစစ်တော့ဘဲ ကြည့်မယ်'),
+    name:NM('이름','Name','名前','名字','နာမည်'),date:NM('생년월일','Birth date','生年月日','出生日期','မွေးနေ့'),time:NM('태어난 시간','Birth time','出生時間','出生时间','မွေးချိန်'),
+    place:NM('태어난 곳','Birthplace','出生地','出生地','မွေးရာ'),geo:NM('좌표','Coordinates','座標','坐标','ကိုဩဒိနိတ်'),gender:NM('성별','Gender','性別','性别','ကျား/မ'),
+    none:NM('입력 안 함','Not entered','未入力','未填写','မထည့်ရသေး'),
+    timeTip:NM('이 운세는 태어난 시간이 있으면 더 정확해요. 아시면 ‘정보 수정하기’에서 넣어 주세요.','This fortune is more accurate with your birth time. Add it via “Edit details” if you know it.','この占いは出生時間があるとより正確です。分かれば「情報を修正する」から入れてください。','这个占卜有出生时间会更准确，知道的话请在“修改信息”中填写。','မွေးချိန် ရှိရင် ပိုတိကျပါတယ်။')});
+  const CKKEY='fn-skipcheck';const skipCheck=()=>{try{return localStorage.getItem(CKKEY)==='1'}catch(e){return false}};
+  const needsTime=id=>(WF[id]&&WF[id].need==='time')||['dang','ny'].includes(id);
+  function birthRows(b,id){const pl=b.place||'',c=pl.startsWith('c:')?placeById(pl.slice(2)):null,g=birthGeo(b),row=(k,v,warn)=>`<div class="ck-row${warn?' warn':''}"><span>${T(k)}</span><b>${esc(v)}</b></div>`;
+    return row(ckT().name,b.name||T(ckT().none))+row(ckT().date,`${b.lunar?L.lunar:L.solar} ${b.y}.${pad(b.m)}.${pad(b.d)}${b.lunar&&b.leap?' ('+L.leap+')':''}`)+
+      row(ckT().time,b.time||L.noTime,needsTime(id)&&!b.time)+row(ckT().place,c?c[1]:pl.startsWith('o:')?offLabel(+pl.slice(2)):T(ckT().none))+
+      (needsTime(id)?row(ckT().geo,g?`${(+g.lat).toFixed(2)}, ${(+g.lon).toFixed(2)}`:T(ckT().none)):'')+(b.gender?row(ckT().gender,b.gender==='m'?L.male:L.female):'')}
+  function checkCard(id){return `<div class="ck"><h3>${T(ckT().t)}</h3><p class="ck-s">${T(ckT().s)}</p><div class="ck-box">${birthRows(BIRTH,id)}</div>
+      ${needsTime(id)&&!BIRTH.time?`<p class="ck-tip">${T(ckT().timeTip)}</p>`:''}
+      <button type="button" class="cta" data-kconfirm>${T(ckT().go)}</button><button type="button" class="kghost ck-edit" data-kedit>${T(ckT().edit)}</button>
+      <label class="au-c ck-skip"><input type="checkbox" data-kskip${skipCheck()?' checked':''}><span>${T(ckT().skip)}</span></label></div>`}
+  /* same check as a sheet for the saju flow */
+  function checkSheet(onGo,onEdit){const w=document.createElement('div');w.className='fn-cf';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+    w.innerHTML=`<div class="fn-cf-box ck">${checkCard('saju').replace('data-kconfirm','data-cgo').replace('data-kedit','data-cedit')}</div>`;document.body.appendChild(w);
+    w.addEventListener('click',e=>{if(e.target.closest('[data-cgo]')){w.remove();onGo()}else if(e.target.closest('[data-cedit]')){w.remove();onEdit()}else if(e.target===w)w.remove()});
+    w.addEventListener('change',e=>{if(e.target.matches('[data-kskip]'))try{localStorage.setItem(CKKEY,e.target.checked?'1':'0')}catch(_){}})}
   function markW(id){markVisited(WF[id].c);if(CV)renderCountry()}
   function kBack(){const s=stepsOf(K.m),i=s.indexOf(K.step);if(i<=0){closeK();return}
-    if(K.step==='res'&&K.m==='yut'){K.yut=null;K.step='intro'}else K.step=s[i-1];renderK()}
+    if(K.step==='res'&&K.m==='yut'){K.yut=null;K.step='intro'}else if((K.step==='res'||K.step==='in')&&BIRTH&&s.includes('ok')&&!skipCheck())K.step='ok';else if(K.step==='in'||K.step==='ok'){K.step='intro'}else K.step=s[i-1];renderK()}
   $('#kv-back').onclick=back;
   const mmToday=localToday;
   const ymd=o=>`${o.y}-${pad(o.m)}-${pad(o.d)}`;
@@ -3648,20 +3684,25 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     if(K.step==='intro')h=`<div class="khero">${kImg(id,'khero-img')}<h3>${esc(kTitle(id))}</h3><p>${esc(kSub(id))}</p></div>
       ${orgChip(id)}<div class="kabout"><p class="sec-t">${L.kf.aboutT}</p><p>${WF[id]?T(WF[id].sub):L.kf.m[id].a}</p></div>
       <button type="button" class="cta kstart" data-kstart>${id==='yut'?L.kf.yThrow:id==='son'?L.kf.sonGo:L.kf.go}</button>`;
+    else if(K.step==='ok')h=BIRTH?checkCard(id):kForm(id);
     else if(K.step==='in')h=id==='tti'&&!BIRTH?ttiForm():id==='gung'&&BIRTH?gungForm():kForm(id);
     else if(K.step==='throw')h=yutThrowView();
     else if(K.step==='res')h=WF[id]?WF[id].run()+(WF[id].need!=='none'?kEditBtn():'')+kEnd():id==='yut'?yutRes():id==='samjae'?samjaeRes():id==='dang'?dangRes():id==='tti'?ttiRes():id==='gung'?gungRes():id==='ny'?nyRes():sonRes();
     kvBody.innerHTML=h;kv.scrollTop=0;
+    if(K.step==='ok'&&!BIRTH)bindKForm();
     if(K.step==='in'){if(id==='tti'&&!BIRTH)bindTtiForm();else if(id==='gung'&&BIRTH)bindGungForm();else bindKForm()}
   }
+  kvBody.addEventListener('change',e=>{if(e.target.matches('[data-kskip]'))try{localStorage.setItem(CKKEY,e.target.checked?'1':'0')}catch(_){}});
   kvBody.addEventListener('click',e=>{
     if(e.target.closest('[data-kstart]')&&K.step==='intro'){ev('fortune_start',{country:WF[K.m]?WF[K.m].c:'KOR',method:K.m});
-      if(WF[K.m]){if(WF[K.m].need==='none'){markW(K.m);kGo('res')}else if(BIRTH){try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}markW(K.m);kGo('res')}else kGo('in');return}
+      if(WF[K.m]){if(WF[K.m].need==='none'){markW(K.m);kGo('res')}else if(BIRTH&&!skipCheck())kGo('ok');else if(BIRTH){try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}markW(K.m);kGo('res')}else kGo('in');return}
       if(K.m==='yut'){const L0=yutLocked();if(L0!=null){K.yut={code:L0,locked:true};markK('yut');kGo('res')}else{K.yut={t:[]};kGo('throw')}}
       else if(K.m==='son'){markK('son');kGo('res')}
       else if(K.m==='gung'){if(BIRTH)kFromBirth(BIRTH);kGo('in')}
+      else if(BIRTH&&!skipCheck())kGo('ok');
       else if(BIRTH){try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}markK(K.m);kGo('res')}
       else kGo('in');return}
+    if(e.target.closest('[data-kconfirm]')){try{kFromBirth(BIRTH)}catch(err){toast(L.toastCalc);return}ev('birth_confirmed',{m:K.m});WF[K.m]?markW(K.m):markK(K.m);kGo('res');return}
     if(e.target.closest('[data-kedit]')){ev('birth_edit',{m:K.m});kGo('in');return}
     if(e.target.closest('[data-ythrow]')){yutThrow();return}
     if(e.target.closest('[data-kagain]')){K.step='intro';K.yut=null;renderK();return}
@@ -4798,6 +4839,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     deleted:NM('계정을 삭제했어요.','Your account has been deleted.','アカウントを削除しました。','账号已注销。','အကောင့် ဖျက်ပြီးပါပြီ။'),
     acct:NM('계정','Account','アカウント','账号','အကောင့်'),consents:NM('동의 내역','Consents','同意内容','同意记录','သဘောတူမှုများ'),since:NM('가입일','Joined','登録日','注册日期','စတင်ရက်'),
     setAcct:NM('계정','Account','アカウント','账号','အကောင့်'),setView:NM('화면','Display','表示','显示','မျက်နှာပြင်'),fontSize:NM('글자 크기','Text size','文字サイズ','文字大小','စာလုံးအရွယ်'),fs:[NM('보통','Normal','標準','标准','ပုံမှန်'),NM('크게','Large','大','大','ကြီး'),NM('아주 크게','Extra large','特大','特大','အရမ်းကြီး')],
+    skipck:NM('운세 볼 때 내 정보 확인 건너뛰기','Skip the details check before a fortune','占う前の情報確認を省く','看运势前不再确认信息','ဗေဒင်မကြည့်ခင် အချက်အလက် မစစ်တော့ဘူး'),
     motion:NM('움직임 줄이기','Reduce motion','動きを減らす','减少动态效果','လှုပ်ရှားမှု လျှော့မယ်'),setNews:NM('소식 받기','News','お知らせ','消息通知','သတင်း'),mktOn:d=>NM(`광고성 정보 수신 동의 · ${d}`,`Marketing emails on · since ${d}`,`広告メール受信中 · ${d}から`,`已同意接收营销邮件 · ${d}`,`ကြော်ငြာ လက်ခံ · ${d}`),
     mktOff:NM('광고성 정보 수신 안 함','Marketing emails off','広告メールは受け取らない','不接收营销邮件','ကြော်ငြာ မလက်ခံ'),mktNeedLogin:NM('로그인하면 소식 받기를 설정할 수 있어요.','Log in to choose whether to receive news.','ログインするとお知らせを設定できます。','登录后可设置是否接收消息。','လော့ဂ်အင်ဝင်မှ သတ်မှတ်နိုင်ပါတယ်။'),mktRe:d=>NM(`다음 수신 의사 확인: ${d}`,`Next reconfirmation: ${d}`,`次回の受信意思確認：${d}`,`下次确认日期：${d}`,`နောက်တစ်ကြိမ် အတည်ပြု: ${d}`),
     mktDone:NM('설정을 바꿨어요. 처리 결과: 즉시 반영','Updated: applied immediately','変更しました（即時反映）','已更新，立即生效','ပြောင်းပြီးပါပြီ'),
@@ -4955,7 +4997,8 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
     svBody.insertAdjacentHTML('afterbegin',`<p class="cv-sec">${t(AT.setAcct)}</p>${acc}`);
     const mk=ACC&&ACC.cons.mkt,mkAt=ACC&&(ACC.mktAt||ACC.consAt);
     svBody.insertAdjacentHTML('beforeend',`<p class="cv-sec">${t(AT.setView)}</p><div class="kcatline"><p>${t(AT.fontSize)}</p><div class="slang">${AT.fs.map((f,i)=>`<button type="button" data-sfs="${i}"${PREF.fs===i?' aria-pressed="true"':''}>${t(f)}</button>`).join('')}</div>
-        <label class="au-c"><input type="checkbox" data-smotion${PREF.motion?' checked':''}><span>${t(AT.motion)}</span></label></div>
+        <label class="au-c"><input type="checkbox" data-smotion${PREF.motion?' checked':''}><span>${t(AT.motion)}</span></label>
+        <label class="au-c"><input type="checkbox" data-sskip${(()=>{try{return localStorage.getItem('fn-skipcheck')==='1'}catch(e){return false}})()?' checked':''}><span>${t(AT.skipck)}</span></label></div>
       <p class="cv-sec">${t(AT.setNews)}</p><div class="kcatline">${ACC?`<label class="au-c"><input type="checkbox" data-smkt${mk?' checked':''}><span>${mk?t(AT.mktOn(String(mkAt).slice(0,10))):t(AT.mktOff)}</span><button type="button" class="au-v" data-sdoc="mconsent">${t(AT.view)}</button></label>${mk?`<p class="r-note">${t(AT.mktRe(addYears(mkAt,2)))}</p>`:''}`:`<p class="r-note">${t(AT.mktNeedLogin)}</p>`}</div>
       <p class="cv-sec">${t(AT.setMyData)}</p><div class="kcatline"><button type="button" class="kghost" data-sexp>${t(AT.exp)}</button>${ACC?`<button type="button" class="kghost sdanger" data-sau="del">${t(AT.delAcc)}</button>`:''}</div>
       ${IS_APP?'':`<p class="cv-sec">${t(AT.setApp)}</p><div class="kcatline">${IS_STANDALONE?`<p>${t(AT.installed)}</p>`:IS_IOS?`<p>${t(AT.iosHow)}</p>`:`<button type="button" class="kghost" data-sinstall>${t(AT.install)}</button>`}</div>`}
@@ -4970,6 +5013,7 @@ return {compute,analyze,GAN,ZHI,GAN_KO,ZHI_KO,GAN_EL,ZHI_EL,KO,HONG,PEACH,isLiuh
       if(DLNS){DLNS.save({filename:'fortunaut-my-data.json',data:new Blob([json],{type:'application/json'})}).then(()=>{ev('data_export');toast(t(AT.expDone))}).catch(()=>{});return}
       const url=URL.createObjectURL(new Blob([json],{type:'application/json'})),el=document.createElement('a');el.href=url;el.download='fortunaut-my-data.json';document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);ev('data_export');toast(t(AT.expDone));return}});
   svBody.addEventListener('change',e=>{if(e.target.matches('[data-smotion]')){PREF.motion=e.target.checked;savePref();return}
+    if(e.target.matches('[data-sskip]')){try{localStorage.setItem('fn-skipcheck',e.target.checked?'1':'0')}catch(_){}return}
     if(e.target.matches('[data-smkt]')&&ACC){ACC.cons.mkt=e.target.checked;ACC.mktAt=new Date().toISOString();saveAcc(ACC);ev('marketing_consent',{on:ACC.cons.mkt});toast(t(AT.mktDone));renderSet()}});
   /* menu: Login (logged out) or My info + Log out (logged in), right below Home */
   function refreshAuthMenu(){const li=mainMenu.querySelector('[data-mm="login"] span'),lo=mainMenu.querySelector('[data-mm="logout"]');if(!li)return;li.textContent=t(ACC?AT.myinfo:AT.login);if(lo){lo.hidden=!ACC;lo.querySelector('span').textContent=t(AT.logout)}}

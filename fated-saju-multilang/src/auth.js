@@ -39,6 +39,7 @@
     deleted:NM('계정을 삭제했어요.','Your account has been deleted.','アカウントを削除しました。','账号已注销。','အကောင့် ဖျက်ပြီးပါပြီ။'),
     acct:NM('계정','Account','アカウント','账号','အကောင့်'),consents:NM('동의 내역','Consents','同意内容','同意记录','သဘောတူမှုများ'),since:NM('가입일','Joined','登録日','注册日期','စတင်ရက်'),
     setAcct:NM('계정','Account','アカウント','账号','အကောင့်'),setView:NM('화면','Display','表示','显示','မျက်နှာပြင်'),fontSize:NM('글자 크기','Text size','文字サイズ','文字大小','စာလုံးအရွယ်'),fs:[NM('보통','Normal','標準','标准','ပုံမှန်'),NM('크게','Large','大','大','ကြီး'),NM('아주 크게','Extra large','特大','特大','အရမ်းကြီး')],
+    skipck:NM('운세 볼 때 내 정보 확인 건너뛰기','Skip the details check before a fortune','占う前の情報確認を省く','看运势前不再确认信息','ဗေဒင်မကြည့်ခင် အချက်အလက် မစစ်တော့ဘူး'),
     motion:NM('움직임 줄이기','Reduce motion','動きを減らす','减少动态效果','လှုပ်ရှားမှု လျှော့မယ်'),setNews:NM('소식 받기','News','お知らせ','消息通知','သတင်း'),mktOn:d=>NM(`광고성 정보 수신 동의 · ${d}`,`Marketing emails on · since ${d}`,`広告メール受信中 · ${d}から`,`已同意接收营销邮件 · ${d}`,`ကြော်ငြာ လက်ခံ · ${d}`),
     mktOff:NM('광고성 정보 수신 안 함','Marketing emails off','広告メールは受け取らない','不接收营销邮件','ကြော်ငြာ မလက်ခံ'),mktNeedLogin:NM('로그인하면 소식 받기를 설정할 수 있어요.','Log in to choose whether to receive news.','ログインするとお知らせを設定できます。','登录后可设置是否接收消息。','လော့ဂ်အင်ဝင်မှ သတ်မှတ်နိုင်ပါတယ်။'),mktRe:d=>NM(`다음 수신 의사 확인: ${d}`,`Next reconfirmation: ${d}`,`次回の受信意思確認：${d}`,`下次确认日期：${d}`,`နောက်တစ်ကြိမ် အတည်ပြု: ${d}`),
     mktDone:NM('설정을 바꿨어요. 처리 결과: 즉시 반영','Updated: applied immediately','変更しました（即時反映）','已更新，立即生效','ပြောင်းပြီးပါပြီ'),
@@ -196,7 +197,8 @@
     svBody.insertAdjacentHTML('afterbegin',`<p class="cv-sec">${t(AT.setAcct)}</p>${acc}`);
     const mk=ACC&&ACC.cons.mkt,mkAt=ACC&&(ACC.mktAt||ACC.consAt);
     svBody.insertAdjacentHTML('beforeend',`<p class="cv-sec">${t(AT.setView)}</p><div class="kcatline"><p>${t(AT.fontSize)}</p><div class="slang">${AT.fs.map((f,i)=>`<button type="button" data-sfs="${i}"${PREF.fs===i?' aria-pressed="true"':''}>${t(f)}</button>`).join('')}</div>
-        <label class="au-c"><input type="checkbox" data-smotion${PREF.motion?' checked':''}><span>${t(AT.motion)}</span></label></div>
+        <label class="au-c"><input type="checkbox" data-smotion${PREF.motion?' checked':''}><span>${t(AT.motion)}</span></label>
+        <label class="au-c"><input type="checkbox" data-sskip${(()=>{try{return localStorage.getItem('fn-skipcheck')==='1'}catch(e){return false}})()?' checked':''}><span>${t(AT.skipck)}</span></label></div>
       <p class="cv-sec">${t(AT.setNews)}</p><div class="kcatline">${ACC?`<label class="au-c"><input type="checkbox" data-smkt${mk?' checked':''}><span>${mk?t(AT.mktOn(String(mkAt).slice(0,10))):t(AT.mktOff)}</span><button type="button" class="au-v" data-sdoc="mconsent">${t(AT.view)}</button></label>${mk?`<p class="r-note">${t(AT.mktRe(addYears(mkAt,2)))}</p>`:''}`:`<p class="r-note">${t(AT.mktNeedLogin)}</p>`}</div>
       <p class="cv-sec">${t(AT.setMyData)}</p><div class="kcatline"><button type="button" class="kghost" data-sexp>${t(AT.exp)}</button>${ACC?`<button type="button" class="kghost sdanger" data-sau="del">${t(AT.delAcc)}</button>`:''}</div>
       ${IS_APP?'':`<p class="cv-sec">${t(AT.setApp)}</p><div class="kcatline">${IS_STANDALONE?`<p>${t(AT.installed)}</p>`:IS_IOS?`<p>${t(AT.iosHow)}</p>`:`<button type="button" class="kghost" data-sinstall>${t(AT.install)}</button>`}</div>`}
@@ -211,6 +213,7 @@
       if(DLNS){DLNS.save({filename:'fortunaut-my-data.json',data:new Blob([json],{type:'application/json'})}).then(()=>{ev('data_export');toast(t(AT.expDone))}).catch(()=>{});return}
       const url=URL.createObjectURL(new Blob([json],{type:'application/json'})),el=document.createElement('a');el.href=url;el.download='fortunaut-my-data.json';document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);ev('data_export');toast(t(AT.expDone));return}});
   svBody.addEventListener('change',e=>{if(e.target.matches('[data-smotion]')){PREF.motion=e.target.checked;savePref();return}
+    if(e.target.matches('[data-sskip]')){try{localStorage.setItem('fn-skipcheck',e.target.checked?'1':'0')}catch(_){}return}
     if(e.target.matches('[data-smkt]')&&ACC){ACC.cons.mkt=e.target.checked;ACC.mktAt=new Date().toISOString();saveAcc(ACC);ev('marketing_consent',{on:ACC.cons.mkt});toast(t(AT.mktDone));renderSet()}});
   /* menu: Login (logged out) or My info + Log out (logged in), right below Home */
   function refreshAuthMenu(){const li=mainMenu.querySelector('[data-mm="login"] span'),lo=mainMenu.querySelector('[data-mm="logout"]');if(!li)return;li.textContent=t(ACC?AT.myinfo:AT.login);if(lo){lo.hidden=!ACC;lo.querySelector('span').textContent=t(AT.logout)}}

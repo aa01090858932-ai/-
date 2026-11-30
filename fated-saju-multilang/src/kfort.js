@@ -35,7 +35,7 @@
   const catFlow=$('#catgrid-flow');
   function renderCatFlow(){catFlow.innerHTML=catGrid(null);$('#saju-org').innerHTML=orgChip('saju')}
   catFlow.addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(!b)return;CAT=b.dataset.cat;ev('fortune_start',{country:'KOR',method:'saju',cat:CAT});
-    if(BIRTH&&BIRTH.gender){forms[0].fill(BIRTH);forms[0].go()}else show(3)});
+    if(BIRTH&&BIRTH.gender){if(skipCheck()){forms[0].fill(BIRTH);forms[0].go()}else checkSheet(()=>{forms[0].fill(BIRTH);forms[0].go()},()=>{forms[0].fill(BIRTH);show(3)})}else show(3)});
 
   /* --- Saju result for the five non-love categories: one category page, then the common chart pages --- */
   const GRP={'比肩':0,'劫財':0,'食神':1,'傷官':1,'偏財':2,'正財':2,'偏官':3,'正官':3,'偏印':4,'正印':4};
@@ -116,14 +116,38 @@
   /* --- Method page (dialog): intro + category → (input) → result --- */
   const kv=$('#kv'),kvBody=$('#kv-body'),kvT=$('#kv-t');
   let K={m:null,step:'intro',inp:null,yut:null};
-  const STEPS={tti:['intro','in','res'],gung:['intro','in','res'],ny:['intro','in','res'],yut:['intro','throw','res'],samjae:['intro','in','res'],dang:['intro','in','res'],son:['intro','res']};
+  const STEPS={tti:['intro','ok','in','res'],gung:['intro','in','res'],ny:['intro','ok','in','res'],yut:['intro','throw','res'],samjae:['intro','ok','in','res'],dang:['intro','ok','in','res'],son:['intro','res']};
   function openK(id){closeMenus();closeSearch();K={m:id,step:'intro',inp:null,yut:null};kv.hidden=false;renderK()}
   function closeK(){kv.hidden=true;K.m=null}
   function kGo(step){K.step=step;nav('/k/'+K.m+(step==='intro'?'':'/'+step));renderK()}
-  const stepsOf=id=>WF[id]?(WF[id].need==='none'?['intro','res']:['intro','in','res']):STEPS[id];
+  const stepsOf=id=>WF[id]?(WF[id].need==='none'?['intro','res']:['intro','ok','in','res']):STEPS[id];
+  /* --- saved-info check: when birth info is already saved (login or an earlier fortune), show it for a quick check instead of a blank form --- */
+  let CK_=null;const ckT=()=>CK_||(CK_={t:NM('이 정보로 볼까요?','Use these details?','この情報で占いますか？','用这些信息来看吗？','ဒီအချက်အလက်နဲ့ ကြည့်မလား?'),
+    s:NM('저장해 둔 내 정보예요. 맞는지 한 번만 확인해 주세요.','These are your saved details. Please check them once.','保存してある情報です。一度だけ確認してください。','这是你保存的信息，请确认一下。','သိမ်းထားတဲ့ အချက်အလက်ပါ။ တစ်ချက် စစ်ပေးပါ။'),
+    go:NM('이 정보로 보기','Use these details','この情報で占う','用这些信息查看','ဒီအချက်အလက်နဲ့ ကြည့်မယ်'),edit:NM('정보 수정하기','Edit details','情報を修正する','修改信息','ပြင်မယ်'),
+    skip:NM('다음부터는 확인 없이 바로 보기','Skip this check next time','次からは確認せずに占う','下次不再确认，直接查看','နောက်တစ်ခါ မစစ်တော့ဘဲ ကြည့်မယ်'),
+    name:NM('이름','Name','名前','名字','နာမည်'),date:NM('생년월일','Birth date','生年月日','出生日期','မွေးနေ့'),time:NM('태어난 시간','Birth time','出生時間','出生时间','မွေးချိန်'),
+    place:NM('태어난 곳','Birthplace','出生地','出生地','မွေးရာ'),geo:NM('좌표','Coordinates','座標','坐标','ကိုဩဒိနိတ်'),gender:NM('성별','Gender','性別','性别','ကျား/မ'),
+    none:NM('입력 안 함','Not entered','未入力','未填写','မထည့်ရသေး'),
+    timeTip:NM('이 운세는 태어난 시간이 있으면 더 정확해요. 아시면 ‘정보 수정하기’에서 넣어 주세요.','This fortune is more accurate with your birth time. Add it via “Edit details” if you know it.','この占いは出生時間があるとより正確です。分かれば「情報を修正する」から入れてください。','这个占卜有出生时间会更准确，知道的话请在“修改信息”中填写。','မွေးချိန် ရှိရင် ပိုတိကျပါတယ်။')});
+  const CKKEY='fn-skipcheck';const skipCheck=()=>{try{return localStorage.getItem(CKKEY)==='1'}catch(e){return false}};
+  const needsTime=id=>(WF[id]&&WF[id].need==='time')||['dang','ny'].includes(id);
+  function birthRows(b,id){const pl=b.place||'',c=pl.startsWith('c:')?placeById(pl.slice(2)):null,g=birthGeo(b),row=(k,v,warn)=>`<div class="ck-row${warn?' warn':''}"><span>${T(k)}</span><b>${esc(v)}</b></div>`;
+    return row(ckT().name,b.name||T(ckT().none))+row(ckT().date,`${b.lunar?L.lunar:L.solar} ${b.y}.${pad(b.m)}.${pad(b.d)}${b.lunar&&b.leap?' ('+L.leap+')':''}`)+
+      row(ckT().time,b.time||L.noTime,needsTime(id)&&!b.time)+row(ckT().place,c?c[1]:pl.startsWith('o:')?offLabel(+pl.slice(2)):T(ckT().none))+
+      (needsTime(id)?row(ckT().geo,g?`${(+g.lat).toFixed(2)}, ${(+g.lon).toFixed(2)}`:T(ckT().none)):'')+(b.gender?row(ckT().gender,b.gender==='m'?L.male:L.female):'')}
+  function checkCard(id){return `<div class="ck"><h3>${T(ckT().t)}</h3><p class="ck-s">${T(ckT().s)}</p><div class="ck-box">${birthRows(BIRTH,id)}</div>
+      ${needsTime(id)&&!BIRTH.time?`<p class="ck-tip">${T(ckT().timeTip)}</p>`:''}
+      <button type="button" class="cta" data-kconfirm>${T(ckT().go)}</button><button type="button" class="kghost ck-edit" data-kedit>${T(ckT().edit)}</button>
+      <label class="au-c ck-skip"><input type="checkbox" data-kskip${skipCheck()?' checked':''}><span>${T(ckT().skip)}</span></label></div>`}
+  /* same check as a sheet for the saju flow */
+  function checkSheet(onGo,onEdit){const w=document.createElement('div');w.className='fn-cf';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+    w.innerHTML=`<div class="fn-cf-box ck">${checkCard('saju').replace('data-kconfirm','data-cgo').replace('data-kedit','data-cedit')}</div>`;document.body.appendChild(w);
+    w.addEventListener('click',e=>{if(e.target.closest('[data-cgo]')){w.remove();onGo()}else if(e.target.closest('[data-cedit]')){w.remove();onEdit()}else if(e.target===w)w.remove()});
+    w.addEventListener('change',e=>{if(e.target.matches('[data-kskip]'))try{localStorage.setItem(CKKEY,e.target.checked?'1':'0')}catch(_){}})}
   function markW(id){markVisited(WF[id].c);if(CV)renderCountry()}
   function kBack(){const s=stepsOf(K.m),i=s.indexOf(K.step);if(i<=0){closeK();return}
-    if(K.step==='res'&&K.m==='yut'){K.yut=null;K.step='intro'}else K.step=s[i-1];renderK()}
+    if(K.step==='res'&&K.m==='yut'){K.yut=null;K.step='intro'}else if((K.step==='res'||K.step==='in')&&BIRTH&&s.includes('ok')&&!skipCheck())K.step='ok';else if(K.step==='in'||K.step==='ok'){K.step='intro'}else K.step=s[i-1];renderK()}
   $('#kv-back').onclick=back;
   const mmToday=localToday;
   const ymd=o=>`${o.y}-${pad(o.m)}-${pad(o.d)}`;
@@ -133,20 +157,25 @@
     if(K.step==='intro')h=`<div class="khero">${kImg(id,'khero-img')}<h3>${esc(kTitle(id))}</h3><p>${esc(kSub(id))}</p></div>
       ${orgChip(id)}<div class="kabout"><p class="sec-t">${L.kf.aboutT}</p><p>${WF[id]?T(WF[id].sub):L.kf.m[id].a}</p></div>
       <button type="button" class="cta kstart" data-kstart>${id==='yut'?L.kf.yThrow:id==='son'?L.kf.sonGo:L.kf.go}</button>`;
+    else if(K.step==='ok')h=BIRTH?checkCard(id):kForm(id);
     else if(K.step==='in')h=id==='tti'&&!BIRTH?ttiForm():id==='gung'&&BIRTH?gungForm():kForm(id);
     else if(K.step==='throw')h=yutThrowView();
     else if(K.step==='res')h=WF[id]?WF[id].run()+(WF[id].need!=='none'?kEditBtn():'')+kEnd():id==='yut'?yutRes():id==='samjae'?samjaeRes():id==='dang'?dangRes():id==='tti'?ttiRes():id==='gung'?gungRes():id==='ny'?nyRes():sonRes();
     kvBody.innerHTML=h;kv.scrollTop=0;
+    if(K.step==='ok'&&!BIRTH)bindKForm();
     if(K.step==='in'){if(id==='tti'&&!BIRTH)bindTtiForm();else if(id==='gung'&&BIRTH)bindGungForm();else bindKForm()}
   }
+  kvBody.addEventListener('change',e=>{if(e.target.matches('[data-kskip]'))try{localStorage.setItem(CKKEY,e.target.checked?'1':'0')}catch(_){}});
   kvBody.addEventListener('click',e=>{
     if(e.target.closest('[data-kstart]')&&K.step==='intro'){ev('fortune_start',{country:WF[K.m]?WF[K.m].c:'KOR',method:K.m});
-      if(WF[K.m]){if(WF[K.m].need==='none'){markW(K.m);kGo('res')}else if(BIRTH){try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}markW(K.m);kGo('res')}else kGo('in');return}
+      if(WF[K.m]){if(WF[K.m].need==='none'){markW(K.m);kGo('res')}else if(BIRTH&&!skipCheck())kGo('ok');else if(BIRTH){try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}markW(K.m);kGo('res')}else kGo('in');return}
       if(K.m==='yut'){const L0=yutLocked();if(L0!=null){K.yut={code:L0,locked:true};markK('yut');kGo('res')}else{K.yut={t:[]};kGo('throw')}}
       else if(K.m==='son'){markK('son');kGo('res')}
       else if(K.m==='gung'){if(BIRTH)kFromBirth(BIRTH);kGo('in')}
+      else if(BIRTH&&!skipCheck())kGo('ok');
       else if(BIRTH){try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}markK(K.m);kGo('res')}
       else kGo('in');return}
+    if(e.target.closest('[data-kconfirm]')){try{kFromBirth(BIRTH)}catch(err){toast(L.toastCalc);return}ev('birth_confirmed',{m:K.m});WF[K.m]?markW(K.m):markK(K.m);kGo('res');return}
     if(e.target.closest('[data-kedit]')){ev('birth_edit',{m:K.m});kGo('in');return}
     if(e.target.closest('[data-ythrow]')){yutThrow();return}
     if(e.target.closest('[data-kagain]')){K.step='intro';K.yut=null;renderK();return}
