@@ -1,0 +1,71 @@
+// Build the deployable website (Vercel) from the app source.
+// node tools/web-build.js <app dir> <out dir> [--public]
+//   Default is a PRE-LAUNCH build: search engines are told not to index it (meta robots, X-Robots-Tag, robots.txt).
+//   --public drops those three for the real launch.
+// The page is the same single file as the artifact (language packs inlined) plus:
+//   chill-hosted meta (turns on share links, analytics events, real login when AUTH_CFG is filled),
+//   Vercel Web Analytics loader, Open Graph tags, PWA manifest + icons, service worker.
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), { execFileSync } = require('child_process');
+const [,, dir, out, ...flags] = process.argv;
+if (!dir || !out) { console.error('usage: node tools/web-build.js <app dir> <out dir> [--public]'); process.exit(1); }
+const PUBLIC = flags.includes('--public');
+const WEB = path.join(__dirname, '..', 'web');
+
+fs.rmSync(out, { recursive: true, force: true });
+execFileSync(process.execPath, [path.join(__dirname, 'bundle.js'), dir, out], { stdio: 'ignore' });
+fs.rmSync(path.join(out, 'world-map.webp'), { force: true });   // not used by the page
+for (const f of fs.readdirSync(WEB)) if (/\.(png|webp|svg)$/.test(f)) fs.copyFileSync(path.join(WEB, f), path.join(out, f));
+
+let html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+const HEAD = [
+  '<base href="/">',   /* hosted screens get paths like /c/kor; keep relative image paths at the site root */
+  '<meta name="chill-hosted" content="1">',
+  PUBLIC ? '' : '<meta name="robots" content="noindex,nofollow">',
+  '<meta name="description" content="Traditional fortunes from 10 Asian countries in one place. Free, no login needed. Collect a passport stamp for every country.">',
+  '<meta property="og:title" content="Fortunaut · Your fortune, read by the world">',
+  '<meta property="og:description" content="Saju, omikuji, Jyotisha and more: traditional fortunes from 10 Asian countries, free. Collect a stamp for every country.">',
+  '<meta property="og:image" content="/og-image.png">', '<meta property="og:type" content="website">', '<meta name="twitter:card" content="summary_large_image">',
+  '<link rel="icon" href="/logo-mark.webp">', '<link rel="manifest" href="/manifest.webmanifest">', '<meta name="theme-color" content="#fbf7ef">',
+  '<meta name="apple-mobile-web-app-capable" content="yes">', '<meta name="mobile-web-app-capable" content="yes">', '<meta name="apple-mobile-web-app-title" content="Fortunaut">',
+  '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+  /* Vercel Web Analytics: the app calls window.va('event', …); the script only counts once Web Analytics is switched on for the project */
+  '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>'
+].filter(Boolean).join('\n');
+if (html.split('<title>Fortunaut</title>').length !== 2) throw new Error('expected one <title>Fortunaut</title>');
+html = html.replace('<title>Fortunaut</title>', '<title>Fortunaut</title>\n' + HEAD);
+html = html.replace(/^<!doctype html><html>/i, '<!doctype html><html lang="en">');
+const SWREG = '<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.Capacitor){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>\n';
+if (html.split('</body>').length !== 2) throw new Error('expected one </body>');
+html = html.replace('</body>', SWREG + '</body>');
+fs.writeFileSync(path.join(out, 'index.html'), html);
+
+fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify({
+  name: 'Fortunaut', short_name: 'Fortunaut', description: 'Your fortune, read by the world', id: '/', start_url: '/?source=pwa', scope: '/',
+  display: 'standalone', orientation: 'portrait', background_color: '#fbf7ef', theme_color: '#fbf7ef', lang: 'en', categories: ['lifestyle', 'entertainment'],
+  icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }]
+}, null, 2));
+
+/* service worker: page network-first (fresh, offline fallback); images, fonts and the lunar library cache-first. Version = content hash. */
+const assets = fs.readdirSync(out).filter(f => /\.(webp|png)$/.test(f)).sort();
+const ver = crypto.createHash('sha1').update(html).digest('hex').slice(0, 10);
+fs.writeFileSync(path.join(out, 'sw.js'), `/* Fortunaut service worker. Version changes with every build. */
+const V='fn-${ver}',SHELL=['/',${assets.map(f => `'/${f}'`).join(',')}];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
+  if(u.pathname.startsWith('/_vercel/'))return;
+  if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{if(!res||!res.ok)throw new Error('bad');const cp=res.clone();caches.open(V).then(c=>c.put('/',cp));return res}).catch(()=>caches.match('/')));return}
+  const cacheable=u.origin===location.origin||/fonts\\.(googleapis|gstatic)\\.com|cdn\\.jsdelivr\\.net|unpkg\\.com/.test(u.host);
+  if(cacheable)e.respondWith(caches.match(r,{ignoreSearch:true,ignoreVary:true}).then(hit=>hit||fetch(r).then(res=>{if(res.ok||res.type==='opaque'){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res})))});
+`);
+
+fs.writeFileSync(path.join(out, 'robots.txt'), PUBLIC ? 'User-agent: *\nAllow: /\n' : 'User-agent: *\nDisallow: /\n');
+const headers = [
+  { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
+  { source: '/manifest.webmanifest', headers: [{ key: 'Content-Type', value: 'application/manifest+json' }] }
+];
+if (!PUBLIC) headers.push({ source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] });
+/* hosted screens live at paths like /c/kor: a reload or shared link must still get the page (files win over rewrites, paths with a dot are files) */
+const rewrites = [{ source: '/:path([^.]*)', destination: '/index.html' }];
+fs.writeFileSync(path.join(out, 'vercel.json'), JSON.stringify({ rewrites, headers }, null, 2));
+console.log(`web build (${PUBLIC ? 'public' : 'pre-launch, noindex'}): ${out} · index.html ${html.length} chars · ${assets.length} images · sw ${ver}`);
