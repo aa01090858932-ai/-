@@ -1,0 +1,121 @@
+[
+ {
+  "id": "ACC-E1-notes",
+  "file": "index.html",
+  "find": "function infoHTML(org,src){return `<p class=\"korg-p\">📍 ${esc(T(org.p))}</p>${T(org.h)}${src&&src.length?",
+  "replace": "/* Conventions that vary between schools or calendars, shown after \"How it is worked out\" (accuracy review 3, 2026-12-03) */\n  KORG.saju.note=WF.bazi.org.note=NM('날짜(일주)는 자정이 아니라 지방시 밤 11시, 자시가 시작될 때 바뀌는 것으로 계산해요. 밤 11시~자정 출생을 그날 일주로 두는 ‘야자시’ 학파도 있어서, 이 시간에 태어났다면 다른 곳과 일주가 다를 수 있어요.','The day pillar changes not at midnight but at 23:00 local mean time, when the Zi hour begins. Some schools use a “night Zi hour” that keeps a birth between 23:00 and midnight on that day’s pillar, so for births in that hour other charts may show a different day pillar.','日柱は午前0時ではなく、子の刻が始まる地方平均時の23時で切り替わるものとして計算します。23時〜24時の生まれをその日の日柱のままとする「夜子時」の流派もあるため、この時間の生まれは他の鑑定と日柱が異なることがあります。','日柱不在午夜更换，而在子时开始的地方平太阳时23时更换。也有流派采用“夜子时”，把23时至24时出生仍算当天日柱，因此这一时段出生者的日柱可能与其他排盘不同。','日柱 (နေ့တိုင်) ကို သန်းခေါင်မှာ မဟုတ်ဘဲ မွေးရာဒေသရဲ့ နေအချိန် ည ၁၁ နာရီ၊ 子 နာရီ စချိန်မှာ ပြောင်းတယ်လို့ တွက်ပါတယ်။ ည ၁၁ နာရီကနေ သန်းခေါင်အထိ မွေးတာကို အဲဒီနေ့ရဲ့ 日柱 အဖြစ်ပဲ ထားတဲ့ ‘夜子時’ ဂိုဏ်းလည်း ရှိလို့ ဒီအချိန်မှာ မွေးရင် တခြား ဇာတာတွေနဲ့ 日柱 ကွာနိုင်ပါတယ်။');\n  WF.huangli.org.note=NM('같은 날이라도 宜·忌 목록은 황력 책과 달력 사이트마다 꽤 달라요. 그날의 간지·건제십이신·황도/흑도·충살은 대부분 같지만, 하면 좋은 일과 피할 일은 다른 황력과 다를 수 있어요.','Published almanacs and calendar sites often list different 宜/忌 items for the same day. The day’s stem-branch, day officer, yellow/black-path spirit and clash usually agree, but the good-for and avoid lists may differ from another almanac.','同じ日でも宜・忌の項目は暦本や暦サイトによってかなり異なります。その日の干支・十二直・黄道/黒道・冲煞はたいてい一致しますが、宜と忌は他の暦と違うことがあります。','同一天的宜忌，各家黄历与万年历网站常有出入；干支、建除、黄黑道与冲煞大多一致，宜忌条目则可能与其他黄历不同。','တစ်ရက်တည်းအတွက်ပဲ 宜 (လုပ်သင့်တာ) နဲ့ 忌 (ရှောင်သင့်တာ) စာရင်းက ပြက္ခဒိန်စာအုပ်နဲ့ ဝက်ဘ်ဆိုက်တွေအလိုက် မကြာခဏ ကွာပါတယ်။ နေ့ရဲ့ 干支၊ 建除၊ 黄道/黑道 နဲ့ 冲煞 တွေက များသောအားဖြင့် တူပေမဲ့ 宜 နဲ့ 忌 က တခြား ပြက္ခဒိန်နဲ့ ကွာနိုင်ပါတယ်။');\n  WF.ngaytot.org.note=NM('베트남 만년력은 12신을 정하는 달의 기준이 서로 달라요. Fortunaut처럼 절기 달로 세는 달력도 있고 음력 달로 세는 달력도 있어서, 절기와 음력 초하루 사이의 날에는 황도일·흑도일이 엇갈릴 수 있어요(2026~27년에는 7일에 하루꼴).','Vietnamese almanacs do not agree on which month sets the 12 spirits: some count from the solar-term month, as Fortunaut does, others from the lunar month. On days between a solar term and the next lunar new moon one calendar may show hoàng đạo where another shows hắc đạo (about one day in seven in 2026–27).','ベトナムの万年暦は十二神を決める月の基準が一致しません。Fortunautと同じく節月で数える暦もあれば旧暦の月で数える暦もあり、節入りと旧暦の朔日の間の日には黄道日・黒道日が食い違うことがあります（2026〜27年では約7日に1日）。','越南各家万年历定十二值神所用的月份并不一致：有的像 Fortunaut 一样按节气月，有的按农历月，因此在交节与农历初一之间的日子，黄道、黑道可能不同（2026–27年约每7天有1天）。','ဗီယက်နမ် ပြက္ခဒိန်တွေမှာ နတ် ၁၂ ပါး သတ်မှတ်တဲ့ လ အခြေခံ မတူပါဘူး။ Fortunaut လို 節氣 လ နဲ့ တွက်တာလည်း ရှိ၊ လပြက္ခဒိန် လ နဲ့ တွက်တာလည်း ရှိလို့ 節氣 နဲ့ လဆန်း ၁ ရက်ကြားက နေ့တွေမှာ hoàng đạo / hắc đạo ကွာနိုင်ပါတယ် (၂၀၂၆–၂၇ မှာ ၇ ရက်မှာ ၁ ရက်လောက်)။');\n  WF.tuvi.org.note=WF.menh.org.note=NM('음력 날짜는 베트남 음력(1968년부터 UTC+7)을 따라요. 그 전에는 중국과 같은 UTC+8 음력을 쓰고, 남부는 1975년까지 옛 음력을 썼기 때문에 1976년 전 호찌민시 출생도 UTC+8 음력으로 계산해요.','Lunar dates follow the Vietnamese calendar (UTC+7 from 1968). Earlier dates use the older UTC+8 calendar, and since the South kept that calendar until 1975, births in Ho Chi Minh City before 1976 use it too.','旧暦はベトナム暦（1968年からUTC+7）で計算します。それ以前は中国と同じUTC+8の暦を使い、南部は1975年まで旧来の暦を使っていたため、1976年より前のホーチミン市生まれもUTC+8の暦で計算します。','农历日期采用越南历（1968年起按UTC+7）。此前采用与中国相同的UTC+8历法；南方沿用旧历至1975年，因此1976年前在胡志明市出生者也按UTC+8历计算。','လပြက္ခဒိန် ရက်စွဲကို ဗီယက်နမ် လပြက္ခဒိန် (၁၉၆၈ ကစ UTC+7) နဲ့ တွက်ပါတယ်။ အဲဒီမတိုင်ခင်က UTC+8 လပြက္ခဒိန်ကို သုံးပြီး တောင်ပိုင်းက ၁၉၇၅ အထိ အဲဒီ ပြက္ခဒိန်ကို ဆက်သုံးခဲ့လို့ ၁၉၇၆ မတိုင်ခင် ဟိုချီမင်းမြို့မှာ မွေးသူတွေကိုလည်း UTC+8 နဲ့ တွက်ပါတယ်။');\n  function infoHTML(org,src){return `<p class=\"korg-p\">📍 ${esc(T(org.p))}</p>${T(org.h)}${org.note?`<p class=\"r-note\">${T(org.note)}</p>`:''}${src&&src.length?",
+  "count": 1
+ },
+ {
+  "id": "ACC-E2-vnsouth",
+  "file": "index.html",
+  "find": "/* Vietnamese âm lịch of a solar date: UTC+7 from 1968; earlier dates keep lunar-javascript (UTC+8) */\n  const vnLunar=(y,m,d)=>{if(y>=1968)return lunarInTZ(y,m,d,7);",
+  "replace": "/* Vietnamese âm lịch of a solar date: UTC+7 from 1968 (North Vietnam’s decree of 8 Aug 1967); earlier dates keep lunar-javascript (UTC+8).\n     The South joined the change only at the end of the war in 1975 (Tết 1968 fell on different days in North and South), so south=true\n     (a birth in Ho Chi Minh City) keeps UTC+8 before 1976 (no month starts on a different day in the two calendars from May 1975 through 1976). */\n  const vnLunar=(y,m,d,south)=>{if(y>=1968&&!(south&&y<1976))return lunarInTZ(y,m,d,7);",
+  "count": 1
+ },
+ {
+  "id": "ACC-E2b-tuvi",
+  "file": "index.html",
+  "find": "lun=vn?asLunar(vnLunar(ss.getYear(),ss.getMonth(),ss.getDay()))",
+  "replace": "lun=vn?asLunar(vnLunar(ss.getYear(),ss.getMonth(),ss.getDay(),b.place==='c:sgn'))",
+  "count": 1
+ },
+ {
+  "id": "ACC-E2c-menh",
+  "file": "index.html",
+  "find": "ly=vnLunar(so.y,so.m,so.d).y",
+  "replace": "ly=vnLunar(so.y,so.m,so.d,BIRTH.place==='c:sgn').y",
+  "count": 1
+ },
+ {
+  "id": "ACC-E3-gungform",
+  "file": "index.html",
+  "find": "<input id=\"k-ptime\" type=\"text\" inputmode=\"numeric\" maxlength=\"5\" placeholder=\"${esc(L.fTimePh)}\" autocomplete=\"off\" value=\"${esc(GP&&GP.time||'')}\">",
+  "replace": "<input id=\"k-ptime\" type=\"text\" inputmode=\"numeric\" maxlength=\"5\" placeholder=\"${esc(L.fTimePh)}\" autocomplete=\"off\" value=\"${esc(GP&&GP.time||'')}\">\n    <label class=\"klab\" for=\"k-pplace\">${L.fPlace}</label><select id=\"k-pplace\" class=\"kselect\">${placeOptions(GP&&GP.place||(BIRTH&&BIRTH.place)||defaultPlace())}</select>",
+  "count": 1
+ },
+ {
+  "id": "ACC-E3b-gungbind",
+  "file": "index.html",
+  "find": "GP={name:nm?nm.value.trim():'',date:di.value,time:t,...a}",
+  "replace": "GP={name:nm?nm.value.trim():'',date:di.value,time:t,place:($('#k-pplace')||{}).value||'',...a}",
+  "count": 1
+ },
+ {
+  "id": "ACC-E3c-gungres",
+  "file": "index.html",
+  "find": "placeTZ(me.place,GP.y,GP.m,GP.d,GP.time)",
+  "replace": "placeTZ(GP.place||me.place,GP.y,GP.m,GP.d,GP.time)",
+  "count": 1
+ },
+ {
+  "id": "ACC-E4-bazijie",
+  "file": "index.html",
+  "find": "(${L.lvDesc[a.level]})</p>`),o)},",
+  "replace": "(${L.lvDesc[a.level]})</p>${r.jieDay?`<p class=\"r-note\">${L.jieNote}</p>`:''}`),o)},",
+  "count": 1
+ },
+ {
+  "id": "ACC-E5-son-zh1",
+  "file": "i18n/zh.js",
+  "find": "snFreeD:'游神上了天、下了地，",
+  "replace": "snFreeD:'游神上了天或下了地，",
+  "count": 1
+ },
+ {
+  "id": "ACC-E5-son-zh2",
+  "file": "i18n/zh.js",
+  "find": "农历日期尾数为9和0的日子，它在天上和地下，",
+  "replace": "农历日期尾数为9的日子它在天上，尾数为0的日子它在地下，",
+  "count": 1
+ },
+ {
+  "id": "ACC-E5-son-my1",
+  "file": "i18n/my.js",
+  "find": "snFreeD:'ဆွန်က ကောင်းကင်နဲ့ မြေကို ရောက်နေလို့",
+  "replace": "snFreeD:'ဆွန်က ကောင်းကင် ဒါမှမဟုတ် မြေကို ရောက်နေလို့",
+  "count": 1
+ },
+ {
+  "id": "ACC-E5-son-my2",
+  "file": "i18n/my.js",
+  "find": "နောက်ဆုံးဂဏန်း ၉ နဲ့ ၀ ဖြစ်တဲ့နေ့တွေမှာ ကောင်းကင်နဲ့ မြေကို ရောက်နေလို့",
+  "replace": "နောက်ဆုံးဂဏန်း ၉ ဖြစ်တဲ့နေ့မှာ ကောင်းကင်ကို၊ ၀ ဖြစ်တဲ့နေ့မှာ မြေကို ရောက်နေလို့",
+  "count": 1
+ },
+ {
+  "id": "ACC-E6-dang-ko",
+  "file": "i18n/ko.js",
+  "find": "태어난 해 → 음력 달 → 날 → 시 순서로 셈)",
+  "replace": "태어난 해(음력 설 기준) → 음력 달 → 날 → 시 순서로 셈)",
+  "count": 1
+ },
+ {
+  "id": "ACC-E6-dang-en",
+  "file": "i18n/en.js",
+  "find": "count year → lunar month → day → hour)",
+  "replace": "count year (from Lunar New Year, not Ipchun) → lunar month → day → hour)",
+  "count": 1
+ },
+ {
+  "id": "ACC-E6-dang-ja",
+  "file": "i18n/ja.js",
+  "find": "生まれ年→旧暦の月→日→時の順に数える）",
+  "replace": "生まれ年（立春でなく旧正月が境）→旧暦の月→日→時の順に数える）",
+  "count": 1
+ },
+ {
+  "id": "ACC-E6-dang-zh",
+  "file": "i18n/zh.js",
+  "find": "按出生年→农历月→日→时的顺序数）",
+  "replace": "按出生年（以春节而非立春为界）→农历月→日→时的顺序数）",
+  "count": 1
+ },
+ {
+  "id": "ACC-E6-dang-my",
+  "file": "i18n/my.js",
+  "find": "မွေးနှစ် → လပြက္ခဒိန်လ → ရက် → အချိန် အစဉ်လိုက် ရေတွက်)",
+  "replace": "မွေးနှစ် (立春 မဟုတ်ဘဲ လပြက္ခဒိန် နှစ်သစ်ကစ) → လပြက္ခဒိန်လ → ရက် → အချိန် အစဉ်လိုက် ရေတွက်)",
+  "count": 1
+ }
+]

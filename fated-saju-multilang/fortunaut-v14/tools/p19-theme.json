@@ -1,0 +1,4 @@
+[
+ {"id":"D-off-1","find":":root:not([data-theme=\"light\"])","replace":":root.fn-dark:not([data-theme=\"light\"])","count":"all"},
+ {"id":"D-off-2","find":":root[data-theme=\"dark\"]","replace":":root.fn-dark[data-theme=\"dark\"]","count":"all"}
+]

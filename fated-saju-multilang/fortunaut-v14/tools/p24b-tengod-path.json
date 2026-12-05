@@ -1,0 +1,5 @@
+[
+ {"id":"C4-word-path","find":"i>=0?((L.grp||[])[i>>1]||''):'';return `<b>${h}</b>","replace":"i>=0?((L.kf.grp||[])[i>>1]||''):'';return `<b>${h}</b>"},
+ {"id":"C4-today-path","find":"s=i<0?'':((L.grp||[])[i>>1]||'');return s?","replace":"s=i<0?'':((L.kf.grp||[])[i>>1]||'');return s?"},
+ {"id":"C4-comment","find":"group name from their own pack (L.grp) */","replace":"group name from their own pack (L.kf.grp) */"}
+]

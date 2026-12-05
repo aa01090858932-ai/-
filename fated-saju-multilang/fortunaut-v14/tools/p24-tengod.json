@@ -1,0 +1,4 @@
+[
+ {"id":"C4-word","find":"function word(h){return h?`<b>${h}</b><small>(${SAJU.KO[h]})</small>`:''}","replace":"/* C4: Korean readers get the Hangul reading; Japanese and Chinese readers read the characters as they are; everyone else sees the ten-god group name from their own pack (L.grp) */\n  const TG10=['比肩','劫財','食神','傷官','偏財','正財','偏官','正官','偏印','正印'];\n  function word(h){if(!h)return '';const i=TG10.indexOf(h),sub=LANG==='ko'?SAJU.KO[h]:(LANG==='ja'||LANG==='zh')?'':i>=0?((L.grp||[])[i>>1]||''):'';return `<b>${h}</b>${sub?`<small>(${esc(sub)})</small>`:''}`}"},
+ {"id":"C4-today","find":"g=LANG==='ko'?`${SAJU.KO[t.god]}(${t.god})`:t.god;","replace":"g=LANG==='ko'?`${SAJU.KO[t.god]}(${t.god})`:(LANG==='ja'||LANG==='zh')?t.god:(()=>{const i=['比肩','劫財','食神','傷官','偏財','正財','偏官','正官','偏印','正印'].indexOf(t.god),s=i<0?'':((L.grp||[])[i>>1]||'');return s?`${t.god} (${s})`:t.god})();"}
+]

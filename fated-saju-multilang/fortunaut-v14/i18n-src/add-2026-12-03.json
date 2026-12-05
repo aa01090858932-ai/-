@@ -1,0 +1,20 @@
+{
+ "fr": {
+  "The Fool": "Le Mat", "The Magician": "Le Bateleur", "The High Priestess": "La Papesse", "The Empress": "L’Impératrice", "The Emperor": "L’Empereur", "The Hierophant": "Le Pape", "The Lovers": "L’Amoureux", "The Chariot": "Le Chariot", "Strength": "La Force", "The Hermit": "L’Ermite", "Wheel of Fortune": "La Roue de Fortune", "Justice": "La Justice", "The Hanged Man": "Le Pendu", "Death": "L’Arcane sans nom (la Mort)", "Temperance": "Tempérance", "The Devil": "Le Diable", "The Tower": "La Maison Dieu (la Tour)", "The Star": "L’Étoile", "The Moon": "La Lune", "The Sun": "Le Soleil", "Judgement": "Le Jugement", "The World": "Le Monde",
+  ". The Life Palace is empty, so the opposite palace’s stars are borrowed": ". Le palais de la Vie est vide : on emprunte les étoiles du palais opposé",
+  "next": "suivant", "previous": "précédent", "metal": "métal", "wood": "bois", "autumn": "l’automne", "spring": "le printemps", "winter": "l’hiver", "summer": "l’été",
+  "January": "janvier", "February": "février", "March": "mars", "April": "avril", "May": "mai", "June": "juin", "July": "juillet", "August": "août", "September": "septembre", "October": "octobre", "November": "novembre", "December": "décembre"
+ },
+ "de": {
+  "The Fool": "Der Narr", "The Magician": "Der Magier", "The High Priestess": "Die Hohepriesterin", "The Empress": "Die Herrscherin", "The Emperor": "Der Herrscher", "The Hierophant": "Der Hierophant", "The Lovers": "Die Liebenden", "The Chariot": "Der Wagen", "Strength": "Die Kraft", "The Hermit": "Der Eremit", "Wheel of Fortune": "Das Rad des Schicksals", "Justice": "Die Gerechtigkeit", "The Hanged Man": "Der Gehängte", "Death": "Der Tod", "Temperance": "Die Mäßigkeit", "The Devil": "Der Teufel", "The Tower": "Der Turm", "The Star": "Der Stern", "The Moon": "Der Mond", "The Sun": "Die Sonne", "Judgement": "Das Gericht", "The World": "Die Welt",
+  ". The Life Palace is empty, so the opposite palace’s stars are borrowed": ". Der Lebenspalast ist leer, daher werden die Sterne des gegenüberliegenden Palasts übernommen",
+  "next": "nächster Tag", "previous": "vorheriger Tag", "metal": "Metall", "wood": "Holz", "autumn": "Herbst", "spring": "Frühling", "winter": "Winter", "summer": "Sommer",
+  "January": "Januar", "February": "Februar", "March": "März", "April": "April", "May": "Mai", "June": "Juni", "July": "Juli", "August": "August", "September": "September", "October": "Oktober", "November": "November", "December": "Dezember"
+ },
+ "ru": {
+  "The Fool": "Шут", "The Magician": "Маг", "The High Priestess": "Верховная Жрица", "The Empress": "Императрица", "The Emperor": "Император", "The Hierophant": "Иерофант", "The Lovers": "Влюблённые", "The Chariot": "Колесница", "Strength": "Сила", "The Hermit": "Отшельник", "Wheel of Fortune": "Колесо Фортуны", "Justice": "Справедливость", "The Hanged Man": "Повешенный", "Death": "Смерть", "Temperance": "Умеренность", "The Devil": "Дьявол", "The Tower": "Башня", "The Star": "Звезда", "The Moon": "Луна", "The Sun": "Солнце", "Judgement": "Суд", "The World": "Мир",
+  ". The Life Palace is empty, so the opposite palace’s stars are borrowed": ". Дворец Жизни пуст, поэтому заимствуются звёзды противоположного дворца",
+  "next": "следующий день", "previous": "предыдущий день", "metal": "металл", "wood": "дерево", "autumn": "осень", "spring": "весна", "winter": "зима", "summer": "лето",
+  "January": "января", "February": "февраля", "March": "марта", "April": "апреля", "May": "мая", "June": "июня", "July": "июля", "August": "августа", "September": "сентября", "October": "октября", "November": "ноября", "December": "декабря"
+ }
+}

@@ -1,0 +1,10 @@
+const fs = require('fs'), f = process.argv[2];
+let s = fs.readFileSync(f, 'utf8');
+const a = '<h3>${L.elOf(esc(p.name))}</h3>';
+const iD = s.indexOf('function pageDist('), iR = s.indexOf('function pageRatio(');
+const d = s.indexOf(a, iD), r = s.indexOf(a, iR);
+if (iD < 0 || iR < 0 || d < 0 || r < 0 || d > iR) throw new Error('not found');
+s = s.slice(0, r) + '<h3>${L.elPowOf(esc(p.name))}</h3>' + s.slice(r + a.length);
+s = s.slice(0, d) + '<h3>${L.elCntOf(esc(p.name))}</h3>' + s.slice(d + a.length);
+fs.writeFileSync(f, s);
+console.log('titles ok');

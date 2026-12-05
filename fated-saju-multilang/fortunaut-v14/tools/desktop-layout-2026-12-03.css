@@ -1,0 +1,32 @@
+/* Removed from index.html on 2026-12-04: the user asked for the phone screen on every device.
+   To bring the wide desktop layout back, put this block back in place of the "Phone screen on every device" block. */
+/* ===== Desktop and laptop (2026-12-03): a wider column for browsing screens, a comfortable reading width for
+   results and documents (the sides are filled with the backdrop), lists as grids, centred dialogs, hover and focus ===== */
+:root{--appw:430px;--readw:430px}
+@media (min-width:720px){
+  :root{--appw:680px;--readw:640px}
+  .app,.nav,.cv{max-width:var(--appw)}
+  .kv,.flow,.art{max-width:var(--readw);box-shadow:0 0 0 100vmax var(--backdrop)}
+  .mapv{max-width:var(--appw)}
+  .art{left:0;right:0}
+  .cv-body,.kv-body{padding-left:28px;padding-right:28px}
+  .ccar{max-width:600px;margin:8px auto 0;width:100%}
+  .cdots,.chint{max-width:600px;margin-left:auto;margin-right:auto}.cv-hero .chint{text-align:center;margin-left:auto;margin-right:auto}
+  .nav{box-sizing:border-box}
+  .cv-hero>.tcard{max-width:720px;margin:18px auto 14px;width:100%;box-sizing:border-box;padding:20px 22px}
+  .tc-asia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cv-body .klist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #sv-body,#pv-body>*{width:100%;max-width:var(--readw);margin-left:auto;margin-right:auto;box-sizing:border-box}
+  .cv-hero>h3,.cv-hero>p,.cv-stamp{text-align:center}
+  .gloss{align-items:center}
+  .gloss-panel{max-width:560px;max-height:80vh;border-radius:18px}
+  .fn-cf-box.shs{max-width:560px;border-radius:20px;align-self:center}
+  .main-menu{width:280px}
+  .results{max-width:var(--readw);margin:0 auto}
+}
+@media (min-width:1000px){:root{--appw:880px;--readw:720px}.ccard{height:min(54vh,520px);min-height:360px}}
+@media (min-width:1280px){
+  :root{--appw:1040px;--readw:760px}
+  .cv-body .klist{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ccard{height:min(54vh,520px);min-height:380px}
+}

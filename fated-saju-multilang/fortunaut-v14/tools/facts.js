@@ -1,0 +1,14 @@
+const fs = require('fs');
+const s = fs.readFileSync(process.argv[2], 'utf8');
+const css = s.slice(0, s.indexOf('</style>'));
+const small = (css.match(/font(-size)?:[^;}]*?\b([5-9](\.\d+)?|10(\.\d+)?)px/g) || []);
+console.log('css declarations with font <= 10px:', small.length);
+console.log('prefers-reduced-motion:', (s.match(/prefers-reduced-motion/g) || []).length, '| focus-visible rules:', (s.match(/focus-visible/g) || []).length);
+console.log('animation/transition rules:', (css.match(/animation:|transition:/g) || []).length);
+console.log('<img alt=""> in markup/templates:', (s.match(/<img[^>]*alt=""/g) || []).length);
+console.log('initial font link:', ((s.match(/<link[^>]*fonts\.googleapis[^>]*>/) || [''])[0]).slice(0, 300));
+console.log('search analytics:', (s.match(/ev\('search',\{[^}]*\}/) || ['-'])[0]);
+console.log('share url template:', (s.match(/\?r=\$\{code\}[^`]*/) || ['-'])[0].slice(0, 120));
+console.log('encodeInput:', (s.match(/function encodeInput[^\n]{0,260}/) || ['-'])[0]);
+console.log('shapeS present:', /function shapeS/.test(s));
+console.log('lunar script tag:', (s.match(/<script id="lunar-lib"[^>]{0,200}/) || ['-'])[0]);

@@ -1,0 +1,17 @@
+{
+ "fr": {
+  "{0} fortunes {1}/{2} · {3} more for the stamp": "{0} : {1}/{2} lectures · encore {3} pour le tampon",
+  "Opens after {0} more": "S’ouvre après encore {0}",
+  "My {0} fortune · {1}\n“{2}”\n{3}": "Ma lecture · {0} · {1}\n« {2} »\n{3}"
+ },
+ "de": {
+  "{0} fortunes {1}/{2} · {3} more for the stamp": "{0}: {1}/{2} Deutungen · noch {3} bis zum Stempel",
+  "Opens after {0} more": "Öffnet sich nach {0} weiteren",
+  "My {0} fortune · {1}\n“{2}”\n{3}": "Meine Deutung · {0} · {1}\n„{2}“\n{3}"
+ },
+ "ru": {
+  "{0} fortunes {1}/{2} · {3} more for the stamp": "{0}: гаданий {1}/{2} · до штампа осталось {3}",
+  "Opens after {0} more": "Откроется ещё через {0}",
+  "My {0} fortune · {1}\n“{2}”\n{3}": "Моё гадание · {0} · {1}\n«{2}»\n{3}"
+ }
+}

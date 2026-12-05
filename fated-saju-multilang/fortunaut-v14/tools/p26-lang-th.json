@@ -1,0 +1,3 @@
+[
+ {"id":"wire-th","find":"<script src=\"i18n/x-tl.js\"></script>\n","replace":"<script src=\"i18n/x-tl.js\"></script>\n<script src=\"i18n/th.js\"></script>\n<script src=\"i18n/x-th.js\"></script>\n"}
+]
