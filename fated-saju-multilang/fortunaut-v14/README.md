@@ -15,4 +15,4 @@ Common commands (run inside this folder; Node.js 22+):
 | Bundle for publishing | `node tools/bundle.js fortunaut ../app` |
 | Language pack check | `node tools/pack-parity.js fortunaut <lang>` |
 
-Browser tests (`tools/cdp.js`) expect Microsoft Edge on Windows. Planning and market research documents are kept out of this public repository on purpose.
+Browser tests (`tools/cdp.js`) run on Playwright's Chromium (`npm i playwright && npx playwright install chromium` on a new machine). Set `CDP_BROWSER=msedge` to use an installed Edge, or `CDP_EXECUTABLE=<path>` for a specific browser. Without Playwright the driver falls back to headless Edge on Windows. Example: `node tools/r7-test.js fortunaut <out> ko 375x812`. Planning and market research documents are kept out of this public repository on purpose.
