@@ -600,8 +600,9 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .sum{background:#fff;border-radius:16px;padding:18px 16px 16px;text-align:left;box-shadow:0 2px 12px rgba(29,43,79,.08);width:100%;box-sizing:border-box}
 .sum-k{margin:0;font-size:13px;color:#6b6575;font-weight:700}
 .sum-line{margin:4px 0 12px;font-size:21px;font-weight:900;line-height:1.45;color:#1d2b4f;text-wrap:balance}
-.axes{display:flex;flex-direction:column;gap:7px;margin-top:8px}
-.ax{display:grid;grid-template-columns:76px 1fr 28px;align-items:center;gap:8px;font-size:14px;color:#3d3844;text-align:left}
+/* label column as wide as the longest label (German 'Ausstrahlung'), at least 76px; rows share it via subgrid */
+.axes{display:grid;grid-template-columns:minmax(76px,max-content) 1fr 28px;row-gap:7px;margin-top:8px}
+.ax{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;gap:8px;font-size:14px;color:#3d3844;text-align:left}
 .ax i{height:9px;border-radius:5px;background:#eee7da;overflow:hidden}
 .ax em{display:block;height:100%;background:linear-gradient(90deg,#f0b429,#1d2b4f)}
 .ax b{text-align:right;font-variant-numeric:tabular-nums}
@@ -3731,7 +3732,7 @@ const I18N={};
       text(data.line,`900 60px ${fam}`,'#1d2b4f',840,80);y+=26;
       text(data.doL,`600 40px ${fam}`,'#3d3844',840,56);if(data.doL)y+=12;
       text(data.lucky,`600 38px ${fam}`,'#6b6575',840,52);if(data.lucky)y+=24;
-      if(data.axes){y+=20;x.font=`700 40px ${fam}`;for(const [lab,v] of data.axes){if(draw){x.fillStyle='#3d3844';x.fillText(lab,120,y);x.fillStyle='#eee7da';x.fillRect(330,y-30,520,24);x.fillStyle='#f0b429';x.fillRect(330,y-30,520*v/100,24);x.fillStyle='#1d2b4f';x.fillText(String(v),880,y)}y+=76}y+=10}
+      if(data.axes){y+=20;x.font=`700 40px ${fam}`;for(const [lab,v] of data.axes){if(draw){x.fillStyle='#3d3844';{const lw=x.measureText(lab).width;if(lw>200){x.save();x.font=`700 ${Math.floor(40*200/lw)}px ${fam}`;x.fillText(lab,120,y);x.restore()}else x.fillText(lab,120,y)}x.fillStyle='#eee7da';x.fillRect(330,y-30,520,24);x.fillStyle='#f0b429';x.fillRect(330,y-30,520*v/100,24);x.fillStyle='#1d2b4f';x.fillText(String(v),880,y)}y+=76}y+=10}
       text(data.tags&&data.tags.join('  '),`800 42px ${fam}`,'#5a1d1d',840,58);
       if(data.extra&&data.extra.length){y+=24;text(data.extraT,`800 36px ${fam}`,'#9a7034',840,52);for(const e of data.extra.slice(0,4)){x.font=`600 38px ${fam}`;const ls=wrapText(x,e,840);text(ls[0]+(ls.length>1?'…':''),`600 38px ${fam}`,'#3d3844',860,56)}}
       if(data.grid){y+=30;const cw=168,sz=148;data.grid.forEach((g,i)=>{const gx=120+(i%5)*cw,gy=y+Math.floor(i/5)*230;   /* ten stamps, 5 × 2 */
