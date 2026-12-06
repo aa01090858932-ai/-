@@ -52,6 +52,8 @@ html = html.replace(LUNAR, `<script id="lunar-lib" src="/vendor/lunar-1.7.3.js" 
 const fontMap = JSON.parse(execFileSync(process.execPath, [path.join(__dirname, 'self-host-fonts.js'), out], { stdio: ['ignore', 'pipe', 'inherit'] }).toString() || '{}');
 for (const [g, local] of Object.entries(fontMap)) html = html.split(g).join(local);
 if (Object.keys(fontMap).length) html = html.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n', '');
+/* the font stylesheet (about 100 KB: unicode-range slices for CJK) must not hold up the first paint: load it without blocking, text shows in the system font until it arrives */
+html = html.replace(/<link rel="stylesheet" href="(\/fonts\/f-[a-z0-9]+\.css)">/g, (m, u) => `<link rel="preload" as="style" href="${u}"><link rel="stylesheet" href="${u}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${u}"></noscript>`);
 /* privacy policy (ko, en): the website no longer contacts Google Fonts or the jsDelivr/unpkg CDN, so their transfer rows go */
 const ROWS = [/<tr><td>jsDelivr[^\n]*?<\/tr>\n?/g];
 if (Object.keys(fontMap).length) ROWS.push(/<tr><td>Google LLC[^\n]*?Google Fonts[^\n]*?<\/tr>\n?/g);
