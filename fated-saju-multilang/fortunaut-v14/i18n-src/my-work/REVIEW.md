@@ -9,7 +9,7 @@ Please check first (the translators were unsure of these):
 |---|---|---|
 | Numbers | The new sentences use 0–9; my.js uses ၀–၉ in prose. Pick one. | `4 လ 16 ရက်` |
 | Tarot | 22 card names are new Burmese renderings | The Fool → အရူး, The Emperor → ဧကရာဇ် |
-| Chinese terms | Transliterations of stems, Zi Wei stars, scholars; zhi/chong/xing/hai/po | Life Palace → ဘဝ အိမ် / ဘဝနန်း (two forms in use) |
+| Chinese terms | Transliterations of stems, Zi Wei stars, scholars; zhi/chong/xing/hai/po | Zi Wei palaces use နန်း (Life Palace → ဘဝနန်း) |
 | Coined words | hexagram, yellow/black-path day, kongwang, solar terms, taels | မျဉ်းခြောက်ပုံ, ဟင်းလင်း |
 | Japanese names | Rokuyo days, Nine Star names, sukuyo mansions, temple names | Taian, Butsumetsu, Tenchūsatsu → တန်ချူးဆဆု |
 | Korean terms | pudu, ohaengjeom, wonjin, samjae years (hangul kept + Burmese reading) | 누울삼재 (နေဆမ်ဂျယ်) |
