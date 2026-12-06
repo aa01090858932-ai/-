@@ -32,8 +32,8 @@ const { serve, launch } = require('./cdp.js');
         await b.wait(1100);
         // methods that draw (lots, coins, blocks): press the main action up to 6 times
         for (let k = 0; k < 6; k++) {
-          const more = await b.eval(`(()=>{const body=document.querySelector('#kv-body');const x=body.querySelector('[data-draw],[data-toss],[data-shake],[data-throw],[data-pick],[data-flip],[data-cast]')||[...body.querySelectorAll('button')].find(b=>!b.disabled&&/던지|Throw|throw|投げ|掷|投|ပစ်/.test(b.textContent));if(x&&!x.disabled){x.click();return true}return false})()`);
-          if (!more) break; await b.wait(700);
+          const more = await b.eval(`(()=>{const body=document.querySelector('#kv-body');const x=body.querySelector('[data-ythrow],[data-draw],[data-toss],[data-shake],[data-throw],[data-pick],[data-flip],[data-cast]')||[...body.querySelectorAll('button')].find(b=>!b.disabled&&/던지|Throw|throw|投げ|掷|投|ပစ်/.test(b.textContent));if(x&&!x.disabled){x.click();return true}return false})()`);
+          if (!more) break; await b.wait(1400);
         }
         const res = await b.eval(`(()=>{const v=document.querySelector('#kv');const t=v&&!v.hidden?v.innerText:'';return {len:t.length,txt:t.replace(/\\s+/g,' ').slice(0,4000)}})()`);
         const errs = b.logs.slice(before).filter(l => !/favicon/.test(l));
