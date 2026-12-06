@@ -18,3 +18,6 @@ Please check first (the translators were unsure of these):
 
 Tone rules: everyday polite Burmese with ပါ, no slang, no Latin-script loanwords except brand names.
 To apply fixes: edit `i18n-src/my.json`, then `node tools/build-xt.js . my --partial`.
+
+Machine checks (2026-12-06): {0}/{1} slots all match the English, HTML tags all match, no empty entries, digits are 0–9 everywhere (no ၀–၉ mixed in).
+36 sentences keep Latin-script words (mostly Vietnamese names such as Tử vi, Tết, Xăm Quan Âm, and Sanskrit terms such as Shukla paksha): see `latin-words.md` for the list of 48 words.
