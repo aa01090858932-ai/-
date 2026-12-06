@@ -1,5 +1,5 @@
 // Turn i18n-src/<lang>.json ({"<English>": "<translation>", …}) into fortunaut/i18n/x-<lang>.js, checking coverage.
-// node build-xt.js <work dir> <lang>
+// node build-xt.js <work dir> <lang> [--partial]   (--partial: missing sentences are allowed, e.g. Burmese, where most have a literal in index.html)
 const fs = require('fs'), path = require('path');
 const [,, dir, lang] = process.argv;
 const src = JSON.parse(fs.readFileSync(path.join(dir, 'i18n-src', 'nm-en.json'), 'utf8'));
@@ -26,4 +26,4 @@ fs.writeFileSync(out, `/* Fortunaut: translations of the app's own sentences int
 console.log(`${lang}: ${Object.keys(map).length}/${src.length} sentences, ${pats.length}/${dyn.length} patterns, ${same} identical to English, missing ${missing.length}, bad placeholders ${badPh.length} → ${out} (${fs.statSync(out).size} bytes)`);
 missing.slice(0, 10).forEach(m => console.log('  missing:', m.slice(0, 80)));
 badPh.forEach(m => console.log('  placeholders differ:', m.slice(0, 80)));
-process.exit(missing.length || badPh.length ? 1 : 0);
+process.exit((missing.length && !process.argv.includes("--partial")) || badPh.length ? 1 : 0);
