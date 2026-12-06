@@ -84,7 +84,8 @@ fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify({
 }, null, 2));
 
 /* service worker: page network-first (fresh, offline fallback); images, fonts and the lunar library cache-first. Version = content hash. */
-const assets = fs.readdirSync(out).filter(f => /\.(webp|png)$/.test(f)).sort();
+/* precache what the page shows; not the share image or the home-screen icons, which visitors never see in the page */
+const assets = fs.readdirSync(out).filter(f => /\.(webp|png)$/.test(f) && !/^(og-image|icon-|apple-touch-icon)/.test(f)).sort();
 const ver = crypto.createHash('sha1').update(html).digest('hex').slice(0, 10);
 fs.writeFileSync(path.join(out, 'sw.js'), `/* Fortunaut service worker. Version changes with every build. */
 const V='fn-${ver}',SHELL=['/',${assets.map(f => `'/${f}'`).join(',')}];
