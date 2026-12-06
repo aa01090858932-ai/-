@@ -2092,7 +2092,24 @@ const I18N={};
     rdots.innerHTML='';
     rp=0;renderPage();
   }
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!kv.hidden)closeK();else if(!flow.hidden)closeFlow();else if(!artBox.hidden)closeArticle();else if(!nyBox.hidden)closeNY();else if(!gloss.hidden)gloss.hidden=true;else if(!barS.hidden)back()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!kv.hidden)closeK();else if(!flow.hidden)closeFlow();else if(!artBox.hidden)closeArticle();else if(!nyBox.hidden)closeNY();else if(!gloss.hidden)gloss.hidden=true;else if(!barS.hidden){back();const o=$('#open-search');if(o&&o.offsetParent)o.focus()}else if(!cv.hidden&&!cvRoot())back()}});
+  /* keyboard focus (2026-12-06): a screen that opens takes the focus, Tab stays inside the top screen, closing gives the focus back.
+     The home country pages (.cv.home) are the main page, not a modal screen. */
+  {const vis=el=>!el.hidden&&getComputedStyle(el).display!=='none',modal=el=>el.matches('[role="dialog"]')&&!el.matches('.cv.home'),opener=new Map();
+   const FOC='button:not([disabled]),[href],input:not([disabled]):not([type="hidden"]),select,textarea,[tabindex]:not([tabindex="-1"])';
+   const focusables=el=>[...el.querySelectorAll(FOC)].filter(x=>x.offsetParent||getComputedStyle(x).position==='fixed');
+   const top=()=>[...document.querySelectorAll('[role="dialog"]')].filter(d=>modal(d)&&vis(d)).sort((a,b)=>(+getComputedStyle(b).zIndex||0)-(+getComputedStyle(a).zIndex||0))[0];
+   new MutationObserver(ms=>{for(const m of ms){const el=m.target;if(!(el instanceof Element)||!modal(el))continue;
+     if(vis(el)&&!opener.has(el)){const a=document.activeElement;opener.set(el,a&&a!==document.body&&!el.contains(a)?a:null);
+       setTimeout(()=>{if(!vis(el)||el.contains(document.activeElement))return;const f=focusables(el)[0];if(f)f.focus({preventScroll:true})},0)}
+     else if(!vis(el)&&opener.has(el)){const a=opener.get(el);opener.delete(el);
+       setTimeout(()=>{const cur=document.activeElement;if(a&&a.isConnected&&a.offsetParent&&(!cur||cur===document.body||el.contains(cur)))a.focus({preventScroll:true})},0)}}})
+     .observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
+   document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const d=top();if(!d)return;const f=focusables(d);if(!f.length)return;
+     const i=f.indexOf(document.activeElement);
+     if(i<0){e.preventDefault();(e.shiftKey?f[f.length-1]:f[0]).focus()}
+     else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}
+     else if(e.shiftKey&&i===0){e.preventDefault();f[f.length-1].focus()}})}
 
   /* Fortune map: light Asia map (Natural Earth, Web Mercator). Stamps are images placed over it as buttons; each opens that country's page.
      at = stamp centre and anchor = country point, both in the 400x430 map space. */
