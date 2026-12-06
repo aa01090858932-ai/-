@@ -95,7 +95,7 @@ html = html.replace(/^<!doctype html><html>/i, '<!doctype html><html lang="en">'
 const NOSCRIPT = '<noscript><div style="max-width:430px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#1d2b4f"><h1 style="font-size:22px">Fortunaut</h1><p>Traditional fortunes from 10 Asian countries in one place. Please turn on JavaScript to use this site.</p></div></noscript>';
 if (html.split('<div class="app"').length !== 2) throw new Error('expected one .app');
 html = html.replace('<div class="app"', NOSCRIPT + '\n<div class="app"');
-const SWREG = '<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.Capacitor){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>\n';
+const SWREG = '<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.Capacitor){addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{});navigator.serviceWorker.ready.then(r=>{const u=[...document.querySelectorAll(\'script[src^="/i18n/"]\')].map(s=>s.getAttribute("src"));if(u.length&&r.active)r.active.postMessage({keep:u})}).catch(()=>{})})}</script>\n';
 if (html.split('</body>').length !== 2) throw new Error('expected one </body>');
 html = html.replace('</body>', SWREG + '</body>');
 fs.writeFileSync(path.join(out, 'index.html'), html);
@@ -114,6 +114,8 @@ fs.writeFileSync(path.join(out, 'sw.js'), `/* Fortunaut service worker. Version 
 const V='fn-${ver}',SHELL=['/',${assets.map(f => `'/${f}'`).join(',')}];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+/* the page sends the language pack it loaded before this worker took over, so the next offline visit has it too */
+self.addEventListener('message',e=>{const k=e.data&&e.data.keep;if(Array.isArray(k))e.waitUntil(caches.open(V).then(c=>Promise.all(k.filter(u=>/^\\/i18n\\/[a-z-]+\\.js\\?v=[0-9a-f]+$/.test(u)).map(u=>c.match(u).then(h=>h||c.add(u))))).catch(()=>{}))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
   if(u.pathname.startsWith('/_vercel/'))return;
   if(r.mode==='navigate'){e.respondWith(fetch(r).then(res=>{if(!res||!res.ok)throw new Error('bad');const cp=res.clone();caches.open(V).then(c=>c.put('/',cp));return res}).catch(()=>caches.match('/')));return}
