@@ -600,9 +600,9 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .sum{background:#fff;border-radius:16px;padding:18px 16px 16px;text-align:left;box-shadow:0 2px 12px rgba(29,43,79,.08);width:100%;box-sizing:border-box}
 .sum-k{margin:0;font-size:13px;color:#6b6575;font-weight:700}
 .sum-line{margin:4px 0 12px;font-size:21px;font-weight:900;line-height:1.45;color:#1d2b4f;text-wrap:balance}
-/* label column as wide as the longest label (German 'Ausstrahlung'), at least 76px; rows share it via subgrid */
+/* label column as wide as the longest label (German 'Ausstrahlung'), at least 76px; rows share it via subgrid (Chrome 117+, Safari 16+); older browsers skip that line and use a fixed 100px label column */
 .axes{display:grid;grid-template-columns:minmax(76px,max-content) 1fr 28px;row-gap:7px;margin-top:8px}
-.ax{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;gap:8px;font-size:14px;color:#3d3844;text-align:left}
+.ax{display:grid;grid-column:1/-1;grid-template-columns:100px 1fr 28px;grid-template-columns:subgrid;align-items:center;gap:8px;font-size:14px;color:#3d3844;text-align:left}
 .ax i{height:9px;border-radius:5px;background:#eee7da;overflow:hidden}
 .ax em{display:block;height:100%;background:linear-gradient(90deg,#f0b429,#1d2b4f)}
 .ax b{text-align:right;font-variant-numeric:tabular-nums}
@@ -1360,7 +1360,7 @@ function compute(inp){
   let {y,m,d}=inp;
   if(inp.lunar)[y,m,d]=KRCAL.solarOf(y,m,!!inp.leap,d); /* a lunar birthday is read in the Korean calendar (KASI) */
   let hh=12,mi=0;const hasTime=!!inp.time;if(hasTime)[hh,mi]=inp.time.split(':').map(Number);
-  const TZ=inp.tz??540,LMT=inp.lmt??-30; /* minutes: UTC offset of the birth clock, and local-mean-time correction */
+  const TZ=inp.tz!=null?inp.tz:540,LMT=inp.lmt!=null?inp.lmt:-30; /* minutes: UTC offset of the birth clock, and local-mean-time correction */
   const kst=Date.UTC(y,m-1,d,hh,mi)-TZ*6e4,list=[];
   for(const yr of [y-1,y,y+1]){const t=Solar.fromYmd(yr,6,1).getLunar().getJieQiTable();
     for(const k in t){const i=JIE.indexOf(k);if(i<0)continue;const s=t[k];
