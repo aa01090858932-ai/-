@@ -82,6 +82,10 @@ else if (PUBLIC) console.warn('web build: --public without --site=https://…: n
 if (html.split('<title>Fortunaut</title>').length !== 2) throw new Error('expected one <title>Fortunaut</title>');
 html = html.replace('<title>Fortunaut</title>', '<title>Fortunaut</title>\n' + HEAD.filter(Boolean).join('\n'));
 html = html.replace(/^<!doctype html><html>/i, '<!doctype html><html lang="en">');
+/* without JavaScript the app cannot run: say so (and what the site is) instead of an empty page */
+const NOSCRIPT = '<noscript><div style="max-width:430px;margin:40px auto;padding:0 20px;font:16px/1.6 system-ui,sans-serif;color:#1d2b4f"><h1 style="font-size:22px">Fortunaut</h1><p>Traditional fortunes from 10 Asian countries in one place. Please turn on JavaScript to use this site.</p></div></noscript>';
+if (html.split('<div class="app"').length !== 2) throw new Error('expected one .app');
+html = html.replace('<div class="app"', NOSCRIPT + '\n<div class="app"');
 const SWREG = '<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.Capacitor){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>\n';
 if (html.split('</body>').length !== 2) throw new Error('expected one </body>');
 html = html.replace('</body>', SWREG + '</body>');
