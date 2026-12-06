@@ -1571,6 +1571,10 @@ const I18N={};
   let depth=0,popping=false,ignorePop=false;
   function nav(path){if(!HOSTED||popping||location.pathname===path)return;history.pushState({d:++depth},'',path+location.search)}
   function ev(name,data){if(HOSTED&&window.va)try{window.va('event',data?{name,data}:{name})}catch(e){}}
+  /* script errors from real visitors (website only) as an analytics event, at most 5 per page: message and place only, long digit runs masked so typed dates or codes never leave */
+  {let n=0;const rep=(msg,src,line)=>{if(n++>=5)return;const clean=x=>String(x||'').replace(/\d{4,}/g,'#').slice(0,120);ev('js_error',{msg:clean(msg),at:clean(String(src||'').split('/').pop()+':'+(line||0)),lang:typeof LANG==='string'?LANG:''})};
+   addEventListener('error',e=>{if(e.target&&e.target!==window)return;rep(e.message,e.filename,e.lineno)});
+   addEventListener('unhandledrejection',e=>{const r=e.reason;rep(r&&r.message?r.message:r,'promise',0)})}
   function back(){if(HOSTED&&depth>0)history.back();else uiBack()}
   function hardHome(){if(HOSTED&&depth>0){ignorePop=true;history.go(-depth);depth=0}}
   addEventListener('popstate',()=>{if(ignorePop){ignorePop=false;return}depth=Math.max(0,depth-1);popping=true;try{uiBack()}finally{popping=false}});
