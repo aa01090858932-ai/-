@@ -16,8 +16,10 @@ const { serve, launch } = require('./cdp.js');
       for (let k = 0; k < ci; k++) { await b.click('#cv-next'); await b.wait(150); }
       await b.eval(`(()=>{const c=document.querySelector('#cv-hero .ccard')||document.querySelector('#card');if(c)c.click()})()`); await b.wait(500);
       const cty = await b.eval(`document.querySelector('#cv-t').textContent`);
-      const attr = ci === 0 ? 'km' : 'wm';
-      const wms = await b.eval(`[...document.querySelectorAll('[data-${attr}]')].map(e=>e.dataset.${attr}).filter(k=>k!=='saju')`);
+      /* the first country is the visitor's home (Korea for ko/en, Japan for ja, …): Korea lists its methods as data-km, the others as data-wm */
+      const korea = await b.eval(`!!document.querySelector('#klist [data-km]')&&document.querySelector('#cv-t').textContent.length>0&&[...document.querySelectorAll('[data-wm]')].filter(e=>e.offsetParent).length===0`);
+      const attr = korea ? 'km' : 'wm';
+      const wms = await b.eval(`[...document.querySelectorAll('[data-${attr}]')].filter(e=>e.offsetParent||'${attr}'==='km').map(e=>e.dataset.${attr}).filter(k=>k!=='saju')`);
       for (const wm of wms) {
         total++;
         const before = b.logs.length;
