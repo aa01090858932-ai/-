@@ -54,7 +54,7 @@ if (!LUNAR.test(html)) throw new Error('lunar-lib script tag not found');
 fs.mkdirSync(path.join(out, 'vendor'), { recursive: true });
 fs.copyFileSync(path.join(WEB, 'vendor', 'lunar-1.7.3.js'), path.join(out, 'vendor', 'lunar-1.7.3.js'));
 const sri = 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(WEB, 'vendor', 'lunar-1.7.3.js'))).digest('base64');
-html = html.replace(LUNAR, `<script id="lunar-lib" src="/vendor/lunar-1.7.3.js" integrity="${sri}"></script>`);
+html = html.replace(LUNAR, `<script id="lunar-lib" async src="/vendor/lunar-1.7.3.js" integrity="${sri}"></script>`);
 /* fonts from our own site too (B4): fetched from Google at build time; if that fails the Google links stay */
 const fontMap = JSON.parse(execFileSync(process.execPath, [path.join(__dirname, 'self-host-fonts.js'), out], { stdio: ['ignore', 'pipe', 'inherit'] }).toString() || '{}');
 for (const [g, local] of Object.entries(fontMap)) html = html.split(g).join(local);
