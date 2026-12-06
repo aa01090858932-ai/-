@@ -3850,6 +3850,8 @@ const I18N={};
 
 
   /* Language switch: KO / JA / ZH / MY. Choice is kept per viewer in localStorage. */
+  /* page description per language (the website has a meta description; search engines read it after the language is set) */
+  const META_DESC={"en": "Traditional fortunes from 10 Asian countries in one place. Free, no login needed. Collect a passport stamp for every country.", "ko": "아시아 10개 나라의 전통 운세를 한곳에서. 무료, 로그인 없이 바로. 나라마다 여권 도장을 모아 보세요.", "ja": "アジア10か国の伝統占いをひとつの場所で。無料、ログイン不要。国ごとにパスポートのスタンプを集めましょう。", "zh": "在一个地方体验亚洲10个国家的传统运势。免费，无需登录。每个国家都能收集一枚护照印章。", "my": "အာရှ နိုင်ငံ ၁၀ နိုင်ငံရဲ့ ရိုးရာ ဗေဒင်တွေကို တစ်နေရာတည်းမှာ ကြည့်နိုင်ပါတယ်။ အခမဲ့ဖြစ်ပြီး အကောင့်ဝင်စရာ မလိုပါဘူး။ နိုင်ငံတိုင်းအတွက် ပတ်စပို့ တံဆိပ် စုဆောင်းနိုင်ပါတယ်။", "fr": "Les arts divinatoires traditionnels de 10 pays d’Asie réunis au même endroit. Gratuit, sans inscription. Collectionnez un tampon de passeport pour chaque pays.", "de": "Traditionelle Wahrsagekunst aus 10 asiatischen Ländern an einem Ort. Kostenlos, ohne Anmeldung. Sammle für jedes Land einen Passstempel.", "ru": "Традиционные гадания 10 стран Азии в одном месте. Бесплатно и без входа в аккаунт. Собирайте штамп в паспорт за каждую страну.", "es": "La adivinación tradicional de 10 países de Asia en un solo lugar. Gratis y sin registro. Colecciona un sello de pasaporte por cada país.", "pt": "Previsões tradicionais de 10 países da Ásia num só lugar. Grátis, sem login. Colecione um carimbo de passaporte para cada país.", "it": "Le arti divinatorie tradizionali di 10 paesi asiatici in un unico posto. Gratis, senza registrazione. Raccogli un timbro sul passaporto per ogni paese.", "vi": "Bói toán truyền thống của 10 nước châu Á ở cùng một nơi. Miễn phí, không cần đăng nhập. Sưu tầm con dấu hộ chiếu cho từng nước.", "id": "Ramalan tradisional dari 10 negara Asia dalam satu tempat. Gratis, tanpa login. Kumpulkan cap paspor untuk setiap negara.", "ms": "Ramalan tradisional dari 10 negara Asia di satu tempat. Percuma, tanpa log masuk. Kumpul cop pasport untuk setiap negara.", "tl": "Mga tradisyonal na hula mula sa 10 bansa sa Asya sa iisang lugar. Libre, walang login. Mangolekta ng tatak ng pasaporte para sa bawat bansa.", "th": "ดูดวงแบบดั้งเดิมจาก 10 ประเทศในเอเชียได้ในที่เดียว ฟรี ไม่ต้องล็อกอิน สะสมตราประทับหนังสือเดินทางของทุกประเทศ"};
   const LANG_CODE={ko:'KO',ja:'JA',zh:'ZH',en:'EN',my:'MY'};Object.entries(XLANG).forEach(([c,m])=>LANG_CODE[c]=m.code);
   const FONT_CSS={ko:'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap',
     ja:'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;800&display=swap',
@@ -3867,6 +3869,7 @@ const I18N={};
       if(saved)location.reload();else{const u=new URL(location.href);u.searchParams.set('lang',c);location.href=u.href}return}
     LANG=c;L=I18N[c];
     const root=document.documentElement;root.lang=L.htmlLang;root.dataset.lang=c;appEl.lang=L.htmlLang;
+    {const md=document.querySelector('meta[name="description"]');if(md)md.content=META_DESC[c]||META_DESC.en}
     loadFont(c);
     document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=L[el.dataset.i]});
     document.querySelectorAll('[data-ih]').forEach(el=>{el.innerHTML=L[el.dataset.ih]});
