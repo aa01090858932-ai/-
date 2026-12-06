@@ -1581,7 +1581,7 @@ const I18N={};
   const XKF=['cardHint','prevC','nextC','rpOpen','setLang','setBirth','setBirthNone','setClear','setData','setReset','setResetQ','ppStamps','ppReports','ppDone','ppNone','editInfo','go','again','birthT','birthS','fDate','fTime','calc'];
   const XCTY=['KOR','CHN','JPN','MMR','THA','VNM','TWN','BGD','IND','PHL'];
   const XLANG={};
-  function xPack(code,meta,top,kf,ax,cty){if(I18N[code]&&I18N[code].full){XLANG[code]=meta;return}const b=I18N.en,o={htmlLang:code,partial:true},k={...b.kf,ax:ax,cty:{}};
+  function xPack(code,meta,top,kf,ax,cty){if(I18N[code]&&I18N[code].full){XLANG[code]=meta;return}const lazy=!!(window.FN_LAZY&&FN_LAZY.full.includes(code)),b=I18N.en,o={htmlLang:code,partial:!lazy,lazy},k={...b.kf,ax:ax,cty:{}};
     XK.forEach((key,i)=>{if(top[i]!=null)o[key]=top[i]});XKF.forEach((key,i)=>{if(kf[i]!=null)k[key]=kf[i]});
     XCTY.forEach((c,i)=>{k.cty[c]={...b.kf.cty[c],n:cty[i]}});I18N[code]={...b,...o,kf:k};XLANG[code]=meta}
   xPack('ru',{name:'Русский',code:'RU'},
@@ -3825,6 +3825,9 @@ const I18N={};
   function setMenu(open){langMenu.hidden=!open;langBtn.setAttribute('aria-expanded',String(open));if(open)(langMenu.querySelector('[aria-checked="true"]')||langMenu.querySelector('button')).focus()}
   function applyLang(c){
     if(!I18N[c])c='en';
+    /* website build (tools/web-build.js) loads only the chosen language's full pack; switching to another one reloads the page with it */
+    if(I18N[c].lazy&&window.FN_LAZY&&FN_LAZY.loaded!==c){let saved=false;try{localStorage.setItem('fated-lang',c);saved=localStorage.getItem('fated-lang')===c}catch(e){}
+      if(saved)location.reload();else{const u=new URL(location.href);u.searchParams.set('lang',c);location.href=u.href}return}
     LANG=c;L=I18N[c];
     const root=document.documentElement;root.lang=L.htmlLang;root.dataset.lang=c;appEl.lang=L.htmlLang;
     loadFont(c);

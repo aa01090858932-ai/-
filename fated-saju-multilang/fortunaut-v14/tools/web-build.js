@@ -17,6 +17,29 @@ fs.rmSync(path.join(out, 'world-map.webp'), { force: true });   // not used by t
 for (const f of fs.readdirSync(WEB)) if (/\.(png|webp|svg)$/.test(f)) fs.copyFileSync(path.join(WEB, f), path.join(out, f));
 
 let html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+
+/* Language packs: the five core languages stay inlined; the others (fr, de, ru, es, … each a full pack plus its x- sentence file,
+   about 2.3 MB together) are served as files and only the visitor's language is loaded, by a small loader that picks the language
+   the same way pickLang() in the app does. Switching to another of these languages reloads the page (applyLang in the app). */
+const CORE = ['my', 'ko', 'ja', 'zh', 'en'];
+const blocks = [...html.matchAll(/<script>\/\* i18n\/((?:x-)?([a-z]+))\.js \*\/\n[\s\S]*?<\/script>/g)];
+const lazyBlocks = blocks.filter(m => !CORE.includes(m[2]));
+const EXTRA = [...new Set(lazyBlocks.map(m => m[2]))];
+if (!EXTRA.length) throw new Error('no extra language packs found in the bundle');
+fs.mkdirSync(path.join(out, 'i18n'), { recursive: true });
+for (const m of lazyBlocks) fs.copyFileSync(path.join(dir, 'i18n', m[1] + '.js'), path.join(out, 'i18n', m[1] + '.js'));
+const ALL = [...CORE, ...EXTRA];
+const LOADER = `<script>/* language loader (web build) */
+(function(){var ALL=${JSON.stringify(ALL)},EXTRA=${JSON.stringify(EXTRA)},ok=function(c){return ALL.indexOf(c)>=0},c=null;
+try{c=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(!ok(c)){try{c=localStorage.getItem('fated-lang')}catch(e){c=null}}
+if(!ok(c)){c=null;var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
+for(var i=0;i<ls.length;i++){var lo=String(ls[i]).toLowerCase(),k=lo.indexOf('fil')===0?'tl':lo.slice(0,2);if(ok(k)){c=k;break}}}
+window.FN_LAZY={full:EXTRA,loaded:EXTRA.indexOf(c)>=0?c:null};
+if(window.FN_LAZY.loaded)document.write('<script src="/i18n/'+c+'.js"><\\/script><script src="/i18n/x-'+c+'.js"><\\/script>');})();
+</script>`;
+let first = true;
+for (const m of lazyBlocks) { html = html.replace(m[0], first ? LOADER : ''); first = false; }
 const HEAD = [
   '<base href="/">',   /* hosted screens get paths like /c/kor; keep relative image paths at the site root */
   '<meta name="chill-hosted" content="1">',
