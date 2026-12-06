@@ -1,5 +1,5 @@
 // Build the deployable website (Vercel) from the app source.
-// node tools/web-build.js <app dir> <out dir> [--public]
+// node tools/web-build.js <app dir> <out dir> [--public [--site=https://launch.address]]
 //   Default is a PRE-LAUNCH build: search engines are told not to index it (meta robots, X-Robots-Tag, robots.txt).
 //   --public drops those three for the real launch.
 // The page is the same single file as the artifact (language packs inlined) plus:
@@ -9,6 +9,9 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto'), { 
 const [,, dir, out, ...flags] = process.argv;
 if (!dir || !out) { console.error('usage: node tools/web-build.js <app dir> <out dir> [--public]'); process.exit(1); }
 const PUBLIC = flags.includes('--public');
+/* --site=https://example.com (the launch address): with --public adds hreflang links, og:url and sitemap.xml */
+const SITE = ((flags.find(f => f.startsWith('--site=')) || '').slice(7)).replace(/\/+$/, '');
+if (SITE && !/^https:\/\/[a-z0-9.-]+$/i.test(SITE)) throw new Error('--site must look like https://example.com');
 const WEB = path.join(__dirname, '..', 'web');
 
 fs.rmSync(out, { recursive: true, force: true });
@@ -68,9 +71,16 @@ const HEAD = [
   '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
   /* Vercel Web Analytics: the app calls window.va('event', …); the script only counts once Web Analytics is switched on for the project */
   '<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>'
-].filter(Boolean).join('\n');
+];
+/* search engines (public launch with a known address): one URL per language, ?lang=xx, the page picks that language first */
+const HL = { tl: 'fil' };
+const urlFor = c => `${SITE}/?lang=${c}`;
+/* no fixed canonical: every ?lang= address is served by this one file, and a canonical to / would mark the languages as duplicates */
+if (PUBLIC && SITE) HEAD.push(`<meta property="og:url" content="${SITE}/">`,
+  ...ALL.map(c => `<link rel="alternate" hreflang="${HL[c] || c}" href="${urlFor(c)}">`), `<link rel="alternate" hreflang="x-default" href="${SITE}/">`);
+else if (PUBLIC) console.warn('web build: --public without --site=https://…: no hreflang links or sitemap');
 if (html.split('<title>Fortunaut</title>').length !== 2) throw new Error('expected one <title>Fortunaut</title>');
-html = html.replace('<title>Fortunaut</title>', '<title>Fortunaut</title>\n' + HEAD);
+html = html.replace('<title>Fortunaut</title>', '<title>Fortunaut</title>\n' + HEAD.filter(Boolean).join('\n'));
 html = html.replace(/^<!doctype html><html>/i, '<!doctype html><html lang="en">');
 const SWREG = '<script>if("serviceWorker" in navigator&&location.protocol==="https:"&&!window.Capacitor){addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}))}</script>\n';
 if (html.split('</body>').length !== 2) throw new Error('expected one </body>');
@@ -98,7 +108,13 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   if(cacheable)e.respondWith(caches.match(r,{ignoreSearch:true,ignoreVary:true}).then(hit=>hit||fetch(r).then(res=>{if(res.ok||res.type==='opaque'){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res})))});
 `);
 
-fs.writeFileSync(path.join(out, 'robots.txt'), PUBLIC ? 'User-agent: *\nAllow: /\n' : 'User-agent: *\nDisallow: /\n');
+fs.writeFileSync(path.join(out, 'robots.txt'), PUBLIC ? 'User-agent: *\nAllow: /\n' + (SITE ? `Sitemap: ${SITE}/sitemap.xml\n` : '') : 'User-agent: *\nDisallow: /\n');
+if (PUBLIC && SITE) {
+  const alts = ALL.map(c => `<xhtml:link rel="alternate" hreflang="${HL[c] || c}" href="${urlFor(c)}"/>`).join('') + `<xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`;
+  const today = new Date().toISOString().slice(0, 10);
+  fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+    [`${SITE}/`, ...ALL.map(urlFor)].map(u => `<url><loc>${u.replace(/&/g, '&amp;')}</loc><lastmod>${today}</lastmod>${alts}</url>`).join('\n') + '\n</urlset>\n');
+}
 const headers = [
   { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
   { source: '/fonts/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
