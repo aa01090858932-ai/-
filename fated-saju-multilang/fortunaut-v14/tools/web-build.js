@@ -14,7 +14,7 @@ const WEB = path.join(__dirname, '..', 'web');
 fs.rmSync(out, { recursive: true, force: true });
 execFileSync(process.execPath, [path.join(__dirname, 'bundle.js'), dir, out], { stdio: 'ignore' });
 fs.rmSync(path.join(out, 'world-map.webp'), { force: true });   // not used by the page
-for (const f of fs.readdirSync(WEB)) if (/\.(png|webp|svg)$/.test(f)) fs.copyFileSync(path.join(WEB, f), path.join(out, f));
+for (const f of fs.readdirSync(WEB)) if (/\.(png|webp|svg|jpg)$/.test(f)) fs.copyFileSync(path.join(WEB, f), path.join(out, f));
 
 let html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
 
@@ -62,7 +62,7 @@ const HEAD = [
   '<meta name="description" content="Traditional fortunes from 10 Asian countries in one place. Free, no login needed. Collect a passport stamp for every country.">',
   '<meta property="og:title" content="Fortunaut · Your fortune, read by the world">',
   '<meta property="og:description" content="Saju, omikuji, Jyotisha and more: traditional fortunes from 10 Asian countries, free. Collect a stamp for every country.">',
-  '<meta property="og:image" content="/og-image.png">', '<meta property="og:type" content="website">', '<meta name="twitter:card" content="summary_large_image">',
+  '<meta property="og:image" content="/og-image.jpg">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', '<meta property="og:type" content="website">', '<meta name="twitter:card" content="summary_large_image">',
   '<link rel="icon" href="/logo-mark.webp">', '<link rel="manifest" href="/manifest.webmanifest">', '<meta name="theme-color" content="#fbf7ef">',
   '<meta name="apple-mobile-web-app-capable" content="yes">', '<meta name="mobile-web-app-capable" content="yes">', '<meta name="apple-mobile-web-app-title" content="Fortunaut">',
   '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
