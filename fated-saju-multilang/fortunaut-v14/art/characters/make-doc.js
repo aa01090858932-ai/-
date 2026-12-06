@@ -16,7 +16,7 @@ let s = `# 나라별 캐릭터 프롬프트 (Gemini 앱 · 무료)
 
 ## 세트 구성
 나라마다 **이미지 2장 + 프롬프트 1개**:
-- \`ref-1-style-identity.png\` (공통): 한국·중국 캐릭터와 같은 얼굴 확대. 그림체와 얼굴 기준.
+- \`ref-1-style-identity.jpg\` (공통): 한국·중국 캐릭터와 같은 얼굴 확대. 그림체와 얼굴 기준.
 - \`ref-2-<나라코드>.jpg\` (나라별): 실제 사진으로 의상·소품·배경 모양 참고. 사진 속 사람 얼굴은 따라 그리지 않게 프롬프트에 적어 둠.
 - 아래 나라 프롬프트(영어, 통째로 복사).
 
@@ -35,7 +35,7 @@ let s = `# 나라별 캐릭터 프롬프트 (Gemini 앱 · 무료)
 
 `;
 for (const c of Object.keys(P.countries)) s += `## ${N[c]} (${c})
-첨부: \`ref-1-style-identity.png\`, \`ref-2-${c}.jpg\`
+첨부: \`ref-1-style-identity.jpg\`, \`ref-2-${c}.jpg\`
 확인할 것: ${CHECK[c]}
 
 \`\`\`

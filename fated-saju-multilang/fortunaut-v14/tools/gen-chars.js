@@ -1,6 +1,6 @@
 // Country characters for Fortunaut with the Gemini image model, in the style of the Korean and Chinese guides.
 // node tools/gen-chars.js <out dir> <JPN,TWN,…|all> [variants=4] [model]
-//   Sends art/characters/refs/ref-1-style-identity.png and ref-2-<CODE>.jpg plus art/characters/prompts.json (same text as the Gemini app doc).
+//   Sends art/characters/refs/ref-1-style-identity.jpg and ref-2-<CODE>.jpg plus art/characters/prompts.json (same text as the Gemini app doc).
 //   The API key is added by the session's network proxy (environment network secret for generativelanguage.googleapis.com,
 //   header x-goog-api-key); this script sends a placeholder. Without a model argument it picks the newest Flash image model.
 //   Writes <out>/<CODE>-<n>.png and <out>/log.json (prompt, model, time).
@@ -27,7 +27,7 @@ async function pickModel() {
     if (!P.countries[c]) { console.log('unknown country', c); continue; }
     const text = [P.images, P.locked, P.style, 'This image: ' + P.countries[c]].join('\n\n');
     for (let i = 1; i <= n; i++) {
-      const body = { contents: [{ role: 'user', parts: [ref('ref-1-style-identity.png'), ref(`ref-2-${c}.jpg`), { text }] }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '4:5' } } };
+      const body = { contents: [{ role: 'user', parts: [ref('ref-1-style-identity.jpg'), ref(`ref-2-${c}.jpg`), { text }] }], generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '4:5' } } };
       const t0 = Date.now(); const r = await fetch(`${API}/models/${model}:generateContent`, { method: 'POST', headers: H, body: JSON.stringify(body) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { console.log(c, i, 'error', r.status, JSON.stringify(j).slice(0, 300)); if (r.status === 401 || r.status === 403) process.exit(2); continue; }

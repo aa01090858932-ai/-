@@ -2,7 +2,7 @@
 
 ## 세트 구성
 나라마다 **이미지 2장 + 프롬프트 1개**:
-- `ref-1-style-identity.png` (공통): 한국·중국 캐릭터와 같은 얼굴 확대. 그림체와 얼굴 기준.
+- `ref-1-style-identity.jpg` (공통): 한국·중국 캐릭터와 같은 얼굴 확대. 그림체와 얼굴 기준.
 - `ref-2-<나라코드>.jpg` (나라별): 실제 사진으로 의상·소품·배경 모양 참고. 사진 속 사람 얼굴은 따라 그리지 않게 프롬프트에 적어 둠.
 - 아래 나라 프롬프트(영어, 통째로 복사).
 
@@ -20,7 +20,7 @@
 - 너무 어둡거나 차가울 때: `Keep everything unchanged. Warmer golden-hour backlight, brighter, softer bokeh, like Image 1.`
 
 ## 일본 (JPN)
-첨부: `ref-1-style-identity.png`, `ref-2-JPN.jpg`
+첨부: `ref-1-style-identity.jpg`, `ref-2-JPN.jpg`
 확인할 것: 하카마가 진한 주홍색인지, 오미쿠지가 길쭉한 종이 띠인지
 
 ```
@@ -34,7 +34,7 @@ This image: Japan. She wears shrine-maiden inspired dress: a white kosode with a
 ```
 
 ## 대만 (TWN)
-첨부: `ref-1-style-identity.png`, `ref-2-TWN.jpg`
+첨부: `ref-1-style-identity.jpg`, `ref-2-TWN.jpg`
 확인할 것: 포에 2개가 반달 모양(한쪽 평평, 한쪽 볼록)의 붉은 나무인지
 
 ```
@@ -48,7 +48,7 @@ This image: Taiwan. She wears a deep red silk qipao-style dress with a high mand
 ```
 
 ## 미얀마 (MMR)
-첨부: `ref-1-style-identity.png`, `ref-2-MMR.jpg`
+첨부: `ref-1-style-identity.jpg`, `ref-2-MMR.jpg`
 확인할 것: 타나카가 양 볼에 옅게 칠해졌는지(진한 노란 칠 X), 야자잎 문서가 가늘고 긴 잎 묶음인지
 
 ```
@@ -62,7 +62,7 @@ This image: Myanmar. She wears a fitted ivory eingyi blouse, a red and gold ache
 ```
 
 ## 태국 (THA)
-첨부: `ref-1-style-identity.png`, `ref-2-THA.jpg`
+첨부: `ref-1-style-identity.jpg`, `ref-2-THA.jpg`
 확인할 것: 사바이가 한쪽 어깨로 넘어갔는지, 손에 불상이 아니라 꽃목걸이를 들었는지
 
 ```
@@ -76,7 +76,7 @@ This image: Thailand. She wears traditional chut Thai: a gold-brocade sabai drap
 ```
 
 ## 베트남 (VNM)
-첨부: `ref-1-style-identity.png`, `ref-2-VNM.jpg`
+첨부: `ref-1-style-identity.jpg`, `ref-2-VNM.jpg`
 확인할 것: 아오자이가 몸에 맞고 옆트임 + 흰 바지인지, 뒤에 노란 매화(호아마이)인지
 
 ```
@@ -90,7 +90,7 @@ This image: Vietnam. She wears a red silk áo dài embroidered with gold apricot
 ```
 
 ## 필리핀 (PHL)
-첨부: `ref-1-style-identity.png`, `ref-2-PHL.jpg`
+첨부: `ref-1-style-identity.jpg`, `ref-2-PHL.jpg`
 확인할 것: 나비 소매가 어깨 위로 솟았는지, 비치는 피냐 천인지, 타로 카드에 글자가 없는지
 
 ```
@@ -104,7 +104,7 @@ This image: Philippines. She wears a Filipiniana terno with tall butterfly sleev
 ```
 
 ## 인도 (IND)
-첨부: `ref-1-style-identity.png`, `ref-2-IND.jpg`
+첨부: `ref-1-style-identity.jpg`, `ref-2-IND.jpg`
 확인할 것: 사리가 한쪽 어깨로 둘러졌는지, 차트가 네모 안 마름모 모양인지
 
 ```
@@ -118,7 +118,7 @@ This image: India. She wears a red Banarasi silk saree with gold zari borders, a
 ```
 
 ## 방글라데시 (BGD)
-첨부: `ref-1-style-identity.png`, `ref-2-BGD.jpg`
+첨부: `ref-1-style-identity.jpg`, `ref-2-BGD.jpg`
 확인할 것: 빨간 팔찌·이마 표식 같은 힌두 기혼 여성 표식이 없는지, 사리 무늬가 잠다니(작은 기하 무늬)인지
 
 ```
