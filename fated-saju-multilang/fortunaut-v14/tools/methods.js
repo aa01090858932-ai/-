@@ -4,15 +4,17 @@ const { serve, launch } = require('./cdp.js');
 (async () => {
   const [,, dir, langsArg, ctyArg, verbose] = process.argv;
   const langs = (langsArg || 'ko').split(','), ctys = ctyArg ? ctyArg.split(',').map(Number) : [1, 2, 3, 4, 5, 6, 7, 8, 9];
-  const srv = await serve(dir, 8770);
-  const b = await launch({ port: 9336 });
+  /* METHODS_SLOT=0..3 lets several runs go at once (different ports) */
+  const SLOT = +(process.env.METHODS_SLOT || 0), PORT = 8770 + SLOT * 10, CDP = 9336 + SLOT * 10;
+  const srv = await serve(dir, PORT);
+  const b = await launch({ port: CDP });
   const bad = /undefined|NaN|\[object|null\b|function \(|=>/;
   let fails = 0, total = 0;
   try {
     for (const lang of langs) for (const ci of ctys) {
-      await b.goto(`http://127.0.0.1:8770/index.html?lang=${lang}`, 1200);
+      await b.goto(`http://127.0.0.1:${PORT}/index.html?lang=${lang}`, 1200);
       await b.eval(`localStorage.setItem('fn-skipcheck','1');1`);
-      await b.goto(`http://127.0.0.1:8770/index.html?lang=${lang}`, 2600);
+      await b.goto(`http://127.0.0.1:${PORT}/index.html?lang=${lang}`, 2600);
       for (let k = 0; k < ci; k++) { await b.click('#cv-next'); await b.wait(150); }
       await b.eval(`(()=>{const c=document.querySelector('#cv-hero .ccard')||document.querySelector('#card');if(c)c.click()})()`); await b.wait(500);
       const cty = await b.eval(`document.querySelector('#cv-t').textContent`);
