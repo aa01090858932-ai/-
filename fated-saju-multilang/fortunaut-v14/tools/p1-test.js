@@ -32,7 +32,7 @@ const path = require('path'), fs = require('fs');
     await shot('1-settings');
     await E(`document.querySelector('#sv [data-tclose]').click();1`); await b.wait(300);
     // China → Bazi intro with saved details
-    await b.click('[data-cstep="1"]'); await b.wait(500);
+    await b.goC('CHN'); await b.wait(300);
     await b.click('[data-copen]'); await b.wait(700);
     await E(`document.querySelector('[data-wm="bazi"]').click();1`); await b.wait(700);
     const intro = await E(`(()=>{const k=document.querySelector('#kv-body .kme');return k?k.innerText.replace(/\\s+/g,' '):null})()`);
@@ -54,7 +54,7 @@ const path = require('path'), fs = require('fs');
     // Birth without time → tip on a time method (ziwei)
     await E(`localStorage.setItem('fn-birth',${JSON.stringify(JSON.stringify({ name: 'Minji', y: 1995, m: 5, d: 15, lunar: false, leap: false, time: '', gender: 'f', place: 'c:sel' }))});1`);
     await b.goto(`http://127.0.0.1:8798/index.html?lang=${lang}`, 2500);
-    await b.click('[data-cstep="1"]'); await b.wait(500);
+    await b.goC('CHN'); await b.wait(300);
     await b.click('[data-copen]'); await b.wait(700);
     await E(`document.querySelector('[data-wm="ziwei"]').click();1`); await b.wait(700);
     ok('F9 time tip when birth time missing', await E(`!!document.querySelector('#kv-body .kme.warn small')`));
@@ -62,7 +62,7 @@ const path = require('path'), fs = require('fs');
     // Korea saju (F8, 2026-12-06): method intro shows the saved details; start goes straight to the result, topics are tabs there
     await E(`localStorage.setItem('fn-birth',${JSON.stringify(birth)});1`);
     await b.goto(`http://127.0.0.1:8798/index.html?lang=${lang}`, 2500);
-    await b.click('[data-copen]'); await b.wait(700);
+    await b.goC('KOR'); await b.click('[data-copen]'); await b.wait(700);
     await E(`(document.querySelector('#klist [data-km="saju"]')||document.querySelector('#card')).click();1`); await b.wait(900);
     const s0 = await E(`(()=>{const k=document.querySelector('#kv-body .kme');return {me:k?k.innerText.replace(/\\s+/g,' '):null,kv:!document.getElementById('kv').hidden}})()`);
     ok('F9 saju intro shows saved details', s0.kv && !!s0.me, JSON.stringify(s0));

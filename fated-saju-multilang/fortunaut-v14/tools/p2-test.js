@@ -22,7 +22,7 @@ const path = require('path'), fs = require('fs');
     await shot('1-menu');
     await b.click('#menu-btn'); await b.wait(200);
     // China page: methods, then soon line, then the report card
-    await b.click('[data-cstep="1"]'); await b.wait(500); await b.click('[data-copen]'); await b.wait(700);
+    await b.goC('CHN'); await b.wait(300); await b.click('[data-copen]'); await b.wait(700);
     const cn = await E(`(()=>{const o=document.getElementById('cv-other'),hero=document.getElementById('cv-hero');const kids=[...o.children].map(x=>x.className||x.tagName);return {heroCard:!!hero.querySelector('[data-rpcard]'),kids,off:o.querySelectorAll('.klist .kcard.off').length,soon:(o.querySelector('.ksoon')||{}).textContent||''}})()`);
     ok('F5 report card not at top of country page', !cn.heroCard);
     ok('F5 report card after the methods', cn.kids[cn.kids.length - 1] === 'cv-rpb', JSON.stringify(cn.kids));
@@ -34,7 +34,7 @@ const path = require('path'), fs = require('fs');
     await E(closeAll); await b.wait(300);
     // Korea jeomjip
     await E(`document.getElementById('cv-back').click();1`); await b.wait(300);
-    await b.click('[data-cstep="-1"]'); await b.wait(500); await b.click('[data-copen]'); await b.wait(700);
+    await b.goC('KOR'); await b.wait(300); await b.click('[data-copen]'); await b.wait(700);
     const kr = await E(`(()=>({off:document.querySelectorAll('#klist .kcard.off').length,soon:(document.querySelector('#jj-more .ksoon')||{}).textContent||'',rp:!!document.querySelector('#jj-more [data-rpcard]'),heroRp:!!document.querySelector('#cv-hero [data-rpcard]')}))()`);
     ok('F14 Korea: no locked cards, soon line, report at bottom', kr.off === 0 && kr.soon && kr.rp && !kr.heroRp, JSON.stringify(kr));
     await E(`window.scrollTo(0,0);document.getElementById('cv').scrollTop=99999;1`); await b.wait(300); await shot('2-korea-bottom');

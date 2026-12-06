@@ -44,7 +44,7 @@ const path = require('path'), fs = require('fs');
     await E(`document.querySelector('#auth [data-goback]').click();1`); await b.wait(400);
     await E(`document.querySelector('#sv [data-tclose]').click();1`); await b.wait(300);
     // result note
-    await b.click('[data-cstep="1"]'); await b.wait(500); await b.click('[data-copen]'); await b.wait(700);
+    await b.goC('CHN'); await b.wait(300); await b.click('[data-copen]'); await b.wait(700);
     await E(`document.querySelector('[data-wm="huangli"]').click();1`); await b.wait(700);
     await E(`document.querySelector('#kv-body [data-kstart]').click();1`); await b.wait(900);
     const note = await E(`(()=>{const x=document.querySelector('#kv-body .kdisc');return x?x.textContent:null})()`);

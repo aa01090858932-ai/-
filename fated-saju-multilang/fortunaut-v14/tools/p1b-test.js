@@ -74,7 +74,7 @@ const path = require('path'), fs = require('fs');
     await seed('ko', { birth });
     x = await xc('.xcards.xhome');
     ok('home (with birth): cross cards with the birth heading', x && x.h === FXT.crossT.ko && x.ids.length === 3, JSON.stringify(x));
-    await b.click('[data-cstep="1"]'); await b.wait(500);
+    await b.goC('CHN'); await b.wait(300);
     await b.click('[data-copen]'); await b.wait(700);
     await E(`document.querySelector('[data-wm="bazi"]').click();1`); await b.wait(700);
     await E(`document.querySelector('#kv-body [data-kstart]').click();1`); await b.wait(1200);

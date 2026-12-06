@@ -35,7 +35,7 @@ const path = require('path'), fs = require('fs');
 
     // 2. Bazi with no gender saved → the form asks for it
     await seed('ko', birth(''));
-    await b.click('[data-cstep="1"]'); await b.wait(500);
+    await b.goC('CHN'); await b.wait(300);
     await b.click('[data-copen]'); await b.wait(700);
     await E(`document.querySelector('[data-wm="bazi"]').click();1`); await b.wait(700);
     await E(`document.querySelector('#kv-body [data-kstart]').click();1`); await b.wait(800);

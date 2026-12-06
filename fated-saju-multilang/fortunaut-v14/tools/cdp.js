@@ -40,6 +40,8 @@ async function wire(sess, { width, height, dark }, close) {
     async shot(file, clip) { const r = await send('Page.captureScreenshot', Object.assign({ format: 'png' }, clip ? { clip: Object.assign({ scale: 1 }, clip) } : {})); fs.writeFileSync(file, Buffer.from(r.data, 'base64')); return file; },
     async click(sel) { return api.eval(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return 'missing:'+${JSON.stringify(sel)};e.click();return 'ok'})()`); },
     async type(sel, text) { return api.eval(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return 'missing';e.focus();e.value=${JSON.stringify(text)};e.dispatchEvent(new Event('input',{bubbles:true}));return 'ok'})()`); },
+    /* home carousel: flip until the card for this country (KOR, CHN, …) is shown; the start country depends on the language */
+    async goC(code) { for (let k = 0; k < 12; k++) { if (await api.eval(`(document.querySelector('[data-copen]')||{}).dataset?.copen||''`) === code) return 'ok'; await api.click('[data-cstep="1"]'); await new Promise(r => setTimeout(r, 300)); } throw new Error('country not found: ' + code); },
     wait: ms => new Promise(r => setTimeout(r, ms)),
     close
   };
