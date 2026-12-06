@@ -45,6 +45,14 @@ fs.mkdirSync(path.join(out, 'vendor'), { recursive: true });
 fs.copyFileSync(path.join(WEB, 'vendor', 'lunar-1.7.3.js'), path.join(out, 'vendor', 'lunar-1.7.3.js'));
 const sri = 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(WEB, 'vendor', 'lunar-1.7.3.js'))).digest('base64');
 html = html.replace(LUNAR, `<script id="lunar-lib" src="/vendor/lunar-1.7.3.js" integrity="${sri}"></script>`);
+/* fonts from our own site too (B4): fetched from Google at build time; if that fails the Google links stay */
+const fontMap = JSON.parse(execFileSync(process.execPath, [path.join(__dirname, 'self-host-fonts.js'), out], { stdio: ['ignore', 'pipe', 'inherit'] }).toString() || '{}');
+for (const [g, local] of Object.entries(fontMap)) html = html.split(g).join(local);
+if (Object.keys(fontMap).length) html = html.replace('<link rel="preconnect" href="https://fonts.googleapis.com">\n', '');
+/* privacy policy (ko, en): the website no longer contacts Google Fonts or the jsDelivr/unpkg CDN, so their transfer rows go */
+const ROWS = [/<tr><td>jsDelivr[^\n]*?<\/tr>\n?/g];
+if (Object.keys(fontMap).length) ROWS.push(/<tr><td>Google LLC[^\n]*?Google Fonts[^\n]*?<\/tr>\n?/g);
+for (const re of ROWS) { const n = (html.match(re) || []).length; if (n !== 2) throw new Error('expected 2 policy rows (ko, en) for ' + re); html = html.replace(re, ''); }
 let first = true;
 for (const m of lazyBlocks) { html = html.replace(m[0], first ? LOADER : ''); first = false; }
 const HEAD = [
@@ -92,6 +100,7 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
 fs.writeFileSync(path.join(out, 'robots.txt'), PUBLIC ? 'User-agent: *\nAllow: /\n' : 'User-agent: *\nDisallow: /\n');
 const headers = [
   { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
+  { source: '/fonts/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
   { source: '/manifest.webmanifest', headers: [{ key: 'Content-Type', value: 'application/manifest+json' }] }
 ];
 if (!PUBLIC) headers.push({ source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] });
