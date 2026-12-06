@@ -3870,7 +3870,7 @@ const I18N={};
     if(!I18N[c])c='en';
     /* website build (tools/web-build.js) loads only the chosen language's full pack; switching to another one reloads the page with it */
     if(I18N[c].lazy&&window.FN_LAZY&&FN_LAZY.loaded!==c){let saved=false;try{localStorage.setItem('fated-lang',c);saved=localStorage.getItem('fated-lang')===c}catch(e){}
-      if(saved)location.reload();else{const u=new URL(location.href);u.searchParams.set('lang',c);location.href=u.href}return}
+      const u=new URL(location.href);if(saved&&!u.searchParams.has('lang'))location.reload();else{u.searchParams.set('lang',c);location.href=u.href}return}
     LANG=c;L=I18N[c];
     const root=document.documentElement;root.lang=L.htmlLang;root.dataset.lang=c;appEl.lang=L.htmlLang;
     {const md=document.querySelector('meta[name="description"]');if(md)md.content=META_DESC[c]||META_DESC.en}

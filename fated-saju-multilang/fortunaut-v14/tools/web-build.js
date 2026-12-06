@@ -21,25 +21,32 @@ for (const f of fs.readdirSync(WEB)) if (/\.(png|webp|svg|jpg)$/.test(f)) fs.cop
 
 let html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
 
-/* Language packs: the five core languages stay inlined; the others (fr, de, ru, es, … each a full pack plus its x- sentence file,
-   about 2.3 MB together) are served as files and only the visitor's language is loaded, by a small loader that picks the language
-   the same way pickLang() in the app does. Switching to another of these languages reloads the page (applyLang in the app). */
-const CORE = ['my', 'ko', 'ja', 'zh', 'en'];
+/* Language packs: only English stays inlined (the fallback every screen needs). Every other pack (ko, ja, zh, my and fr, de, ru, …:
+   a full pack plus, where it exists, its x- sentence file) is served as a file and only the visitor's language is loaded, by a small
+   loader that picks the language the same way pickLang() in the app does. Languages not loaded get a stub {lazy:true}, so switching
+   to one reloads the page (applyLang in the app). File URLs carry a content hash, so a changed pack is never served from an old cache. */
+const INLINE = ['en'];
 const blocks = [...html.matchAll(/<script>\/\* i18n\/((?:x-)?([a-z]+))\.js \*\/\n[\s\S]*?<\/script>/g)];
-const lazyBlocks = blocks.filter(m => !CORE.includes(m[2]));
-const EXTRA = [...new Set(lazyBlocks.map(m => m[2]))];
-if (!EXTRA.length) throw new Error('no extra language packs found in the bundle');
+const lazyBlocks = blocks.filter(m => !INLINE.includes(m[2]));
+const LAZY = [...new Set(lazyBlocks.map(m => m[2]))];
+if (LAZY.length < 15) throw new Error('expected 15 lazily loaded languages, found ' + LAZY.length);
 fs.mkdirSync(path.join(out, 'i18n'), { recursive: true });
-for (const m of lazyBlocks) fs.copyFileSync(path.join(dir, 'i18n', m[1] + '.js'), path.join(out, 'i18n', m[1] + '.js'));
-const ALL = [...CORE, ...EXTRA];
+const FILES = {};
+for (const m of lazyBlocks) {
+  const src = fs.readFileSync(path.join(dir, 'i18n', m[1] + '.js'));
+  fs.writeFileSync(path.join(out, 'i18n', m[1] + '.js'), src);
+  (FILES[m[2]] = FILES[m[2]] || []).push('/i18n/' + m[1] + '.js?v=' + crypto.createHash('sha1').update(src).digest('hex').slice(0, 8));
+}
+const ALL = ['my', 'ko', 'ja', 'zh', 'en', ...LAZY.filter(c => !['my', 'ko', 'ja', 'zh'].includes(c))];
 const LOADER = `<script>/* language loader (web build) */
-(function(){var ALL=${JSON.stringify(ALL)},EXTRA=${JSON.stringify(EXTRA)},ok=function(c){return ALL.indexOf(c)>=0},c=null;
+(function(){var ALL=${JSON.stringify(ALL)},F=${JSON.stringify(FILES)},ok=function(c){return ALL.indexOf(c)>=0},c=null;
 try{c=new URLSearchParams(location.search).get('lang')}catch(e){}
 if(!ok(c)){try{c=localStorage.getItem('fated-lang')}catch(e){c=null}}
 if(!ok(c)){c=null;var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
 for(var i=0;i<ls.length;i++){var lo=String(ls[i]).toLowerCase(),k=lo.indexOf('fil')===0?'tl':lo.slice(0,2);if(ok(k)){c=k;break}}}
-window.FN_LAZY={full:EXTRA,loaded:EXTRA.indexOf(c)>=0?c:null};
-if(window.FN_LAZY.loaded)document.write('<script src="/i18n/'+c+'.js"><\\/script><script src="/i18n/x-'+c+'.js"><\\/script>');})();
+var full=Object.keys(F);window.FN_LAZY={full:full,loaded:F[c]?c:null};
+for(var j=0;j<full.length;j++)if(full[j]!==c)I18N[full[j]]={htmlLang:full[j],lazy:true};
+if(F[c])document.write(F[c].map(function(u){return '<script src="'+u+'"><\\/script>'}).join(''));})();
 </script>`;
 /* lunar-calendar library from our own site instead of jsDelivr/unpkg: no outside request before consent (B4). Same file, same SRI hash. */
 const LUNAR = /<script id="lunar-lib"[^>]*><\/script>/;
