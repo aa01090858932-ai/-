@@ -131,6 +131,9 @@ if (PUBLIC && SITE) {
 const headers = [
   { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
   { source: '/fonts/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+  /* language packs are loaded as /i18n/<file>.js?v=<content hash> and the lunar file name carries its version, so both can be kept for a year */
+  { source: '/i18n/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+  { source: '/vendor/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
   { source: '/manifest.webmanifest', headers: [{ key: 'Content-Type', value: 'application/manifest+json' }] }
 ];
 /* basic security headers for every path; the page uses no camera, microphone, location or payment, and is not meant to be framed by other sites */
