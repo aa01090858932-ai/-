@@ -120,6 +120,12 @@ const headers = [
   { source: '/fonts/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
   { source: '/manifest.webmanifest', headers: [{ key: 'Content-Type', value: 'application/manifest+json' }] }
 ];
+/* basic security headers for every path; the page uses no camera, microphone, location or payment, and is not meant to be framed by other sites */
+headers.push({ source: '/(.*)', headers: [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=()' },
+  { key: 'Content-Security-Policy', value: "frame-ancestors 'self'" }] });
 if (!PUBLIC) headers.push({ source: '/(.*)', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] });
 /* hosted screens live at paths like /c/kor: a reload or shared link must still get the page (files win over rewrites, paths with a dot are files) */
 const rewrites = [{ source: '/:path([^.]*)', destination: '/index.html' }];
