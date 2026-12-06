@@ -416,6 +416,9 @@ table.saju td small{display:block;font-size:10px;color:#6b6575;font-family:"Noto
 .kcard-t em{margin-top:3px;font-style:normal;font-size:11px;font-weight:700;color:var(--seal)}
 
 /* ===== Method page ===== */
+.rcats{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;margin:0 0 6px;scrollbar-width:none}.rcats::-webkit-scrollbar{display:none}
+.rcat{flex:0 0 auto;border:1px solid #e3d8c3;background:#fff;color:#3a2a1a;border-radius:999px;padding:7px 13px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.rcat.on{background:#f3d9a4;border-color:#f3d9a4;color:#3a2410}
 .kv{position:fixed;inset:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:22;background:#f4f1ea;color:#1d1b22;overflow-y:auto}
 .kv-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;height:56px;padding:env(safe-area-inset-top,0px) 8px 0;background:rgba(244,241,234,.95);backdrop-filter:blur(6px)}
 .kv-head h2{margin:0;font-size:17px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1709,13 +1712,25 @@ const I18N={};
     steps.forEach(s=>{const k=+s.dataset.s;s.hidden=k!==i;if(k===i){s.scrollTop=0}});
   }
   function openFlow(){closeMenus();closeSearch();shared=null;CAT='love';forms.forEach(f=>{f.reset();f.fill(BIRTH)});flow.hidden=false;show(0)}
-  function closeFlow(){flow.hidden=true;setNav('home')}
+  function closeFlow(){flow.hidden=true;setNav('home');if(SAJU_K){SAJU_K=false;if(!shared)openK('saju')}}
+  /* F8 (2026-12-06): Korean saju starts like every other fortune — the method intro (openK('saju')), then the result.
+     The category is picked with tabs on the result; the old category step (step 0) is no longer shown. */
+  let SAJU_K=false;
+  let SAJU_AB_=null;const sajuAbout=()=>SAJU_AB_||(SAJU_AB_=NM('태어난 해·달·날·시의 여덟 글자(사주팔자)로 연애·재물·취업·행복·가정·미래를 풀어 봐요. 결과 화면 위의 탭에서 분야를 바꿔 볼 수 있어요.',
+    'Reads the eight characters of your birth year, month, day and hour (saju) for love, money, career, happiness, family and the future. Switch topics with the tabs at the top of the result.',
+    '生まれた年・月・日・時の八文字（四柱八字）から、恋愛・お金・仕事・幸せ・家庭・未来を読み解きます。結果画面の上のタブで分野を切り替えられます。',
+    '用出生年、月、日、时的八个字（四柱八字）解读爱情、财运、事业、幸福、家庭和未来。可在结果页顶部的标签切换领域。',
+    'မွေးနှစ်၊ လ၊ ရက်၊ နာရီ စာလုံးရှစ်လုံး (ဆာဂျူ) နဲ့ အချစ်၊ ငွေကြေး၊ အလုပ်၊ ပျော်ရွှင်မှု၊ မိသားစု၊ အနာဂတ်ကို ဖတ်ပေးတယ်။ ရလဒ်စာမျက်နှာ အပေါ်က တက်ဘ်တွေနဲ့ အကြောင်းအရာ ပြောင်းကြည့်လို့ရတယ်။'));
+  function openSaju(cat){if(cat)CAT=cat;openK('saju')}
+  function startSaju(edit){closeMenus();closeSearch();shared=null;if(!CATS.includes(CAT))CAT='love';forms.forEach(f=>{f.reset();f.fill(BIRTH)});
+    if(!kv.hidden)closeK();flow.hidden=false;SAJU_K=true;
+    if(!edit&&BIRTH&&BIRTH.gender){forms[0].go()}else show(3)}
   $('#card').onclick=()=>openJeomjip();
   $('#land-start').onclick=()=>{ev('start');setNav('map');openMap()};
   flow.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
   flow.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
   let shared=null;
-  function uiBack(){if(!kv.hidden){kBack();if(kv.hidden)backToSearch();return}if(flow.hidden&&(!pv.hidden||!sv.hidden)){closeTabs();backToSearch();return}if(!mapv.hidden){closeMap();backToSearch();return}if(flow.hidden&&!cv.hidden){if(backToSearch())return;closeCountry();return}if(!flow.hidden){if(step===5||step===0){closeFlow();backToSearch();return}show(step===3?0:step-1)}else if(!barS.hidden)closeSearch()}
+  function uiBack(){if(!kv.hidden){kBack();if(kv.hidden)backToSearch();return}if(flow.hidden&&(!pv.hidden||!sv.hidden)){closeTabs();backToSearch();return}if(!mapv.hidden){closeMap();backToSearch();return}if(flow.hidden&&!cv.hidden){if(backToSearch())return;closeCountry();return}if(!flow.hidden){if(step===5||step===0||(step===3&&SAJU_K)){closeFlow();backToSearch();return}show(step===3?0:step-1)}else if(!barS.hidden)closeSearch()}
   $('#back').onclick=back;
 
   /* Birth info forms (me, partner) */
@@ -2045,7 +2060,7 @@ const I18N={};
     nav('/r');
     const it=R[0],p=it.p.name?it.p:{...it.p,name:L.invFriend},S=curSet(),o=sajuOut(it.p,it.r,it.a);
     const extra=(shared?'':shareBlock(it.p))+(shared?'':`<button type="button" class="kghost sum-edit" data-editbirth>${L.kf.editInfo}</button>`);
-    rpage.innerHTML=(shared?`<p class="shared-banner">${L.sharedBanner(esc(p.name))}</p>`:'')+summaryCard(o,p.name,extra,catFocus(it,o))+(shared?'':crossCards())+
+    rpage.innerHTML=(shared?`<p class="shared-banner">${L.sharedBanner(esc(p.name))}</p>`:'')+`<div class="rcats" role="tablist" aria-label="${esc(L.kf.pickT)}">${CATS.map((c,i)=>`<button type="button" role="tab" class="rcat${c===CAT?' on':''}" aria-selected="${c===CAT}" data-rcat="${c}">${L.kf.cats[i]}</button>`).join('')}</div>`+summaryCard(o,p.name,extra,catFocus(it,o))+(shared?'':crossCards())+
       S.map((pg,i)=>{const h=pg.pg(p,it.r,it.a)+(pg.st?pg.st(p,it.r,it.a):'')+termsBox(pg.t),t=((h.match(/<h3>([\s\S]*?)<\/h3>/)||h.match(/<h4>([\s\S]*?)<\/h4>/)||[])[1]||'').replace(/<[^>]+>/g,'');
         return `<details class="rsec"><summary>${t}</summary>${h}</details>`}).join('')+
       /* same closing note as every other fortune (kEnd) */`<p class="kdisc">${esc(T(KDISC()))}</p>`;
@@ -2053,8 +2068,8 @@ const I18N={};
     rnext.textContent=shared?L.tryMine:L.homeBtn;
     flow.querySelector('[data-s="5"]').scrollTop=0;
   }
-  rpage.addEventListener('click',e=>{if(e.target.closest('[data-editbirth]')){ev('birth_edit');show(3)}});
-  rnext.onclick=()=>{if(shared){shared=null;hardHome();forms.forEach(f=>{f.reset();f.fill(BIRTH)});show(3)}else{hardHome();closeFlow()}};
+  rpage.addEventListener('click',e=>{const rc=e.target.closest('[data-rcat]');if(rc){if(rc.dataset.rcat!==CAT){CAT=rc.dataset.rcat;ev('saju_cat',{cat:CAT});renderPage()}return}if(e.target.closest('[data-editbirth]')){ev('birth_edit');show(3)}});
+  rnext.onclick=()=>{if(shared){shared=null;hardHome();forms.forEach(f=>{f.reset();f.fill(BIRTH)});show(3)}else{SAJU_K=false;hardHome();closeFlow()}};
   function renderFrom(p){const r=SAJU.compute(p);R=[{p,r,a:SAJU.analyze(r,p.gender)}];rdots.innerHTML='';rp=0;renderPage()}
   /* A shared link opens the sharer's result directly */
   let sharedInp=null,sharedName='';
@@ -2293,7 +2308,7 @@ const I18N={};
 
   /* --- Home: list of Korean fortune pages --- */
   const klist=$('#klist');
-  const kTitle=id=>natName(id,WF[id]?T(WF[id].name):(KCOPY[id].title[LANG]||'').trim()||(id==='saju'?L.kf.sajuN:L.kf.m[id].n)),kSub=id=>WF[id]?T(WF[id].sub):(KCOPY[id].sub[LANG]||'').trim()||L.kf.m[id].d;
+  const kTitle=id=>natName(id,WF[id]?T(WF[id].name):(KCOPY[id].title[LANG]||'').trim()||(id==='saju'?L.kf.sajuN:L.kf.m[id].n)),kSub=id=>WF[id]?T(WF[id].sub):(KCOPY[id].sub[LANG]||'').trim()||(id==='saju'?L.kf.sajuD:L.kf.m[id].d);
   const kImg=(id,cls)=>(KCOPY[id]||{}).img?`<img class="${cls}" src="${esc(KCOPY[id].img)}" alt="" onerror="this.hidden=true">`:`<span class="${cls} kph">${L.kf.imgPh}</span>`;
   function renderHomeK(){
     klist.innerHTML=`<button type="button" class="kcard" data-km="saju">${kImg('saju','kcard-img')}
@@ -2301,13 +2316,13 @@ const I18N={};
       <span class="kcard-t"><b>${esc(kTitle(id))}${natTag(id)}</b><small>${esc(kSub(id))}</small><em>${KOPEN[id]?L.kf.m[id].tag:L.kf.soon}${KDONE.includes(id)?' · ✓':''}</em></span></button>`).join('');
     {const sn=KMETHODS.filter(id=>!KOPEN[id]),m=$('#jj-more');if(m)m.innerHTML=(sn.length?`<p class="ksoon">${L.kf.soon}: ${sn.map(id=>esc(kTitle(id))).join(' · ')}</p>`:'')+`<div class="cv-rpb">${rpCardHTML('KOR','data-rpcard')}</div>`}}
   klist.addEventListener('click',e=>{const b=e.target.closest('[data-km]');if(!b)return;const id=b.dataset.km;ev('kmethod',{m:id});
-    if(id==='saju'){openFlow();return}
+    if(id==='saju'){openSaju();return}
     if(!KOPEN[id]){toast(L.kf.soonToast(L.kf.m[id].n));return}openK(id)});
 
   /* --- Method page (dialog): intro + category → (input) → result --- */
   const kv=$('#kv'),kvBody=$('#kv-body'),kvT=$('#kv-t');
   let K={m:null,step:'intro',inp:null,yut:null};
-  const STEPS={tti:['intro','ok','in','res'],gung:['intro','in','res'],ny:['intro','ok','in','res'],yut:['intro','throw','res'],samjae:['intro','ok','in','res'],dang:['intro','ok','in','res'],son:['intro','res']};
+  const STEPS={saju:['intro'],tti:['intro','ok','in','res'],gung:['intro','in','res'],ny:['intro','ok','in','res'],yut:['intro','throw','res'],samjae:['intro','ok','in','res'],dang:['intro','ok','in','res'],son:['intro','res']};
   function openK(id){closeMenus();closeSearch();K={m:id,step:'intro',inp:null,yut:null};kv.hidden=false;renderK()}
   function closeK(){kv.hidden=true;K.m=null}
   function kGo(step){K.step=step;nav('/k/'+K.m+(step==='intro'?'':'/'+step));renderK()}
@@ -2367,7 +2382,7 @@ const I18N={};
     if(!K.m)return;const id=K.m;kvT.textContent=kTitle(id);kvT.classList.toggle('vh',K.step==='intro');
     let h='';
     if(K.step==='intro')h=`<div class="khero">${kImg(id,'khero-img')}<h3>${esc(kTitle(id))}</h3>${natTag(id,'p')}<p>${esc(kSub(id))}</p></div>
-      ${orgChip(id)}<div class="kabout"><p class="sec-t">${L.kf.aboutT}</p><p>${WF[id]?esc(aboutOf(id)):L.kf.m[id].a}</p>${WF[id]&&WF[id].tag?`<p class="kneed">${esc(T(WF[id].tag))}</p>`:''}</div>${BIRTH&&needInfo(id)?meCard(id):''}
+      ${orgChip(id)}<div class="kabout"><p class="sec-t">${L.kf.aboutT}</p><p>${WF[id]?esc(aboutOf(id)):id==='saju'?esc(T(sajuAbout())):L.kf.m[id].a}</p>${WF[id]&&WF[id].tag?`<p class="kneed">${esc(T(WF[id].tag))}</p>`:''}</div>${BIRTH&&needInfo(id)?meCard(id):''}
       <button type="button" class="cta kstart" data-kstart>${id==='yut'?L.kf.yThrow:id==='son'?L.kf.sonGo:L.kf.go}</button>`;
     else if(K.step==='ok')h=BIRTH?checkCard(id):kForm(id);
     else if(K.step==='in')h=id==='tti'&&!BIRTH?ttiForm():id==='gung'&&BIRTH?gungForm():kForm(id);
@@ -2380,6 +2395,7 @@ const I18N={};
   kvBody.addEventListener('change',e=>{if(e.target.matches('[data-kskip]'))try{localStorage.setItem(CKKEY,e.target.checked?'1':'0')}catch(_){}});
   kvBody.addEventListener('click',e=>{
     if(e.target.closest('[data-kstart]')&&K.step==='intro'){ev('fortune_start',{country:WF[K.m]?WF[K.m].c:'KOR',method:K.m});
+      if(K.m==='saju'){startSaju();return}
       if(WF[K.m]){if(WF[K.m].need==='none'){markW(K.m);kGo('res')}else if(BIRTH&&!skipCheck())kGo('ok');else if(BIRTH&&genderOK(K.m)){try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}markW(K.m);kGo('res')}else kGo('in');return}
       if(K.m==='yut'){const L0=yutLocked();if(L0!=null){K.yut={code:L0,locked:true};markK('yut');kGo('res')}else{K.yut={t:[]};kGo('throw')}}
       else if(K.m==='son'){markK('son');kGo('res')}
@@ -2388,7 +2404,7 @@ const I18N={};
       else if(BIRTH&&genderOK(K.m)){try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}markK(K.m);kGo('res')}
       else kGo('in');return}
     if(e.target.closest('[data-kconfirm]')){try{kFromBirth(BIRTH)}catch(err){toast(L.toastCalc);return}ev('birth_confirmed',{m:K.m});WF[K.m]?markW(K.m):markK(K.m);kGo('res');return}
-    if(e.target.closest('[data-kedit]')){ev('birth_edit',{m:K.m});kGo('in');return}
+    if(e.target.closest('[data-kedit]')){ev('birth_edit',{m:K.m});if(K.m==='saju'){startSaju(true);return}kGo('in');return}
     if(e.target.closest('[data-ythrow]')){yutThrow();return}
     if(e.target.closest('[data-kagain]')){K.step='intro';K.yut=null;renderK();return}
     if(e.target.closest('[data-khome]')){hardHome();closeK();return}
@@ -3341,7 +3357,7 @@ const I18N={};
   /* ===== Menu: shortcuts and every country's fortunes ===== */
   const countryMethods=c=>c==='KOR'?['saju',...KMETHODS.filter(k=>KOPEN[k])]:Object.keys(WF).filter(k=>WF[k].c===c&&!WF[k].soon);
   function openMethod(id){closeMenus();closeSearch();const c=WF[id]?WF[id].c:'KOR';openCountry(c);
-    if(c==='KOR'){openJeomjip();if(id==='saju'){openFlow();return}}else{CVS='page';renderCountry()}openK(id)}
+    if(c==='KOR'){openJeomjip();if(id==='saju'){openSaju();return}}else{CVS='page';renderCountry()}openK(id)}
 
   /* ===== Search: names (native + all languages), explanations, origins and calculation methods ===== */
   /* ===== Encyclopedia articles for search (meaning, history timeline, how to read, keywords) =====
@@ -3711,7 +3727,7 @@ const I18N={};
     const shut=()=>{box.remove();URL.revokeObjectURL(url)};box.addEventListener('click',e=>{if(e.target===box||e.target.closest('[data-shclose]'))shut()});document.body.appendChild(box)}
   document.addEventListener('click',e=>{const b=e.target.closest('[data-shimg]');if(b){e.preventDefault();e.stopPropagation();shareImage(b.dataset.shimg);return}
     const tcc=e.target.closest('[data-tcc]');if(tcc){const c=tcc.dataset.tcc;ev('today_country',{country:c});openCountry(c);if(c==='KOR')openJeomjip();else{CVS='page';renderCountry()}return}
-    const xo=e.target.closest('[data-xopen]');if(xo){const id=xo.dataset.xopen;ev('cross_open',{m:id});if(!flow.hidden)closeFlow();if(id==='saju'){openFlow();return}openMethod(id)}});
+    const xo=e.target.closest('[data-xopen]');if(xo){const id=xo.dataset.xopen;ev('cross_open',{m:id});if(!flow.hidden){SAJU_K=false;closeFlow()}if(id==='saju'){openSaju();return}openMethod(id)}});
   function countryMethodsAll(c){return c==='KOR'?['saju',...KMETHODS]:Object.keys(WF).filter(k=>WF[k].c===c)}
   function hubHTML(c,rest){const idx=searchIndex().filter(e=>e.c===c);if(!idx.length)return '';
     const core=rest.split(/\s+/).filter(t=>t&&!GENERIC.test(t));let best=null;
@@ -3795,8 +3811,8 @@ const I18N={};
   /* shortcut targets; opening one remembers the search so the back button returns to it */
   function goTo(act){retQ=q.value;retY=scrollY;
     if(act==='today'){retQ='';closeSearch();goHome();return}
-    if(act==='saju'){openFlow();return}
-    if(act.startsWith('cat:')){openFlow();const b=catFlow.querySelector(`[data-cat="${act.slice(4)}"]`);if(b)b.click();return}
+    if(act==='saju'){openSaju();return}
+    if(act.startsWith('cat:')){CAT=act.slice(4);ev('fortune_start',{country:'KOR',method:'saju',cat:CAT});startSaju();return}
     if(act.startsWith('birth:')){openFlow();const d=flow.querySelector('[data-k="date"]');if(d){d.value=act.slice(6);d.dispatchEvent(new Event('input',{bubbles:true}))}return}
     if(act==='map'){closeSearch();setNav('map');openMap();return}
     if(act==='pass'||act==='set'){openTab(act);return}
@@ -3880,7 +3896,7 @@ const I18N={};
     if(k==='country'){const open=mmList.hidden;if(open)renderCountries();mmList.hidden=!open;b.setAttribute('aria-expanded',String(open));return}
     closeMenus();
     if(k==='home')goHome();
-    else if(k==='fortune'){setNav('fortune');openFlow()}
+    else if(k==='fortune'){setNav('fortune');openSaju()}
     else if(k==='map'){ev('map_click');setNav('map');openMap()}
     else if(k==='pass'||k==='set')openTab(k);
     else if(k==='search')openSearch();
@@ -4925,7 +4941,7 @@ const I18N={};
   cv.classList.add('home');openCountry(firstCountry());setNav('home');
 /* the lunar library loads after the app: draw today's card again once it is there */
 if(typeof Solar==='undefined')addEventListener('load',()=>{if(!cv.hidden&&!CVS)renderCountry()},{once:true});
-cv.addEventListener('click',e=>{const g=e.target.closest('[data-tgo]');if(!g)return;ev('today_card',{a:g.dataset.tgo});openFlow()/* P1: "more" opens the topic picker instead of always the love topic */});
+cv.addEventListener('click',e=>{const g=e.target.closest('[data-tgo]');if(!g)return;ev('today_card',{a:g.dataset.tgo});openSaju()/* P1: "more" opens the topic picker instead of always the love topic */});
 /* first visit only (not when someone opens a shared result or an invite) */
 {const box=$('#intro');try{if(!localStorage.getItem('fn-intro')&&!sharedInp&&!/#g-|[?&]g=/.test(location.href))box.hidden=false}catch(e){}
  const seen=()=>{box.hidden=true;try{localStorage.setItem('fn-intro','1')}catch(e){}};$('#intro-go').onclick=seen;

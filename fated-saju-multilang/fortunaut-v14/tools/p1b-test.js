@@ -95,8 +95,9 @@ const path = require('path'), fs = require('fs');
     ok('today card (with birth): country row, no %%TCC%% left', t2.row && !t2.ph, JSON.stringify(t2));
     await shot('4-home-birth');
     await E(`document.querySelector('.tcard [data-tgo="more"]').click();1`); await b.wait(1200);
-    const fl = await E(`(()=>{const f=document.getElementById('flow'),g=document.getElementById('catgrid-flow'),r=document.getElementById('rpage');const vis=el=>!!el&&el.offsetParent!==null;return {flow:!!f&&!f.hidden,grid:vis(g),result:vis(r)&&!!r.querySelector('.kdisc')}})()`);
-    ok('"more" opens the topic picker (no love result opened for you)', fl.flow && fl.grid && !fl.result, JSON.stringify(fl));
+    /* F8 (2026-12-06): "more" opens the saju intro (topics are tabs on the result), still no result opened for you */
+    const fl = await E(`(()=>{const k=document.getElementById('kv'),r=document.getElementById('rpage');const vis=el=>!!el&&el.offsetParent!==null;return {intro:!!k&&!k.hidden&&!!document.querySelector('#kv-body [data-kstart]'),result:vis(r)&&!!r.querySelector('.kdisc')}})()`);
+    ok('"more" opens the saju intro (no love result opened for you)', fl.intro && !fl.result, JSON.stringify(fl));
     await shot('5-more-picker');
 
     // 5. 'son' counts toward neither stamp nor report; a stamp already earned with it stays

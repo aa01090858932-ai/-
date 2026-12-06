@@ -59,16 +59,17 @@ const path = require('path'), fs = require('fs');
     await E(`document.querySelector('[data-wm="ziwei"]').click();1`); await b.wait(700);
     ok('F9 time tip when birth time missing', await E(`!!document.querySelector('#kv-body .kme.warn small')`));
     await E(`for(let i=0;i<4;i++){const k=document.getElementById('kv');if(k.hidden)break;document.getElementById('kv-back').click()}document.getElementById('cv-back').click();1`); await b.wait(400);
-    // Korea saju: details on step 0, category goes straight to result
+    // Korea saju (F8, 2026-12-06): method intro shows the saved details; start goes straight to the result, topics are tabs there
     await E(`localStorage.setItem('fn-birth',${JSON.stringify(birth)});1`);
     await b.goto(`http://127.0.0.1:8798/index.html?lang=${lang}`, 2500);
     await b.click('[data-copen]'); await b.wait(700);
     await E(`(document.querySelector('#klist [data-km="saju"]')||document.querySelector('#card')).click();1`); await b.wait(900);
-    const s0 = await E(`(()=>{const k=document.querySelector('#saju-org .kme');return {me:k?k.innerText.replace(/\\s+/g,' '):null,flow:!document.getElementById('flow').hidden}})()`);
-    ok('F9 saju step 0 shows saved details', s0.flow && !!s0.me, JSON.stringify(s0));
+    const s0 = await E(`(()=>{const k=document.querySelector('#kv-body .kme');return {me:k?k.innerText.replace(/\\s+/g,' '):null,kv:!document.getElementById('kv').hidden}})()`);
+    ok('F9 saju intro shows saved details', s0.kv && !!s0.me, JSON.stringify(s0));
     await shot('4-saju0');
-    await E(`document.querySelector('#catgrid-flow [data-cat="money"]').click();1`); await b.wait(1200);
-    ok('F9 saju category goes straight to result', await E(`!document.querySelector('.fn-cf .ck')&&document.getElementById('flow').dataset.step==='5'`));
+    await E(`document.querySelector('#kv-body [data-kstart]').click();1`); await b.wait(1200);
+    await E(`document.querySelector('[data-rcat="money"]').click();1`); await b.wait(600);
+    ok('F9 saju start goes straight to result, money tab works', await E(`!document.querySelector('.fn-cf .ck')&&document.getElementById('flow').dataset.step==='5'&&document.querySelector('.rcat.on').dataset.rcat==='money'`));
     await shot('5-saju-res');
     const errs = b.logs.filter(l => /EXCEPTION|Error/.test(l));
     ok('no page errors', errs.length === 0, JSON.stringify(errs.slice(0, 3)));
