@@ -26,7 +26,7 @@ const path = require('path'), fs = require('fs');
     await b.goto(url, 2400);
   };
   const ls = k => E(`JSON.parse(localStorage.getItem(${JSON.stringify(k)})||'null')`);
-  const xc = sel => E(`(()=>{const s=document.querySelector(${JSON.stringify(sel)});if(!s)return null;return {h:(s.querySelector('h4')||{}).textContent||'',ids:[...s.querySelectorAll('[data-xopen]')].map(x=>x.dataset.xopen)}})()`);
+  const xc = sel => E(`(()=>{const s=document.querySelector(${JSON.stringify(sel)});if(!s)return null;return {h:(s.querySelector('h3,h4')||{}).textContent||'',ids:[...s.querySelectorAll('[data-xopen]')].map(x=>x.dataset.xopen)}})()`);
   const closeKv = () => E(`for(let i=0;i<5;i++){const k=document.getElementById('kv');if(k.hidden)break;document.getElementById('kv-back').click()}const c=document.getElementById('cv');if(c&&!c.hidden)document.getElementById('cv-back').click();1`);
   const FXT = await (async () => { // the FX strings, ko and en, straight from the source (used to compare headings)
     const g = k => { const m = src.match(new RegExp(k + ":NM\\('([^']*)','([^']*)'")); return m ? { ko: m[1], en: m[2] } : null };
@@ -149,7 +149,7 @@ const path = require('path'), fs = require('fs');
 
     // 8. dictionary language: the new lines are translated (de)
     await seed('de');
-    const de = await E(`(()=>({h:(document.querySelector('.xcards.xhome h4')||{}).textContent||'',r:(document.querySelector('.tcard [data-tcc] .tc-c')||{}).textContent||''}))()`);
+    const de = await E(`(()=>({h:(document.querySelector('.xcards.xhome h3,.xcards.xhome h4')||{}).textContent||'',r:(document.querySelector('.tcard [data-tcc] .tc-c')||{}).textContent||''}))()`);
     ok('de: cross heading and country-of-the-day translated', de.h === 'Deutungen aus anderen Ländern – ganz ohne Angaben' && de.r === 'Land des Tages', JSON.stringify(de));
     await shot('9-de-home');
 
