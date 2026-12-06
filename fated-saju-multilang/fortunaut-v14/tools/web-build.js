@@ -38,6 +38,13 @@ for(var i=0;i<ls.length;i++){var lo=String(ls[i]).toLowerCase(),k=lo.indexOf('fi
 window.FN_LAZY={full:EXTRA,loaded:EXTRA.indexOf(c)>=0?c:null};
 if(window.FN_LAZY.loaded)document.write('<script src="/i18n/'+c+'.js"><\\/script><script src="/i18n/x-'+c+'.js"><\\/script>');})();
 </script>`;
+/* lunar-calendar library from our own site instead of jsDelivr/unpkg: no outside request before consent (B4). Same file, same SRI hash. */
+const LUNAR = /<script id="lunar-lib"[^>]*><\/script>/;
+if (!LUNAR.test(html)) throw new Error('lunar-lib script tag not found');
+fs.mkdirSync(path.join(out, 'vendor'), { recursive: true });
+fs.copyFileSync(path.join(WEB, 'vendor', 'lunar-1.7.3.js'), path.join(out, 'vendor', 'lunar-1.7.3.js'));
+const sri = 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(WEB, 'vendor', 'lunar-1.7.3.js'))).digest('base64');
+html = html.replace(LUNAR, `<script id="lunar-lib" src="/vendor/lunar-1.7.3.js" integrity="${sri}"></script>`);
 let first = true;
 for (const m of lazyBlocks) { html = html.replace(m[0], first ? LOADER : ''); first = false; }
 const HEAD = [
