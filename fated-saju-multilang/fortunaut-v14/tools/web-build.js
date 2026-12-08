@@ -16,7 +16,6 @@ const WEB = path.join(__dirname, '..', 'web');
 
 fs.rmSync(out, { recursive: true, force: true });
 execFileSync(process.execPath, [path.join(__dirname, 'bundle.js'), dir, out], { stdio: 'ignore' });
-fs.rmSync(path.join(out, 'world-map.webp'), { force: true });   // not used by the page
 for (const f of fs.readdirSync(WEB)) if (/\.(png|webp|svg|jpg)$/.test(f)) fs.copyFileSync(path.join(WEB, f), path.join(out, f));
 
 let html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
