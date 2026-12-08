@@ -647,8 +647,6 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .slang button[aria-pressed="true"]{background:var(--fn-navy);color:#fff;border-color:var(--fn-navy)}
 /* text size: five steps on one row */
 .slang.fs5{flex-wrap:nowrap;gap:6px}.slang.fs5 button{flex:1 1 auto;min-width:0;padding:0 6px;font-size:13px;white-space:nowrap}
-/* smaller text sizes zoom the page out; on phones the column still fills the screen edge to edge */
-@media (max-width:430px){:root[data-fs="3"] :is(.app,.nav,.flow,.gloss-panel,.mapv,.kv,.cv,.art,.fn-cf-box.shs){max-width:calc(430px / .92)}:root[data-fs="4"] :is(.app,.nav,.flow,.gloss-panel,.mapv,.kv,.cv,.art,.fn-cf-box.shs){max-width:calc(430px / .85)}}
 .cv .kghost{width:100%;margin-top:8px}
 .sdanger{color:#b5413b!important;border-color:#e3b9b5!important}
 .logo{cursor:pointer}
@@ -4983,7 +4981,17 @@ const I18N={};
       <button type="button" class="shub-b" data-hub="inv"><i>🤝</i><span><b>${t(SHX.inv)}</b><small>${t(SHX.invS)}</small></span></button></div></div>`;
     document.body.appendChild(w);ev('share_hub');const close=()=>{w.remove();document.removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
     w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-shx]')){close();return}const b=e.target.closest('[data-hub]');if(!b)return;close();b.dataset.hub==='inv'?inviteFriend():shareLink()})}
-  const applyPrefs=()=>{document.body.style.zoom=['',1.1,1.22,.92,.85][PREF.fs]||'';document.documentElement.dataset.fs=PREF.fs||0;document.documentElement.classList.toggle('reduce-motion',!!PREF.motion)};applyPrefs();
+  /* Text size scales only the text: every px font size in the page's style sheets is multiplied, the layout keeps its width */
+  const FSK=[1,1.1,1.22,.92,.85],FS0=new WeakMap();
+  function scaleFonts(k){const one=r=>{const st=r.style;let o=FS0.get(r);
+      if(!o){o={fs:st.getPropertyValue('font-size'),fsP:st.getPropertyPriority('font-size'),f:st.getPropertyValue('font'),fP:st.getPropertyPriority('font')};FS0.set(r,o)}
+      const m=/^([\d.]+)px$/.exec(o.fs.trim());
+      if(m)st.setProperty('font-size',k===1?o.fs:(+m[1]*k).toFixed(2)+'px',o.fsP);
+      else if(!o.fs&&o.f){const nf=k===1?o.f:o.f.replace(/(^|\s)([\d.]+)px(?=\s*\/|\s)/,(x,a,v)=>a+(+v*k).toFixed(2)+'px');if(nf!==o.f||k===1)st.setProperty('font',nf,o.fP)}};
+    const walk=rules=>{for(const r of rules){if(r.style)one(r);if(r.cssRules)walk(r.cssRules)}};
+    for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}if(rs)walk(rs)}
+    document.documentElement.style.fontSize=k===1?'':(16*k)+'px'}
+  const applyPrefs=()=>{document.body.style.zoom='';scaleFonts(FSK[PREF.fs]||1);document.documentElement.dataset.fs=PREF.fs||0;document.documentElement.classList.toggle('reduce-motion',!!PREF.motion)};applyPrefs();
   const savePref=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PREF))}catch(e){}applyPrefs()};
   const addYears=(iso,n)=>{const d=new Date(iso);d.setFullYear(d.getFullYear()+n);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
   /* inside the claude.ai artifact viewer a plain download link does nothing; use its downloads capability when offered */
