@@ -645,6 +645,10 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .slang{display:flex;flex-wrap:wrap;gap:8px}
 .slang button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid #d9cfb8;background:#fff;font:600 14px var(--font);color:var(--fn-navy);cursor:pointer}
 .slang button[aria-pressed="true"]{background:var(--fn-navy);color:#fff;border-color:var(--fn-navy)}
+/* text size: five steps on one row */
+.slang.fs5{flex-wrap:nowrap;gap:6px}.slang.fs5 button{flex:1 1 auto;min-width:0;padding:0 6px;font-size:13px;white-space:nowrap}
+/* smaller text sizes zoom the page out; on phones the column still fills the screen edge to edge */
+@media (max-width:430px){:root[data-fs="3"] :is(.app,.nav,.flow,.gloss-panel,.mapv,.kv,.cv,.art,.fn-cf-box.shs){max-width:calc(430px / .92)}:root[data-fs="4"] :is(.app,.nav,.flow,.gloss-panel,.mapv,.kv,.cv,.art,.fn-cf-box.shs){max-width:calc(430px / .85)}}
 .cv .kghost{width:100%;margin-top:8px}
 .sdanger{color:#b5413b!important;border-color:#e3b9b5!important}
 .logo{cursor:pointer}
@@ -747,8 +751,8 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 html.reduce-motion .prp-all[open] .prp-drop>*{animation:none}
 .shub{display:flex;flex-direction:column;gap:10px;margin-top:8px}.shub-b{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1px solid #eadfc6;border-radius:14px;background:#fffdf7;font:inherit;text-align:left;color:inherit;cursor:pointer}
 .shub-b i{font-style:normal;font-size:24px}.shub-b span{display:flex;flex-direction:column;gap:3px}.shub-b b{font-size:15px;color:#5a1d1d}.shub-b small{font-size:12px;color:#7a7383;line-height:1.4}
-.crd{margin:12px 0 0;padding-top:10px;border-top:1px dashed #e4d8bd}.crd-t{display:flex;justify-content:space-between;gap:8px;margin:0;font-size:11px;line-height:1.4;color:#6f5a4a}.crd-t span{font-weight:700}
-.crd-s{margin:4px 0 0;font-size:8.5px;line-height:1.4;letter-spacing:-.01em;color:#9a94a2}
+.crd{margin:12px 0 0;padding-top:10px;border-top:1px dashed #e4d8bd}.crd-t{display:flex;justify-content:space-between;gap:8px;margin:0;font-size:13px;color:#5a1d1d}.crd-t span{font-weight:700}
+.crd-s{margin:6px 0 0;font-size:10px;line-height:1.45;color:#8a8392}
 .pw-ways{list-style:none;margin:6px 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}.pw-ways li{padding:10px 12px;border:1px solid #eadfc6;border-radius:12px;background:#fffdf7;font-size:14px}
 .pw-inv{all:unset;cursor:pointer;display:block;width:100%;font-weight:700;color:#5a1d1d}.pw-buy{width:100%}
 .xcards{width:100%;box-sizing:border-box;background:#fff;border-radius:16px;padding:16px;text-align:left;box-shadow:0 2px 12px rgba(29,43,79,.06)}.xcards h4{margin:0 0 10px;font-size:15px;color:#1d2b4f}
@@ -4154,7 +4158,7 @@ const I18N={};
     delQ:NM('계정을 삭제하면 계정에 저장된 정보와 동의 기록이 지체 없이 파기돼요. 계속할까요?','Deleting your account destroys the information and consent records stored with it without delay. Continue?','アカウントを削除すると、保存された情報と同意記録は遅滞なく破棄されます。続けますか？','注销后，账号中的信息与同意记录将立即销毁。是否继续？','အကောင့်ဖျက်ရင် အချက်အလက်တွေ ချက်ချင်း ပျက်ပါမယ်။'),
     deleted:NM('계정을 삭제했어요.','Your account has been deleted.','アカウントを削除しました。','账号已注销。','အကောင့် ဖျက်ပြီးပါပြီ။'),
     acct:NM('계정','Account','アカウント','账号','အကောင့်'),consents:NM('동의 내역','Consents','同意内容','同意记录','သဘောတူမှုများ'),since:NM('가입일','Joined','登録日','注册日期','စတင်ရက်'),
-    setAcct:NM('계정','Account','アカウント','账号','အကောင့်'),setView:NM('화면','Display','表示','显示','မျက်နှာပြင်'),fontSize:NM('글자 크기','Text size','文字サイズ','文字大小','စာလုံးအရွယ်'),fs:[NM('보통','Normal','標準','标准','ပုံမှန်'),NM('크게','Large','大','大','ကြီး'),NM('아주 크게','Extra large','特大','特大','အရမ်းကြီး')],
+    setAcct:NM('계정','Account','アカウント','账号','အကောင့်'),setView:NM('화면','Display','表示','显示','မျက်နှာပြင်'),fontSize:NM('글자 크기','Text size','文字サイズ','文字大小','စာလုံးအရွယ်'),fs:[NM('보통','Normal','標準','标准','ပုံမှန်'),NM('크게','Large','大','大','ကြီး'),NM('아주 크게','Extra large','特大','特大','အရမ်းကြီး'),NM('작게','Small','小','小','သေး'),NM('아주 작게','Extra small','極小','特小','အရမ်းသေး')],
     skipck:NM('운세 볼 때 내 정보 확인 건너뛰기','Skip the details check before a fortune','占う前の情報確認を省く','看运势前不再确认信息','ဗေဒင်မကြည့်ခင် အချက်အလက် မစစ်တော့ဘူး'),
     motion:NM('움직임 줄이기','Reduce motion','動きを減らす','减少动态效果','လှုပ်ရှားမှု လျှော့မယ်'),setNews:NM('소식 받기','News','お知らせ','消息通知','သတင်း'),mktOn:d=>NM(`광고성 정보 수신 동의 · ${d}`,`Marketing emails on · since ${d}`,`広告メール受信中 · ${d}から`,`已同意接收营销邮件 · ${d}`,`ကြော်ငြာ လက်ခံ · ${d}`),
     mktOff:NM('광고성 정보 수신 안 함','Marketing emails off','広告メールは受け取らない','不接收营销邮件','ကြော်ငြာ မလက်ခံ'),mktNeedLogin:NM('로그인하면 소식 받기를 설정할 수 있어요.','Log in to choose whether to receive news.','ログインするとお知らせを設定できます。','登录后可设置是否接收消息。','လော့ဂ်အင်ဝင်မှ သတ်မှတ်နိုင်ပါတယ်။'),mktRe:d=>NM(`다음 수신 의사 확인: ${d}`,`Next reconfirmation: ${d}`,`次回の受信意思確認：${d}`,`下次确认日期：${d}`,`နောက်တစ်ကြိမ် အတည်ပြု: ${d}`),
@@ -4979,7 +4983,7 @@ const I18N={};
       <button type="button" class="shub-b" data-hub="inv"><i>🤝</i><span><b>${t(SHX.inv)}</b><small>${t(SHX.invS)}</small></span></button></div></div>`;
     document.body.appendChild(w);ev('share_hub');const close=()=>{w.remove();document.removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
     w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-shx]')){close();return}const b=e.target.closest('[data-hub]');if(!b)return;close();b.dataset.hub==='inv'?inviteFriend():shareLink()})}
-  const applyPrefs=()=>{document.body.style.zoom=['',1.1,1.22][PREF.fs]||'';document.documentElement.dataset.fs=PREF.fs||0;document.documentElement.classList.toggle('reduce-motion',!!PREF.motion)};applyPrefs();
+  const applyPrefs=()=>{document.body.style.zoom=['',1.1,1.22,.92,.85][PREF.fs]||'';document.documentElement.dataset.fs=PREF.fs||0;document.documentElement.classList.toggle('reduce-motion',!!PREF.motion)};applyPrefs();
   const savePref=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PREF))}catch(e){}applyPrefs()};
   const addYears=(iso,n)=>{const d=new Date(iso);d.setFullYear(d.getFullYear()+n);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
   /* inside the claude.ai artifact viewer a plain download link does nothing; use its downloads capability when offered */
@@ -4999,7 +5003,7 @@ const I18N={};
       <button type="button" class="my-row my-add" data-padd><span class="my-rt"><b>＋ ${t(PPL.add)}</b>${ps.length?'':`<small>${t(PPL.none)}</small>`}</span></button></div>`;
     const disp=`<p class="cv-sec">${t(AT.setView)}</p><div class="my-group">
       <label class="my-row my-static"><span class="my-rt"><b>${L.kf.setLang}</b></span><select class="my-sel" data-slangsel aria-label="${esc(L.kf.setLang)}">${langOpts()}</select></label>
-      <div class="my-row my-static my-col"><span class="my-rt"><b>${t(AT.fontSize)}</b></span><div class="slang" role="group" aria-label="${esc(t(AT.fontSize))}">${AT.fs.map((f,i)=>`<button type="button" data-sfs="${i}" aria-pressed="${PREF.fs===i}">${t(f)}</button>`).join('')}</div></div>
+      <div class="my-row my-static my-col"><span class="my-rt"><b>${t(AT.fontSize)}</b></span><div class="slang fs5" role="group" aria-label="${esc(t(AT.fontSize))}">${[4,3,0,1,2].map(i=>`<button type="button" data-sfs="${i}" aria-pressed="${PREF.fs===i}">${t(AT.fs[i])}</button>`).join('')}</div></div>
       <label class="my-row my-static"><span class="my-rt"><b>${t(AT.motion)}</b></span><input type="checkbox" class="my-sw" role="switch" data-smotion${PREF.motion?' checked':''}></label></div>`;
     const data=`<p class="cv-sec">${t(AT.setMyData)}</p><div class="my-group">
       <p class="my-note">${t(a&&a.mode==='live'?AT.syncOn:AT.localShort)} ${t(AT.backupNote)}</p>

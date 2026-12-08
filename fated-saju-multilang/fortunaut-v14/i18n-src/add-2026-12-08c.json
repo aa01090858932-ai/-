@@ -1,0 +1,46 @@
+{
+ "fr": {
+  "Small": "Petite",
+  "Extra small": "Très petite"
+ },
+ "de": {
+  "Small": "Klein",
+  "Extra small": "Sehr klein"
+ },
+ "ru": {
+  "Small": "Мелкий",
+  "Extra small": "Очень мелкий"
+ },
+ "es": {
+  "Small": "Pequeño",
+  "Extra small": "Muy pequeño"
+ },
+ "it": {
+  "Small": "Piccolo",
+  "Extra small": "Molto piccolo"
+ },
+ "pt": {
+  "Small": "Pequeno",
+  "Extra small": "Muito pequeno"
+ },
+ "id": {
+  "Small": "Kecil",
+  "Extra small": "Sangat kecil"
+ },
+ "ms": {
+  "Small": "Kecil",
+  "Extra small": "Sangat kecil"
+ },
+ "th": {
+  "Small": "เล็ก",
+  "Extra small": "เล็กมาก"
+ },
+ "tl": {
+  "Small": "Maliit",
+  "Extra small": "Napakaliit"
+ },
+ "vi": {
+  "Small": "Nhỏ",
+  "Extra small": "Rất nhỏ"
+ }
+}
