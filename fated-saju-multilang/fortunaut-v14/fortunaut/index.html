@@ -3642,7 +3642,7 @@ const I18N={};
      and does a fortune gives the inviter +1 (recorded on the account server: referrals table, tools/supabase-setup.sql).
      After that, more readings are paid; payment is not connected yet (pre-launch), so the buy button only says so.
      The count lives on this device; once payments open, the server must check it too. */
-  const FREE_DAY=3,CRK='fn-credits';
+  const FREE_DAY=3,CRK='fn-credits';/* owner confirmed 3 (2026-12-08); the number is also written in AT.free and the FAQ answer */
   let CR={day:'',used:[],bonus:0,weeks:[],got:{w:0,r:0}};
   try{const v=JSON.parse(localStorage.getItem(CRK)||'null');if(v&&typeof v==='object')CR={...CR,...v,got:{...CR.got,...(v.got||{})}}}catch(e){}
   const crSave=()=>{try{localStorage.setItem(CRK,JSON.stringify(CR))}catch(e){}};
@@ -4174,7 +4174,7 @@ const I18N={};
     ben1:NM('휴대폰을 바꿔도 운세 기록과 여권 도장이 그대로','Readings and passport stamps stay when you change phones','機種変更しても占いの記録とスタンプはそのまま','换手机后，占卜记录和护照印章依然保留','ဖုန်းပြောင်းလည်း မှတ်တမ်းနဲ့ တံဆိပ် မပျောက်'),
     ben2:NM('휴대폰·컴퓨터 어디서나 이어 보기','Pick up where you left off on any device','スマホでもパソコンでも続きから','手机、电脑都能接着看','ဘယ်စက်မှာမဆို ဆက်ကြည့်နိုင်'),
     ben3:NM('원하면 생년월일도 저장해 다시 입력할 필요 없이','Optionally save your birth details so you never retype them','希望すれば生年月日も保存して再入力不要に','可选择保存出生信息，无需重复填写','လိုရင် မွေးနေ့ကိုပါ သိမ်းထားနိုင်'),
-    free:NM('모든 운세는 로그인 없이도 무료로 볼 수 있어요.','Every fortune stays free without logging in.','すべての占いはログインなしでも無料です。','所有占卜不登录也能免费查看。','ဗေဒင်အားလုံးကို လော့ဂ်အင်မဝင်ဘဲ အခမဲ့ ကြည့်နိုင်ပါတယ်။'),
+    free:NM('하루 3가지 운세는 로그인 없이도 무료로 볼 수 있어요.','3 fortunes a day are free, no login needed.','1日3種類の占いはログインなしでも無料です。','每天3种占卜不登录也能免费查看。','တစ်ရက် ဗေဒင် ၃ မျိုးကို လော့ဂ်အင်မဝင်ဘဲ အခမဲ့ ကြည့်နိုင်ပါတယ်။'),
     foot2:NM('처음 로그인하면 이용약관 확인 화면이 한 번 나와요.','First-time members see a short terms screen after logging in.','初回ログイン時に利用規約の確認画面が一度表示されます。','首次登录后会显示一次条款确认页面。','ပထမဆုံး ဝင်တဲ့အခါ စည်းကမ်း အတည်ပြု မျက်နှာ တစ်ခါ ပေါ်ပါမယ်။'),
     inapp:NM('이 앱 안의 브라우저에서는 Google 로그인이 막혀 있어요. 기본 브라우저에서 열면 모든 방법을 쓸 수 있어요.','Google sign-in is blocked inside this app’s browser. Open the page in your default browser to use every option.','このアプリ内ブラウザではGoogleログインが使えません。標準ブラウザで開くとすべての方法が使えます。','此应用内浏览器无法使用 Google 登录，请在默认浏览器中打开以使用全部方式。','ဒီအက်ပ်ထဲက ဘရောက်ဇာမှာ Google ဝင်လို့ မရပါ။ ပုံမှန် ဘရောက်ဇာမှာ ဖွင့်ပါ။'),
     openExt:NM('기본 브라우저로 열기','Open in browser','ブラウザで開く','在浏览器中打开','ဘရောက်ဇာမှာ ဖွင့်မယ်'),
@@ -4248,7 +4248,7 @@ const I18N={};
     backBtn:NM('돌아가기','Back','戻る','返回','နောက်သို့')});
   /* questions people ask fortune apps most (research/ia-asia.md P15); answers point to where things are */
   const FAQ=[
-    [NM('운세는 무료인가요?','Is it free?','占いは無料ですか？','占卜是免费的吗？','အခမဲ့လား?'),NM('네. 모든 운세는 로그인하지 않아도 무료로 볼 수 있어요.','Yes. Every fortune is free, with or without an account.','はい。すべての占いはログインしなくても無料です。','是的，所有占卜不登录也能免费查看。','ဟုတ်ကဲ့။ ဗေဒင်အားလုံး အခမဲ့ပါ။')],
+    [NM('운세는 무료인가요?','Is it free?','占いは無料ですか？','占卜是免费的吗？','အခမဲ့လား?'),NM('하루 3가지 운세까지 무료예요. 로그인하지 않아도 돼요. 방문 기록을 한 주 채우거나 친구를 초대하면 보너스를 받고, 그 이상은 이용권을 사서 볼 수 있어요(결제는 정식 출시 때 열려요).','Up to 3 fortunes a day are free, no account needed. A full week in the visit log or inviting a friend gives bonus readings, and more can be bought (payment opens at launch).','1日3種類までの占いは無料で、ログインは不要です。訪問の記録を1週間埋めたり友だちを招待したりするとボーナスがもらえ、それ以上は利用券を買って見られます（お支払いは正式リリース時に開始）。','每天最多免费看3种占卜，无需登录。集满一周访问记录或邀请朋友可获得奖励次数，更多次数可以购买（付费功能将在正式上线时开放）。','တစ်ရက် ဗေဒင် ၃ မျိုးအထိ အခမဲ့ဖြစ်ပြီး လော့ဂ်အင် မလိုပါဘူး။ လာရောက်မှု တစ်ပတ်ပြည့်ရင် ဒါမှမဟုတ် သူငယ်ချင်း ဖိတ်ရင် ဘောနပ်စ် ရမယ်၊ ဒီထက်ပိုရင် ဝယ်လို့ရပါတယ် (ငွေပေးချေမှုက တရားဝင် စတင်ချိန်မှာ ပွင့်မယ်)။')],
     [NM('내 기록은 어디에 저장되나요?','Where are my records saved?','記録はどこに保存されますか？','我的记录保存在哪里？','မှတ်တမ်းတွေကို ဘယ်မှာ သိမ်းလဲ?'),NM('로그인하지 않으면 이 기기(브라우저)에만 저장되고 운영자에게 보내지 않아요. 로그인하면 계정에도 저장돼요. 생년월일은 따로 동의한 경우에만 계정에 저장해요.','Without an account, records stay in this browser and are never sent to us. With an account they are also saved to it; birth details only if you agree separately.','ログインしない場合はこの端末（ブラウザ）にだけ保存され、運営者には送られません。ログインするとアカウントにも保存されます。生年月日は別途同意した場合だけ保存します。','不登录时只保存在本设备（浏览器），不会发送给运营方。登录后也会保存到账号，出生信息仅在单独同意时保存。','လော့ဂ်အင်မဝင်ရင် ဒီဘရောက်ဇာထဲမှာပဲ သိမ်းပြီး ကျွန်ုပ်တို့ဆီ မပို့ပါ။')],
     [NM('휴대폰을 바꾸면 기록이 사라지나요?','Will I lose my records if I change phones?','機種変更すると記録は消えますか？','换手机后记录会消失吗？','ဖုန်းပြောင်းရင် မှတ်တမ်း ပျောက်မလား?'),NM('로그인해 두면 새 기기에서 그대로 이어져요. 로그인하지 않을 때는 마이 › 내 데이터 › 백업 만들기로 백업한 뒤 새 기기에서 불러오면 돼요.','Not if you log in: everything follows your account. Without an account, use Me › My data › Create a backup, then restore it on the new phone.','ログインしていれば新しい端末にそのまま引き継がれます。ログインしない場合は、マイページ › マイデータ › バックアップを作るで保存し、新しい端末で読み込んでください。','登录后会自动同步到新设备。不登录时，请在“我的 › 我的数据 › 创建备份”后到新设备恢复。','လော့ဂ်အင်ဝင်ထားရင် မပျောက်ပါ။ မဝင်ရင် အရန်ဖိုင် လုပ်ပြီး ဖုန်းအသစ်မှာ ပြန်ထည့်ပါ။')],
     [NM('태어난 시간을 몰라도 되나요?','What if I don’t know my birth time?','生まれた時間が分からなくても大丈夫？','不知道出生时间也可以吗？','မွေးချိန် မသိရင်ရော?'),NM('네. ‘시간 모름’을 고르면 태어난 시간을 빼고 풀이해요. 시간이 필요한 몇몇 운세는 조금 덜 정확할 수 있어요.','No problem. Tick “I don’t know” and the reading leaves the hour out. A few fortunes that rely on the hour may be a little less precise.','はい。「時間がわからない」を選ぶと時間を除いて占います。時間が必要な一部の占いは少し精度が下がることがあります。','可以。勾选“不知道时间”后会去掉时辰进行解读，部分需要时辰的占卜可能略不准确。','ရပါတယ်။ “မသိ” ကို ရွေးရင် မွေးချိန်မပါဘဲ ဖတ်ပေးပါတယ်။')],
