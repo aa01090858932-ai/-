@@ -1,27 +1,21 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><div id="pp" aria-hidden="true"><style>
-#pp{--w:min(58vw,250px);--h:calc(var(--w)*1.42);position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#16223f 0%,#0a1124 50%,#03060d 100%);font-family:Georgia,'Times New Roman',serif;-webkit-user-select:none;user-select:none;touch-action:none}
+#pp{--w:min(58vw,250px,34vh);--h:calc(var(--w)*1.42);position:fixed;inset:0;z-index:2147483000;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#16223f 0%,#0a1124 50%,#03060d 100%);font-family:Georgia,'Times New Roman',serif;-webkit-user-select:none;user-select:none;touch-action:none}
 #pp .pp-sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 #pp .pp-cam{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
-#pp .pp-book{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);perspective:1800px;will-change:transform}
+#pp .pp-book{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2);perspective:1400px}
 #pp .pp-paper{background-color:#f6f0e0;background-image:repeating-radial-gradient(circle at 50% 50%,#0000 0 9px,#b9a77a14 9px 10px),repeating-linear-gradient(60deg,#0000 0 12px,#7f9bb510 12px 13px)}
 #pp .pp-page{position:absolute;inset:0;border-radius:2px 10px 10px 2px;overflow:hidden;box-shadow:1px 0 0 #e6dcc4,2px 1px 0 #d8ccaf,3px 1px 0 #ebe2cb,4px 2px 0 #cfc2a3,5px 2px 0 #e4dac1,0 18px 40px #0009}
-#pp .pp-page::after,#pp .pp-back::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#5a4a2a40 0,#5a4a2a14 4%,#0000 12%)}
-#pp .pp-back::after{background:linear-gradient(270deg,#5a4a2a40 0,#5a4a2a14 4%,#0000 12%)}
-#pp .pp-sp{position:absolute;top:0;height:100%;width:200%}
-#pp .pp-page .pp-sp{left:-100%}#pp .pp-back .pp-sp{left:0}
-#pp .pp-hd{position:absolute;top:4.5%;color:#7a6a48;font-size:calc(var(--w)*.042);letter-spacing:.26em;white-space:nowrap}
-#pp .pp-hd b{font-weight:600;color:#5c4d30}
-#pp .pp-map{position:absolute;left:4%;width:92%;top:14%;aspect-ratio:1200/640}
-#pp .pp-map>img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;filter:contrast(1.04);-webkit-mask-image:radial-gradient(ellipse 56% 62% at 50% 50%,#000 70%,#0000 100%);mask-image:radial-gradient(ellipse 56% 62% at 50% 50%,#000 70%,#0000 100%)}
-#pp .pp-map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#pp .pp-st{position:absolute;width:9.25%;aspect-ratio:1;transform:translate(-50%,-50%);mix-blend-mode:multiply}
-#pp .pp-st img{width:100%;height:100%;display:block}
-#pp .pp-mrz{position:absolute;left:54%;right:4%;bottom:3.5%;font:calc(var(--w)*.033)/1.35 ui-monospace,Menlo,Consolas,monospace;color:#8c7d5c;letter-spacing:.05em;white-space:nowrap;overflow:hidden}
-#pp .pp-cover{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+#pp .pp-page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#5a4a2a40 0,#5a4a2a10 4%,#0000 10%)}
+#pp .pp-rg{position:absolute;overflow:visible}
+#pp .pp-rg>img{position:absolute;max-width:none;left:-138%;top:-3.226%;width:240%;height:103.226%;mix-blend-mode:multiply;filter:contrast(1.04);-webkit-mask-image:radial-gradient(ellipse 27% 56% at 78.3% 51.6%,#000 68%,#0000 100%);mask-image:radial-gradient(ellipse 27% 56% at 78.3% 51.6%,#000 68%,#0000 100%)}
+#pp .pp-rg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#pp .pp-leaf,#pp .pp-cover{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+#pp .pp-leaf>i{position:absolute;inset:0;border-radius:2px 10px 10px 2px;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:inset 6px 0 10px -6px #5a4a2a55}
+#pp .pp-leaf>i+i{transform:rotateY(180deg);border-radius:10px 2px 2px 10px}
 #pp .pp-front,#pp .pp-back{position:absolute;inset:0;border-radius:2px 10px 10px 2px;-webkit-backface-visibility:hidden;backface-visibility:hidden;overflow:hidden}
 #pp .pp-front{background:#14284f;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 90% at 30% 20%,#23407a 0%,#14284f 55%,#0b1832 100%);
  box-shadow:inset 3px 0 6px #0007,inset -1px 0 0 #ffffff14,inset 0 0 0 1px #0006,0 22px 50px #000a,0 0 60px #6f8fd522;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12% 0 10%;box-sizing:border-box}
-#pp .pp-front::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0000 35%,#fff3d433 48%,#fff8e855 50%,#fff3d433 52%,#0000 65%);transform:translateX(-120%);animation:ppshine 1.6s .6s ease-in-out forwards}
+#pp .pp-front::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0000 35%,#fff3d433 48%,#fff8e855 50%,#fff3d433 52%,#0000 65%);transform:translateX(-120%);animation:ppshine .9s .1s ease-in-out forwards}
 @keyframes ppshine{to{transform:translateX(120%)}}
 #pp .pp-gold{background:linear-gradient(180deg,#f8e2a6 0%,#d6aa5a 38%,#a87a31 62%,#f0d18b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center;filter:drop-shadow(0 1px 0 #0008)}
 #pp .pp-t1{font-size:calc(var(--w)*.06);letter-spacing:.42em;padding-left:.42em}
@@ -30,6 +24,10 @@
 #pp .pp-emb{width:46%;filter:drop-shadow(0 1px 0 #0009)}
 #pp .pp-chip{width:13%;filter:drop-shadow(0 1px 0 #0009)}
 #pp .pp-back{transform:rotateY(180deg);border-radius:10px 2px 2px 10px}
+#pp .pp-full{position:absolute;inset:0;opacity:0;overflow:hidden}
+#pp .pp-fz{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform;perspective:900px}
+#pp .pp-st{position:absolute;width:20%;aspect-ratio:1;opacity:0;will-change:transform,opacity}
+#pp .pp-st img{width:100%;height:100%;display:block;mix-blend-mode:multiply}
 #pp .pp-skip{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));padding:8px 14px;border-radius:999px;border:1px solid #ffffff33;background:#0006;color:#f3ead6;font:13px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer;z-index:3}
 #pp .pp-skip:focus-visible{outline:2px solid #e2c48e;outline-offset:2px}
 #pp .pp-white{position:absolute;inset:0;background:#fffdf8;opacity:0;pointer-events:none;z-index:2}
@@ -37,6 +35,8 @@
 <canvas class="pp-sky"></canvas>
 <div class="pp-cam"><div class="pp-book">
  <div class="pp-page pp-paper"></div>
+ <div class="pp-leaf"><i class="pp-paper"></i><i class="pp-paper"></i></div>
+ <div class="pp-leaf"><i class="pp-paper"></i><i class="pp-paper"></i></div>
  <div class="pp-cover"><div class="pp-front">
   <div class="pp-gold pp-t1">FORTUNAUT</div>
   <svg class="pp-emb" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="ppg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8e2a6"/><stop offset=".45" stop-color="#d1a352"/><stop offset=".7" stop-color="#a87a31"/><stop offset="1" stop-color="#f0d18b"/></linearGradient></defs><g fill="none" stroke="url(#ppg)" stroke-width="2.2"><circle cx="50" cy="50" r="27"/><ellipse cx="50" cy="50" rx="12" ry="27"/><path d="M23 50h54M27 36h46M27 64h46M50 23v54"/><ellipse cx="50" cy="50" rx="46" ry="15" transform="rotate(-22 50 50)" stroke-width="2.6"/></g><path fill="url(#ppg)" d="M88 28l2.2 5 5 2.2-5 2.2-2.2 5-2.2-5-5-2.2 5-2.2z"/></svg>
@@ -44,11 +44,12 @@
   <svg class="pp-chip" viewBox="0 0 40 26" aria-hidden="true"><g fill="none" stroke="url(#ppg)" stroke-width="2"><rect x="1.5" y="1.5" width="37" height="23" rx="2"/><circle cx="20" cy="13" r="6"/><path d="M1.5 13H14M26 13h12.5"/></g></svg>
  </div><div class="pp-back pp-paper"></div></div>
 </div></div>
+<div class="pp-full pp-paper"><div class="pp-fz"></div></div>
 <button type="button" class="pp-skip" id="ppskip">Skip</button>
 <div class="pp-white"></div>
 </div><script>
-/* passport intro: shown once per browser tab session (automated browsers skip it unless ?pp=1) */
-(function(){var s;try{s=sessionStorage.getItem('fn_pp')}catch(e){}if(navigator.webdriver&&!/[?&]pp=1/.test(location.search))s=1;if(s){var p=document.getElementById('pp');p&&p.remove()}else{setTimeout(function(){var p=document.getElementById('pp');p&&p.remove()},14000)}})();
+/* passport intro: a short clip when the site is opened (once per browser tab session; automated browsers skip it unless ?pp=1) */
+(function(){var s;try{s=sessionStorage.getItem('fn_pp')}catch(e){}if(navigator.webdriver&&!/[?&]pp=1/.test(location.search))s=1;if(s){var p=document.getElementById('pp');p&&p.remove()}else{setTimeout(function(){var p=document.getElementById('pp');p&&p.remove()},10000)}})();
 </script>
 
 <title>Fortunaut</title>
@@ -5030,8 +5031,8 @@ cv.addEventListener('click',e=>{const g=e.target.closest('[data-tgo]');if(!g)ret
 })();
 </script>
 <script>
-/* passport intro: starry sky, the passport opens in the centre on a world map with every country stamp,
-   the map grows until Asia fills the screen, then the camera dives into the Korea stamp and fades to white */
+/* passport intro (about 5 s, once per tab session): starry sky, the passport opens in the centre with a quick flutter of pages,
+   the map inside grows to fill the screen, dotted lines rise and the country stamps land one by one, then the camera dives into the Korea stamp */
 (function(){
  var pp=document.getElementById('pp');if(!pp)return;
  var done=false,wait=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
@@ -5039,10 +5040,10 @@ cv.addEventListener('click',e=>{const g=e.target.closest('[data-tgo]');if(!g)ret
  function leave(ms){if(done||pp.dataset.out)return;pp.dataset.out=1;if(!pp.animate){finish();return}pp.animate([{opacity:1},{opacity:0}],{duration:ms,fill:'forwards'}).finished.then(finish,finish)}
  var SK={ko:'건너뛰기',ja:'スキップ',zh:'跳过',my:'ကျော်မည်',vi:'Bỏ qua',th:'ข้าม',id:'Lewati',ms:'Langkau',tl:'Laktawan',es:'Saltar',pt:'Pular',fr:'Passer',de:'Überspringen',it:'Salta',ru:'Пропустить'};
  var btn=document.getElementById('ppskip');btn.textContent=SK[typeof LANG==='string'?LANG:'']||'Skip';
- btn.addEventListener('click',function(){leave(260)});
- document.addEventListener('keydown',function k(e){if(e.key==='Escape'){document.removeEventListener('keydown',k);leave(260)}});
+ btn.addEventListener('click',function(){leave(240)});
+ document.addEventListener('keydown',function k(e){if(e.key==='Escape'){document.removeEventListener('keydown',k);leave(240)}});
  if(!pp.animate||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('reduce-motion')){leave(300);return}
- var $=function(s){return pp.querySelector(s)},cam=$('.pp-cam'),book=$('.pp-book'),cover=$('.pp-cover'),white=$('.pp-white');
+ var $=function(s){return pp.querySelector(s)},cam=$('.pp-cam'),book=$('.pp-book'),cover=$('.pp-cover'),full=$('.pp-full'),fz=$('.pp-fz'),white=$('.pp-white');
 
  /* ---- starry sky with constellations (canvas) ---- */
  (function(){
@@ -5060,61 +5061,61 @@ cv.addEventListener('click',e=>{const g=e.target.closest('[data-tgo]');if(!g)ret
   function pt(c,p){var m=Math.min(W,H)*c[2];return[c[0]*W+p[0]*m,c[1]*H+p[1]*m]}
   (function frame(now){
    if(done||!cv.isConnected)return;var t=(now-t0)/1000;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
-   /* milky way */
    cx.save();cx.translate(W*.5,H*.45);cx.rotate(-.5);var g=cx.createRadialGradient(0,0,0,0,0,Math.max(W,H)*.7);g.addColorStop(0,'rgba(120,140,200,.10)');g.addColorStop(1,'rgba(120,140,200,0)');cx.scale(1,.28);cx.fillStyle=g;cx.beginPath();cx.arc(0,0,Math.max(W,H)*.7,0,7);cx.fill();cx.restore();
    for(var i=0;i<stars.length;i++){var s=stars[i],a=s.a*(.65+.35*Math.sin(t*s.f+s.p));cx.fillStyle='rgba('+s.c+','+a.toFixed(3)+')';cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,7);cx.fill()}
-   CON.forEach(function(c,ci){var dr=Math.max(0,Math.min(1,(t-.3-ci*.25)/1.4)),glow=.28+.08*Math.sin(t*1.3+ci);
-    cx.strokeStyle='rgba(226,196,142,'+(glow*dr).toFixed(3)+')';cx.lineWidth=1;cx.setLineDash([]);
+   CON.forEach(function(c,ci){var dr=Math.max(0,Math.min(1,(t-.05-ci*.12)/.8)),glow=.3+.08*Math.sin(t*1.3+ci);
+    cx.strokeStyle='rgba(226,196,142,'+(glow*dr).toFixed(3)+')';cx.lineWidth=1;
     c[4].forEach(function(l,li){var k=Math.max(0,Math.min(1,dr*c[4].length-li));if(k<=0)return;var a=pt(c,c[3][l[0]]),b=pt(c,c[3][l[1]]);cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k);cx.stroke()});
     c[3].forEach(function(p,pi){var q=pt(c,p),tw=.75+.25*Math.sin(t*2+pi+ci);cx.fillStyle='rgba(255,240,205,'+(.25*tw)+')';cx.beginPath();cx.arc(q[0],q[1],4.5,0,7);cx.fill();cx.fillStyle='rgba(255,248,230,'+(.95*tw)+')';cx.beginPath();cx.arc(q[0],q[1],1.6,0,7);cx.fill()})});
-   /* one shooting star */
-   var sh=(t-1.1)/.9;if(sh>0&&sh<1){var x0=W*.78,y0=H*.12,x1=W*.42,y1=H*.34,hx=x0+(x1-x0)*sh,hy=y0+(y1-y0)*sh,tl=.18,lg=cx.createLinearGradient(hx,hy,hx-(x1-x0)*tl,hy-(y1-y0)*tl);lg.addColorStop(0,'rgba(255,250,235,'+(1-sh)+')');lg.addColorStop(1,'rgba(255,250,235,0)');cx.strokeStyle=lg;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(hx,hy);cx.lineTo(hx-(x1-x0)*tl,hy-(y1-y0)*tl);cx.stroke()}
+   var sh=(t-.5)/.8;if(sh>0&&sh<1){var x0=W*.78,y0=H*.12,x1=W*.42,y1=H*.34,hx=x0+(x1-x0)*sh,hy=y0+(y1-y0)*sh,tl=.18,lg=cx.createLinearGradient(hx,hy,hx-(x1-x0)*tl,hy-(y1-y0)*tl);lg.addColorStop(0,'rgba(255,250,235,'+(1-sh)+')');lg.addColorStop(1,'rgba(255,250,235,0)');cx.strokeStyle=lg;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(hx,hy);cx.lineTo(hx-(x1-x0)*tl,hy-(y1-y0)*tl);cx.stroke()}
    requestAnimationFrame(frame)})(t0);
  })();
 
- /* ---- the world map spread: left half on the inside of the cover, right half on the first page ---- */
- /* [id, image, stamp x, stamp y, country x, country y, tilt] in world-map pixels (1200x640) */
- var ST=[['IND','stamp-ind.webp',745,300,860,277,-4],['BGD','stamp-bgd.webp',770,180,897,270,5],['MMR','stamp-mmr.webp',760,410,915,279,6],['THA','stamp-tha.webp',870,445,930,300,-5],['VNM','stamp-vnm.webp',985,430,950,292,4],['PHL','stamp-phl.webp',1095,395,1006,306,6],['TWN','stamp-twn.webp',1125,280,990,272,-6],['JPN','stamp-jpn.webp',1110,165,1025,226,-4],['CHN','stamp-chn.webp',880,110,935,240,5],['KOR','stamp-kor.webp',1000,105,997,222,-7]];
- var lines=ST.map(function(s){return '<line x1="'+s[2]+'" y1="'+s[3]+'" x2="'+s[4]+'" y2="'+s[5]+'" stroke="#9a3b2e" stroke-opacity=".55" stroke-width="2.2" stroke-dasharray="6 5"/><circle cx="'+s[4]+'" cy="'+s[5]+'" r="5" fill="#9a3b2e" fill-opacity=".8"/>'}).join('');
- var stamps=ST.map(function(s){return '<div class="pp-st" data-id="'+s[0]+'" style="left:'+(s[2]/12)+'%;top:'+(s[3]/6.4)+'%;transform:translate(-50%,-50%) rotate('+s[6]+'deg)"><img alt="" src="'+s[1]+'"></div>'}).join('');
- var spread='<div class="pp-sp"><div class="pp-hd" style="left:4%"><b>WORLD MAP</b> · 06</div><div class="pp-hd" style="right:4%"><b>VISAS</b> · 07</div><div class="pp-map"><img alt="" src="world-map.webp"><svg viewBox="0 0 1200 640" aria-hidden="true">'+lines+'</svg>'+stamps+'</div><div class="pp-mrz">V&lt;ASIA&lt;&lt;FORTUNAUT&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>10&lt;COUNTRIES&lt;&lt;OPEN&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div></div>';
- $('.pp-page').innerHTML=spread;$('.pp-back').innerHTML=spread;
-
+ /* ---- the map: the region x 690–1190, y 20–640 of world-map.webp (1200x640), first on the page, then full screen ---- */
+ /* [id, image, stamp x, stamp y, country x, country y, tilt] in world-map pixels; listed in landing order, Korea last */
+ var ST=[['CHN','stamp-chn.webp',870,95,935,240,5],['BGD','stamp-bgd.webp',760,180,897,270,5],['IND','stamp-ind.webp',735,300,860,277,-4],['MMR','stamp-mmr.webp',770,420,915,279,6],['THA','stamp-tha.webp',880,490,930,300,-5],['VNM','stamp-vnm.webp',1000,480,950,292,4],['PHL','stamp-phl.webp',1100,400,1006,306,6],['TWN','stamp-twn.webp',1130,275,990,272,-6],['JPN','stamp-jpn.webp',1110,150,1025,226,-4],['KOR','stamp-kor.webp',990,85,997,222,-7]];
+ var w=book.offsetWidth,h=book.offsetHeight,vw=innerWidth,vh=innerHeight;
+ var rw=.92*w,rh=rw*1.24,fw=Math.min(vw*.94,vh*.92/1.24),fh=fw*1.24,fl=(vw-fw)/2,ft=(vh-fh)/2;
+ var place=function(el,x,y,a,b){el.style.left=x+'px';el.style.top=y+'px';el.style.width=a+'px';el.style.height=b+'px'};
+ var prg=document.createElement('div');prg.className='pp-rg';prg.innerHTML='<img alt="" src="world-map.webp">';place(prg,(w-rw)/2,(h-rh)/2,rw,rh);$('.pp-page').appendChild(prg);
+ var svg='<svg viewBox="690 20 500 620" preserveAspectRatio="none" aria-hidden="true"><defs>'+ST.map(function(s,i){var L=Math.hypot(s[2]-s[4],s[3]-s[5]).toFixed(1);return '<mask id="ppm'+i+'" maskUnits="userSpaceOnUse" x="690" y="20" width="500" height="620"><line x1="'+s[4]+'" y1="'+s[5]+'" x2="'+s[2]+'" y2="'+s[3]+'" stroke="#fff" stroke-width="8" stroke-dasharray="'+L+' '+L+'" stroke-dashoffset="'+L+'" data-l="'+L+'"/></mask>'}).join('')+'</defs>'+
+  ST.map(function(s,i){return '<line x1="'+s[4]+'" y1="'+s[5]+'" x2="'+s[2]+'" y2="'+s[3]+'" stroke="#9a3b2e" stroke-opacity=".6" stroke-width="2.4" stroke-dasharray="7 6" mask="url(#ppm'+i+')"/><circle cx="'+s[4]+'" cy="'+s[5]+'" r="6" fill="#9a3b2e" fill-opacity=".85" style="transform-box:fill-box;transform-origin:center;transform:scale(0)"/>'}).join('')+'</svg>';
+ var frg=document.createElement('div');frg.className='pp-rg';place(frg,fl,ft,fw,fh);
+ frg.innerHTML='<img alt="" src="world-map.webp">'+svg+ST.map(function(s){return '<div class="pp-st" style="left:'+((s[2]-690)/5)+'%;top:'+((s[3]-20)/6.2)+'%"><img alt="" src="'+s[1]+'"></div>'}).join('');
+ fz.appendChild(frg);
  var o=function(b){var r={fill:'forwards'};for(var k in b)r[k]=b[k];return r};
  var tf=function(s,F){return 'scale('+s+') translate('+(-F[0])+'px,'+(-F[1])+'px)'};
- /* camera path: scale changes evenly (geometric), the focus point glides; zs shapes how the scale accelerates */
  function path(s1,F1,s2,F2,ease,zs){var kf=[],N=24;for(var i=0;i<=N;i++){var t=i/N,e=ease(t),z=zs?zs(t):e,s=s1*Math.pow(s2/s1,z);kf.push({transform:tf(s,[F1[0]+(F2[0]-F1[0])*e,F1[1]+(F2[1]-F1[1])*e])})}return kf}
- var smooth=function(t){return t*t*(3-2*t)},inOut=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+ var smooth=function(t){return t*t*(3-2*t)};
  (async function(){
-  var w=book.offsetWidth,h=book.offsetHeight,vw=innerWidth,vh=innerHeight,O=[0,0];
-  /* spread coordinates: origin at the spread centre once open; map box from the CSS (left 4%, width 92%, top 14%) */
-  var k=.92*2*w/1200,M=function(x,y){return[-w+.08*w+x*k,-h/2+.14*h+y*k]};
-  var s0=Math.min(1.6,vw*.9/(2*w),vh*.8/h);
-  var rw=510*k,rh=470*k,sA=Math.min(vw/rw,vh/rh);sA=Math.max(sA,Math.min(vh/h,sA*1.18));
-  var FA=M(935,275),clamp=function(v,lo,hi){return lo>hi?(lo+hi)/2:Math.max(lo,Math.min(hi,v))};
-  FA=[clamp(FA[0],-w+vw/2/sA,w-vw/2/sA),clamp(FA[1],-h/2+vh/2/sA,h/2-vh/2/sA)];
-  var FK=M(1000,105),S=Math.max(vw,vh)*1.5/(.0925*.92*2*w);
-  /* 1. the closed passport appears in the exact centre */
-  book.animate([{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'scale(1)'}],{duration:800,easing:'cubic-bezier(.2,.8,.2,1)'});
-  await wait(1350);if(done)return;
-  /* 2. it opens; the book slides so the open spread stays centred */
-  var oe='cubic-bezier(.55,.05,.35,1)';
-  cover.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}],o({duration:1250,easing:oe}));
-  book.animate([{transform:'translateX(0px)'},{transform:'translateX('+w/2+'px)'}],o({duration:1250,easing:oe}));
-  await cam.animate([{transform:tf(1,O)},{transform:tf(s0,O)}],o({duration:1250,easing:'ease-in-out'})).finished;if(done)return;
-  /* 3. the world map with every stamp, held for a moment */
-  await wait(900);if(done)return;
-  /* 4. it grows until Asia fills the screen */
-  await cam.animate(path(s0,O,sA,FA,inOut),o({duration:1900,easing:'linear'})).finished;if(done)return;
-  /* 5. the Korea stamp pulses, then the camera dives into it */
-  var kor=$('.pp-page .pp-st[data-id="KOR"]'),kb='translate(-50%,-50%) rotate(-7deg) ';
-  await kor.animate([{transform:kb+'scale(1)'},{transform:kb+'scale(1.16)'},{transform:kb+'scale(1)'}],{duration:420,easing:'ease-in-out'}).finished;if(done)return;
-  cam.animate(path(sA,FA,S,FK,smooth,function(t){return t*t}),o({duration:1300,easing:'linear'}));
-  white.animate([{opacity:0},{opacity:1}],o({duration:620,delay:680,easing:'ease-in'}));
-  await wait(1350);if(done)return;
-  /* 6. white, then the website */
-  cam.remove();$('.pp-sky').remove();btn.remove();pp.style.background='transparent';
-  white.animate([{opacity:1},{opacity:0}],o({duration:520,easing:'ease-out'})).finished.then(finish,finish);
+  var sStar=fw/rw;
+  /* 1. the closed passport in the exact centre */
+  book.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}],{duration:320,easing:'ease-out'});
+  await wait(560);if(done)return;
+  /* 2. it opens with a quick flutter of pages while the map inside grows (the passport itself never moves) */
+  var oe='cubic-bezier(.45,.05,.3,1)';
+  cover.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-180deg)'}],o({duration:900,easing:oe}));
+  pp.querySelectorAll('.pp-leaf').forEach(function(l,i){l.animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-178deg)'}],o({duration:780-i*60,delay:90+i*80,easing:oe}))});
+  await cam.animate([{transform:'scale(1)'},{transform:'scale('+sStar+')'}],o({duration:1100,delay:160,easing:'cubic-bezier(.5,0,.2,1)'})).finished;if(done)return;
+  /* 3. the map fills the screen */
+  await full.animate([{opacity:0},{opacity:1}],o({duration:200,easing:'ease-out'})).finished;if(done)return;
+  cam.remove();$('.pp-sky').remove();
+  /* 4. dotted lines rise from each country and the stamps land one by one */
+  var masks=frg.querySelectorAll('mask line'),dots=frg.querySelectorAll('svg>circle'),sts=frg.querySelectorAll('.pp-st'),GAP=125;
+  ST.forEach(function(s,i){var d=i*GAP,L=+masks[i].dataset.l,b='translate(-50%,-50%) perspective(600px) ';
+   dots[i].animate([{transform:'scale(0)'},{transform:'scale(1.4)'},{transform:'scale(1)'}],o({duration:200,delay:d}));
+   masks[i].animate([{strokeDashoffset:L},{strokeDashoffset:0}],o({duration:240,delay:d+60,easing:'ease-out'}));
+   sts[i].animate([{opacity:0,transform:b+'rotateX(58deg) translateY(-45%) scale(1.9) rotate('+s[6]+'deg)',filter:'drop-shadow(0 16px 12px rgba(40,25,10,.35))'},
+    {opacity:1,offset:.65,transform:b+'rotateX(0deg) translateY(0%) scale(.92) rotate('+s[6]+'deg)',filter:'drop-shadow(0 2px 2px rgba(40,25,10,.25))'},
+    {opacity:1,transform:b+'rotateX(0deg) translateY(0%) scale(1) rotate('+s[6]+'deg)',filter:'drop-shadow(0 0 0 rgba(40,25,10,0))'}],o({duration:360,delay:d+250,easing:'cubic-bezier(.3,.6,.4,1)'}))});
+  await wait((ST.length-1)*GAP+250+360+120);if(done)return;
+  /* 5. dive into the Korea stamp, fade to white, then the website */
+  var K=ST[ST.length-1],FK=[fl+(K[2]-690)/500*fw-vw/2,ft+(K[3]-20)/620*fh-vh/2],S=Math.max(vw,vh)*1.4/(.2*fw);
+  fz.animate(path(1,[0,0],S,FK,smooth,function(t){return t*t}),o({duration:950,easing:'linear'}));
+  white.animate([{opacity:0},{opacity:1}],o({duration:450,delay:480,easing:'ease-in'}));
+  await wait(980);if(done)return;
+  full.remove();btn.remove();pp.style.background='transparent';
+  white.animate([{opacity:1},{opacity:0}],o({duration:420,easing:'ease-out'})).finished.then(finish,finish);
  })().catch(finish);
 })();
 </script>
