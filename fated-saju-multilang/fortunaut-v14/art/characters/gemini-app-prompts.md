@@ -19,6 +19,26 @@
 - 글자가 생겼을 때: `Keep everything unchanged and remove all text, letters and writing from the image.`
 - 너무 어둡거나 차가울 때: `Keep everything unchanged. Warmer golden-hour backlight, brighter, softer bokeh, like Image 1.`
 
+## 한국·중국 캐릭터 다듬기 (2026-12-08 요청: 더 실사처럼)
+첨부: 다듬을 그림 1장 (`fortunaut/mudang-kr.webp` 또는 `fortunaut/mudang-cn.webp`). 나라마다 새 채팅.
+확인할 것: 얼굴이 같은 사람인지, 손가락 5개인지, 소품(한국 방울·부채 / 중국 산가지 통)이 그대로인지, 글자가 안 생겼는지.
+고른 그림을 이 대화에 올리면 배경 정리·webp·얼굴 아이콘·앱 반영은 Claude가 해요. 이 둘이 실사풍이 되면 나머지 8개 나라도 같은 화풍으로 맞춰야 해서, 위 나라별 프롬프트의 화풍 문장도 같이 바꿔 드려요.
+
+### 한국
+```
+Refine this exact image into a more realistic, high-end version. Keep the same woman, face shape, eyes, smile, hairstyle, pose, framing, outfit design, colours and background layout. Make it look like a cinematic photograph of a real Korean woman in her mid twenties: natural skin texture with fine pores, realistic eyes and lashes, individual hair strands, real silk hanbok fabric with visible weave, sheen and embroidery thread, real brass shaman bells (mugu bangul) and silk tassels with weight and reflections. Warm golden-hour backlight, soft natural bokeh of lanterns and candles, 85mm lens at f/1.8, shallow depth of field, gentle film grain, true-to-life colour. Correct anatomy, five fingers on each hand. Respectful, modest traditional dress. Portrait 4:5. No text, no letters, no watermark, no logo, no other people.
+```
+
+### 중국
+```
+Refine this exact image into a more realistic, high-end version. Keep the same woman, face shape, eyes, smile, hairstyle, small red forehead mark, pose, framing, outfit design, colours and background layout. Make it look like a cinematic photograph of a real Chinese woman in her mid twenties: natural skin texture with fine pores, realistic eyes and lashes, individual hair strands, real layered silk hanfu with sheer gauze, visible weave and embroidery thread, a real red lacquered fortune-stick cylinder (qiuqian) with bamboo sticks, gold filigree jewellery and silk tassels with weight and reflections. Warm golden-hour backlight, soft natural bokeh of temple lanterns and candles, 85mm lens at f/1.8, shallow depth of field, gentle film grain, true-to-life colour. Correct anatomy, five fingers on each hand. Respectful, modest traditional dress. Portrait 4:5. No text, no letters, no watermark, no logo, no other people.
+```
+
+고칠 때 (같은 채팅에서):
+- 얼굴이 바뀌었을 때: `Keep everything else unchanged. Restore her face to match the original image exactly.`
+- 너무 플라스틱 같을 때: `Keep everything unchanged. Less retouched skin, more natural texture and slight imperfections, like an unedited photo.`
+- 손이 이상할 때: `Keep everything unchanged. Fix her hands: natural relaxed fingers, five on each hand, holding the object firmly.`
+
 ## 일본 (JPN)
 첨부: `ref-1-style-identity.jpg`, `ref-2-JPN.jpg`
 확인할 것: 하카마가 진한 주홍색인지, 오미쿠지가 길쭉한 종이 띠인지
