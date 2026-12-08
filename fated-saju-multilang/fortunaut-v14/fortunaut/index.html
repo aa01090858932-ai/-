@@ -740,6 +740,17 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .vday i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px dashed #c9b48a;font-style:normal;font-weight:900;color:#fff}
 .vday.on i{border:0;background:#5a1d1d}.vday.today i{box-shadow:0 0 0 3px #f0d48a}.vday small{font-size:11px;color:#716b79}
 .vsum{margin:10px 0 0;font-size:13px;line-height:1.5;color:#6b6575}
+.prp-all>summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer}.prp-all>summary::-webkit-details-marker{display:none}
+.prp-sum b{font-weight:900}.prp-sum small{font-weight:600}.prp-chev{margin-left:auto;font-style:normal;font-size:20px;line-height:1;transition:transform .25s}.prp-all[open] .prp-chev{transform:rotate(90deg)}
+.prp-all[open] .prp-drop>*{animation:prpdrop .38s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes prpdrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+html.reduce-motion .prp-all[open] .prp-drop>*{animation:none}
+.shub{display:flex;flex-direction:column;gap:10px;margin-top:8px}.shub-b{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1px solid #eadfc6;border-radius:14px;background:#fffdf7;font:inherit;text-align:left;color:inherit;cursor:pointer}
+.shub-b i{font-style:normal;font-size:24px}.shub-b span{display:flex;flex-direction:column;gap:3px}.shub-b b{font-size:15px;color:#5a1d1d}.shub-b small{font-size:12px;color:#7a7383;line-height:1.4}
+.crd{margin:12px 0 0;padding-top:10px;border-top:1px dashed #e4d8bd}.crd-t{display:flex;justify-content:space-between;gap:8px;margin:0;font-size:13px;color:#5a1d1d}.crd-t span{font-weight:700}
+.crd-s{margin:6px 0 0;font-size:10px;line-height:1.45;color:#8a8392}
+.pw-ways{list-style:none;margin:6px 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}.pw-ways li{padding:10px 12px;border:1px solid #eadfc6;border-radius:12px;background:#fffdf7;font-size:14px}
+.pw-inv{all:unset;cursor:pointer;display:block;width:100%;font-weight:700;color:#5a1d1d}.pw-buy{width:100%}
 .xcards{width:100%;box-sizing:border-box;background:#fff;border-radius:16px;padding:16px;text-align:left;box-shadow:0 2px 12px rgba(29,43,79,.06)}.xcards h4{margin:0 0 10px;font-size:15px;color:#1d2b4f}
 .xgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .xc{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:84px;padding:10px;border:1px solid #eadfc6;border-radius:12px;background:#fffdf7;text-align:left;font:inherit;color:#1d1b22;cursor:pointer}
@@ -2417,7 +2428,7 @@ const I18N={};
   }
   kvBody.addEventListener('change',e=>{if(e.target.matches('[data-kskip]'))try{localStorage.setItem(CKKEY,e.target.checked?'1':'0')}catch(_){}});
   kvBody.addEventListener('click',e=>{
-    if(e.target.closest('[data-kstart]')&&K.step==='intro'){ev('fortune_start',{country:WF[K.m]?WF[K.m].c:'KOR',method:K.m});
+    if(e.target.closest('[data-kstart]')&&K.step==='intro'){if(!readGate(K.m))return;ev('fortune_start',{country:WF[K.m]?WF[K.m].c:'KOR',method:K.m});
       if(K.m==='saju'){startSaju();return}
       if(WF[K.m]){if(WF[K.m].need==='none'){markW(K.m);kGo('res')}else if(BIRTH&&!skipCheck())kGo('ok');else if(BIRTH&&genderOK(K.m)){try{kFromBirth(BIRTH)}catch(e){toast(L.toastCalc);return}markW(K.m);kGo('res')}else kGo('in');return}
       if(K.m==='yut'){const L0=yutLocked();if(L0!=null){K.yut={code:L0,locked:true};markK('yut');kGo('res')}else{K.yut={t:[]};kGo('throw')}}
@@ -2680,7 +2691,7 @@ const I18N={};
     if(r>=12||r<0.5)return sc;let f=Math.min(2.2,14/r);if(r*f<8)f=Math.min(4,8/r);const o={...sc};ks.forEach(k=>o[k]=clamp(m+(sc[k]-m)*f));return o}
   function saveRes(country,id,out){out.s=shapeS(out.s);const prev=RES[country]&&RES[country][id],same=prev&&JSON.stringify(prev.s)===JSON.stringify(out.s);
     (RES[country]=RES[country]||{})[id]={...out,at:Date.now()};try{localStorage.setItem(RKEY,JSON.stringify(RES))}catch(e){}
-    if(!same){ev('fortune_done',{country,method:id});if(typeof checkUnlock==='function')checkUnlock(country)}}
+    if(!same){ev('fortune_done',{country,method:id});if(typeof refUse==='function')refUse();if(typeof checkUnlock==='function')checkUnlock(country)}}
   function lineOf(o){const m=o.ln&&o.ln.m,a=(o.ln&&o.ln.a)||[];
     if(m==='saju')return L.kf.line[a[0]];
     if(m==='yut')return L.kf.yut[a[0]];
@@ -2781,6 +2792,11 @@ const I18N={};
   /* F5: open reports and the closest locked one; the other locked reports fold away */
   function prpsHTML(){const rs=STAMPS.map(st=>({id:st.id,u:isUnlocked(st.id),p:rpReq(st.id)?rpDone(st.id).length/rpReq(st.id):-1})),op=rs.filter(x=>x.u),lk=rs.filter(x=>!x.u).sort((a,b)=>b.p-a.p),top=[...op,...lk.slice(0,1)],rest=lk.slice(1),card=x=>rpCardHTML(x.id,'data-rpopen');
     return `<div class="prps">${top.map(card).join('')}</div>${rest.length?`<details class="prps-more"><summary>${L.kf.ppReports} +${rest.length}</summary><div class="prps">${rest.map(card).join('')}</div></details>`:''}`}
+  /* 2026-12-08 (owner): the bold "overall report" heading opens every country's report card, Korea's included */
+  let PRP_OPEN=false;
+  function prpAllHTML(){const op=STAMPS.filter(st=>isUnlocked(st.id)).length;
+    return `<details class="prp-all"${PRP_OPEN?' open':''}><summary class="cv-sec prp-sum"><b>${L.kf.ppReports}</b> <small>${op} / ${STAMPS.length}</small><i class="prp-chev" aria-hidden="true">›</i></summary>
+      <div class="prps prp-drop">${STAMPS.map((st,i)=>rpCardHTML(st.id,'data-rpopen').replace('class="kcard','style="--i:'+i+'" class="kcard')).join('')}</div></details>`}
   function renderPass(){
     const stamps=STAMPS.map(st=>{const done=VISITED.includes(st.id),nm=(L.kf.cty[st.id]||{}).n||st.id;
       return `<button type="button" class="pstamp${done?' done':''}${st.img?'':' ph'}" data-pst="${st.id}" aria-label="${esc(nm)}">${stampFace(st)}<span>${esc(nm)}</span>${done?'':`<small class="pst-n">${Math.min(cDone(st.id).length,cNeed(st.id))} / ${cNeed(st.id)}</small>`}</button>`}).join('');
@@ -2788,8 +2804,7 @@ const I18N={};
     const done=Object.keys(RES).flatMap(c=>Object.keys(RES[c]).map(id=>({c,id,r:RES[c][id]}))).sort((a,b)=>b.r.at-a.r.at);
     const full=VISITED.length>=STAMPS.length;/* P1: a finished passport gets its own card and image */
     pvBody.innerHTML=`${full?`<section class="pfull"><b>${esc(T(FX.passDoneT))}</b><p>${esc(T(FX.passDoneS))}</p><button type="button" class="tc-img" data-shimg="passport">${esc(T(FX.img))}</button></section>`:''}<p class="cv-sec">${L.kf.ppStamps} <small>${VISITED.length} / ${STAMPS.length}</small></p><div class="pstamps">${stamps}</div>${visitHTML()}
-      <p class="cv-sec">${L.kf.ppReports}</p>
-      ${prpsHTML()}
+      ${prpAllHTML()}
       <p class="cv-sec">${L.kf.ppDone}</p>${done.length?`<ul class="pdone">${done.map(x=>`<li><b>${esc(x.id==='saju'?natName('saju',L.kf.sajuN):kTitle(x.id))}</b><span>${lineOf(x.r)}</span></li>`).join('')}</ul>`:`<p class="kpick-s" style="margin:0;text-align:left">${L.kf.ppNone}</p>`}`}
   function renderSet(){
     svBody.innerHTML=`<p class="cv-sec">${L.kf.setLang}</p><select class="f-select sl-sel" data-slangsel aria-label="${esc(L.kf.setLang)}">${['ko','en','ja','zh','my',...Object.keys(XLANG)].map(c=>`<option value="${c}"${c===LANG?' selected':''}>${({ko:'한국어',en:'English',ja:'日本語',zh:'中文',my:'မြန်မာ'})[c]||XLANG[c].name}${I18N[c]&&I18N[c].partial?' · '+esc(L.partialT||'partial'):''}</option>`).join('')}</select>
@@ -2802,6 +2817,7 @@ const I18N={};
     setNav(k)}
   function closeTabs(){pv.hidden=sv.hidden=true;setNav('')}
   document.querySelectorAll('[data-tclose]').forEach(b=>b.onclick=back);
+  pvBody.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('prp-all'))PRP_OPEN=e.target.open},true);
   pvBody.addEventListener('click',e=>{const s=e.target.closest('[data-pst]');if(s){closeTabs();openCountry(s.dataset.pst);return}
     const r=e.target.closest('[data-rpopen]');if(r){const c=r.dataset.rpopen;if(!isUnlocked(c)){toast(rpReq(c)?L.kf.rpLock(rpDone(c).length,rpReq(c)):L.kf.rpSoon);return}closeTabs();openCountry(c);openReport(c)}});
   svBody.addEventListener('change',e=>{if(e.target.matches('[data-slangsel]')){applyLang(e.target.value);renderSet();ev('lang',{lang:e.target.value})}});
@@ -3613,13 +3629,77 @@ const I18N={};
   /* daily visit log: one date per day the home opens; kept 400 days; never a streak warning */
   const VLOG='fn-visits';
   const visits=()=>{try{const v=JSON.parse(localStorage.getItem(VLOG)||'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string'):[]}catch(e){return []}};
-  function markVisit(){const lt=localToday(),k=`${lt.y}-${pad(lt.m)}-${pad(lt.d)}`,v=visits();if(v.includes(k))return;v.push(k);try{localStorage.setItem(VLOG,JSON.stringify(v.slice(-400)))}catch(e){}}
+  function markVisit(){const lt=localToday(),k=`${lt.y}-${pad(lt.m)}-${pad(lt.d)}`,v=visits();if(v.includes(k))return;v.push(k);try{localStorage.setItem(VLOG,JSON.stringify(v.slice(-400)))}catch(e){}weekBonus()}
   function visitHTML(){const v=new Set(visits()),lt=localToday(),now=new Date(lt.y,lt.m-1,lt.d),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
     const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,days=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
     let wn=d=>String(d.getDate());if(LANG==='my')wn=d=>MYWD[d.getDay()];else if(hasLoc(L.htmlLang||'en')){try{const f=new Intl.DateTimeFormat(L.htmlLang,{weekday:'narrow'});wn=d=>f.format(d)}catch(e){}}
     const n=[...v].filter(k=>k.startsWith(`${lt.y}-${pad(lt.m)}-`)).length;
     return `<p class="cv-sec">${esc(T(FX.visitT))}</p><div class="vlog"><div class="vweek">${days.map(d=>`<span class="vday${v.has(key(d))?' on':''}${key(d)===key(now)?' today':''}"><i>${v.has(key(d))?'✓':''}</i><small>${esc(wn(d))}</small></span>`).join('')}</div>
-      <p class="vsum">${esc(T(FX.visitS).replace('{n}',n))}</p></div>`}
+      <p class="vsum">${esc(T(FX.visitS).replace('{n}',n))}</p>${creditHTML()}</div>`}
+  /* ===== Readings per day (business model, owner 2026-12-08) =====
+     FREE_DAY different fortunes a day are free; opening the same fortune again that day is free too.
+     Bonus readings: a full Monday–Sunday week in the visit log gives +1 (once per week), and each invited friend who signs in
+     and does a fortune gives the inviter +1 (recorded on the account server: referrals table, tools/supabase-setup.sql).
+     After that, more readings are paid; payment is not connected yet (pre-launch), so the buy button only says so.
+     The count lives on this device; once payments open, the server must check it too. */
+  const FREE_DAY=3,CRK='fn-credits';
+  let CR={day:'',used:[],bonus:0,weeks:[],got:{w:0,r:0}};
+  try{const v=JSON.parse(localStorage.getItem(CRK)||'null');if(v&&typeof v==='object')CR={...CR,...v,got:{...CR.got,...(v.got||{})}}}catch(e){}
+  const crSave=()=>{try{localStorage.setItem(CRK,JSON.stringify(CR))}catch(e){}};
+  const BM={t:NM('오늘의 운세 이용권','Today’s readings','今日の占い回数','今日占卜次数','ယနေ့ ကြည့်ခွင့်'),
+    left:NM('무료 {n}회 남음','{n} free left','無料あと{n}回','还剩{n}次免费','အခမဲ့ {n} ကြိမ် ကျန်'),
+    bonus:NM('보너스 {n}회','{n} bonus','ボーナス{n}回','奖励{n}次','ဘောနပ်စ် {n} ကြိမ်'),
+    rules:NM('하루 {n}가지 운세는 무료예요. 같은 운세는 그날 다시 봐도 횟수가 줄지 않아요. 방문 기록을 월~일 한 주 다 채우면 +1회, 초대한 친구가 로그인해서 운세를 보면 +1회. 그 이상은 이용권을 사서 볼 수 있어요.',
+      '{n} different fortunes a day are free, and opening the same one again that day costs nothing. Fill a whole Monday–Sunday week in the visit log for +1, and get +1 when a friend you invited signs in and does a fortune. Beyond that, readings can be bought.',
+      '1日{n}種類の占いは無料です。同じ占いはその日に何度見ても回数は減りません。訪問の記録を月〜日の1週間すべて埋めると+1回、招待した友だちがログインして占うと+1回。それ以上は利用券を買って見られます。',
+      '每天可免费看{n}种占卜，同一种占卜当天重复看不扣次数。访问记录集满周一到周日一整周+1次，邀请的朋友登录并看了占卜+1次。超出后可购买次数。',
+      'တစ်ရက် ဗေဒင် {n} မျိုး အခမဲ့ ကြည့်လို့ရပါတယ်။ တစ်ရက်တည်းမှာ အတူတူ ပြန်ကြည့်ရင် အရေအတွက် မလျော့ပါဘူး။ လာရောက်မှု မှတ်တမ်းကို တနင်္လာမှ တနင်္ဂနွေ တစ်ပတ်လုံး ပြည့်ရင် +၁ ကြိမ်၊ ဖိတ်ထားတဲ့ သူငယ်ချင်း ဝင်ပြီး ဗေဒင်ကြည့်ရင် +၁ ကြိမ်။ ဒီထက်ပိုရင် ကြည့်ခွင့် ဝယ်လို့ရပါတယ်။'),
+    weekGot:NM('한 주 방문을 다 채웠어요! 보너스 운세 1회를 드려요.','You visited every day this week! Here’s 1 bonus reading.','1週間毎日来てくれました！ボーナスの占いを1回どうぞ。','这一周每天都来了！送你1次奖励占卜。','ဒီတစ်ပတ် နေ့တိုင်း လာခဲ့တယ်! ဘောနပ်စ် ၁ ကြိမ် ပေးပါတယ်။'),
+    refGot:NM('초대한 친구 {n}명이 운세를 봤어요! 보너스 운세 {n}회를 드려요.','{n} friend(s) you invited did a fortune! Here’s {n} bonus reading(s).','招待した友だち{n}人が占いました！ボーナス{n}回をどうぞ。','你邀请的{n}位朋友看了占卜！送你{n}次奖励。','ဖိတ်ထားတဲ့ သူငယ်ချင်း {n} ယောက် ဗေဒင်ကြည့်ပြီ! ဘောနပ်စ် {n} ကြိမ် ပေးပါတယ်။'),
+    useBonus:NM('보너스 1회를 썼어요 · {n}회 남음','Used 1 bonus reading · {n} left','ボーナスを1回使いました・残り{n}回','已使用1次奖励 · 剩余{n}次','ဘောနပ်စ် ၁ ကြိမ် သုံးပြီ · {n} ကြိမ် ကျန်'),
+    outT:NM('오늘 무료 운세를 다 봤어요','You’ve used today’s free readings','今日の無料の占いを使い切りました','今天的免费次数已用完','ဒီနေ့ အခမဲ့ ကြည့်ခွင့် ကုန်ပြီ'),
+    outS:NM('하루 {n}가지 운세까지 무료예요. 오늘 이미 본 운세는 계속 다시 볼 수 있어요.','Up to {n} different fortunes a day are free. The ones you’ve already opened today stay open.','1日{n}種類まで無料です。今日すでに見た占いは何度でも見られます。','每天最多免费看{n}种。今天已看过的占卜可以继续查看。','တစ်ရက် {n} မျိုးအထိ အခမဲ့ပါ။ ဒီနေ့ ကြည့်ပြီးသားတွေ ပြန်ကြည့်လို့ရပါတယ်။'),
+    wTomorrow:NM('내일 다시 무료로 볼 수 있어요','Come back tomorrow for more free readings','明日また無料で見られます','明天可以再免费看','မနက်ဖြန် ပြန်ပြီး အခမဲ့ ကြည့်လို့ရမယ်'),
+    wWeek:NM('방문 기록 한 주 채우기 ({n}/7일)','Fill a week in the visit log ({n}/7 days)','訪問の記録を1週間埋める（{n}/7日）','集满一周访问记录（{n}/7天）','လာရောက်မှု တစ်ပတ် ပြည့်အောင် ({n}/၇ ရက်)'),
+    wInvite:NM('친구 초대하기','Invite a friend','友だちを招待','邀请朋友','သူငယ်ချင်း ဖိတ်မယ်'),
+    buy:NM('이용권 사기','Buy readings','利用券を買う','购买次数','ကြည့်ခွင့် ဝယ်မယ်'),
+    buySoon:NM('결제는 정식 출시 때 열려요. 지금은 내일 다시 무료로 볼 수 있어요.','Payment opens at launch. For now, more free readings come tomorrow.','お支払いは正式リリース時に始まります。今は明日また無料で見られます。','付费功能将在正式上线时开放。现在可以明天再免费看。','ငွေပေးချေမှုက တရားဝင် စတင်ချိန်မှာ ပွင့်မယ်။ အခု မနက်ဖြန် ပြန်ကြည့်ပါ။')};
+  const fill=(str,n)=>String(str).replace(/\{n\}/g,n);
+  function crRoll(){const lt=localToday(),k=`${lt.y}-${pad(lt.m)}-${pad(lt.d)}`;if(CR.day!==k){CR.day=k;CR.used=[];crSave()}}
+  function crFree(){crRoll();return Math.max(0,FREE_DAY-CR.used.length)}
+  /* true = go ahead (and count it); false = the paywall sheet is shown */
+  /* fn-nolimit: browser tests (tools/cdp.js) and owner previews skip the limit */
+  function readGate(id){try{if(localStorage.getItem('fn-nolimit'))return true}catch(e){}crRoll();if(CR.used.includes(id))return true;
+    if(CR.used.length<FREE_DAY){CR.used.push(id);crSave();return true}
+    if(CR.bonus>0){CR.bonus--;CR.used.push(id);crSave();ev('bonus_use',{method:id});setTimeout(()=>toast(fill(T(BM.useBonus),CR.bonus)),400);return true}
+    ev('paywall',{method:id});paywall();return false}
+  function weekDays(){const v=new Set(visits()),lt=localToday(),now=new Date(lt.y,lt.m-1,lt.d),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
+    const ks=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`});return {mon:ks[0],n:ks.filter(k=>v.has(k)).length}}
+  function weekBonus(){const w=weekDays();if(w.n<7||CR.weeks.includes(w.mon))return;CR.weeks=[...CR.weeks,w.mon].slice(-60);CR.bonus++;CR.got.w++;crSave();ev('bonus_week');setTimeout(()=>toast(T(BM.weekGot)),1200)}
+  function creditHTML(){const f=crFree();
+    return `<div class="crd"><p class="crd-t"><b>${esc(T(BM.t))}</b><span>${esc(fill(T(BM.left),f))}${CR.bonus?` · ${esc(fill(T(BM.bonus),CR.bonus))}`:''}</span></p>
+      <p class="crd-s">${esc(fill(T(BM.rules),FREE_DAY))}</p></div>`}
+  function paywall(){const w=document.createElement('div'),wk=weekDays().n;w.className='fn-cf shs-w';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+    w.innerHTML=`<div class="fn-cf-box shs pw"><div class="shs-h"><h3>${esc(T(BM.outT))}</h3><button type="button" class="shs-x" data-pwx aria-label="${esc(L.close||'Close')}">×</button></div>
+      <p class="ck-s">${esc(fill(T(BM.outS),FREE_DAY))}</p>
+      <ul class="pw-ways"><li>🌙 ${esc(T(BM.wTomorrow))}</li><li>📅 ${esc(fill(T(BM.wWeek),wk))}</li><li><button type="button" class="pw-inv" data-pwinv>🤝 ${esc(T(BM.wInvite))} +1</button></li></ul>
+      <button type="button" class="cta pw-buy" data-pwbuy>${esc(T(BM.buy))}</button></div>`;
+    document.body.appendChild(w);const close=()=>{w.remove();document.removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
+    w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-pwx]')){close();return}
+      if(e.target.closest('[data-pwinv]')){close();inviteFriend();return}
+      if(e.target.closest('[data-pwbuy]')){ev('buy_tap');toast(T(BM.buySoon))}})}
+  /* referrals: the invite link carries the first 12 hex digits of the inviter's account id (?ref=…).
+     The friend's device keeps it; once the friend is signed in and has done a fortune, the server records the pair (one inviter per friend).
+     The inviter's app collects new pairs as bonus readings. Without the account server (demo mode) nothing is recorded. */
+  const REFK='fn-ref-by',REFD='fn-ref-done';
+  try{const q=new URLSearchParams(location.search).get('ref');if(q&&/^[0-9a-f]{12}$/i.test(q)&&!localStorage.getItem(REFK))localStorage.setItem(REFK,q.toLowerCase())}catch(e){}
+  const myRef=()=>{try{return AUTH_CFG.mode==='live'&&SB.s&&SB.s.user?SB.s.user.id.replace(/-/g,'').slice(0,12):''}catch(e){return ''}};
+  async function refUse(){try{const c=localStorage.getItem(REFK);if(!c||localStorage.getItem(REFD)||!myRef()||c===myRef())return;
+    if(!Object.keys(RES).some(k=>Object.keys(RES[k]).length))return;
+    await SB.req('/rest/v1/rpc/referral_use',{method:'POST',body:{code:c}});localStorage.setItem(REFD,'1');ev('referral_use')}catch(e){}}
+  async function refClaim(){try{if(!myRef())return;const n=+(await SB.req('/rest/v1/rpc/referral_claim',{method:'POST',body:{}}))||0;
+    if(n>0){CR.bonus+=n;CR.got.r+=n;crSave();ev('bonus_ref',{n});toast(fill(T(BM.refGot),n))}}catch(e){}}
+  setTimeout(()=>{refUse();refClaim()},2500);
   let tcCache={k:'',h:''};
   /* P1: one country a day, picked from those without a stamp yet (all ten once the passport is full); taps open it */
   function todayCountryRow(){const lt=localToday(),day=Math.floor(Date.UTC(lt.y,lt.m-1,lt.d)/864e5),all=STAMPS.map(s=>s.id),left=all.filter(c=>!VISITED.includes(c)),pool=left.length?left:all,c=pool[day%pool.length];
@@ -4162,7 +4242,7 @@ const I18N={};
     helpMenu:NM('도움말·문의','Help & contact','ヘルプ・お問い合わせ','帮助与联系','အကူအညီ'),
     faq:NM('자주 묻는 질문','FAQ','よくある質問','常见问题','မေးလေ့ရှိသော မေးခွန်းများ'),
     tellFriend:NM('친구에게 Fortunaut 알려주기','Tell a friend about Fortunaut','友だちにFortunautを教える','推荐给朋友','သူငယ်ချင်းကို ပြောပြမယ်'),
-    tellText:NM('Fortunaut: 10개 나라의 운세를 한곳에서. 사주부터 오미쿠지까지 무료로 볼 수 있어요.','Fortunaut: fortunes from 10 countries in one place, from Saju to omikuji, all free.','Fortunaut：10か国の占いをひとつに。四柱推命からおみくじまで無料。','Fortunaut：一站看遍10个国家和地区的运势，从八字到御神签，全部免费。','Fortunaut: နိုင်ငံ ၁၀ ခုရဲ့ ဗေဒင်ကို တစ်နေရာတည်းမှာ အခမဲ့ ကြည့်ပါ။'),
+    tellText:NM('Fortunaut: 10개 나라의 운세를 한곳에서. 사주부터 오미쿠지까지 매일 무료로 볼 수 있어요.','Fortunaut: fortunes from 10 countries in one place, from Saju to omikuji, free every day.','Fortunaut：10か国の占いをひとつに。四柱推命からおみくじまで毎日無料。','Fortunaut：一站看遍10个国家和地区的运势，从八字到御神签，每天免费看。','Fortunaut: နိုင်ငံ ၁၀ ခုရဲ့ ဗေဒင်ကို တစ်နေရာတည်းမှာ အခမဲ့ ကြည့်ပါ။'),
     useApp:NM('앱처럼 쓰기','Use it like an app','アプリのように使う','像应用一样使用','အက်ပ်လို သုံးမယ်'),
     shareT:NM('공유하기','Share','シェア','分享','မျှဝေမယ်'),
     backBtn:NM('돌아가기','Back','戻る','返回','နောက်သို့')});
@@ -4873,6 +4953,29 @@ const I18N={};
       const it=e.target.closest('button.shs-i');if(!it)return;const li=it.closest('li'),open=li.querySelector('.shs-row');
       w.querySelectorAll('.shs-row').forEach(r=>{r.remove()});w.querySelectorAll('.shs-i[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));
       if(!open){li.insertAdjacentHTML('beforeend',shRow());it.setAttribute('aria-expanded','true')}})}
+  /* 2026-12-08 (owner): "Share" opens two choices: send the site link, or invite a friend (bonus reading when they sign in and do a fortune) */
+  let SHX_=null;const SHX=new Proxy({},{get:(_,k)=>(SHX_||(SHX_={
+    sec:NM('공유 · 초대','Share & invite','シェア・招待','分享 · 邀请','မျှဝေ · ဖိတ်ခေါ်'),
+    sub:NM('링크 · 친구 초대하기','Link · invite a friend','リンク・友だちを招待','链接 · 邀请朋友','လင့်ခ် · သူငယ်ချင်း ဖိတ်မယ်'),
+    link:NM('링크 공유하기','Share the link','リンクをシェア','分享链接','လင့်ခ် မျှဝေမယ်'),
+    linkS:NM('Fortunaut 주소를 보내요','Send the Fortunaut address','Fortunautのアドレスを送ります','发送Fortunaut网址','Fortunaut လိပ်စာ ပို့မယ်'),
+    inv:NM('친구 초대하기','Invite a friend','友だちを招待','邀请朋友','သူငယ်ချင်း ဖိတ်မယ်'),
+    invS:NM('초대한 친구가 로그인해서 운세를 보면 보너스 운세 1회','A bonus reading when your friend signs in and does a fortune','招待した友だちがログインして占うとボーナス1回','邀请的朋友登录并看了占卜，你可获得1次奖励','ဖိတ်ထားတဲ့ သူငယ်ချင်း ဝင်ပြီး ဗေဒင်ကြည့်ရင် ဘောနပ်စ် ၁ ကြိမ်'),
+    invText:NM('Fortunaut에서 10개 나라 운세를 같이 봐요! 이 링크로 들어와 주세요.','Try fortunes from 10 countries with me on Fortunaut! Join through this link.','Fortunautで10か国の占いを一緒に見ましょう！このリンクから来てください。','一起在Fortunaut看10个国家和地区的占卜吧！请通过这个链接进入。','Fortunaut မှာ နိုင်ငံ ၁၀ ခုရဲ့ ဗေဒင်ကို အတူ ကြည့်ရအောင်! ဒီလင့်ခ်က ဝင်ပါ။'),
+    needLogin:NM('로그인하면 초대 보너스를 받을 수 있어요. 지금은 링크만 보내요.','Sign in to earn invite bonuses. For now only the link is sent.','ログインすると招待ボーナスがもらえます。今はリンクだけ送ります。','登录后才能获得邀请奖励，现在只发送链接。','ဝင်ရောက်ရင် ဖိတ်ခေါ်ဘောနပ်စ် ရမယ်။ အခု လင့်ခ်ပဲ ပို့မယ်။'),
+    demo:NM('초대 보너스는 계정 서버가 연결된 뒤부터 쌓여요. 지금은 링크만 보내요.','Invite bonuses start once the account server is connected. For now only the link is sent.','招待ボーナスはアカウントサーバーの接続後から貯まります。今はリンクだけ送ります。','邀请奖励将在账号服务器连接后开始累计，现在只发送链接。','ဖိတ်ခေါ်ဘောနပ်စ်က အကောင့်ဆာဗာ ချိတ်ပြီးမှ စမယ်။ အခု လင့်ခ်ပဲ ပို့မယ်။')
+  }))[k]});
+  async function shareLink(){const url=HOSTED?location.origin+'/?utm_source=tell_friend':'',txt=t(AT.tellText);ev('tell_friend');if(await sheetShare(txt,url))return;toast(await clip(url?txt+'\n'+url:txt)?t(SH.copied):L.toastCopyFail)}
+  async function inviteFriend(){const code=myRef();ev('invite_friend',{code:!!code});
+    if(!code){toast(t(AUTH_CFG.mode==='live'?SHX.needLogin:SHX.demo));if(AUTH_CFG.mode==='live'&&!ACC){openLogin();return}}
+    const url=HOSTED?location.origin+'/?'+(code?'ref='+code+'&':'')+'utm_source=invite':'',txt=t(SHX.invText);
+    if(await sheetShare(txt,url))return;toast(await clip(url?txt+'\n'+url:txt)?t(SH.copied):L.toastCopyFail)}
+  function openShareHub(){const w=document.createElement('div');w.className='fn-cf shs-w';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
+    w.innerHTML=`<div class="fn-cf-box shs"><div class="shs-h"><h3>${t(AT.shareT)}</h3><button type="button" class="shs-x" data-shx aria-label="${esc(L.close||'Close')}">×</button></div>
+      <div class="shub"><button type="button" class="shub-b" data-hub="link"><i>🔗</i><span><b>${t(SHX.link)}</b><small>${t(SHX.linkS)}</small></span></button>
+      <button type="button" class="shub-b" data-hub="inv"><i>🤝</i><span><b>${t(SHX.inv)}</b><small>${t(SHX.invS)}</small></span></button></div></div>`;
+    document.body.appendChild(w);ev('share_hub');const close=()=>{w.remove();document.removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
+    w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-shx]')){close();return}const b=e.target.closest('[data-hub]');if(!b)return;close();b.dataset.hub==='inv'?inviteFriend():shareLink()})}
   const applyPrefs=()=>{document.body.style.zoom=['',1.1,1.22][PREF.fs]||'';document.documentElement.dataset.fs=PREF.fs||0;document.documentElement.classList.toggle('reduce-motion',!!PREF.motion)};applyPrefs();
   const savePref=()=>{try{localStorage.setItem(PKEY,JSON.stringify(PREF))}catch(e){}applyPrefs()};
   const addYears=(iso,n)=>{const d=new Date(iso);d.setFullYear(d.getFullYear()+n);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
@@ -4902,10 +5005,10 @@ const I18N={};
     const help=`<p class="cv-sec">${t(AT.helpT)}</p><div class="my-group">
       ${row('data-sfaq',t(AT.faq))}
       ${LEGAL.email.startsWith('[')?'':`<a class="my-row" href="mailto:${esc(LEGAL.email)}"><span class="my-rt"><b>${t(AT.contact)}</b><small>${esc(LEGAL.email)}</small></span>${chev}</a>`}
-      ${row('data-stell',t(AT.tellFriend))}
       ${row('data-sdoc="policy"',`<span class="my-strong">${t(AT.policy)}</span>`)}${row('data-sdoc="terms"',t(AT.terms))}${row('data-sdoc="oss"',t(AT.oss))}
       <div class="my-row my-static"><span class="my-rt"><b>${t(AT.ver)}</b></span><span class="my-val">${LEGAL.ver}</span></div></div>`;
-    svBody.innerHTML=prof+ppl+disp+data+help};
+    const share=`<p class="cv-sec">${t(SHX.sec)}</p><div class="my-group">${row('data-sshare',`<span class="my-strong">${t(AT.shareT)}</span>`,t(SHX.sub))}${row('data-shopen="c"',t(SH.btnC))}${row('data-shopen="r"',t(SH.btnR))}</div>`;
+    svBody.innerHTML=prof+share+ppl+disp+data+help};
   svBody.addEventListener('click',e=>{const x=e.target;
     const a=x.closest('[data-sau]');if(a){a.dataset.sau==='acct'?accountScreen():(ev('my_login'),openLogin());return}
     if(x.closest('[data-sclear2]')){askConfirm(t(AT.clearBirthQ),true).then(ok=>{if(!ok)return;clearBirth();renderSet();toast(L.kf.setCleared)});return}
@@ -4919,6 +5022,8 @@ const I18N={};
     if(x.closest('[data-simp]')){restoreScreen();return}
     if(x.closest('[data-swipe]')){askConfirm(t(AT.wipeQ)+(ACC?' '+t(AT.wipeQAcc):''),true).then(ok=>{if(!ok)return;ACC?signOut(true):wipeDevice()});return}
     if(x.closest('[data-sfaq]')){ev('faq_open');faqScreen();return}
+    const so=x.closest('[data-shopen]');if(so){openShare(so.dataset.shopen);return}
+    if(x.closest('[data-sshare]')){openShareHub();return}
     if(x.closest('[data-stell]')){(async()=>{const url=HOSTED?location.origin+'/?utm_source=tell_friend':'',txt=t(AT.tellText);ev('tell_friend');if(await sheetShare(txt,url))return;toast(await clip(url?txt+'\n'+url:txt)?t(SH.copied):L.toastCopyFail)})();return}
     const d=x.closest('[data-sdoc]');if(d){e.preventDefault();docScreen(d.dataset.sdoc);return}});
   svBody.addEventListener('change',e=>{if(e.target.matches('[data-smotion]')){PREF.motion=e.target.checked;savePref()}});
@@ -4926,7 +5031,7 @@ const I18N={};
   const _renderPass=renderPass;
   renderPass=function(){_renderPass();const has=Object.keys(RES).some(c=>Object.keys(RES[c]).length);
     pvBody.insertAdjacentHTML('beforeend',`${!ACC&&has?`<div class="p-nudge"><p>${t(AT.nudge)}</p><button type="button" class="my-mini pri" data-plogin>${t(AT.login)}</button></div>`:''}
-      <p class="cv-sec">${t(AT.shareT)}</p><div class="pshare"><button type="button" class="kghost" data-shopen="c">${t(SH.btnC)}</button><button type="button" class="kghost" data-shopen="r">${t(SH.btnR)}</button></div>`)};
+`)};
   pvBody.addEventListener('click',e=>{const so=e.target.closest('[data-shopen]');if(so){openShare(so.dataset.shopen);return}if(e.target.closest('[data-plogin]')){ev('pass_login');openLogin()}});
   /* menu: account line on top (guest → login, member → MY tab); help, "use as an app" (hosted web) and the two documents at the bottom */
   function refreshAuthMenu(){const r=mainMenu.querySelector('[data-mm="acct"]');if(!r)return;

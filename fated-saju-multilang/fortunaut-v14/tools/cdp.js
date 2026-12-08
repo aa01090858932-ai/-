@@ -57,6 +57,8 @@ async function launch({ port = 9333, width = 375, height = 812, dark = false, pr
     else if (process.env.CDP_BROWSER) lo.channel = process.env.CDP_BROWSER;
     const browser = await PW.chromium.launch(lo);
     const context = await browser.newContext({ viewport: null });
+    /* tests open many fortunes in a row: lift the daily free limit (fn-nolimit) unless QUOTA_TEST=1 */
+    if (!process.env.QUOTA_TEST) await context.addInitScript(() => { try { localStorage.setItem('fn-nolimit', '1'); } catch (e) {} });
     const page = await context.newPage();
     const sess = await context.newCDPSession(page);
     return wire(sess, opts, async () => { try { await browser.close(); } catch (e) {} });
