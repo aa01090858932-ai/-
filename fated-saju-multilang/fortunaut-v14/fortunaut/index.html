@@ -1128,9 +1128,10 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 /* bottom bar (2026-12-09 review): the four icons share the 1.6px pen of the other line icons and follow the travel-journal motifs
    (tiled roof, folded map, passport with globe, person); the current tab gets the same cream chip as a chosen fortune category */
 .nav button{gap:3px;color:#7d7566;font-size:11.5px;letter-spacing:.01em}
-.nav button svg{box-sizing:content-box;width:24px;height:24px;padding:3px 14px;border-radius:9px;transition:background .2s,color .2s}
-.nav button[aria-current="page"]{color:var(--fn-navy,#1d2b4f);font-weight:800}
-.nav button[aria-current="page"] svg{background:#f1e2c2;box-shadow:inset 0 0 0 1px #dcc595}
+.nav button{margin:0 6px;padding-top:5px;padding-bottom:5px;border-radius:12px;transition:background .2s,color .2s}
+.nav button svg{width:24px;height:24px}
+.nav button:hover{background:#f6efdf}
+.nav button[aria-current="page"]{color:var(--fn-navy,#1d2b4f);font-weight:800;background:#f1e2c2;box-shadow:inset 0 0 0 1px #dcc595}
 
 /* ===== Craft layer, part 2 (2026-12-09): line icons and result screens ===== */
 .ico{display:inline-block;vertical-align:-.15em;flex:none}
@@ -3387,7 +3388,7 @@ const I18N={};
       return card(`${T(NM('오늘의 괘','Today’s hexagram','今日の卦','今日之卦'))} · ${h.n}/64`,`${HEX[h.n-1]}`,T(mt),box(T(NM('괘의 모양','The lines','卦の形','卦象')),`<div class="ic">${draw}</div><p>${T(NM('위','Upper','上','上'))} ${ti(h.up)} · ${T(NM('아래','Lower','下','下'))} ${ti(h.lo)}</p>${h2?`<p>${T(NM('변하는 효가 있어 이어지는 괘','Changing lines lead to','変爻があり、之卦は','有动爻，之卦为'))}: <b>${HEX[h2.n-1]}</b> · ${T(P4(HEXM[h2.n-1].slice(1)))}</p>`:''}<p class="r-note">${T(NM('읽는 법(주희 『역학계몽』): ','How to read it (Zhu Xi): ','読み方（朱熹『易学啓蒙』）：','占法（朱熹《易学启蒙》）：'))}${T(icFocus(ls,h))}</p><p class="r-note">${T(UI.again)}</p>`),o)},
     line:i=>HEX[i]+' · '+T(P4(HEXM[i].slice(1))).split('.')[0]};
   /* Rokuyō: (lunar month + lunar day) mod 6 */
-  const RKY=[['大安','たいあん','g','하루 종일 길한 날. 결혼·개업·이사에 좋아요.|Lucky all day: good for weddings, openings and moves.|一日中吉。結婚・開業・引っ越しに良い日です。|全天大吉，宜嫁娶、开业、搬家。'],['赤口','しゃっこう','c','정오 무렵(11~13시)만 길하고 나머지는 흉해요. 불과 칼을 조심해요.|Lucky only around noon (11–13); otherwise unlucky. Take care with fire and blades.|正午前後（11〜13時）のみ吉、それ以外は凶。火と刃物に注意。|仅中午（11–13时）吉，其余时间凶，注意火与刀具。'],['先勝','せんしょう','m','오전이 길하고 오후는 흉해요. 급한 일은 서둘러요.|Morning lucky, afternoon not: do urgent things early.|午前は吉、午後は凶。急ぎの用は早めに。|上午吉、下午凶，急事宜早办。'],['友引','ともびき','m','아침·저녁은 길하고 정오는 흉해요. 친구를 끌어당긴다 하여 장례는 피해요.|Lucky in morning and evening, not at noon. Funerals are avoided, as it “pulls friends along”.|朝夕は吉、昼は凶。「友を引く」とされ葬儀は避けます。|早晚吉、中午凶。因“引友”之意，忌办丧事。'],['先負','せんぶ','m','오전은 흉하고 오후는 길해요. 서두르지 말고 차분히.|Morning unlucky, afternoon lucky: stay calm and don’t rush.|午前は凶、午後は吉。急がず静かに。|上午凶、下午吉，宜静不宜急。'],['仏滅','ぶつめつ','c','모든 일에 흉한 날로 여겨 결혼식을 피해요. 정리와 마무리에는 괜찮아요.|Considered unlucky for everything; weddings are avoided. Fine for tidying up and endings.|万事に凶とされ、結婚式は避けます。整理や締めくくりには向きます。|诸事不宜，避免婚礼；适合整理与收尾。']];
+  const RKY=[['大安','たいあん','g','하루 종일 길한 날. 결혼·개업·이사에 좋아요.|Lucky all day: good for weddings, openings and moves.|一日中吉。結婚・開業・引っ越しに良い日です。|全天大吉，宜嫁娶、开业、搬家。'],['赤口','しゃっこう','c','정오 무렵(11~13시)이 가장 좋은 때예요. 불과 칼은 조심해요.|Best around noon (11–13). Take care with fire and blades.|正午前後（11〜13時）がいちばん良い時間です。火と刃物に注意。|中午（11–13时）最顺。注意火与刀具。'],['先勝','せんしょう','m','오전에 운이 좋아요. 급한 일은 일찍 끝내요.|Luck is with you in the morning. Do urgent things early.|午前中に運が向きます。急ぎの用は早めに。|上午运势好。急事宜早办。'],['友引','ともびき','m','아침과 저녁이 좋고, 한낮은 쉬어 가요. 친구를 끌어당긴다 하여 장례는 피해요.|Good in the morning and evening; take midday easy. Funerals are avoided, as it “pulls friends along”.|朝と夕方が良く、昼はひと休み。「友を引く」とされ葬儀は避けます。|早晚顺，中午宜歇。因“引友”之意，忌办丧事。'],['先負','せんぶ','m','오후에 운이 좋아요. 오전엔 서두르지 말고 차분히.|Luck comes in the afternoon. Take the morning slowly.|午後に運が向きます。午前は急がず静かに。|下午运势好。上午宜静不宜急。'],['仏滅','ぶつめつ','c','큰일은 쉬어 가는 날이라 결혼식은 피해요. 정리와 마무리에는 좋아요.|A day to pause big plans, so weddings are avoided. Good for tidying up and endings.|大きなことは控える日とされ、結婚式は避けます。整理や締めくくりには向きます。|宜暂缓大事，避免婚礼；适合整理与收尾。']];
   const RKB=[[8,6,6,4,4],[-4,0,2,-6,0],[2,4,6,0,2],[8,2,0,2,4],[0,2,-2,4,6],[-8,-6,-6,0,2]];
   const RKR=['Taian','Shakkō','Senshō','Tomobiki','Senbu','Butsumetsu'];
   const rkOf=(y,m,d)=>{const l=lunarInTZ(y,m,d,9);return RKY[(l.m+l.d)%6]}; /* Japanese 旧暦 (JST); a leap month counts as the month before it */
@@ -3866,7 +3867,7 @@ const I18N={};
   /* P1: one country a day, picked from those without a stamp yet (all ten once the passport is full); taps open it */
   function todayCountryRow(){const lt=localToday(),day=Math.floor(Date.UTC(lt.y,lt.m-1,lt.d)/864e5),all=STAMPS.map(s=>s.id),left=all.filter(c=>!VISITED.includes(c)),pool=left.length?left:all,c=pool[day%pool.length];
     const nm=(L.kf.cty[c]||{}).n||c,done=VISITED.includes(c),k=Math.max(0,cNeed(c)-cDone(c).length);
-    return `<div class="tc-asia tc-cd"><button type="button" class="tc-row" data-tcc="${c}"><span class="tc-c">${esc(T(FX.todayC))}</span><span class="tc-t"><b>${esc(nm)}</b> · ${esc(done?T(CPT.got):T(FX.todayCLeft).replace('{n}',k))}</span></button></div>`}
+    return `<div class="tc-asia tc-cd"><button type="button" class="tc-row" data-tcc="${c}"><span class="tc-c">${esc(T(FX.todayC))}</span><span class="tc-t"><b>${esc(nm)}</b></span></button></div>`}
   function todayCard(){markVisit();
     const rows=asiaRows(),asia=rows.length?`<p class="tc-sub">${esc(T(FX.asia))}</p><div class="tc-asia">${rows.map(r=>`<button type="button" class="tc-row" data-xopen="${r.id}"><span class="tc-c">${esc(r.c)}</span><span class="tc-t">${r.dot?`<i class="tc-dot" style="background:${r.dot}"></i>`:''}${esc(r.t)}</span></button>`).join('')}</div>`:'';
     const lt=localToday(),day=fmtDay(lt.y,lt.m,lt.d,true);
