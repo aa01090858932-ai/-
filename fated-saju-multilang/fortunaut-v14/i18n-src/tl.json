@@ -1589,5 +1589,10 @@
  "3 fortunes a day are free, no login needed.": "Libre ang 3 hula bawat araw, walang login.",
  "Up to 3 fortunes a day are free, no account needed. A full week in the visit log or inviting a friend gives bonus readings, and more can be bought (payment opens at launch).": "Libre ang hanggang 3 hula bawat araw, walang account. Ang buong linggo sa talaan ng pagbisita o pag-imbita ng kaibigan ay nagbibigay ng bonus na hula, at puwedeng bumili ng higit pa (magbubukas ang bayad sa paglulunsad).",
  "Small": "Maliit",
- "Extra small": "Napakaliit"
+ "Extra small": "Napakaliit",
+ "{n} free readings a day, and reopening one is free. Visit all 7 days or invite a friend for +1. Need more? Buy a pass.": "{n} libreng hula bawat araw, at libre ang pagbukas muli. Bumisita nang 7 araw o mag-imbita ng kaibigan para sa +1. Gusto pa? Bumili ng pass.",
+ "Asian New Year fortune trip": "Biyahe ng Bagong Taon sa Asya",
+ "Next: {k} · {d}": "Susunod: {k} · {d}",
+ "Now: {k} · {d}": "Ngayon: {k} · {d}",
+ "Add your birth date to see your fortune here every day.": "Ilagay ang iyong kaarawan para makita rito ang iyong kapalaran araw-araw."
 }

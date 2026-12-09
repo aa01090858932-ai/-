@@ -1589,5 +1589,10 @@
  "3 fortunes a day are free, no login needed.": "3 letture al giorno sono gratis, senza accesso.",
  "Up to 3 fortunes a day are free, no account needed. A full week in the visit log or inviting a friend gives bonus readings, and more can be bought (payment opens at launch).": "Fino a 3 letture al giorno sono gratis, senza account. Una settimana completa nel registro visite o un amico invitato danno letture bonus, e se ne possono acquistare altre (il pagamento sarà attivo al lancio).",
  "Small": "Piccolo",
- "Extra small": "Molto piccolo"
+ "Extra small": "Molto piccolo",
+ "{n} free readings a day, and reopening one is free. Visit all 7 days or invite a friend for +1. Need more? Buy a pass.": "{n} letture gratis al giorno, e riaprirne una è gratis. Vieni tutti i 7 giorni o invita un amico per +1. Ne vuoi altre? Compra un pass.",
+ "Asian New Year fortune trip": "Viaggio nei Capodanni d'Asia",
+ "Next: {k} · {d}": "Prossimo: {k} · {d}",
+ "Now: {k} · {d}": "Ora: {k} · {d}",
+ "Add your birth date to see your fortune here every day.": "Aggiungi la data di nascita per vedere qui la tua fortuna ogni giorno."
 }

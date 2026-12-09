@@ -1589,5 +1589,10 @@
  "3 fortunes a day are free, no login needed.": "3 ramalan per hari gratis, tanpa perlu masuk.",
  "Up to 3 fortunes a day are free, no account needed. A full week in the visit log or inviting a friend gives bonus readings, and more can be bought (payment opens at launch).": "Sampai 3 ramalan per hari gratis, tanpa akun. Satu minggu penuh di catatan kunjungan atau mengundang teman memberi ramalan bonus, dan kamu bisa membeli lebih banyak (pembayaran dibuka saat peluncuran).",
  "Small": "Kecil",
- "Extra small": "Sangat kecil"
+ "Extra small": "Sangat kecil",
+ "{n} free readings a day, and reopening one is free. Visit all 7 days or invite a friend for +1. Need more? Buy a pass.": "{n} ramalan gratis per hari, membuka ulang tetap gratis. Datang 7 hari penuh atau undang teman untuk +1. Mau lebih? Beli paket.",
+ "Asian New Year fortune trip": "Perjalanan Tahun Baru Asia",
+ "Next: {k} · {d}": "Berikutnya: {k} · {d}",
+ "Now: {k} · {d}": "Sekarang: {k} · {d}",
+ "Add your birth date to see your fortune here every day.": "Masukkan tanggal lahir untuk melihat ramalanmu di sini setiap hari."
 }

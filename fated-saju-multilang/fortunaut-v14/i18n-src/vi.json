@@ -1589,5 +1589,10 @@
  "3 fortunes a day are free, no login needed.": "Mỗi ngày được xem miễn phí 3 loại bói, không cần đăng nhập.",
  "Up to 3 fortunes a day are free, no account needed. A full week in the visit log or inviting a friend gives bonus readings, and more can be bought (payment opens at launch).": "Mỗi ngày được xem miễn phí tối đa 3 loại bói, không cần tài khoản. Điểm danh đủ một tuần hoặc mời bạn bè sẽ được lượt thưởng, và có thể mua thêm lượt (thanh toán mở khi ra mắt chính thức).",
  "Small": "Nhỏ",
- "Extra small": "Rất nhỏ"
+ "Extra small": "Rất nhỏ",
+ "{n} free readings a day, and reopening one is free. Visit all 7 days or invite a friend for +1. Need more? Buy a pass.": "Mỗi ngày {n} lượt miễn phí, xem lại không mất lượt. Ghé đủ 7 ngày hoặc mời bạn bè được +1. Muốn thêm? Mua lượt xem.",
+ "Asian New Year fortune trip": "Hành trình Tết châu Á",
+ "Next: {k} · {d}": "Tiếp theo: {k} · {d}",
+ "Now: {k} · {d}": "Hiện tại: {k} · {d}",
+ "Add your birth date to see your fortune here every day.": "Nhập ngày sinh để xem vận mệnh của bạn ở đây mỗi ngày."
 }

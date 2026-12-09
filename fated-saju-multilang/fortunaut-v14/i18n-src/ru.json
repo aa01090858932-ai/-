@@ -1594,5 +1594,10 @@
  "3 fortunes a day are free, no login needed.": "3 гадания в день бесплатно, без входа.",
  "Up to 3 fortunes a day are free, no account needed. A full week in the visit log or inviting a friend gives bonus readings, and more can be bought (payment opens at launch).": "До 3 гаданий в день бесплатно, аккаунт не нужен. Полная неделя в журнале посещений или приглашение друга дают бонусные гадания, а больше можно купить (оплата откроется при запуске).",
  "Small": "Мелкий",
- "Extra small": "Очень мелкий"
+ "Extra small": "Очень мелкий",
+ "{n} free readings a day, and reopening one is free. Visit all 7 days or invite a friend for +1. Need more? Buy a pass.": "{n} гадания в день бесплатно, повторный просмотр не тратит попытку. Заходите 7 дней подряд или пригласите друга — +1. Нужно больше? Купите пакет.",
+ "Asian New Year fortune trip": "Новогоднее путешествие по Азии",
+ "Next: {k} · {d}": "Далее: {k} · {d}",
+ "Now: {k} · {d}": "Сейчас: {k} · {d}",
+ "Add your birth date to see your fortune here every day.": "Укажите дату рождения — и каждый день здесь будет ваш прогноз."
 }
