@@ -1096,6 +1096,37 @@ input[type=checkbox].my-sw.my-sw:checked{background:var(--fn-navy,#1d2a52);backg
 button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid rgba(208,53,43,.45);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.kcard,.xc,.tc-row,.shs-i{transition:none}.kcard:hover,.xc:hover,.shs-i:hover{transform:none}}
 
+
+/* ===== Craft layer (2026-12-09): details borrowed from printed travel journals and tarot cards (Adobe Express template study):
+   paper grain, hairline rules after section titles, serif headings, flat paper cards with a thin inner frame,
+   stamps pressed at slightly uneven angles, a ruled bottom bar instead of a floating one. Layout and behaviour are unchanged. */
+:root{--rule:#dccfb3;--paper:#fffcf3;--ink-soft:#4c5570}
+.cv,.mapv{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .29 0 0 0 0 .18 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-attachment:local}
+/* section titles: serif, with a hairline running to the right edge like a ruled journal page */
+.cv-sec{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-weight:800;letter-spacing:-.005em}
+.cv-sec small{font-family:var(--font);font-weight:600;font-variant-numeric:tabular-nums;color:#8a7f66}
+.prp-sum .prp-chev{order:3;margin-left:0}
+.cv-sec::after{content:"";order:2;flex:1 1 24px;min-width:24px;border-top:1px solid var(--rule);transform:translateY(-.3em)}
+.cv-hero h3,.kv-head h2{font-family:var(--serif)}
+/* cards: flat paper with a hairline edge, no soft drop shadow */
+.my-prof,.my-group,.vlog,.kcard{border-radius:10px;box-shadow:0 1px 0 rgba(120,96,50,.08);border:1px solid var(--rule);background:var(--paper)}
+.my-prof,.vlog{position:relative}
+.my-prof::before,.vlog::before{content:"";position:absolute;inset:4px;border:1px solid rgba(201,154,82,.28);border-radius:7px;pointer-events:none}
+.kcard:active{transform:translateY(1px);box-shadow:none}
+/* passport stamps pressed by hand: each sits at its own small angle */
+.pstamp img,.pstamp .stamp-ph{transition:transform .2s}
+.pstamp:nth-child(5n+1) img{transform:rotate(-5deg)}.pstamp:nth-child(5n+2) img{transform:rotate(3deg)}.pstamp:nth-child(5n+3) img{transform:rotate(-2deg)}
+.pstamp:nth-child(5n+4) img{transform:rotate(6deg)}.pstamp:nth-child(5n) img{transform:rotate(-3.5deg)}
+.pstamp:nth-child(7) img{transform:rotate(4deg)}.pstamp:nth-child(9) img{transform:rotate(-6deg)}
+/* home card: a thin gold inner frame, like the border of a tarot card */
+.ccard::after{content:"";position:absolute;inset:9px;z-index:2;border:1px solid rgba(243,217,164,.62);border-radius:15px;pointer-events:none}
+.ccard::before{content:"";position:absolute;inset:13px;z-index:2;border:1px solid rgba(243,217,164,.25);border-radius:12px;pointer-events:none}
+.ccard-t{font-family:var(--serif);letter-spacing:-.01em}
+.ccard-k{letter-spacing:.18em}
+/* bottom bar: ruled edge on paper instead of a floating shadowed panel */
+.nav{border-radius:0;box-shadow:none;border-top:1px solid var(--rule);background:var(--paper)}
+.nav button[aria-current="page"]{position:relative}
+.nav button[aria-current="page"]::before{content:"";position:absolute;top:-10px;left:50%;width:22px;height:2px;margin-left:-11px;border-radius:0 0 2px 2px;background:var(--fn-navy,#1d2b4f)}
 </style>
 
 <div class="app" lang="en">
