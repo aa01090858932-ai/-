@@ -1238,7 +1238,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .tcard-l{margin:2px 0 4px;font-size:15px;color:#3d3844}
 /* other-country cards (2026-12-09 review): same paper, hairline and label system as the ledger: small spaced country tag,
    serif title, two-line note, and the stamp status under a hairline */
-.xc{gap:3px;min-height:112px;padding:11px 10px 9px;border:1px solid var(--rule);border-radius:8px;background:var(--paper,#fffcf3)}
+.xc{gap:3px;min-height:92px;padding:11px 10px 9px;border:1px solid var(--rule);border-radius:8px;background:var(--paper,#fffcf3)}
 .xc-c{font-size:11px;letter-spacing:.08em}
 .xc b{font-family:var(--serif);font-size:15.5px;font-weight:800;color:#1d2b4f}
 .xc-d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
@@ -3892,7 +3892,7 @@ const I18N={};
     const pool=(now?XNOW:XBIRTH).filter(id=>WF[id]&&!WF[id].soon&&id!==m&&WF[id].c!==curC&&!skip.includes(id));if(!pool.length)return '';
     const day=Math.floor(Date.now()/864e5),seen=new Set();
     const list=pool.map((id,i)=>({id,c:WF[id].c,done:VISITED.includes(WF[id].c),r:(i+day)%pool.length})).sort((a,b)=>a.done-b.done||a.r-b.r).filter(x=>!seen.has(x.c)&&seen.add(x.c)).slice(0,3);
-    return `<section class="xcards${home?' xhome':''}"><h3>${esc(T(now?FX.crossNowT:FX.crossT))}</h3><div class="xgrid">${list.map(x=>`<button type="button" class="xc" data-xopen="${x.id}"><span class="xc-c">${esc((L.kf.cty[x.c]||{}).n||x.c)}</span>${(()=>{const [n,...d]=uiName(x.id).split(' · ');return `<b>${esc(n)}</b>${d.length?`<span class="xc-d">${esc(d.join(' · '))}</span>`:''}`})()}${x.done?'':`<small>${esc(T(FX.crossNew))}</small>`}</button>`).join('')}</div></section>`}
+    return `<section class="xcards${home?' xhome':''}"><h3>${esc(T(now?FX.crossNowT:FX.crossT))}</h3><div class="xgrid">${list.map(x=>`<button type="button" class="xc" data-xopen="${x.id}"><span class="xc-c">${esc((L.kf.cty[x.c]||{}).n||x.c)}</span>${(()=>{const [n,...d]=uiName(x.id).split(' · ');return `<b>${esc(n)}</b>${d.length?`<span class="xc-d">${esc(d.join(' · '))}</span>`:''}`})()}</button>`).join('')}</div></section>`}
   /* ===== R7 (2026-12-05): 2027 New Year passport tour =====
      Asia's new years run from 1 January through the Lunar New Year to the April water festivals. The home shows a banner
      from 1 Dec 2026 to 20 Apr 2027; the page lists each country's custom, its date and, where a real custom ties them, a fortune to open.
