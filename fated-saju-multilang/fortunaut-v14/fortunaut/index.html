@@ -1127,6 +1127,38 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .nav{border-radius:0;box-shadow:none;border-top:1px solid var(--rule);background:var(--paper)}
 .nav button[aria-current="page"]{position:relative}
 .nav button[aria-current="page"]::before{content:"";position:absolute;top:-10px;left:50%;width:22px;height:2px;margin-left:-11px;border-radius:0 0 2px 2px;background:var(--fn-navy,#1d2b4f)}
+
+/* ===== Craft layer, part 2 (2026-12-09): line icons and result screens ===== */
+.ico{display:inline-block;vertical-align:-.15em;flex:none}
+.rp-lock .ico{font-size:22px;color:#8a7f66}.kcard:not(.off) .rp-lock .ico{color:var(--fn-navy)}
+.shub-b i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:#fff;color:#5a1d1d;font-size:20px}
+.pw-ways li{display:flex;align-items:center;gap:8px}.pw-ways .ico{font-size:18px;color:#8a6420}.pw-inv{display:flex!important;align-items:center;gap:8px}
+.ico-l{display:inline-flex;align-items:center;gap:6px}
+/* result page: printed paper instead of flat grey */
+.kv{background-color:#f6f1e4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .29 0 0 0 0 .18 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-attachment:local}
+.kv-head{background:rgba(246,241,228,.94)}
+/* the reading itself: a certificate-like sheet with corner marks and a ruled heading */
+.sheet.kres{position:relative;background:var(--paper)}
+.sheet.kres::before,.sheet.kres::after{content:"";position:absolute;width:14px;height:14px;border:1.5px solid #c99a52;pointer-events:none}
+.sheet.kres::before{top:7px;left:7px;border-right:0;border-bottom:0}.sheet.kres::after{bottom:7px;right:7px;border-left:0;border-top:0}
+.kgua{display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.14em;color:#8a6420}
+.kgua::before,.kgua::after{content:"";flex:0 1 40px;border-top:1px solid #d9c49a}
+.kverse-h{font-family:var(--serif)}
+/* score bars: solid ink on a ruled track, no gradient */
+.ax i{height:7px;border-radius:1px;background:repeating-linear-gradient(90deg,#ece3cf 0 calc(10% - 1px),#fffcf3 calc(10% - 1px) 10%)}
+.ax em{background:#1d2b4f;border-radius:1px}.ax.on em{background:#a0322a}.ax.on i{background:repeating-linear-gradient(90deg,#f1dcc0 0 calc(10% - 1px),#fffcf3 calc(10% - 1px) 10%)}
+.ax.on span::before{border-radius:0;transform:rotate(45deg);background:#a0322a}
+.kws span{border-radius:4px;background:none;border:1px solid #c9b48a;color:#5a1d1d;font-weight:700}
+/* sections under the reading */
+.kcatline,.xcards{border-radius:10px;border:1px solid var(--rule);background:var(--paper);box-shadow:0 1px 0 rgba(120,96,50,.08)}
+.kcatline .sec-t,.xcards h3,.xcards h4{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-weight:800}
+.kcatline .sec-t::after,.xcards h3::after{content:"";flex:1 1 20px;border-top:1px solid var(--rule);transform:translateY(-.3em)}
+.klist2 li::marker{color:#c99a52}
+.kdisc{font-style:italic}
+/* buttons: flat ink with a pressed edge */
+.kend .cta,.kform .cta,.ythrow .cta{background:#5a1d1d;box-shadow:inset 0 -2px 0 rgba(0,0,0,.22);border-radius:10px}
+.kend .cta:active,.kform .cta:active{box-shadow:inset 0 2px 0 rgba(0,0,0,.22)}
+.kghost,.kedit{border-radius:10px;border-color:var(--rule);background:var(--paper)}
 </style>
 
 <div class="app" lang="en">
@@ -1590,6 +1622,15 @@ const I18N={};
 <script>
 (function(){
   const $=s=>document.querySelector(s);
+  /* Line icons drawn for the app (1.6px stroke, round ends) in place of emoji, so every symbol shares one pen */
+  const ICO=(()=>{const w=d=>`<svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    return {lock:w('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.8a3.5 3.5 0 0 1 7 0v2.7"/><path d="M12 14.6v2.2"/>'),
+      link:w('<path d="M10 14a4 4 0 0 0 5.7.3l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7-.3l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>'),
+      invite:w('<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M18 8v6M15 11h6"/>'),
+      moon:w('<path d="M19.5 14.2A7.5 7.5 0 1 1 9.8 4.5a6 6 0 0 0 9.7 9.7z"/>'),
+      cal:w('<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M8 14l2 2 4-4"/>'),
+      pin:w('<path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),
+      arrow:w('<path d="M5 12h14M13 6l6 6-6 6"/>')}})();
   /* Analytics (hosted build only): each screen gets its own URL so Vercel Web Analytics counts it; UTM query is kept on every screen */
   const HOSTED=!!document.querySelector('meta[name="chill-hosted"]');
   /* ===== Platform layer: one codebase for the website, the installed web app (PWA) and the store apps (Capacitor) =====
@@ -2798,7 +2839,7 @@ const I18N={};
   const rpReq=c=>Math.min(REPORT_N,(RPOOL[c]||[]).length);
   function cf(str,c){const n=(L.kf.cty[c]||{}).n||c;return String(str).replace(/\{c\}/g,n).replace(/\{이\}/g,jo(n,'이','가'))}
   function rpCardHTML(c,attr){const pool=(RPOOL[c]||[]).length,r=rpReq(c),n=Math.min(rpDone(c).length,r),u=isUnlocked(c);
-    return `<button type="button" class="kcard rpcard${u?'':' off'}" ${attr}="${c}"><span class="kcard-t"><b>${esc(cf(L.kf.rpCardT,c))}</b><small>${!pool?L.kf.rpSoon:u?L.kf.rpOpen:L.kf.rpLock(n,r)}</small></span><em class="rp-lock">${u?'→':'🔒'}</em></button>`}
+    return `<button type="button" class="kcard rpcard${u?'':' off'}" ${attr}="${c}"><span class="kcard-t"><b>${esc(cf(L.kf.rpCardT,c))}</b><small>${!pool?L.kf.rpSoon:u?L.kf.rpOpen:L.kf.rpLock(n,r)}</small></span><em class="rp-lock">${u?ICO.arrow:ICO.lock}</em></button>`}
   function rpProgHTML(c){const r=rpReq(c),n=Math.min(rpDone(c).length,r),u=isUnlocked(c);
     return r?`<p class="cv-prog">${u?L.kf.rpReady:L.kf.rpProg(n,r)}</p><div class="prog-bar cv-bar"><span style="width:${(n/r*100).toFixed(0)}%"></span></div>`:`<p class="cv-prog soon">${L.soon}</p>`}
   const rpDone=c=>(RPOOL[c]||[]).filter(id=>RES[c]&&RES[c][id]);
@@ -3424,11 +3465,11 @@ const I18N={};
   WF.huangli.org.note=NM('같은 날이라도 宜·忌 목록은 황력 책과 달력 사이트마다 꽤 달라요. 그날의 간지·건제십이신·황도/흑도·충살은 대부분 같지만, 하면 좋은 일과 피할 일은 다른 황력과 다를 수 있어요.','Published almanacs and calendar sites often list different 宜/忌 items for the same day. The day’s stem-branch, day officer, yellow/black-path spirit and clash usually agree, but the good-for and avoid lists may differ from another almanac.','同じ日でも宜・忌の項目は暦本や暦サイトによってかなり異なります。その日の干支・十二直・黄道/黒道・冲煞はたいてい一致しますが、宜と忌は他の暦と違うことがあります。','同一天的宜忌，各家黄历与万年历网站常有出入；干支、建除、黄黑道与冲煞大多一致，宜忌条目则可能与其他黄历不同。','တစ်ရက်တည်းအတွက်ပဲ 宜 (လုပ်သင့်တာ) နဲ့ 忌 (ရှောင်သင့်တာ) စာရင်းက ပြက္ခဒိန်စာအုပ်နဲ့ ဝက်ဘ်ဆိုက်တွေအလိုက် မကြာခဏ ကွာပါတယ်။ နေ့ရဲ့ 干支၊ 建除၊ 黄道/黑道 နဲ့ 冲煞 တွေက များသောအားဖြင့် တူပေမဲ့ 宜 နဲ့ 忌 က တခြား ပြက္ခဒိန်နဲ့ ကွာနိုင်ပါတယ်။');
   WF.ngaytot.org.note=NM('베트남 만년력은 12신을 정하는 달의 기준이 서로 달라요. Fortunaut처럼 절기 달로 세는 달력도 있고 음력 달로 세는 달력도 있어서, 절기와 음력 초하루 사이의 날에는 황도일·흑도일이 엇갈릴 수 있어요(2026~27년에는 7일에 하루꼴).','Vietnamese almanacs do not agree on which month sets the 12 spirits: some count from the solar-term month, as Fortunaut does, others from the lunar month. On days between a solar term and the next lunar new moon one calendar may show hoàng đạo where another shows hắc đạo (about one day in seven in 2026–27).','ベトナムの万年暦は十二神を決める月の基準が一致しません。Fortunautと同じく節月で数える暦もあれば旧暦の月で数える暦もあり、節入りと旧暦の朔日の間の日には黄道日・黒道日が食い違うことがあります（2026〜27年では約7日に1日）。','越南各家万年历定十二值神所用的月份并不一致：有的像 Fortunaut 一样按节气月，有的按农历月，因此在交节与农历初一之间的日子，黄道、黑道可能不同（2026–27年约每7天有1天）。','ဗီယက်နမ် ပြက္ခဒိန်တွေမှာ နတ် ၁၂ ပါး သတ်မှတ်တဲ့ လ အခြေခံ မတူပါဘူး။ Fortunaut လို 節氣 လ နဲ့ တွက်တာလည်း ရှိ၊ လပြက္ခဒိန် လ နဲ့ တွက်တာလည်း ရှိလို့ 節氣 နဲ့ လဆန်း ၁ ရက်ကြားက နေ့တွေမှာ hoàng đạo / hắc đạo ကွာနိုင်ပါတယ် (၂၀၂၆–၂၇ မှာ ၇ ရက်မှာ ၁ ရက်လောက်)။');
   WF.tuvi.org.note=WF.menh.org.note=NM('음력 날짜는 베트남 음력(1968년부터 UTC+7)을 따라요. 그 전에는 중국과 같은 UTC+8 음력을 쓰고, 남부는 1975년까지 옛 음력을 썼기 때문에 1976년 전 호찌민시 출생도 UTC+8 음력으로 계산해요.','Lunar dates follow the Vietnamese calendar (UTC+7 from 1968). Earlier dates use the older UTC+8 calendar, and since the South kept that calendar until 1975, births in Ho Chi Minh City before 1976 use it too.','旧暦はベトナム暦（1968年からUTC+7）で計算します。それ以前は中国と同じUTC+8の暦を使い、南部は1975年まで旧来の暦を使っていたため、1976年より前のホーチミン市生まれもUTC+8の暦で計算します。','农历日期采用越南历（1968年起按UTC+7）。此前采用与中国相同的UTC+8历法；南方沿用旧历至1975年，因此1976年前在胡志明市出生者也按UTC+8历计算。','လပြက္ခဒိန် ရက်စွဲကို ဗီယက်နမ် လပြက္ခဒိန် (၁၉၆၈ ကစ UTC+7) နဲ့ တွက်ပါတယ်။ အဲဒီမတိုင်ခင်က UTC+8 လပြက္ခဒိန်ကို သုံးပြီး တောင်ပိုင်းက ၁၉၇၅ အထိ အဲဒီ ပြက္ခဒိန်ကို ဆက်သုံးခဲ့လို့ ၁၉၇၆ မတိုင်ခင် ဟိုချီမင်းမြို့မှာ မွေးသူတွေကိုလည်း UTC+8 နဲ့ တွက်ပါတယ်။');
-  function infoHTML(org,src){return `<p class="korg-p">📍 ${esc(T(org.p))}</p>${T(org.h)}${org.note?`<p class="r-note">${T(org.note)}</p>`:''}${src&&src.length?`<h4>${T(UI.srcs)}</h4><ul>${src.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>`:''}`}
+  function infoHTML(org,src){return `<p class="korg-p">${ICO.pin} ${esc(T(org.p))}</p>${T(org.h)}${org.note?`<p class="r-note">${T(org.note)}</p>`:''}${src&&src.length?`<h4>${T(UI.srcs)}</h4><ul>${src.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join('')}</ul>`:''}`}
   const KSRC={saju:[['한국민족문화대백과사전: 사주','https://encykorea.aks.ac.kr/Article/E0025957']],yut:[['한국민족문화대백과사전: 윷점','https://encykorea.aks.ac.kr/Article/E0042795']],samjae:[['한국민족문화대백과사전: 삼재','https://encykorea.aks.ac.kr/Article/E0026787']],dang:[['한국민족문화대백과사전: 당사주','https://encykorea.aks.ac.kr/Article/E0013895']],son:[['한국민족문화대백과사전: 손','https://encykorea.aks.ac.kr/Article/E0030463']],tti:[],gung:[],ny:[]};
   function orgOf(id){return WF[id]&&WF[id].org?{org:WF[id].org,src:WF[id].src}:KORG[id]?{org:KORG[id],src:KSRC[id]}:null}
   function openInfo(id){const o=orgOf(id);if(!o)return;$('#gloss-t').textContent=`${kTitle(id)} · ${T(UI.origin)}`;glist.innerHTML=`<div class="ginfo">${infoHTML(o.org,o.src)}</div>`;gall.hidden=true;gloss.hidden=false;gloss.querySelector('.gloss-panel').scrollTop=0;ev('origin_open',{method:id})}
-  const orgChip=id=>{const o=orgOf(id);return o?`<button type="button" class="korg" data-org="${id}">📍 ${esc(T(o.org.p))} <span>${T(UI.origin)} ›</span></button>`:''};
+  const orgChip=id=>{const o=orgOf(id);return o?`<button type="button" class="korg" data-org="${id}">${ICO.pin} ${esc(T(o.org.p))} <span>${T(UI.origin)} ›</span></button>`:''};
   document.addEventListener('click',e=>{const b=e.target.closest('[data-org]');if(b){e.stopPropagation();openInfo(b.dataset.org)}},true);
 
   /* ===== Menu: shortcuts and every country's fortunes ===== */
@@ -3718,7 +3759,7 @@ const I18N={};
   function paywall(){const w=document.createElement('div'),wk=weekDays().n;w.className='fn-cf shs-w';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
     w.innerHTML=`<div class="fn-cf-box shs pw"><div class="shs-h"><h3>${esc(T(BM.outT))}</h3><button type="button" class="shs-x" data-pwx aria-label="${esc(L.close||'Close')}">×</button></div>
       <p class="ck-s">${esc(fill(T(BM.outS),FREE_DAY))}</p>
-      <ul class="pw-ways"><li>🌙 ${esc(T(BM.wTomorrow))}</li><li>📅 ${esc(fill(T(BM.wWeek),wk))}</li><li><button type="button" class="pw-inv" data-pwinv>🤝 ${esc(T(BM.wInvite))} +1</button></li></ul>
+      <ul class="pw-ways"><li>${ICO.moon} ${esc(T(BM.wTomorrow))}</li><li>${ICO.cal} ${esc(fill(T(BM.wWeek),wk))}</li><li><button type="button" class="pw-inv" data-pwinv>${ICO.invite} ${esc(T(BM.wInvite))} +1</button></li></ul>
       <button type="button" class="cta pw-buy" data-pwbuy>${esc(T(BM.buy))}</button></div>`;
     document.body.appendChild(w);const close=()=>{w.remove();document.removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
     w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-pwx]')){close();return}
@@ -3881,7 +3922,7 @@ const I18N={};
     const list=countryMethodsAll(c).map(id=>idx.find(e=>e.id===id)).filter(Boolean).sort((a,b)=>(a.soon?1:0)-(b.soon?1:0));
     return `<section class="sr-hub"><p class="sr-u">Fortunaut › ${cn}</p>
       <button type="button" class="sr-hub-t" data-artopen="${best.id}">${esc(best.title)}</button>
-      ${best.place?`<p class="sr-c">📍 ${esc(best.place)}</p>`:''}<p class="sr-s">${esc((A.mean||best.desc||'').slice(0,220))}</p>
+      ${best.place?`<p class="sr-c">${ICO.pin} ${esc(best.place)}</p>`:''}<p class="sr-s">${esc((A.mean||best.desc||'').slice(0,220))}</p>
       ${secs.length>1?`<div class="sr-links">${secs.map(k=>`<button type="button" data-artopen="${best.id}" data-artsecq="${k}">${T(AUI[k])}</button>`).join('')}</div>`:''}
       ${best.soon?'':`<div class="sr-b"><button type="button" class="sr-btn" data-sropen="${best.id}">${T(SUI.open)}</button></div>`}
       <div class="sr-hub-list"><p class="sr-hub-h">${T(SUI.hubList).replace('{c}',cn)} · ${(()=>{const n=list.filter(e=>!e.soon).length,s=list.length-n;return s?T(SUI.hubNow).replace('{n}',n).replace('{s}',s):n})()}</p>
@@ -3941,7 +3982,7 @@ const I18N={};
         return `<article class="sr" data-artopen="${e.id}" data-artsecq="${sec}">
         <p class="sr-u">Fortunaut › ${cn} › ${esc(e.title)}</p>
         <button type="button" class="sr-t" data-artopen="${e.id}" data-artsecq="${sec}">${esc(e.title)}${sec!=='mean'?` – ${T(AUI[sec])}`:''}</button>
-        ${e.place?`<p class="sr-c">📍 ${esc(e.place)}${e.soon?' · '+L.soon:''}</p>`:e.soon?`<p class="sr-c">${L.soon}</p>`:''}
+        ${e.place?`<p class="sr-c">${ICO.pin} ${esc(e.place)}${e.soon?' · '+L.soon:''}</p>`:e.soon?`<p class="sr-c">${L.soon}</p>`:''}
         <p class="sr-s">${snippet(e,r.q,r.toks)}</p>
         ${links.length>1?`<div class="sr-links">${links.map(k=>`<button type="button" data-artopen="${e.id}" data-artsecq="${k}">${T(AUI[k])}</button>`).join('')}</div>`:''}
         ${e.soon?'':`<div class="sr-b"><button type="button" class="sr-btn" data-sropen="${e.id}">${T(SUI.open)}</button></div>`}</article>`}).join('');
@@ -4967,7 +5008,7 @@ const I18N={};
     return `<section class="shs-c"><h4>${esc(cName(c))} <small>${t(SH.cnt)(ids.length)}</small></h4><ul>${ids.map(id=>{const o=RES[c]&&RES[c][id],ln=o?plain(lineOf(o)):'';
       return `<li><button type="button" class="shs-i" data-shi="${c}|${id}" aria-expanded="false"><b>${esc(mName(id))}</b>${ln?`<span>${esc(ln)}</span>`:''}</button></li>`}).join('')}</ul></section>`}).join('')}
   function shItemsR(){return STAMPS.map(st=>{const c=st.id;if(!cDone(c).length)return '';const r=rpReq(c),n=Math.min(rpDone(c).length,r),u=isUnlocked(c);
-    if(!u)return `<section class="shs-c"><h4>${esc(cName(c))}</h4><ul><li><div class="shs-i off"><b>${esc(cf(L.kf.rpCardT,c))}</b><span>🔒 ${t(SH.lock)(n,r)}</span></div></li></ul></section>`;
+    if(!u)return `<section class="shs-c"><h4>${esc(cName(c))}</h4><ul><li><div class="shs-i off"><b>${esc(cf(L.kf.rpCardT,c))}</b><span class="ico-l">${ICO.lock} ${t(SH.lock)(n,r)}</span></div></li></ul></section>`;
     const R2=buildReport(c);return `<section class="shs-c"><h4>${esc(cName(c))}</h4><ul><li><button type="button" class="shs-i" data-shr="${c}" aria-expanded="false"><b>${esc(cf(L.kf.rpCardT,c))}</b><span>${esc(plain(cf(L.kf.rpLine[R2.top],c)))}</span></button></li></ul></section>`}).join('')}
   function shText(it){if(it.dataset.shr){const c=it.dataset.shr,R2=buildReport(c);return plain(cf(L.kf.rpShareText(cf(L.kf.rpLine[R2.top],c),kwTags(R2.o)),c))}
     const [c,id]=it.dataset.shi.split('|'),o=RES[c]&&RES[c][id];return t(SH.mText)(cName(c),mName(id),o?plain(lineOf(o)):'',kwTags(o))+'\nFortunaut'}
@@ -5008,8 +5049,8 @@ const I18N={};
     if(await sheetShare(txt,url))return;toast(await clip(url?txt+'\n'+url:txt)?t(SH.copied):L.toastCopyFail)}
   function openShareHub(){const w=document.createElement('div');w.className='fn-cf shs-w';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
     w.innerHTML=`<div class="fn-cf-box shs"><div class="shs-h"><h3>${t(AT.shareT)}</h3><button type="button" class="shs-x" data-shx aria-label="${esc(L.close||'Close')}">×</button></div>
-      <div class="shub"><button type="button" class="shub-b" data-hub="link"><i>🔗</i><span><b>${t(SHX.link)}</b><small>${t(SHX.linkS)}</small></span></button>
-      <button type="button" class="shub-b" data-hub="inv"><i>🤝</i><span><b>${t(SHX.inv)}</b><small>${t(SHX.invS)}</small></span></button></div></div>`;
+      <div class="shub"><button type="button" class="shub-b" data-hub="link"><i>${ICO.link}</i><span><b>${t(SHX.link)}</b><small>${t(SHX.linkS)}</small></span></button>
+      <button type="button" class="shub-b" data-hub="inv"><i>${ICO.invite}</i><span><b>${t(SHX.inv)}</b><small>${t(SHX.invS)}</small></span></button></div></div>`;
     document.body.appendChild(w);ev('share_hub');const close=()=>{w.remove();document.removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
     w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-shx]')){close();return}const b=e.target.closest('[data-hub]');if(!b)return;close();b.dataset.hub==='inv'?inviteFriend():shareLink()})}
   /* Text size scales only the text: every px font size in the page's style sheets is multiplied, the layout keeps its width */
