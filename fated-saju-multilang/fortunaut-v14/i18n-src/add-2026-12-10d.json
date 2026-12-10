@@ -1,0 +1,68 @@
+{
+"fr": {
+"Dark mode": "Mode sombre",
+"Match device": "Comme l’appareil",
+"Light": "Clair",
+"Dark": "Sombre"
+},
+"de": {
+"Dark mode": "Dunkelmodus",
+"Match device": "Wie das Gerät",
+"Light": "Hell",
+"Dark": "Dunkel"
+},
+"ru": {
+"Dark mode": "Тёмная тема",
+"Match device": "Как на устройстве",
+"Light": "Светлая",
+"Dark": "Тёмная"
+},
+"es": {
+"Dark mode": "Modo oscuro",
+"Match device": "Como el dispositivo",
+"Light": "Claro",
+"Dark": "Oscuro"
+},
+"it": {
+"Dark mode": "Modalità scura",
+"Match device": "Come il dispositivo",
+"Light": "Chiaro",
+"Dark": "Scuro"
+},
+"pt": {
+"Dark mode": "Modo escuro",
+"Match device": "Como o aparelho",
+"Light": "Claro",
+"Dark": "Escuro"
+},
+"id": {
+"Dark mode": "Mode gelap",
+"Match device": "Ikuti perangkat",
+"Light": "Terang",
+"Dark": "Gelap"
+},
+"ms": {
+"Dark mode": "Mod gelap",
+"Match device": "Ikut peranti",
+"Light": "Cerah",
+"Dark": "Gelap"
+},
+"th": {
+"Dark mode": "โหมดมืด",
+"Match device": "ตามเครื่อง",
+"Light": "สว่าง",
+"Dark": "มืด"
+},
+"tl": {
+"Dark mode": "Dark mode",
+"Match device": "Gaya ng device",
+"Light": "Maliwanag",
+"Dark": "Madilim"
+},
+"vi": {
+"Dark mode": "Chế độ tối",
+"Match device": "Theo thiết bị",
+"Light": "Sáng",
+"Dark": "Tối"
+}
+}
