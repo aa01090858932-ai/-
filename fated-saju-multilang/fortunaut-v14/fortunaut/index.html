@@ -1497,6 +1497,16 @@ table.saju tbody tr:last-child th,table.saju tbody tr:last-child td{border-botto
 .kme-e:hover{background:#ead5ad}
 .kstart{background:#5a1d1d;box-shadow:none}
 .ck-s{color:#8a7f66}.ck-skip{color:#8a7f66}
+/* method intro photo + view back button: same rules */
+.khero-img{border-radius:8px;border:1px solid var(--rule,#e3d6b8);box-sizing:border-box}
+.kv-head .icon-btn{width:38px;height:38px;border:1px solid var(--rule,#e3d6b8);border-radius:6px;background:var(--paper,#fffcf3);color:var(--fn-navy,#1d2b4f)}
+.kv-head .icon-btn:hover{background:#f1e2c2}
+.kv-head .icon-btn:focus-visible{outline:2px solid rgba(160,50,42,.5);outline-offset:2px}
+/* saju result: plain paper top (no blurred photo strip), back button like the other views */
+.flow.res .bg{visibility:hidden}
+.flow.res::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(58px + env(safe-area-inset-top,0px));background:var(--paper-bg,#f4f1ea);border-bottom:1px solid var(--rule,#e3d6b8);pointer-events:none}
+.flow.res .back{width:38px;height:38px;top:calc(10px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));border:1px solid var(--rule,#e3d6b8);border-radius:6px;background:var(--paper,#fffcf3);color:var(--fn-navy,#1d2b4f)}
+.flow.res .back:hover{background:#f1e2c2}
 /* night:start */
 :root.fn-night body{background:#161616;color:#ededed}
 :root.fn-night{--brand:#d5c3a9;--backdrop:#1f1d22;--bg:#161616;--fg:#e1dfe5;--muted:#b8b6bd;--line:#38343e;--nav:#161616;--field:#1a191d;--seal:#d8a19e;--gold:#3c3423;--gold-2:#c99a52;--cream:#2b2618;--cream-fg:#e2c2c2}
@@ -2417,6 +2427,13 @@ table.saju tbody tr:last-child th,table.saju tbody tr:last-child td{border-botto
 :root.fn-night .kstart{background:#732d2d;box-shadow:none}
 :root.fn-night .ck-s{color:#bfbab0}
 :root.fn-night .ck-skip{color:#bfbab0}
+:root.fn-night .khero-img{border:1px solid var(--rule,#504938)}
+:root.fn-night .kv-head .icon-btn{border:1px solid var(--rule,#504938);background:var(--paper,#211d10);color:var(--fn-navy,#c7cfe3)}
+:root.fn-night .kv-head .icon-btn:hover{background:#312c20}
+:root.fn-night .kv-head .icon-btn:focus-visible{outline:2px solid rgba(186,116,111,0.5)}
+:root.fn-night .flow.res::before{background:var(--paper-bg,#211f1a);border-bottom:1px solid var(--rule,#504938)}
+:root.fn-night .flow.res .back{border:1px solid var(--rule,#504938);background:var(--paper,#211d10);color:var(--fn-navy,#c7cfe3)}
+:root.fn-night .flow.res .back:hover{background:#312c20}
 :root.fn-night{color-scheme:dark}
 :root.fn-night .logo-full.logo-on-light{display:none}
 :root.fn-night .logo-full.logo-on-dark{display:block}
