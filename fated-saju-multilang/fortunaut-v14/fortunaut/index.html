@@ -1320,6 +1320,30 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .tcard p.tcard-lk{margin-bottom:10px}
 .tcard .tcard-h+.tcard-l{margin-bottom:10px}
 .tcard-h .kluck{border-radius:4px;padding:2px 8px;font-size:12px}
+
+/* world map and MY (2026-12-10 review), on the same rules as results and home: 8px cards with one hairline, ink-weight
+   stamps, a thin ink progress line, serif figures, 6px tags; chosen options use the cream chip of the bottom bar;
+   primary buttons are flat maroon (no gradient), secondary ones are hairline outlines; the profile loses its inner frame */
+.mstamp[data-st="JPN"]{--k:0.69;--o:1}.mstamp[data-st="MMR"]{--k:0.77;--o:1}.mstamp[data-st="TWN"]{--k:0.88;--o:1}.mstamp[data-st="THA"]{--k:0.92;--o:1}.mstamp[data-st="VNM"]{--k:0.93;--o:1}.mstamp[data-st="BGD"]{--k:1;--o:1}.mstamp[data-st="CHN"]{--k:1;--o:0.99}.mstamp[data-st="IND"]{--k:1;--o:1}.mstamp[data-st="PHL"]{--k:1;--o:0.9}.mstamp[data-st="KOR"]{--k:1;--o:0.79}
+.mapcard{border-radius:8px;box-shadow:0 0 0 1px var(--rule)}
+.mstamp img{filter:grayscale(1) sepia(.35) brightness(var(--k,1)) opacity(calc(.55*var(--o,1)))}
+.mstamp.open img{filter:grayscale(.3) brightness(var(--k,1)) opacity(calc(.9*var(--o,1)))}
+.mstamp.done img{filter:brightness(var(--k,1)) opacity(var(--o,1))}
+.mstamp em{border-radius:3px}
+.prog{border-radius:8px;border:1px solid var(--rule);background:var(--paper,#fffcf3);box-shadow:0 1px 0 rgba(120,96,50,.08)}
+.prog-t{display:flex;align-items:baseline;gap:6px;font-family:var(--serif);font-weight:800;color:#1d2b4f}
+.prog-t b{font:800 20px var(--serif);color:#a0322a}
+.prog-bar{height:4px;border-radius:2px;background:#ece3cf}
+.prog-bar span{background:#a0322a}
+.my-prof::before{display:none}
+.my-btn,.my-mini{border-radius:8px;border-color:var(--rule);background:var(--paper,#fffcf3)}
+.my-btn.pri,.my-mini.pri{background:#5a1d1d;border-color:#5a1d1d}
+.my-nudge{border-radius:6px;background:#f5e9cf;color:#5e4a22}
+.my-sel{border-radius:8px;border-color:var(--rule)}
+.slang button{border-radius:6px;border-color:var(--rule);background:var(--paper,#fffcf3)}
+.slang button[aria-pressed="true"]{background:#f1e2c2;border-color:#dcc595;color:var(--fn-navy,#1d2b4f);font-weight:800}
+.au-av{border-radius:50%}
+.mapv-head{border-bottom:1px solid var(--rule,#e3d6b8)}
 </style>
 
 <div class="app" lang="en">
