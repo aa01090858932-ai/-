@@ -1526,6 +1526,23 @@ table.saju tbody tr:last-child th,table.saju tbody tr:last-child td{border-botto
 .step.form .genders{margin-top:8px}
 .step.form .gbtn{height:48px}
 .step.form .cta{margin-top:14px}
+/* long hints folded to one line, tap to open */
+.hint.fold{position:relative;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;padding-right:22px;cursor:pointer}
+.hint.fold::after{content:"";position:absolute;right:4px;top:5px;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.hint.fold.open{display:block;-webkit-line-clamp:unset}
+.hint.fold.open::after{transform:rotate(-135deg);top:8px}
+/* short phones (iPhone SE class): a little tighter still so the input step fits without scrolling */
+@media (max-height:720px){
+.step.form{padding-top:calc(54px + env(safe-area-inset-top,0px));padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.step.form .f-who{font-size:18px;line-height:1.5;margin-bottom:2px}
+.step.form .field{padding:7px 0 4px}
+.step.form .field input[type=text]{padding:4px 0 2px}
+.step.form .f-select{padding-top:6px;padding-bottom:6px}
+.step.form .geo-row{margin-top:5px}
+.step.form .genders{margin-top:6px}
+.step.form .gbtn{height:44px}
+.step.form .cta{margin-top:10px;min-height:50px;height:50px}
+}
 /* night:start */
 :root.fn-night body{background:#161616;color:#ededed}
 :root.fn-night{--brand:#d5c3a9;--backdrop:#1f1d22;--bg:#161616;--fg:#e1dfe5;--muted:#b8b6bd;--line:#38343e;--nav:#161616;--field:#1a191d;--seal:#d8a19e;--gold:#3c3423;--gold-2:#c99a52;--cream:#2b2618;--cream-fg:#e2c2c2}
@@ -2456,6 +2473,7 @@ table.saju tbody tr:last-child th,table.saju tbody tr:last-child td{border-botto
 :root.fn-night .flow .back{border:1px solid var(--rule,#504938);background:var(--paper,#211d10);color:var(--fn-navy,#c7cfe3);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 :root.fn-night .flow .back:hover{background:#312c20}
 :root.fn-night .flow.res .back{box-shadow:none}
+:root.fn-night .hint.fold::after{border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
 :root.fn-night{color-scheme:dark}
 :root.fn-night .logo-full.logo-on-light{display:none}
 :root.fn-night .logo-full.logo-on-dark{display:block}
@@ -2620,10 +2638,10 @@ table.saju tbody tr:last-child th,table.saju tbody tr:last-child td{border-botto
     <div class="field">
       <label class="f-label" data-for="place" data-i="fPlace"></label>
       <select class="f-select" data-k="place"></select>
-      <p class="hint" data-i="placeHint"></p>
+      <p class="hint fold" data-i="placeHint" tabindex="0" role="button" aria-expanded="false"></p>
       <div class="geo-row"><span class="f-label geo-t" data-i="geoT"></span>
         <div class="geo-in"><input type="text" inputmode="decimal" data-k="lat" maxlength="9" data-ia="placeholder:geoLat,aria-label:geoLat" autocomplete="off"><input type="text" inputmode="decimal" data-k="lon" maxlength="10" data-ia="placeholder:geoLon,aria-label:geoLon" autocomplete="off"></div>
-        <p class="hint" data-i="geoHint"></p><p class="err" data-err="geo" hidden data-i="geoErr"></p></div>
+        <p class="hint fold" data-i="geoHint" tabindex="0" role="button" aria-expanded="false"></p><p class="err" data-err="geo" hidden data-i="geoErr"></p></div>
     </div>
     <div class="field nb">
       <span class="f-label" data-i="fGender"></span>
@@ -3790,6 +3808,9 @@ const I18N={};
   function kBack(){const s=stepsOf(K.m),i=s.indexOf(K.step);if(i<=0){closeK();return}
     if(K.step==='res'&&K.m==='yut'){K.yut=null;K.step='intro'}else if(K.step==='res'&&BIRTH&&s.includes('ok'))K.step='intro';else if(K.step==='in'||K.step==='ok'){K.step='intro'}else K.step=s[i-1];renderK()}
   $('#kv-back').onclick=back;
+  /* long hints on the input step: one line, tap to open (2026-12-10) */
+  const foldT=e=>{const h=e.target.closest('.hint.fold');if(!h)return;if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}const o=h.classList.toggle('open');h.setAttribute('aria-expanded',o)};
+  document.addEventListener('click',foldT);document.addEventListener('keydown',foldT);
   const mmToday=localToday;
   const ymd=o=>`${o.y}-${pad(o.m)}-${pad(o.d)}`;
   function aboutOf(id){const sub=T(WF[id].sub);let m='';try{m=strip((artOf(id)||{}).mean||'')}catch(e){}
