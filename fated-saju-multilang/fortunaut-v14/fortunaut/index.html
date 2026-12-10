@@ -1464,6 +1464,26 @@ details.rsec>summary{font-family:var(--serif)}
 .prow.me{border-radius:8px}
 .rpage .tag{border-radius:3px}
 .step.result>.cta,.step.result .cta.home,.rpage~.cta{background:var(--paper,#fffcf3);border:1px solid var(--rule,#e3d6b8);color:#5a1d1d;box-shadow:none}
+/* saju sections, opened: same rules (one gold frame, hairlines, serif ink) */
+.rsec .sheet{border:1px solid #cdb98f;outline:0;border-radius:6px;background:var(--paper,#fffcf3)}
+.rsec .sheet h3,.rsec .sheet .r-date{font-family:var(--serif);color:var(--fn-navy,#1d2b4f)}
+.rsec h4{font-family:var(--serif);color:var(--fn-navy,#1d2b4f)}
+.rsec .chip{border-radius:4px}
+table.saju th,table.saju td{border-color:var(--rule,#e3d6b8)}
+table.saju thead th{border-bottom:1px solid #1d2b4f;color:var(--fn-navy,#1d2b4f)}
+table.saju thead th:first-child{border-right:1px solid #1d2b4f}
+table.saju tbody th{border-right:1px solid #1d2b4f;color:var(--fn-navy,#1d2b4f)}
+table.saju tbody tr:last-child th,table.saju tbody tr:last-child td{border-bottom:1px solid #1d2b4f}
+.rsec td.gj{border-color:var(--rule,#e3d6b8)}
+.rsec .bar{border-radius:3px 3px 0 0}
+.bar .tip{background:#5a1d1d;border-radius:3px}
+.bar .tip::after{border-top-color:#5a1d1d}
+.prow{border-bottom-color:var(--rule,#e3d6b8)}
+.prow.me{background:#f1e2c2;box-shadow:none;border-radius:6px}
+.verdict{border:1px solid var(--rule,#e3d6b8);border-radius:6px;background:var(--paper,#fffcf3)}
+.verdict em{color:#a0322a}
+.rsec .tag{background:var(--paper,#fffcf3);border-color:var(--rule,#e3d6b8)}
+.rsec .gauge{border-radius:2px}
 /* night:start */
 :root.fn-night body{background:#161616;color:#ededed}
 :root.fn-night{--brand:#d5c3a9;--backdrop:#1f1d22;--bg:#161616;--fg:#e1dfe5;--muted:#b8b6bd;--line:#38343e;--nav:#161616;--field:#1a191d;--seal:#d8a19e;--gold:#3c3423;--gold-2:#c99a52;--cream:#2b2618;--cream-fg:#e2c2c2}
@@ -2355,6 +2375,22 @@ details.rsec>summary{font-family:var(--serif)}
 :root.fn-night .terms{background:var(--paper,#211d10);border:1px solid var(--rule,#504938);box-shadow:none}
 :root.fn-night .tchip{border-color:var(--rule,#504938);background:var(--paper,#211d10)}
 :root.fn-night .step.result>.cta,:root.fn-night .step.result .cta.home,:root.fn-night .rpage~.cta{background:var(--paper,#211d10);border:1px solid var(--rule,#504938);color:#e2c2c2;box-shadow:none}
+:root.fn-night .rsec .sheet{border:1px solid #5b5443;outline:0;background:var(--paper,#211d10)}
+:root.fn-night .rsec .sheet h3,:root.fn-night .rsec .sheet .r-date{color:var(--fn-navy,#c7cfe3)}
+:root.fn-night .rsec h4{color:var(--fn-navy,#c7cfe3)}
+:root.fn-night table.saju th,:root.fn-night table.saju td{border-color:var(--rule,#504938)}
+:root.fn-night table.saju thead th{border-bottom:1px solid #95a2c3;color:var(--fn-navy,#c7cfe3)}
+:root.fn-night table.saju thead th:first-child{border-right:1px solid #95a2c3}
+:root.fn-night table.saju tbody th{border-right:1px solid #95a2c3;color:var(--fn-navy,#c7cfe3)}
+:root.fn-night table.saju tbody tr:last-child th,:root.fn-night table.saju tbody tr:last-child td{border-bottom:1px solid #95a2c3}
+:root.fn-night .rsec td.gj{border-color:var(--rule,#504938)}
+:root.fn-night .bar .tip{background:#732d2d}
+:root.fn-night .bar .tip::after{border-top-color:#c48f8f}
+:root.fn-night .prow{border-bottom-color:var(--rule,#504938)}
+:root.fn-night .prow.me{background:#312c20;box-shadow:none}
+:root.fn-night .verdict{border:1px solid var(--rule,#504938);background:var(--paper,#211d10)}
+:root.fn-night .verdict em{color:#daa9a6}
+:root.fn-night .rsec .tag{background:var(--paper,#211d10);border-color:var(--rule,#504938)}
 :root.fn-night{color-scheme:dark}
 :root.fn-night .logo-full.logo-on-light{display:none}
 :root.fn-night .logo-full.logo-on-dark{display:block}
@@ -4222,11 +4258,11 @@ const I18N={};
      same topic sentences the temple-lot results use; 68+ reads as good, 55+ as fair, lower as take care */
   const AXT=[[NM('마음이 잘 통해요. 먼저 다가가 보세요.','Hearts connect easily. Take the first step.','気持ちが通じやすい日。自分から近づいてみて。','心意相通，不妨主动靠近。','စိတ်ချင်း နားလည်လွယ်တယ်။ အရင် ချဉ်းကပ်ကြည့်ပါ။'),NM('서두르지 않으면 천천히 가까워져요.','Without rushing, you grow closer bit by bit.','急がなければ少しずつ近づけます。','不急躁，就能慢慢走近。','မလောရင် တဖြည်းဖြည်း နီးလာမယ်။'),NM('오해가 생기기 쉬워요. 말을 한 번 더 고르세요.','Misunderstandings come easily. Choose your words twice.','誤解が生まれやすい日。言葉をもう一度選んで。','容易产生误会，说话多斟酌。','နားလည်မှုလွဲလွယ်တယ်။ စကားကို ထပ်ရွေးပါ။')],[NM('돈의 흐름이 좋아요. 작은 기회도 챙기세요.','Money flows well. Don’t miss small chances.','お金の流れが良い日。小さなチャンスも逃さずに。','财运顺畅，小机会也别错过。','ငွေစီးဆင်းမှု ကောင်းတယ်။ အခွင့်အလမ်းသေးသေးလေးကိုလည်း ယူပါ။'),NM('들어오는 만큼 나가요. 지출을 한 번 점검하세요.','What comes in goes out. Check your spending.','入った分だけ出ていきます。支出を見直して。','有进有出，检查一下开支。','ဝင်သလောက် ထွက်တယ်။ အသုံးစရိတ် စစ်ကြည့်ပါ။'),NM('큰 지출과 투자는 미루는 게 좋아요.','Better to hold off on big spending and investments.','大きな出費や投資は見送るのが吉。','大额开支和投资宜暂缓。','ငွေကြီးသုံးတာနဲ့ ရင်းနှီးမြှုပ်နှံတာကို ရွှေ့ထားပါ။')],[NM('노력이 인정받아요. 미뤄 둔 일을 시작하세요.','Your effort gets noticed. Start what you’ve put off.','努力が認められます。後回しの仕事に着手を。','努力会被认可，着手拖延的事吧。','ကြိုးစားမှုကို အသိအမှတ်ပြုမယ်။ ရွှေ့ထားတဲ့ အလုပ် စလုပ်ပါ။'),NM('꾸준히 하면 결과가 따라와요.','Keep at it and results will follow.','コツコツ続ければ結果がついてきます。','坚持下去，自有结果。','ဆက်လုပ်ရင် ရလဒ် လိုက်လာမယ်။'),NM('실수에 주의하고 확인을 한 번 더 하세요.','Watch for mistakes and double-check.','ミスに注意し、もう一度確認を。','注意失误，多检查一遍。','အမှားကို သတိထားပြီး ထပ်စစ်ပါ။')],[NM('몸과 마음에 힘이 넘쳐요.','Body and mind are full of energy.','心身ともに力がみなぎります。','身心充满活力。','ကိုယ်ရောစိတ်ပါ အားအပြည့်ပဲ။'),NM('무리하지 않으면 무난해요.','Fine as long as you don’t overdo it.','無理をしなければ穏やかです。','不勉强就平稳。','အလွန်အကျွံ မလုပ်ရင် အဆင်ပြေတယ်။'),NM('쉬어 가는 날이에요. 잠을 충분히 자세요.','A day to rest. Get plenty of sleep.','ひと休みの日。睡眠を十分に。','宜休息，睡足觉。','နားရမယ့်နေ့။ အိပ်ရေး ဝဝ အိပ်ပါ။')],[NM('사람들이 먼저 다가와요. 자신 있게 나서세요.','People come to you first. Step forward with confidence.','人が自然と寄ってきます。自信を持って前へ。','人们会主动靠近，自信地站出来吧。','လူတွေ အရင် ချဉ်းကပ်လာမယ်။ ယုံကြည်မှုနဲ့ ရှေ့ထွက်ပါ။'),NM('자연스러운 모습이 가장 좋아 보여요.','You look best just as you are.','自然体がいちばん魅力的です。','自然的样子最好看。','သဘာဝအတိုင်းက အကောင်းဆုံးပဲ။'),NM('오늘은 조용히 내 일에 집중하는 편이 좋아요.','Today it’s better to quietly focus on your own things.','今日は静かに自分のことに集中を。','今天宜安静专注自己的事。','ဒီနေ့ ကိုယ့်အလုပ်ကိုပဲ တိတ်တိတ် အာရုံစိုက်တာ ကောင်းတယ်။')]];
   const topicBox=o=>box(T(NM('항목별','By topic','項目別','各项')),`<ul class="klist2 kled">${AX.map((k,i)=>{const v=o.s[k];if(v==null)return '';const t=v>=68?0:v>=55?1:2;return `<li><b>${L.kf.ax[i]}</b><span>${T(AXT[i][t])}</span></li>`}).join('')}</ul>`);
-  const ELN=[NM('불','Fire','火','火','မီး'),NM('흙','Earth','地','土','မြေ'),NM('공기','Air','風','风','လေ'),NM('물','Water','水','水','ရေ')],
-    ELD=[NM('열정과 행동','passion and action','情熱と行動','热情与行动','စိတ်အားနဲ့ လုပ်ဆောင်မှု'),NM('안정과 현실 감각','steadiness and realism','安定と現実感覚','稳定与务实','တည်ငြိမ်မှုနဲ့ လက်တွေ့'),NM('생각과 소통','ideas and communication','思考とコミュニケーション','思考与沟通','အတွေးနဲ့ ဆက်သွယ်မှု'),NM('감정과 직관','feeling and intuition','感情と直感','情感与直觉','ခံစားချက်နဲ့ အလိုလိုသိမှု')],
-    MDN=[NM('활동궁','Cardinal','活動宮','本位宫','စတင်ရာသီ'),NM('고정궁','Fixed','不動宮','固定宫','တည်မြဲရာသီ'),NM('변통궁','Mutable','柔軟宮','变动宫','ပြောင်းလွယ်ရာသီ')],
-    MDD=[NM('먼저 시작하는 힘','the drive to start things','物事を始める力','开创的力量','စတင်တဲ့ အား'),NM('꾸준히 지키는 힘','the strength to keep going','続けて守る力','坚持守成的力量','ဆက်ထိန်းတဲ့ အား'),NM('유연하게 바꾸는 힘','the ease to adapt','柔軟に変える力','灵活应变的力量','လိုက်လျောပြောင်းတဲ့ အား')];
-  const signBox=idx=>{const el=RASHI[idx][2],md=idx%3;return box(T(NM('별자리 성질','Sign traits','星座の性質','星座特质','ရာသီ သဘော')),`<ul class="klist2 kled"><li><b>${T(NM('원소','Element','エレメント','元素','ဒြပ်စင်'))}</b><span>${T(ELN[el])} · ${T(ELD[el])}</span></li><li><b>${T(NM('성질','Mode','区分','模式','သဘော'))}</b><span>${T(MDN[md])} · ${T(MDD[md])}</span></li></ul>`)};
+  const SG_ELN=[NM('불','Fire','火','火','မီး'),NM('흙','Earth','地','土','မြေ'),NM('공기','Air','風','风','လေ'),NM('물','Water','水','水','ရေ')],
+    SG_ELD=[NM('열정과 행동','passion and action','情熱と行動','热情与行动','စိတ်အားနဲ့ လုပ်ဆောင်မှု'),NM('안정과 현실 감각','steadiness and realism','安定と現実感覚','稳定与务实','တည်ငြိမ်မှုနဲ့ လက်တွေ့'),NM('생각과 소통','ideas and communication','思考とコミュニケーション','思考与沟通','အတွေးနဲ့ ဆက်သွယ်မှု'),NM('감정과 직관','feeling and intuition','感情と直感','情感与直觉','ခံစားချက်နဲ့ အလိုလိုသိမှု')],
+    SG_MDN=[NM('활동궁','Cardinal','活動宮','本位宫','စတင်ရာသီ'),NM('고정궁','Fixed','不動宮','固定宫','တည်မြဲရာသီ'),NM('변통궁','Mutable','柔軟宮','变动宫','ပြောင်းလွယ်ရာသီ')],
+    SG_MDD=[NM('먼저 시작하는 힘','the drive to start things','物事を始める力','开创的力量','စတင်တဲ့ အား'),NM('꾸준히 지키는 힘','the strength to keep going','続けて守る力','坚持守成的力量','ဆက်ထိန်းတဲ့ အား'),NM('유연하게 바꾸는 힘','the ease to adapt','柔軟に変える力','灵活应变的力量','လိုက်လျောပြောင်းတဲ့ အား')];
+  const signBox=idx=>{const el=RASHI[idx][2],md=idx%3;return box(T(NM('별자리 성질','Sign traits','星座の性質','星座特质','ရာသီ သဘော')),`<ul class="klist2 kled"><li><b>${T(NM('원소','Element','エレメント','元素','ဒြပ်စင်'))}</b><span>${T(SG_ELN[el])} · ${T(SG_ELD[el])}</span></li><li><b>${T(NM('성질','Mode','区分','模式','သဘော'))}</b><span>${T(SG_MDN[md])} · ${T(SG_MDD[md])}</span></li></ul>`)};
   const CNN=n=>{const d='〇一二三四五六七八九';if(n<=10)return n===10?'十':d[n];if(n<20)return '十'+d[n-10];if(n===100)return '一百';return d[Math.floor(n/10)]+'十'+(n%10?d[n%10]:'')};
   const LOTS={
     qiuqian:{c:'CHN',n:100,grades:[['上上',8],['上吉',22],['中吉',30],['中平',25],['下下',15]],tier:[0,0,1,1,2],cats:['home','self','money','love','health','travel','lost'],ax:{love:'love',wealth:'money',career:'self',health:'health',personality:'home'},seed:11,fixed:{1:0}},
