@@ -1274,6 +1274,26 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .kdisc{font-style:normal;margin:20px 2px 0;padding-top:10px;border-top:1px solid var(--rule);font-size:11.5px}
 #kv:not([hidden])~.toast,#flow:not([hidden])~.toast{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 .toast{width:max-content;box-sizing:border-box;background:var(--paper,#fffcf3);color:#1d2b4f;border:1px solid #cdb98f;border-radius:8px;font-size:13.5px;box-shadow:0 8px 24px -10px rgba(40,30,10,.35)}
+
+/* every result screen (2026-12-10 review, after the saju/omikuji pass): the same printed-slip rules everywhere.
+   Any list in a result box is a hairline ledger, never bullets; a row that opens with a bold label becomes the
+   label | text table (native script under the label); calculation notes read left-aligned, not as centred paragraphs. */
+.kcatline .klist2{padding:0;list-style:none;line-height:1.55;font-size:14px}
+.kcatline .klist2>li{padding:8px 0;border-bottom:1px solid var(--rule)}
+.kcatline .klist2>li:last-child{border-bottom:0}
+.kcatline .klist2>li:has(>b:first-child){display:grid;grid-template-columns:6.6em 1fr;column-gap:14px;align-items:baseline}
+.kcatline .klist2>li:has(>b:first-child)>b{grid-column:1;grid-row:1/span 6;font-weight:800;color:#5a1d1d;font-size:13.5px}
+.kcatline .klist2>li:has(>b:first-child)>:not(b){grid-column:2}
+.kcatline .klist2 b .nat-tr{display:block;margin:1px 0 0;font:500 11.5px var(--font);color:#9a8a68;letter-spacing:.04em}
+.kcatline p{line-height:1.75}
+.kcatline p+p{margin-top:6px}
+.kcatline .r-note{margin-top:10px;text-align:left;font-size:12px;line-height:1.6;color:#7a7266}
+.kcatline .r-note+.r-note{margin-top:4px}
+
+/* almanac do / avoid lists: separate word tags (hanja, translation beside it) instead of one long dotted line */
+.kcatline p.hl-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;line-height:1.4}
+.hl-chips span{padding:4px 9px;border:1px solid var(--rule);border-radius:4px;background:#fffdf7;font-size:14px;color:#2f2a35}
+.hl-chips .nat-tr{display:inline;margin:0 0 0 2px;font-size:11.5px;color:#8a7d62}
 </style>
 
 <div class="app" lang="en">
@@ -3383,7 +3403,7 @@ const I18N={};
     org:{p:NM('중국 · 전국~진한의 『일서』 이후 역서 전통','China · almanac tradition since the Warring States–Qin–Han “day books”','中国・戦国〜秦漢の『日書』以来の暦書','中国 · 战国秦汉《日书》以来的历书传统'),h:NM('<h4>유래</h4><p>황제의 이름으로 반포되던 역서라서 ‘황력(皇曆)’, 누런 표지 때문에 ‘황력(黃曆)’이라고도 불러요. 날마다 그날의 간지와 건제십이신, 황도·흑도를 따져 <b>宜(하면 좋은 일)</b>와 <b>忌(피할 일)</b>를 적어요. 지금도 중화권에서 결혼·이사·개업 날을 고를 때 펼쳐 봐요.</p><h4>어떻게 계산하나</h4><p>오늘 날짜를 음력과 60갑자로 바꾸고, 날의 지지와 달의 절기로 황도일·흑도일과 宜忌를 정해요. Fortunaut는 공개 라이브러리 lunar-javascript의 역주 규칙을 그대로 써요.</p>','<h4>Origin</h4><p>Called the “imperial almanac” because it was issued in the emperor’s name. For each day it lists the sexagenary day and its ruling spirit (yellow-path or black-path day), with things the day is <b>good for (宜)</b> and things to <b>avoid (忌)</b>. People across the Chinese-speaking world still check it before weddings, moves and openings.</p><h4>How it is worked out</h4><p>Today is converted to the lunar and sexagenary calendars; the day branch and the month’s solar term set the yellow/black-path spirit and the 宜/忌 lists. Fortunaut uses the almanac rules of the open-source lunar-javascript library.</p>','<h4>由来</h4><p>皇帝の名で頒布された暦書なので「皇暦」、黄色い表紙から「黄暦」とも呼ばれます。日ごとの干支と十二神（黄道・黒道）から「宜（よい事）」と「忌（避ける事）」を記します。今も中華圏では結婚・引っ越し・開業の日選びに使われます。</p><h4>計算のしかた</h4><p>今日を旧暦と干支に直し、日の十二支と月の節気で黄道日・黒道日と宜忌を決めます。オープンソースのlunar-javascriptの暦注ルールを使っています。</p>','<h4>由来</h4><p>因以皇帝名义颁行而称“皇历”，又因多用黄色封皮称“黄历”。每天根据干支与值日神（黄道、黑道）列出宜与忌，至今仍是择日嫁娶、搬家、开业的参考。</p><h4>计算方式</h4><p>把今天换算成农历与干支，用日支和月令定出黄道/黑道与宜忌。Fortunaut 使用开源库 lunar-javascript 的历注规则。</p>')},
     src:[['Wikipedia: Chinese almanac','https://en.wikipedia.org/wiki/Chinese_almanac'],['lunar-javascript (6tail)','https://github.com/6tail/lunar-javascript']],
     run(){const l=todayLunar(),hd=l.getDayTianShenType()==='黄道',yi=l.getDayYi(),ji=l.getDayJi(),k=hd?0:1,o=wOut('huangli',k,hlScore(l,hd?66:54),hd?['l0','dg6','el2']:['l2','dg9','el2']);saveRes('CHN','huangli',o);
-      const cz=l.getDayChongDesc(),ai=ANI.indexOf(cz.slice(-1)),dr=DIRN[l.getDaySha()],chips=a=>`<p class="hl-chips">${a.map(hlTr).join(' · ')}</p>`;
+      const cz=l.getDayChongDesc(),ai=ANI.indexOf(cz.slice(-1)),dr=DIRN[l.getDaySha()],chips=a=>`<p class="hl-chips">${a.map(w=>`<span>${hlTr(w)}</span>`).join('')}</p>`;
       return card(`${T(NM('오늘의 황력','Today’s almanac','今日の黄暦','今日黄历'))} · ${l.getMonthInChinese()}月${l.getDayInChinese()}`,`${l.getDayInGanZhi()}日 · ${trWrap(l.getDayTianShen()+' '+l.getDayTianShenType(),T(hd?NM('황도일 · 길한 날','yellow-path day: auspicious','黄道日・吉日'):NM('흑도일 · 조심할 날','black-path day: take care','黒道日・注意の日')))}`,'',
         box(T(NM('좋은 일 · 宜','Good for · 宜','宜（よい事）','宜')),chips(yi))+box(T(NM('피할 일 · 忌','Avoid · 忌','忌（避ける事）','忌')),chips(ji))+
         box(T(NM('충과 살','Clash and direction','冲と煞','冲煞')),`<p>冲${cz} · 煞${l.getDaySha()}</p><p>${T(NM('건제십이신','Day officer (jianchu)','十二直','建除十二值星'))}: ${zxTr(l.getZhiXing())}</p>${LANG==='zh'?'':`<p>${T(NM(`${ai>=0?T(ANIN[ai]):''}띠와 부딪치는 날이고, 피할 방향은 ${dr?P4(dr).ko:''}이에요.`,`The day clashes with the ${ai>=0?T(ANIN[ai]):''} year; the direction to avoid is ${dr?P4(dr).en:''}.`,`${ai>=0?T(ANIN[ai]):''}年生まれとぶつかる日で、避ける方角は${dr?P4(dr).ja:''}です。`))}</p>`}<p class="r-note">${l.getPengZuGan()} · ${l.getPengZuZhi()}</p>`),o)},
@@ -3504,7 +3524,7 @@ const I18N={};
     src:[['Wikipedia: Vietnamese calendar','https://en.wikipedia.org/wiki/Vietnamese_calendar'],['Xem Lịch Âm: Tam Nương','https://www.xemlicham.com/ngay-ky/tam-nuong'],['Xem Lịch Âm: Nguyệt Kỵ','https://www.xemlicham.com/ngay-ky/nguyet-ky'],['lunar-javascript (6tail)','https://github.com/6tail/lunar-javascript']],
     run(){const l=todayLunar(),hd=l.getDayTianShenType()==='黄道',k=hd?0:1,t0=localToday(),vl=vnLunar(t0.y,t0.m,t0.d),o=wOut('ngaytot',k,hlScore(l,hd?66:54),hd?['l0','dg6','dg7']:['l2','dg9','el2']);saveRes('VNM','ngaytot',o);
       const TS={'青龙':'Thanh Long','明堂':'Minh Đường','金匮':'Kim Quỹ','天德':'Thiên Đức','玉堂':'Ngọc Đường','司命':'Tư Mệnh','天刑':'Thiên Hình','朱雀':'Chu Tước','白虎':'Bạch Hổ','天牢':'Thiên Lao','玄武':'Huyền Vũ','勾陈':'Câu Trận'},ts=l.getDayTianShen();
-      return card(`${T(NM('오늘','Today','今日','今天'))} · ${T(NM('음력','lunar','旧暦','农历'))} ${vl.leap?T(NM('윤','leap ','閏','闰','ဝါထပ် ')):''}${vl.m}/${vl.d}`,nat(hd?'Ngày hoàng đạo':'Ngày hắc đạo','vi',T(hd?NM('황도일 · 좋은 날','yellow-path day: a good day','黄道日・良い日','黄道吉日'):NM('흑도일 · 조심할 날','black-path day: take care','黒道日・注意','黑道日'))),`${TS[ts]||ts} (${ts})`,box(T(NM('하기 좋은 일','Good for','宜','宜')),`<p class="hl-chips">${l.getDayYi().map(hlTr).join(' · ')}</p>`)+box(T(NM('피할 일','Avoid','忌','忌')),`<p class="hl-chips">${l.getDayJi().map(hlTr).join(' · ')}</p>`)+vnDayBox(t0,vl),o)},
+      return card(`${T(NM('오늘','Today','今日','今天'))} · ${T(NM('음력','lunar','旧暦','农历'))} ${vl.leap?T(NM('윤','leap ','閏','闰','ဝါထပ် ')):''}${vl.m}/${vl.d}`,nat(hd?'Ngày hoàng đạo':'Ngày hắc đạo','vi',T(hd?NM('황도일 · 좋은 날','yellow-path day: a good day','黄道日・良い日','黄道吉日'):NM('흑도일 · 조심할 날','black-path day: take care','黒道日・注意','黑道日'))),`${TS[ts]||ts} (${ts})`,box(T(NM('하기 좋은 일','Good for','宜','宜')),`<p class="hl-chips">${l.getDayYi().map(w=>`<span>${hlTr(w)}</span>`).join('')}</p>`)+box(T(NM('피할 일','Avoid','忌','忌')),`<p class="hl-chips">${l.getDayJi().map(w=>`<span>${hlTr(w)}</span>`).join('')}</p>`)+vnDayBox(t0,vl),o)},
     line:i=>i?'Ngày hắc đạo':'Ngày hoàng đạo'};
 
   /* Taiwan: An Tai Sui, does your zodiac offend this year's Tai Sui? */
