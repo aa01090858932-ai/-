@@ -1511,6 +1511,10 @@ table.saju tbody tr:last-child th,table.saju tbody tr:last-child td{border-botto
 .flow .back{width:38px;height:38px;top:calc(10px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));border:1px solid var(--rule,#e3d6b8);border-radius:6px;background:var(--paper,#fffcf3);color:var(--fn-navy,#1d2b4f);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .flow .back:hover{background:#f1e2c2}
 .flow.res .back{box-shadow:none}
+/* input step: the form was taller than the screen and its top (the title) slid under the back button
+   with no way to scroll to it. Pin the step to the full height so it scrolls; keep a short form at the bottom. */
+.step.form{top:0;max-height:none;justify-content:flex-start}
+.step.form>:first-child{margin-top:auto}
 /* night:start */
 :root.fn-night body{background:#161616;color:#ededed}
 :root.fn-night{--brand:#d5c3a9;--backdrop:#1f1d22;--bg:#161616;--fg:#e1dfe5;--muted:#b8b6bd;--line:#38343e;--nav:#161616;--field:#1a191d;--seal:#d8a19e;--gold:#3c3423;--gold-2:#c99a52;--cream:#2b2618;--cream-fg:#e2c2c2}
