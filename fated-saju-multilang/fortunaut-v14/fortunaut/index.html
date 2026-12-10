@@ -1515,6 +1515,17 @@ table.saju tbody tr:last-child th,table.saju tbody tr:last-child td{border-botto
    with no way to scroll to it. Pin the step to the full height so it scrolls; keep a short form at the bottom. */
 .step.form{top:0;max-height:none;justify-content:flex-start}
 .step.form>:first-child{margin-top:auto}
+/* input step: tighter spacing between the input fields so the whole form fits one phone screen */
+.step.form .f-who{margin-bottom:6px}
+.step.form .field{padding:10px 0 6px}
+.step.form .f-label{line-height:1.4}
+.step.form .field input[type=text]{padding:6px 0 3px}
+.step.form .f-select{margin-top:4px;padding-top:8px;padding-bottom:8px}
+.step.form .hint{line-height:1.5;margin-top:3px}
+.step.form .geo-row{margin-top:8px}
+.step.form .genders{margin-top:8px}
+.step.form .gbtn{height:48px}
+.step.form .cta{margin-top:14px}
 /* night:start */
 :root.fn-night body{background:#161616;color:#ededed}
 :root.fn-night{--brand:#d5c3a9;--backdrop:#1f1d22;--bg:#161616;--fg:#e1dfe5;--muted:#b8b6bd;--line:#38343e;--nav:#161616;--field:#1a191d;--seal:#d8a19e;--gold:#3c3423;--gold-2:#c99a52;--cream:#2b2618;--cream-fg:#e2c2c2}
