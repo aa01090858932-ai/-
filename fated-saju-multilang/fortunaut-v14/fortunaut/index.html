@@ -1543,6 +1543,13 @@ table.saju tbody tr:last-child th,table.saju tbody tr:last-child td{border-botto
 .step.form .gbtn{height:44px}
 .step.form .cta{margin-top:10px;min-height:50px;height:50px}
 }
+/* Burmese script runs taller: on short phones squeeze the input step a little more so it still fits */
+@media (max-height:720px){
+html[lang="my"] .step.form .f-who{margin-bottom:0}
+html[lang="my"] .step.form .field{padding:5px 0 3px}
+html[lang="my"] .step.form .gbtn{height:40px}
+html[lang="my"] .step.form .cta{margin-top:6px}
+}
 /* night:start */
 :root.fn-night body{background:#161616;color:#ededed}
 :root.fn-night{--brand:#d5c3a9;--backdrop:#1f1d22;--bg:#161616;--fg:#e1dfe5;--muted:#b8b6bd;--line:#38343e;--nav:#161616;--field:#1a191d;--seal:#d8a19e;--gold:#3c3423;--gold-2:#c99a52;--cream:#2b2618;--cream-fg:#e2c2c2}
