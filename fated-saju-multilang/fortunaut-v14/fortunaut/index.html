@@ -1294,6 +1294,32 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .kcatline p.hl-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;line-height:1.4}
 .hl-chips span{padding:4px 9px;border:1px solid var(--rule);border-radius:4px;background:#fffdf7;font-size:14px;color:#2f2a35}
 .hl-chips .nat-tr{display:inline;margin:0 0 0 2px;font-size:11.5px;color:#8a7d62}
+
+/* home (2026-12-10 review), brought onto the result-screen rules: one radius scale (cards 8px, rows and tags 6px,
+   buttons 8px, the photo card 10px) instead of 22/16/12/10 mixed; the photo card keeps a single thin gold frame;
+   card headings carry the same hairline as result headings; the policy notice is a paper slip like the progress note */
+#cv-hero .ccard{border-radius:10px;box-shadow:0 1px 0 rgba(120,96,50,.12),0 14px 28px -18px rgba(40,30,10,.45)}
+#cv-hero .ccard::after{inset:8px;border-radius:6px;border-color:rgba(243,217,164,.55)}
+#cv-hero .ccard::before{display:none}
+.nyb,.tcard,.xcards,.kcatline,.vlog,.kcard,.my-group,.my-prof{border-radius:8px}
+.sheet.kres{border-radius:6px}
+.tcard-go,.cta,.kedit,.tc-img{border-radius:8px}
+.cta{box-shadow:none}
+.tcard-k{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.tcard-k::after{content:"";flex:1 1 20px;border-top:1px solid var(--rule);transform:translateY(-.3em)}
+.cdots i{height:5px;border-radius:1px}
+.cdots i.on{width:16px;background:#5a1d1d}
+.lgbar{border-radius:8px;background:var(--paper,#fffcf3);color:#1d2b4f;border:1px solid #cdb98f;box-shadow:0 8px 24px -10px rgba(40,30,10,.35)}
+.lgbar-v{border-radius:6px;background:#5a1d1d;color:#fff}
+.lgbar-x{color:#7d7566}
+
+/* today card with a birth date: the "try" and "lucky" lines are the same label | text rows as the ledgers below */
+.tcard p.tc-do,.tcard p.tcard-lk{display:grid;grid-template-columns:5.2em 1fr;column-gap:12px;align-items:baseline;margin:0;padding:8px 0;border-top:1px solid var(--rule);font-size:14px;line-height:1.55;color:#2f2a35}
+.tcard p.tc-do>b,.tcard p.tcard-lk>b{grid-column:1;grid-row:1/span 6;margin:0;font-size:13px;font-weight:800;color:#5a1d1d}
+.tcard p.tc-do>:not(b),.tcard p.tcard-lk>:not(b){grid-column:2}
+.tcard p.tcard-lk{margin-bottom:10px}
+.tcard .tcard-h+.tcard-l{margin-bottom:10px}
+.tcard-h .kluck{border-radius:4px;padding:2px 8px;font-size:12px}
 </style>
 
 <div class="app" lang="en">
