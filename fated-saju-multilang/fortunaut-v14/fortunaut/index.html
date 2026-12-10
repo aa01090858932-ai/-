@@ -1398,6 +1398,18 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .sr-hub-list,.sr-hub-row{border-top-color:var(--rule,#e3d6b8)}
 .sr-hub-info{border-radius:6px;background:#f5e9cf}
 .sr-hub-soon{border-radius:3px}
+/* passport popups: same rules */
+.pfull{position:relative;border-radius:8px;background:var(--paper,#fffcf3);border:1px solid var(--rule,#e3d6b8);padding:20px 18px 18px}
+.pfull::after{content:"";position:absolute;inset:6px;border:1px solid #dcc595;border-radius:5px;pointer-events:none}
+.pfull b{font:800 19px var(--serif);color:#5a1d1d}
+.pfull p{color:#4c5570}
+.pfull .tc-img{position:relative;z-index:1}
+.shimg{background:rgba(29,27,34,.62)}
+.shimg-in{border-radius:8px;background:var(--paper,#fffcf3);border:1px solid var(--rule,#e3d6b8);box-shadow:0 14px 32px rgba(40,25,10,.22);padding:12px}
+.shimg-in img{border-radius:4px;box-shadow:0 0 0 1px var(--rule,#e3d6b8)}
+.shimg-in p{color:#8a7f66}
+.shimg-b .sbtn{border-radius:8px;border:1px solid var(--rule,#e3d6b8);background:var(--paper,#fffcf3);color:#5a1d1d;font-weight:800;box-shadow:none}
+.shimg-b .sbtn.main{background:#5a1d1d;border-color:#5a1d1d;color:#fff}
 /* night:start */
 :root.fn-night body{background:#161616;color:#ededed}
 :root.fn-night{--brand:#d5c3a9;--backdrop:#1f1d22;--bg:#161616;--fg:#e1dfe5;--muted:#b8b6bd;--line:#38343e;--nav:#161616;--field:#1a191d;--seal:#d8a19e;--gold:#3c3423;--gold-2:#c99a52;--cream:#2b2618;--cream-fg:#e2c2c2}
@@ -2233,6 +2245,16 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 :root.fn-night .sr-hub-t{color:var(--fn-navy,#c7cfe3)}
 :root.fn-night .sr-hub-list,:root.fn-night .sr-hub-row{border-top-color:var(--rule,#504938)}
 :root.fn-night .sr-hub-info{background:#2c271c}
+:root.fn-night .pfull{background:var(--paper,#211d10);border:1px solid var(--rule,#504938)}
+:root.fn-night .pfull::after{border:1px solid #5b513c}
+:root.fn-night .pfull b{color:#e2c2c2}
+:root.fn-night .pfull p{color:#bbbfcb}
+:root.fn-night .shimg{background:rgba(49,46,56,0.62)}
+:root.fn-night .shimg-in{background:var(--paper,#211d10);border:1px solid var(--rule,#504938);box-shadow:0 14px 32px rgba(40,25,10,.22)}
+:root.fn-night .shimg-in img{box-shadow:0 0 0 1px var(--rule,#504938)}
+:root.fn-night .shimg-in p{color:#bfbab0}
+:root.fn-night .shimg-b .sbtn{border:1px solid var(--rule,#504938);background:var(--paper,#211d10);color:#e2c2c2;box-shadow:none}
+:root.fn-night .shimg-b .sbtn.main{background:#732d2d;border-color:#c48f8f;color:#fff}
 :root.fn-night{color-scheme:dark}
 :root.fn-night .logo-full.logo-on-light{display:none}
 :root.fn-night .logo-full.logo-on-dark{display:block}
@@ -4969,26 +4991,26 @@ const I18N={};
       else if(kind==='passport'&&VISITED.length>=STAMPS.length)data={k:T(FX.passK),line:T(FX.passDoneT),grid:STAMPS.map(s=>({img:s.img,n:(L.kf.cty[s.id]||{}).n||s.id}))}}catch(e){data=null}
     if(!data){toast(L.toastCopyFail);return}
     try{if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}
-    const W=1080,c=document.createElement('canvas');c.width=W;c.height=1350;const x=c.getContext('2d'),fam=getComputedStyle(document.documentElement).getPropertyValue('--font').trim()||'sans-serif';
+    const W=1080,c=document.createElement('canvas');c.width=W;c.height=1350;const x=c.getContext('2d'),fam=getComputedStyle(document.documentElement).getPropertyValue('--font').trim()||'sans-serif',ser=getComputedStyle(document.documentElement).getPropertyValue('--serif').trim()||'serif';
     const st=STAMPS.find(s=>s.id===data.stamp),[sImg,logo]=await Promise.all([st&&st.img?loadImg(st.img):null,loadImg('logo-full.webp')]);
     const gImgs=data.grid?await Promise.all(data.grid.map(g=>g.img?loadImg(g.img):null)):null;
     /* one layout, run twice: first to measure the height, then to draw on a canvas of that height (at least square) */
     const paint=(H,draw)=>{let y=170;
       const text=(s,font,color,maxW,lh)=>{if(!s)return;x.font=font;const ls=wrapText(x,s,maxW);if(draw){x.fillStyle=color;ls.forEach((l,i)=>x.fillText(l,120,y+i*lh))}y+=ls.length*lh};
-      if(draw){x.fillStyle='#f7f1e3';x.fillRect(0,0,W,H);x.strokeStyle='#5a1d1d';x.lineWidth=10;x.strokeRect(40,40,W-80,H-80);x.lineWidth=3;x.strokeRect(62,62,W-124,H-124);
+      if(draw){x.fillStyle='#fbf6ea';x.fillRect(0,0,W,H);x.strokeStyle='#c9a46a';x.lineWidth=3;x.strokeRect(48,48,W-96,H-96);
         if(sImg){x.save();x.globalAlpha=.92;x.translate(W-240,240);x.rotate(-.12);x.drawImage(sImg,-140,-140,280,280);x.restore()}}
-      text(data.k,`800 40px ${fam}`,'#9a7034',600,54);                       /* beside the stamp */
+      text(data.k,`800 38px ${ser}`,'#a0322a',600,54);                       /* beside the stamp */
       if(data.big){y+=140;if(draw){x.fillStyle='#5a1d1d';x.font=`900 160px "Noto Serif KR",serif`;x.fillText(data.big,112,y)}y+=86}
       text(data.sub,`800 46px ${fam}`,'#1d1b22',600,60);
-      y=Math.max(y+36,430);                                                    /* below the stamp */
-      text(data.line,`900 60px ${fam}`,'#1d2b4f',840,80);y+=26;
+      y=Math.max(y+36,data.grid?320:430);                                                    /* below the stamp */
+      text(data.line,`800 62px ${ser}`,'#1d2b4f',840,82);y+=26;
       text(data.doL,`600 40px ${fam}`,'#3d3844',840,56);if(data.doL)y+=12;
       text(data.lucky,`600 38px ${fam}`,'#6b6575',840,52);if(data.lucky)y+=24;
-      if(data.axes){y+=20;x.font=`700 40px ${fam}`;for(const [lab,v] of data.axes){if(draw){x.fillStyle='#3d3844';{const lw=x.measureText(lab).width;if(lw>200){x.save();x.font=`700 ${Math.floor(40*200/lw)}px ${fam}`;x.fillText(lab,120,y);x.restore()}else x.fillText(lab,120,y)}x.fillStyle='#eee7da';x.fillRect(330,y-30,520,24);x.fillStyle='#f0b429';x.fillRect(330,y-30,520*v/100,24);x.fillStyle='#1d2b4f';x.fillText(String(v),880,y)}y+=76}y+=10}
-      text(data.tags&&data.tags.join('  '),`800 42px ${fam}`,'#5a1d1d',840,58);
-      if(data.extra&&data.extra.length){y+=24;text(data.extraT,`800 36px ${fam}`,'#9a7034',840,52);for(const e of data.extra.slice(0,4)){x.font=`600 38px ${fam}`;const ls=wrapText(x,e,840);text(ls[0]+(ls.length>1?'…':''),`600 38px ${fam}`,'#3d3844',860,56)}}
-      if(data.grid){y+=30;const cw=168,sz=148;data.grid.forEach((g,i)=>{const gx=120+(i%5)*cw,gy=y+Math.floor(i/5)*230;   /* ten stamps, 5 × 2 */
-          if(draw){const im=gImgs&&gImgs[i];if(im)x.drawImage(im,gx+(cw-sz)/2,gy,sz,sz);x.font=`700 28px ${fam}`;x.fillStyle='#3d3844';x.textAlign='center';x.fillText(g.n,gx+cw/2,gy+sz+40);x.textAlign='left'}});y+=460}
+      if(data.axes){y+=20;x.font=`700 40px ${fam}`;for(const [lab,v] of data.axes){if(draw){x.fillStyle='#3d3844';{const lw=x.measureText(lab).width;if(lw>200){x.save();x.font=`700 ${Math.floor(40*200/lw)}px ${fam}`;x.fillText(lab,120,y);x.restore()}else x.fillText(lab,120,y)}x.fillStyle='#ece3cf';x.fillRect(330,y-22,520,10);x.fillStyle='#1d2b4f';x.fillRect(330,y-22,520*v/100,10);x.fillStyle='#1d2b4f';x.save();x.font=`800 40px ${ser}`;x.fillText(String(v),880,y);x.restore()}y+=76}y+=10}
+      text(data.tags&&data.tags.join('  '),`800 40px ${ser}`,'#a0322a',840,58);
+      if(data.extra&&data.extra.length){y+=24;text(data.extraT,`800 36px ${ser}`,'#a0322a',840,52);for(const e of data.extra.slice(0,4)){x.font=`600 38px ${fam}`;const ls=wrapText(x,e,840);text(ls[0]+(ls.length>1?'…':''),`600 38px ${fam}`,'#3d3844',860,56)}}
+      if(data.grid){y+=10;if(draw){x.fillStyle='#e3d6b8';x.fillRect(120,y,840,2)}y+=50;const cw=168,sz=148;data.grid.forEach((g,i)=>{const gx=120+(i%5)*cw,gy=y+Math.floor(i/5)*230;   /* ten stamps, 5 × 2 */
+          if(draw){const im=gImgs&&gImgs[i];if(im)x.drawImage(im,gx+(cw-sz)/2,gy,sz,sz);x.font=`800 28px ${ser}`;x.fillStyle='#1d2b4f';x.textAlign='center';x.fillText(g.n,gx+cw/2,gy+sz+40);x.textAlign='left'}});y+=460}
       if(draw&&logo){const lh=70,lw=logo.width*lh/logo.height;x.drawImage(logo,(W-lw)/2,H-170,lw,lh)}
       return y};
     const H=Math.max(1080,Math.ceil(paint(1350,false)+230));c.height=H;paint(H,true);
