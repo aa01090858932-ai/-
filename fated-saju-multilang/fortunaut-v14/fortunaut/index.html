@@ -1245,6 +1245,35 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .xc-d{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .xc small{align-self:stretch;margin-top:auto;padding-top:6px;border-top:1px dashed var(--rule);font-size:10.5px;letter-spacing:.02em}
 .xc:hover{transform:none;box-shadow:none;background:#f6efdf}
+
+/* result screens (2026-12-10 review). References: a real omikuji / temple lot slip (one printed sheet, a thin frame,
+   topics as a two-column table of label and verdict), almanac pages (hairline ledgers) and printed report cards
+   (thin ink gauges, figures in a serif). The result sheet loses the heavy double navy border, the gauges lose their
+   dashed tracks, tags become a red-ink line, topic lists become ledgers, and the progress note moves to the bottom. */
+.sheet.kres{border:1px solid #cdb98f;outline:0;border-radius:4px;padding:22px 16px 16px;box-shadow:0 1px 0 rgba(120,96,50,.1),0 10px 24px -18px rgba(60,40,10,.35)}
+.sheet.kres::before{top:6px;left:6px}.sheet.kres::after{bottom:6px;right:6px}
+.kres .kverse-h{margin:6px 0 2px;color:#2a1418}
+.kres .kverse{font-size:14.5px;line-height:1.75}
+.axes{row-gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.ax{font-size:13.5px}
+.ax i{height:4px;border-radius:2px;background:#ece3cf}
+.ax.on i{background:#f1dcc0}
+.ax em{border-radius:2px}
+.ax b{font:700 15px var(--serif);color:#1d2b4f}
+.ax.on b{color:#a0322a}
+.kws{justify-content:center;gap:4px 14px;margin-top:14px}
+.kws span{padding:0;border:0;border-radius:0;font:700 13.5px var(--serif);color:#a0322a;letter-spacing:.02em}
+.ax-note{margin-top:12px;font-size:11.5px;color:#8a8070}
+.klist2.kled{padding:0;list-style:none;line-height:1.55}
+.kled li{display:grid;grid-template-columns:6.6em 1fr;column-gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--rule)}
+.kled li:last-child{border-bottom:0}
+.kled li>b{font-weight:800;color:#5a1d1d;font-size:13.5px}
+.kled li>b .nat-tr{display:block;margin:1px 0 0;font:500 11.5px var(--font);color:#9a8a68;letter-spacing:.04em}
+.kled li>span{font-size:14px;color:#2f2a35}
+.kedit{width:auto;min-height:44px;margin:6px auto 0;padding:0 14px;border:0;background:none;color:#5a1d1d;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#cdb98f;font-size:13.5px}
+.kdisc{font-style:normal;margin:20px 2px 0;padding-top:10px;border-top:1px solid var(--rule);font-size:11.5px}
+#kv:not([hidden])~.toast,#flow:not([hidden])~.toast{top:auto;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.toast{width:max-content;box-sizing:border-box;background:var(--paper,#fffcf3);color:#1d2b4f;border:1px solid #cdb98f;border-radius:8px;font-size:13.5px;box-shadow:0 8px 24px -10px rgba(40,30,10,.35)}
 </style>
 
 <div class="app" lang="en">
@@ -3114,7 +3143,7 @@ const I18N={};
   function lotRun(id){const L0=LOTS[id],{i}=drawDaily(id+'2',L0.n),n=i+1,g=lotGrade(id,n),gn=L0.grades[g][0],tiers=lotTiers(id,n);
     const s={};Object.entries(L0.ax).forEach(([ax,cat],j)=>{s[ax]=[80,62,44][tiers[cat]]+((hh(n,60+j)%11)-5)});
     const tier=L0.tier[g],o=wOut(id,100+n,s,[['l0','dg6','el1'],['l1','el2','g3'],['l2','dg9','el2']][tier]);saveRes(L0.c,id,o);
-    const rows=L0.cats.map(c=>`<li><b>${id==='xinxam'?nat(VNCAT[c],'vi',T(lcat(c))):id==='twqian'&&LANG!=='zh'?T(lcat(c)):T(lcat(c))}</b> ${T(ltx(c,tiers[c]))}</li>`).join('');
+    const rows=L0.cats.map(c=>`<li><b>${id==='xinxam'?nat(VNCAT[c],'vi',T(lcat(c))):id==='twqian'&&LANG!=='zh'?T(lcat(c)):T(lcat(c))}</b><span>${T(ltx(c,tiers[c]))}</span></li>`).join('');
     let head,big,extra='';
     if(id==='qiuqian'){head=`${T(NM('관음영첨','Guanyin lots','観音霊籤','观音灵签'))} · ${T(NM('제','No.','第','第'))} ${n}`;big=`第${CNN(n)}签 · ${gn}`;
       extra=`<p>${T(NM('관음보살 앞에서 산가지 통을 흔들어 떨어진 번호예요. 관음첨은 100첨이고, 등급 표기는 사원마다 달라요. 여기 등급은 사원 첨지에 적힌 등급이 아니라 Fortunaut가 번호마다 정해 둔 참고 등급이에요.','The number that fell from the stick cylinder before Guanyin. The set has 100 lots, and temples grade them differently; the grade shown here is Fortunaut’s fixed reference grade for this number, not the one printed on a temple slip.','観音菩薩の前で籤筒を振って出た番号です。観音籤は100本で、等級の付け方は寺ごとに違います。ここでの等級は寺の籤紙の等級ではなく、Fortunautが番号ごとに決めた参考等級です。','在观音菩萨前摇签筒落下的签号。观音灵签共100签，各庙等级标注不一；此处等级是 Fortunaut 为每个签号设定的参考等级，并非庙中签纸上的等级。'))}</p>`}
@@ -3123,7 +3152,7 @@ const I18N={};
       extra=`<p>${e[0]==='土'?'屬土利年 · 四方皆宜':`屬${e[0]}利${e[1]} · 宜其${e[2]}方`}${LANG==='zh'?'':` <small class="nat-tr">(${esc(T(e[0]==='土'?NM('흙 기운, 한 해 내내 이롭고 어느 방향이든 좋아요','earth; favours the whole year; every direction is good','土の気、一年中利あり、四方みな吉'):NM(`${{'金':'쇠','木':'나무','水':'물','火':'불'}[e[0]]} 기운, ${{'秋':'가을','春':'봄','冬':'겨울','夏':'여름'}[e[1]]}에 이롭고 ${{'西':'서쪽','東':'동쪽','北':'북쪽','南':'남쪽'}[e[2]]}이 좋아요`,`${{'金':'metal','木':'wood','水':'water','火':'fire'}[e[0]]}; favours ${{'秋':'autumn','春':'spring','冬':'winter','夏':'summer'}[e[1]]}; good direction ${{'西':'west','東':'east','北':'north','南':'south'}[e[2]]}`,`${e[0]}の気、${e[1]}に利あり、${e[2]}が吉`)))})</small>`}</p><p>${T(NM(`사원에서는 신께 이름·생년월일·주소와 묻는 일을 아뢴 뒤, 척교를 던져 첨을 뽑아도 되는지 묻거나 뽑은 첨이 맞는지 확인해요(사원마다 달라요). 보통 성교가 세 번 연달아 나와야 해요. 오늘은 ${th}번 던져 세 번 연속 성교가 나왔어요.`,`At the temple you tell the deity your name, birth date, address and question, then throw the moon blocks either to ask permission to draw or to confirm the lot you drew (temples differ), usually needing three holy answers in a row. Today it took ${th} throws to get three in a row.`,`廟では神に名前・生年月日・住所と願い事を告げてから、ポエを投げて籤を引いてよいかを伺うか、引いた籤でよいかを確かめます（廟によって異なります）。ふつう聖筊が三回続けて出る必要があります。今日は${th}回投げて三回連続の聖筊が出ました。`,`在庙里先向神明禀明姓名、生辰、地址与所问之事，再掷筊请示可否抽签，或确认所抽之签（各庙做法不同），一般须连得三个圣筊。今天掷了${th}次才连得三个圣筊。`))}</p><p class="r-note">${T(NM('육십갑자첨 첨지에는 보통 상·중·하 등급이 없어요. 여기 등급은 Fortunaut가 첨마다 정해 둔 참고 등급이에요.','Sixty-lot slips usually carry no upper, middle or lower grade; the grade here is Fortunaut’s fixed reference grade for each lot.','六十甲子籤の籤紙にはふつう上・中・下の等級がありません。ここでの等級はFortunautが籤ごとに決めた参考等級です。','六十甲子签的签纸一般不标上、中、下；此处等级是 Fortunaut 为每支签设定的参考等级。'))}</p>`}
     else{head=`Xăm Quan Âm · ${T(NM('제','No.','第','第'))} ${n}`;big=nat(`Quẻ số ${n} · ${gn}`,'vi',T([NM('상상 · 아주 좋음','upper-upper: excellent','上上','上上'),NM('상길 · 좋음','upper: good','上吉','上吉'),NM('중평 · 보통','middle: fair','中平','中平'),NM('하 · 조심','lower: take care','下','下'),NM('하하 · 매우 조심','lower-lower: great care','下下','下下')][g]));
       extra=`<p>${T(NM('사원에서 산가지 통(ống xăm)을 흔들어 하나가 떨어지면, 반달 나무(keo) 두 쪽을 던져 음·양이 한 쪽씩 나와야 ‘신이 허락했다’고 봐요. 뗏(설) 첫 참배 때 가장 많이 해요.','At the pagoda you shake the stick cylinder (ống xăm) until one falls, then toss two keo blocks; one yin and one yang means the deity agrees. It is most common on the first pagoda visit of Tết.','寺で籤筒（オンサム）を振って1本落ち、2枚のケオを投げて陰陽が一つずつ出れば「神が認めた」とします。テトの初詣に最も多く行われます。','在寺庙摇签筒落下一支后，再掷两片筊（keo），一阴一阳即神明应允。越南春节初次礼佛时最常见。'))}</p><p>Keo: ⚊ ⚋ ✓</p>`}
-    return card(head,big,'',box(T(NM('항목별','By topic','項目別','各项')),`<ul class="klist2">${rows}</ul>`)+box(T(UI.why),extra+`<p class="r-note">${T(NM('원래 사원의 시구는 싣지 않았고, 등급과 항목의 구성만 각 전통을 따랐어요.','The original temple poems are not reproduced; only the grades and topic layout follow each tradition.','元の籤詩は載せず、等級と項目の構成だけ各伝統に従いました。','未收录原签诗，仅等级与项目结构依各传统。'))}</p><p class="r-note">${T(UI.again)}</p>`),o)}
+    return card(head,big,'',box(T(NM('항목별','By topic','項目別','各项')),`<ul class="klist2 kled">${rows}</ul>`)+box(T(UI.why),extra+`<p class="r-note">${T(NM('원래 사원의 시구는 싣지 않았고, 등급과 항목의 구성만 각 전통을 따랐어요.','The original temple poems are not reproduced; only the grades and topic layout follow each tradition.','元の籤詩は載せず、等級と項目の構成だけ各伝統に従いました。','未收录原签诗，仅等级与项目结构依各传统。'))}</p><p class="r-note">${T(UI.again)}</p>`),o)}
   const lotLine=id=>i=>i<5?QL[i][0]+' · '+T(QL[i][1]).split('.')[0]:(()=>{const n=i-100,L0=LOTS[id],g=lotGrade(id,n);return (id==='qiuqian'?`第${CNN(n)}签`:id==='twqian'?GZ60[n-1]+'籤':`Quẻ ${n}`)+' · '+L0.grades[g][0]})();
   function qianRun(id,c,label){const {i}=drawDaily(id,100),n=i+1;let acc=0,lv=0;const t=(n-1)%11;for(let k=0;k<5;k++){acc+=QW[k];if(t<acc){lv=k;break}}
     const q=QL[lv],o=wOut(id,lv,{love:q[2]+(n%3-1)*4,wealth:q[2]+(n%5-2)*2,career:q[2],health:q[2]+(n%2?2:-2)},[['l0','dg6','el1'],['l0','g4','el2'],['l1','el2','g3'],['l2','dg1','el4'],['l2','dg8','el2']][lv]);saveRes(c,id,o);
@@ -3190,7 +3219,7 @@ const I18N={};
     src:[['Wikipedia: O-mikuji','https://en.wikipedia.org/wiki/O-mikuji']],
     run(){const {i}=drawDaily('omikuji',100);let acc=0,lv=0;for(let k=0;k<6;k++){acc+=OMIW[k];if(i<acc){lv=k;break}}const m=OMI[lv],tier=lv<=1?0:lv<=3?1:2,ts=OMIK.map((r,j)=>{const x=hh(i,j+3)%10;let t=tier+(x<2?-1:x>7?1:0);if(lv===0)t=Math.min(t,tier);if(lv===5)t=Math.max(t,tier);return Math.max(0,Math.min(2,t))});
       const sc=(t,j)=>[m[2]+6,m[2]-4,m[2]-14][t]+((hh(i,40+j)%11)-5),o=wOut('omikuji',lv,{love:(sc(ts[7],7)+sc(ts[10],10))/2,wealth:sc(ts[4],4),career:sc(ts[5],5),health:sc(ts[9],9),personality:sc(ts[0],0)},[['l0','dg6','el1'],['l0','g4','el0'],['l1','el2','g3'],['l1','g1','el2'],['l2','el0','dg3'],['l2','dg1','dg10']][lv]);saveRes('JPN','omikuji',o);
-      return card(T(NM('오늘의 오미쿠지','Today’s omikuji','今日のおみくじ','今日御神签')),`${m[0]} <small>${T(m[1])}</small>`,'',box(T(NM('항목별','By topic','項目別','各项')),`<ul class="klist2">${OMIK.map((r,j)=>`<li><b>${LANG==='ja'?r[0]:nat(r[0],'ja',T(P4(r[2])))}</b> ${T(P4(r[3+ts[j]]))}</li>`).join('')}</ul><p class="r-note">${T(NM('실제 오미쿠지처럼 항목마다 운이 조금씩 달라요. 나쁜 점괘는 경내 나뭇가지에 묶고 오는 풍습이 있어요.','As with real omikuji, each topic can differ a little. Bad slips are traditionally tied to a branch at the shrine.','本物のおみくじのように項目ごとに運が少しずつ違います。悪いおみくじは境内の木に結ぶ習わしがあります。','和真正的御神签一样，各项运势略有不同。抽到坏签，习俗上会系在神社树枝上。'))}</p><p class="r-note">${T(UI.again)}</p>`),o)},
+      return card(T(NM('오늘의 오미쿠지','Today’s omikuji','今日のおみくじ','今日御神签')),`${m[0]} <small>${T(m[1])}</small>`,'',box(T(NM('항목별','By topic','項目別','各项')),`<ul class="klist2 kled">${OMIK.map((r,j)=>`<li><b>${LANG==='ja'?r[0]:nat(r[0],'ja',T(P4(r[2])))}</b><span>${T(P4(r[3+ts[j]]))}</span></li>`).join('')}</ul><p class="r-note">${T(NM('실제 오미쿠지처럼 항목마다 운이 조금씩 달라요. 나쁜 점괘는 경내 나뭇가지에 묶고 오는 풍습이 있어요.','As with real omikuji, each topic can differ a little. Bad slips are traditionally tied to a branch at the shrine.','本物のおみくじのように項目ごとに運が少しずつ違います。悪いおみくじは境内の木に結ぶ習わしがあります。','和真正的御神签一样，各项运势略有不同。抽到坏签，习俗上会系在神社树枝上。'))}</p><p class="r-note">${T(UI.again)}</p>`),o)},
     line:i=>OMI[i][0]+' · '+T(OMI[i][1])};
   const KY=[['一白水星',NM('물의 별. 유연하고 속이 깊어요.','Water star: flexible and deep.','水の星。柔軟で奥深い人です。','水之星，灵活而深沉。'),[6,2,2,2,4]],['二黒土星',NM('대지의 별. 성실하게 키워 내요.','Earth star: diligent and nurturing.','大地の星。誠実に育てる人です。','大地之星，踏实善育。'),[2,6,2,4,0]],['三碧木星',NM('우레의 별. 밝고 행동이 빨라요.','Thunder star: bright and quick to act.','雷の星。明るく行動が速いです。','雷之星，开朗行动快。'),[2,0,6,2,6]],['四緑木星',NM('바람의 별. 사교적이고 신뢰를 얻어요.','Wind star: sociable and trusted.','風の星。社交的で信頼されます。','风之星，善交际、受信赖。'),[6,2,4,0,4]],['五黄土星',NM('제왕의 별. 강한 의지와 존재감이 있어요.','Emperor star: strong will and presence.','帝王の星。強い意志と存在感があります。','帝王之星，意志坚强、存在感强。'),[-2,4,8,0,8]],['六白金星',NM('하늘의 별. 책임감과 자존심이 강해요.','Heaven star: responsible and proud.','天の星。責任感とプライドが強いです。','天之星，责任感与自尊心强。'),[0,4,8,2,4]],['七赤金星',NM('연못의 별. 말솜씨와 즐거움을 알아요.','Lake star: charming talker who enjoys life.','沢の星。話上手で人生を楽しみます。','泽之星，能言善道、懂得享受。'),[6,4,0,0,4]],['八白土星',NM('산의 별. 변화 속에서 기회를 잡아요.','Mountain star: seizes chances in change.','山の星。変化の中でチャンスをつかみます。','山之星，善于在变化中把握机会。'),[0,6,4,4,2]],['九紫火星',NM('불의 별. 화려하고 직감이 뛰어나요.','Fire star: brilliant and intuitive.','火の星。華やかで直感が鋭いです。','火之星，光彩夺目、直觉敏锐。'),[6,0,4,0,8]]];
   const KYR=[NM('일백수성','One White Water','一白水星','一白水星'),NM('이흑토성','Two Black Earth','二黒土星','二黑土星'),NM('삼벽목성','Three Jade Wood','三碧木星','三碧木星'),NM('사록목성','Four Green Wood','四緑木星','四绿木星'),NM('오황토성','Five Yellow Earth','五黄土星','五黄土星'),NM('육백금성','Six White Metal','六白金星','六白金星'),NM('칠적금성','Seven Red Metal','七赤金星','七赤金星'),NM('팔백토성','Eight White Earth','八白土星','八白土星'),NM('구자화성','Nine Purple Fire','九紫火星','九紫火星')];
@@ -3507,7 +3536,7 @@ const I18N={};
     run(){const p=birthInput(BIRTH),r=SAJU.compute(p),y=r.solar.y-(r.P.year.z!==zhiOfYear(r.solar.y)?1:0),n=red(y%100),post=y>=2000,g0=BIRTH&&BIRTH.gender;
       const kOf=male=>{let k=male?((post?9:10)-n):(n+(post?6:5));k=red(((k%9)+9)%9||9);return k===5?(male?2:8):k};
       const DN={N:'북|north|北|北',NE:'북동|north-east|北東|东北',E:'동|east|東|东',SE:'남동|south-east|南東|东南',S:'남|south|南|南',SW:'남서|south-west|南西|西南',W:'서|west|西|西',NW:'북서|north-west|北西|西北'},lab=[NM('생기 · 재물·성공','Sheng Qi · success','生気・成功','生气 · 成功'),NM('천의 · 건강','Tian Yi · health','天医・健康','天医 · 健康'),NM('연년 · 관계·사랑','Yan Nian · relationships','延年・人間関係','延年 · 人缘'),NM('복위 · 안정','Fu Wei · stability','伏位・安定','伏位 · 稳定')];
-      const dirs=k=>`<ul class="klist2">${KGOOD[k].split(',').map((d,j)=>`<li><b>${T(lab[j])}</b> ${T(P4(DN[d]))}</li>`).join('')}</ul>`,grp=k=>T([1,3,4,9].includes(k)?NM('동사명 · 동쪽 그룹','East group','東四命','东四命'):NM('서사명 · 서쪽 그룹','West group','西四命','西四命'));
+      const dirs=k=>`<ul class="klist2 kled">${KGOOD[k].split(',').map((d,j)=>`<li><b>${T(lab[j])}</b><span>${T(P4(DN[d]))}</span></li>`).join('')}</ul>`,grp=k=>T([1,3,4,9].includes(k)?NM('동사명 · 동쪽 그룹','East group','東四命','东四命'):NM('서사명 · 서쪽 그룹','West group','西四命','西四命'));
       const ks=g0?[kOf(g0==='m')]:[kOf(true),kOf(false)],k=ks[0],KB={1:[2,0,4,2,6],2:[4,2,0,6,4],3:[0,2,8,2,4],4:[2,8,4,0,2],6:[0,4,8,2,4],7:[8,4,0,2,4],8:[2,6,2,6,2],9:[6,2,6,0,6]},o=wOut('kua',k-1,biasS(60,KB[k]),['el2','dg6','l1']);saveRes('PHL','kua',o);
       const so=birthSolar(BIRTH),kY=(yy,male)=>{const nn=red(yy%100),ps=yy>=2000;let q=male?((ps?9:10)-nn):(nn+(ps?6:5));q=red(((q%9)+9)%9||9);return q===5?(male?2:8):q},kS=yy=>g0?'Kua '+kY(yy,g0==='m'):`♂ ${kY(yy,true)} · ♀ ${kY(yy,false)}`;let lcN='';
       if(!BIRTH.time&&so.m===2)try{const lj=Solar.fromYmd(so.y,6,1).getLunar().getJieQiTable()['立春'],z=placeTZ(BIRTH.place||defaultPlace(),so.y,2,so.d,'12:00').tz,u=new Date(Date.UTC(lj.getYear(),lj.getMonth()-1,lj.getDay(),lj.getHour(),lj.getMinute())-8*36e5+z*6e4);
