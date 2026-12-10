@@ -1507,6 +1507,10 @@ table.saju tbody tr:last-child th,table.saju tbody tr:last-child td{border-botto
 .flow.res::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(58px + env(safe-area-inset-top,0px));background:var(--paper-bg,#f4f1ea);border-bottom:1px solid var(--rule,#e3d6b8);pointer-events:none}
 .flow.res .back{width:38px;height:38px;top:calc(10px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));border:1px solid var(--rule,#e3d6b8);border-radius:6px;background:var(--paper,#fffcf3);color:var(--fn-navy,#1d2b4f)}
 .flow.res .back:hover{background:#f1e2c2}
+/* entry steps (on the photo): the same back button as every other view */
+.flow .back{width:38px;height:38px;top:calc(10px + env(safe-area-inset-top,0px));left:max(10px,env(safe-area-inset-left,0px));border:1px solid var(--rule,#e3d6b8);border-radius:6px;background:var(--paper,#fffcf3);color:var(--fn-navy,#1d2b4f);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.flow .back:hover{background:#f1e2c2}
+.flow.res .back{box-shadow:none}
 /* night:start */
 :root.fn-night body{background:#161616;color:#ededed}
 :root.fn-night{--brand:#d5c3a9;--backdrop:#1f1d22;--bg:#161616;--fg:#e1dfe5;--muted:#b8b6bd;--line:#38343e;--nav:#161616;--field:#1a191d;--seal:#d8a19e;--gold:#3c3423;--gold-2:#c99a52;--cream:#2b2618;--cream-fg:#e2c2c2}
@@ -2434,6 +2438,9 @@ table.saju tbody tr:last-child th,table.saju tbody tr:last-child td{border-botto
 :root.fn-night .flow.res::before{background:var(--paper-bg,#211f1a);border-bottom:1px solid var(--rule,#504938)}
 :root.fn-night .flow.res .back{border:1px solid var(--rule,#504938);background:var(--paper,#211d10);color:var(--fn-navy,#c7cfe3)}
 :root.fn-night .flow.res .back:hover{background:#312c20}
+:root.fn-night .flow .back{border:1px solid var(--rule,#504938);background:var(--paper,#211d10);color:var(--fn-navy,#c7cfe3);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+:root.fn-night .flow .back:hover{background:#312c20}
+:root.fn-night .flow.res .back{box-shadow:none}
 :root.fn-night{color-scheme:dark}
 :root.fn-night .logo-full.logo-on-light{display:none}
 :root.fn-night .logo-full.logo-on-dark{display:block}
