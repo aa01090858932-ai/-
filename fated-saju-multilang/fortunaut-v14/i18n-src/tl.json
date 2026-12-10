@@ -1638,5 +1638,10 @@
  "Dark mode": "Madilim na tema",
  "Match device": "Gaya ng device",
  "Light": "Maliwanag",
- "Dark": "Madilim"
+ "Dark": "Madilim",
+ "Share with a friend for 1 more today": "I-share sa kaibigan, 1 pa ngayong araw",
+ "Thanks for sharing! You get 1 more reading today. Tap the fortune again to open it.": "Salamat sa pag-share! May 1 pang basa ka ngayong araw. I-tap ulit ang kapalaran para buksan.",
+ "You’ve already got today’s share bonus": "Nakuha mo na ang share bonus ngayong araw",
+ "{n} free readings a day, and reopening one is free. Share with a friend for +1 a day, or get +1 by visiting all 7 days or inviting a friend. Need more? Buy a pass.": "{n} libreng basa bawat araw, libre ang pagbukas ulit. I-share sa kaibigan para sa +1 bawat araw, o +1 kapag bumisita nang 7 araw o nag-imbita ng kaibigan. Gusto pa? Bumili ng pass.",
+ "You’ve used today’s free limit. But share with a friend and you get 1 more today.": "Naubos mo na ang libreng limit ngayong araw. Pero i-share sa kaibigan at may 1 ka pa ngayong araw."
 }

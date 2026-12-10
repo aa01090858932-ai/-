@@ -1550,6 +1550,11 @@ html[lang="my"] .step.form .field{padding:5px 0 3px}
 html[lang="my"] .step.form .gbtn{height:40px}
 html[lang="my"] .step.form .cta{margin-top:6px}
 }
+
+/* paywall share +1 (2026-12-10) */
+.pw-ways li.pw-sh{background:#f1e2c2}
+.pw-ways li.pw-sh .pw-inv{color:#a0322a}
+.pw-ways li.pw-sh-done{color:#8a7f66;font-size:13px}
 /* night:start */
 :root.fn-night body{background:#161616;color:#ededed}
 :root.fn-night{--brand:#d5c3a9;--backdrop:#1f1d22;--bg:#161616;--fg:#e1dfe5;--muted:#b8b6bd;--line:#38343e;--nav:#161616;--field:#1a191d;--seal:#d8a19e;--gold:#3c3423;--gold-2:#c99a52;--cream:#2b2618;--cream-fg:#e2c2c2}
@@ -2481,6 +2486,9 @@ html[lang="my"] .step.form .cta{margin-top:6px}
 :root.fn-night .flow .back:hover{background:#312c20}
 :root.fn-night .flow.res .back{box-shadow:none}
 :root.fn-night .hint.fold::after{border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+:root.fn-night .pw-ways li.pw-sh{background:#312c20}
+:root.fn-night .pw-ways li.pw-sh .pw-inv{color:#daa9a6}
+:root.fn-night .pw-ways li.pw-sh-done{color:#bfbab0}
 :root.fn-night .flow .opt input{border:2px solid rgba(255,255,255,.75);background:none}
 :root.fn-night .flow .opt input:checked{background:#fff;border-color:#fff}
 :root.fn-night .flow .opt input:checked::after{border:2px solid #1a1418;border-top:0;border-right:0}
@@ -5065,17 +5073,17 @@ const I18N={};
      After that, more readings are paid; payment is not connected yet (pre-launch), so the buy button only says so.
      The count lives on this device; once payments open, the server must check it too. */
   const FREE_DAY=3,CRK='fn-credits';/* owner confirmed 3 (2026-12-08); the number is also written in AT.free and the FAQ answer */
-  let CR={day:'',used:[],bonus:0,weeks:[],got:{w:0,r:0}};
+  let CR={day:'',used:[],bonus:0,weeks:[],sd:'',got:{w:0,r:0,s:0}};
   try{const v=JSON.parse(localStorage.getItem(CRK)||'null');if(v&&typeof v==='object')CR={...CR,...v,got:{...CR.got,...(v.got||{})}}}catch(e){}
   const crSave=()=>{try{localStorage.setItem(CRK,JSON.stringify(CR))}catch(e){}};
   const BM={t:NM('오늘의 운세 이용권','Today’s readings','今日の占い回数','今日占卜次数','ယနေ့ ကြည့်ခွင့်'),
     left:NM('무료 {n}회 남음','{n} free left','無料あと{n}回','还剩{n}次免费','အခမဲ့ {n} ကြိမ် ကျန်'),
     bonus:NM('보너스 {n}회','{n} bonus','ボーナス{n}回','奖励{n}次','ဘောနပ်စ် {n} ကြိမ်'),
-    rules:NM('매일 {n}번 무료, 같은 운세는 다시 봐도 그대로예요. 일주일 매일 오거나 친구를 초대하면 1번 더, 그 이상은 이용권으로 볼 수 있어요.',
-      '{n} free readings a day, and reopening one is free. Visit all 7 days or invite a friend for +1. Need more? Buy a pass.',
-      '毎日{n}回無料、同じ占いは何度見ても回数は減りません。7日間毎日来るか友だちを招待すると+1回、それ以上は利用券で。',
-      '每天免费{n}次，同一种占卜重看不扣次数。连续来访7天或邀请好友各+1次，更多可购买次数。',
-      'တစ်ရက် {n} ကြိမ် အခမဲ့၊ အတူတူ ပြန်ကြည့်ရင် မလျော့ပါ။ ၇ ရက်လုံး လာရင် သို့မဟုတ် သူငယ်ချင်း ဖိတ်ရင် +၁ ကြိမ်၊ ပိုကြည့်ချင်ရင် ကြည့်ခွင့် ဝယ်ပါ။'),
+    rules:NM('매일 {n}번 무료, 같은 운세는 다시 봐도 그대로예요. 친구에게 공유하면 하루 1번 더, 일주일 매일 오거나 친구를 초대해도 1번 더, 그 이상은 이용권으로 볼 수 있어요.',
+      '{n} free readings a day, and reopening one is free. Share with a friend for +1 a day, or get +1 by visiting all 7 days or inviting a friend. Need more? Buy a pass.',
+      '毎日{n}回無料、同じ占いは何度見ても回数は減りません。友だちにシェアすると1日1回+1、7日間毎日来るか友だちを招待しても+1回、それ以上は利用券で。',
+      '每天免费{n}次，同一种占卜重看不扣次数。分享给朋友每天+1次，连续来访7天或邀请好友也各+1次，更多可购买次数。',
+      'တစ်ရက် {n} ကြိမ် အခမဲ့၊ အတူတူ ပြန်ကြည့်ရင် မလျော့ပါ။ သူငယ်ချင်းကို မျှဝေရင် တစ်ရက် +၁ ကြိမ်၊ ၇ ရက်လုံး လာရင် သို့မဟုတ် သူငယ်ချင်း ဖိတ်ရင်လည်း +၁ ကြိမ်၊ ပိုကြည့်ချင်ရင် ကြည့်ခွင့် ဝယ်ပါ။'),
     weekGot:NM('한 주 방문을 다 채웠어요! 보너스 운세 1회를 드려요.','You visited every day this week! Here’s 1 bonus reading.','1週間毎日来てくれました！ボーナスの占いを1回どうぞ。','这一周每天都来了！送你1次奖励占卜。','ဒီတစ်ပတ် နေ့တိုင်း လာခဲ့တယ်! ဘောနပ်စ် ၁ ကြိမ် ပေးပါတယ်။'),
     refGot:NM('초대한 친구 {n}명이 운세를 봤어요! 보너스 운세 {n}회를 드려요.','{n} friend(s) you invited did a fortune! Here’s {n} bonus reading(s).','招待した友だち{n}人が占いました！ボーナス{n}回をどうぞ。','你邀请的{n}位朋友看了占卜！送你{n}次奖励。','ဖိတ်ထားတဲ့ သူငယ်ချင်း {n} ယောက် ဗေဒင်ကြည့်ပြီ! ဘောနပ်စ် {n} ကြိမ် ပေးပါတယ်။'),
     useBonus:NM('보너스 1회를 썼어요 · {n}회 남음','Used 1 bonus reading · {n} left','ボーナスを1回使いました・残り{n}回','已使用1次奖励 · 剩余{n}次','ဘောနပ်စ် ၁ ကြိမ် သုံးပြီ · {n} ကြိမ် ကျန်'),
@@ -5083,6 +5091,10 @@ const I18N={};
     outS:NM('하루 {n}가지 운세까지 무료예요. 오늘 이미 본 운세는 계속 다시 볼 수 있어요.','Up to {n} different fortunes a day are free. The ones you’ve already opened today stay open.','1日{n}種類まで無料です。今日すでに見た占いは何度でも見られます。','每天最多免费看{n}种。今天已看过的占卜可以继续查看。','တစ်ရက် {n} မျိုးအထိ အခမဲ့ပါ။ ဒီနေ့ ကြည့်ပြီးသားတွေ ပြန်ကြည့်လို့ရပါတယ်။'),
     wTomorrow:NM('내일 다시 무료로 볼 수 있어요','Come back tomorrow for more free readings','明日また無料で見られます','明天可以再免费看','မနက်ဖြန် ပြန်ပြီး အခမဲ့ ကြည့်လို့ရမယ်'),
     wWeek:NM('방문 기록 한 주 채우기 ({n}/7일)','Fill a week in the visit log ({n}/7 days)','訪問の記録を1週間埋める（{n}/7日）','集满一周访问记录（{n}/7天）','လာရောက်မှု တစ်ပတ် ပြည့်အောင် ({n}/၇ ရက်)'),
+    outShare:NM('오늘 무료 한도를 다 썼어요. 하지만 친구에게 공유하면 오늘 1회를 더 볼 수 있어요.','You’ve used today’s free limit. But share with a friend and you get 1 more today.','今日の無料回数を使い切りました。でも友だちにシェアすると、今日もう1回見られます。','今天的免费次数已用完。不过分享给朋友，今天就能再看1次。','ဒီနေ့ အခမဲ့ အကြိမ်ရေ ကုန်ပါပြီ။ ဒါပေမဲ့ သူငယ်ချင်းကို မျှဝေရင် ဒီနေ့ နောက်ထပ် ၁ ကြိမ် ကြည့်နိုင်ပါတယ်။'),
+    wShare:NM('친구에게 공유하고 오늘 1회 더 보기','Share with a friend for 1 more today','友だちにシェアして今日もう1回','分享给朋友，今天再看1次','သူငယ်ချင်းကို မျှဝေပြီး ဒီနေ့ နောက်ထပ် ၁ ကြိမ်'),
+    shareGot:NM('공유해 줘서 고마워요! 오늘 1회를 더 드려요. 보고 싶던 운세를 다시 눌러 보세요.','Thanks for sharing! You get 1 more reading today. Tap the fortune again to open it.','シェアありがとう！今日もう1回どうぞ。見たい占いをもう一度タップしてください。','谢谢分享！今天再送你1次。请再点一次想看的占卜。','မျှဝေပေးလို့ ကျေးဇူးပါ! ဒီနေ့ နောက်ထပ် ၁ ကြိမ် ပေးပါတယ်။ ကြည့်ချင်တဲ့ ဗေဒင်ကို ထပ်နှိပ်ပါ။'),
+    shareUsed:NM('오늘 공유 보너스는 이미 받았어요','You’ve already got today’s share bonus','今日のシェア特典は受け取り済みです','今天的分享奖励已领取','ဒီနေ့ မျှဝေဘောနပ်စ် ရပြီးပြီ'),
     wInvite:NM('친구 초대하기','Invite a friend','友だちを招待','邀请朋友','သူငယ်ချင်း ဖိတ်မယ်'),
     buy:NM('이용권 사기','Buy readings','利用券を買う','购买次数','ကြည့်ခွင့် ဝယ်မယ်'),
     buySoon:NM('결제는 정식 출시 때 열려요. 지금은 내일 다시 무료로 볼 수 있어요.','Payment opens at launch. For now, more free readings come tomorrow.','お支払いは正式リリース時に始まります。今は明日また無料で見られます。','付费功能将在正式上线时开放。现在可以明天再免费看。','ငွေပေးချေမှုက တရားဝင် စတင်ချိန်မှာ ပွင့်မယ်။ အခု မနက်ဖြန် ပြန်ကြည့်ပါ။')};
@@ -5098,17 +5110,21 @@ const I18N={};
   function weekDays(){const v=new Set(visits()),lt=localToday(),now=new Date(lt.y,lt.m-1,lt.d),mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
     const ks=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`});return {mon:ks[0],n:ks.filter(k=>v.has(k)).length}}
   function weekBonus(){const w=weekDays();if(w.n<7||CR.weeks.includes(w.mon))return;CR.weeks=[...CR.weeks,w.mon].slice(-60);CR.bonus++;CR.got.w++;crSave();ev('bonus_week');setTimeout(()=>toast(T(BM.weekGot)),1200)}
+  function crToday(){const lt=localToday();return `${lt.y}-${pad(lt.m)}-${pad(lt.d)}`}
+  function shareBonus(){const k=crToday();if(CR.sd===k)return false;CR.sd=k;CR.bonus++;CR.got.s=(CR.got.s||0)+1;crSave();ev('bonus_share');return true}
   function creditHTML(){const f=crFree();
     return `<div class="crd"><p class="crd-t"><b>${esc(T(BM.t))}</b><span>${esc(fill(T(BM.left),f))}${CR.bonus?` · ${esc(fill(T(BM.bonus),CR.bonus))}`:''}</span></p>
       <p class="crd-s">${esc(fill(T(BM.rules),FREE_DAY))}</p></div>`}
   function paywall(){const w=document.createElement('div'),wk=weekDays().n;w.className='fn-cf shs-w';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
     w.innerHTML=`<div class="fn-cf-box shs pw"><div class="shs-h"><h3>${esc(T(BM.outT))}</h3><button type="button" class="shs-x" data-pwx aria-label="${esc(L.close||'Close')}">×</button></div>
-      <p class="ck-s">${esc(fill(T(BM.outS),FREE_DAY))}</p>
-      <ul class="pw-ways"><li>${ICO.moon} ${esc(T(BM.wTomorrow))}</li><li>${ICO.cal} ${esc(fill(T(BM.wWeek),wk))}</li><li><button type="button" class="pw-inv" data-pwinv>${ICO.invite} ${esc(T(BM.wInvite))} +1</button></li></ul>
+      <p class="ck-s">${esc(CR.sd!==crToday()?T(BM.outShare):fill(T(BM.outS),FREE_DAY))}</p>
+      <ul class="pw-ways">${CR.sd!==crToday()?`<li class="pw-sh"><button type="button" class="pw-inv" data-pwsh>${ICO.link} ${esc(T(BM.wShare))}</button></li>`:`<li class="pw-sh-done">${ICO.link} ${esc(T(BM.shareUsed))}</li>`}<li>${ICO.moon} ${esc(T(BM.wTomorrow))}</li><li>${ICO.cal} ${esc(fill(T(BM.wWeek),wk))}</li><li><button type="button" class="pw-inv" data-pwinv>${ICO.invite} ${esc(T(BM.wInvite))} +1</button></li></ul>
       <button type="button" class="cta pw-buy" data-pwbuy>${esc(T(BM.buy))}</button></div>`;
     document.body.appendChild(w);const close=()=>{w.remove();document.removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
     w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-pwx]')){close();return}
-      if(e.target.closest('[data-pwinv]')){close();inviteFriend();return}
+      /* both live in the share module's inner scope: reached through hooks it sets (the invite call here was failing with "not defined") */
+      if(e.target.closest('[data-pwsh]')){close();window.__fnShareBonus&&window.__fnShareBonus();return}
+      if(e.target.closest('[data-pwinv]')){close();window.__fnInvite&&window.__fnInvite();return}
       if(e.target.closest('[data-pwbuy]')){ev('buy_tap');toast(T(BM.buySoon))}})}
   /* referrals: the invite link carries the first 12 hex digits of the inviter's account id (?ref=…).
      The friend's device keeps it; once the friend is signed in and has done a fortune, the server records the pair (one inviter per friend).
@@ -6389,6 +6405,12 @@ const I18N={};
     demo:NM('초대 보너스는 계정 서버가 연결된 뒤부터 쌓여요. 지금은 링크만 보내요.','Invite bonuses start once the account server is connected. For now only the link is sent.','招待ボーナスはアカウントサーバーの接続後から貯まります。今はリンクだけ送ります。','邀请奖励将在账号服务器连接后开始累计，现在只发送链接。','ဖိတ်ခေါ်ဘောနပ်စ်က အကောင့်ဆာဗာ ချိတ်ပြီးမှ စမယ်။ အခု လင့်ခ်ပဲ ပို့မယ်။')
   }))[k]});
   async function shareLink(){const url=HOSTED?location.origin+'/?utm_source=tell_friend':'',txt=t(AT.tellText);ev('tell_friend');if(await sheetShare(txt,url))return;toast(await clip(url?txt+'\n'+url:txt)?t(SH.copied):L.toastCopyFail)}
+  /* paywall: share the app link once a day for +1 reading (2026-12-10). A cancelled system share still counts: it cannot be told apart everywhere. */
+  async function shareForBonus(){const code=myRef(),url=HOSTED?location.origin+'/?'+(code?'ref='+code+'&':'')+'utm_source=share_bonus':'',txt=t(SHX.invText);ev('share_bonus_tap');
+    let ok=await sheetShare(txt,url);if(!ok){ok=await clip(url?txt+'\n'+url:txt);if(ok)toast(t(SH.copied))}
+    if(!ok){toast(L.toastCopyFail);return}
+    if(shareBonus())setTimeout(()=>toast(T(BM.shareGot)),ok===true?900:0)}
+  window.__fnShareBonus=()=>shareForBonus();window.__fnInvite=()=>inviteFriend();
   async function inviteFriend(){const code=myRef();ev('invite_friend',{code:!!code});
     if(!code){toast(t(AUTH_CFG.mode==='live'?SHX.needLogin:SHX.demo));if(AUTH_CFG.mode==='live'&&!ACC){openLogin();return}}
     const url=HOSTED?location.origin+'/?'+(code?'ref='+code+'&':'')+'utm_source=invite':'',txt=t(SHX.invText);

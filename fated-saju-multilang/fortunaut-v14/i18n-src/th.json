@@ -1638,5 +1638,10 @@
  "Dark mode": "โหมดมืด",
  "Match device": "ตามเครื่อง",
  "Light": "สว่าง",
- "Dark": "มืด"
+ "Dark": "มืด",
+ "Share with a friend for 1 more today": "แชร์ให้เพื่อน รับเพิ่มอีก 1 ครั้งวันนี้",
+ "Thanks for sharing! You get 1 more reading today. Tap the fortune again to open it.": "ขอบคุณที่แชร์! วันนี้ได้ดูเพิ่มอีก 1 ครั้ง แตะดวงที่อยากดูอีกครั้งเพื่อเปิด",
+ "You’ve already got today’s share bonus": "รับโบนัสแชร์ของวันนี้แล้ว",
+ "{n} free readings a day, and reopening one is free. Share with a friend for +1 a day, or get +1 by visiting all 7 days or inviting a friend. Need more? Buy a pass.": "ดูฟรีวันละ {n} ครั้ง เปิดดูซ้ำไม่เสียสิทธิ์ แชร์ให้เพื่อนรับ +1 ต่อวัน หรือรับ +1 เมื่อเข้ามาครบ 7 วันหรือชวนเพื่อน อยากดูเพิ่ม? ซื้อบัตรผ่าน",
+ "You’ve used today’s free limit. But share with a friend and you get 1 more today.": "ใช้สิทธิ์ฟรีของวันนี้ครบแล้ว แต่ถ้าแชร์ให้เพื่อน วันนี้จะได้ดูเพิ่มอีก 1 ครั้ง"
 }

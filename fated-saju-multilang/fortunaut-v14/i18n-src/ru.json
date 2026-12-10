@@ -1643,5 +1643,10 @@
  "Dark mode": "Тёмная тема",
  "Match device": "Как на устройстве",
  "Light": "Светлая",
- "Dark": "Тёмная"
+ "Dark": "Тёмная",
+ "Share with a friend for 1 more today": "Поделитесь с другом — ещё 1 сегодня",
+ "Thanks for sharing! You get 1 more reading today. Tap the fortune again to open it.": "Спасибо, что поделились! Сегодня у вас ещё 1 гадание. Нажмите на гадание ещё раз, чтобы открыть его.",
+ "You’ve already got today’s share bonus": "Бонус за репост сегодня уже получен",
+ "{n} free readings a day, and reopening one is free. Share with a friend for +1 a day, or get +1 by visiting all 7 days or inviting a friend. Need more? Buy a pass.": "{n} бесплатных гадания в день, повторный просмотр бесплатен. Поделитесь с другом — +1 в день; ещё +1 за 7 дней подряд или приглашение друга. Нужно больше? Купите пропуск.",
+ "You’ve used today’s free limit. But share with a friend and you get 1 more today.": "Бесплатный лимит на сегодня исчерпан. Но поделитесь с другом — и получите ещё 1 сегодня."
 }

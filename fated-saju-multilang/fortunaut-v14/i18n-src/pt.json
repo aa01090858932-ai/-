@@ -1638,5 +1638,10 @@
  "Dark mode": "Modo escuro",
  "Match device": "Como o aparelho",
  "Light": "Claro",
- "Dark": "Escuro"
+ "Dark": "Escuro",
+ "Share with a friend for 1 more today": "Compartilhe com um amigo e ganhe mais 1 hoje",
+ "Thanks for sharing! You get 1 more reading today. Tap the fortune again to open it.": "Obrigado por compartilhar! Você ganhou mais 1 leitura hoje. Toque na leitura de novo para abri-la.",
+ "You’ve already got today’s share bonus": "Você já recebeu o bônus de hoje",
+ "{n} free readings a day, and reopening one is free. Share with a friend for +1 a day, or get +1 by visiting all 7 days or inviting a friend. Need more? Buy a pass.": "{n} leituras grátis por dia, e reabrir uma é grátis. Compartilhe com um amigo para +1 por dia, ou ganhe +1 visitando os 7 dias ou convidando um amigo. Quer mais? Compre um passe.",
+ "You’ve used today’s free limit. But share with a friend and you get 1 more today.": "Você usou o limite grátis de hoje. Mas compartilhe com um amigo e ganhe mais 1 hoje."
 }

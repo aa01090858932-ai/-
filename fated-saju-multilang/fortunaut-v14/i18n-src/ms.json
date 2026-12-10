@@ -1638,5 +1638,10 @@
  "Dark mode": "Mod gelap",
  "Match device": "Ikut peranti",
  "Light": "Cerah",
- "Dark": "Gelap"
+ "Dark": "Gelap",
+ "Share with a friend for 1 more today": "Kongsi dengan rakan, dapat 1 lagi hari ini",
+ "Thanks for sharing! You get 1 more reading today. Tap the fortune again to open it.": "Terima kasih kerana berkongsi! Anda dapat 1 bacaan lagi hari ini. Ketik bacaan itu sekali lagi untuk membukanya.",
+ "You’ve already got today’s share bonus": "Bonus kongsi hari ini sudah diterima",
+ "{n} free readings a day, and reopening one is free. Share with a friend for +1 a day, or get +1 by visiting all 7 days or inviting a friend. Need more? Buy a pass.": "{n} bacaan percuma sehari, buka semula adalah percuma. Kongsi dengan rakan untuk +1 sehari, atau dapat +1 dengan datang 7 hari berturut-turut atau menjemput rakan. Mahu lagi? Beli pas.",
+ "You’ve used today’s free limit. But share with a friend and you get 1 more today.": "Had percuma hari ini sudah habis. Tetapi kongsi dengan rakan dan anda dapat 1 lagi hari ini."
 }
