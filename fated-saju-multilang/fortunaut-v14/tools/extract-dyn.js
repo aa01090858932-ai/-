@@ -22,7 +22,7 @@ while ((m = re.exec(s))) {
   if (n2 > 0 && /[A-Za-z]{2}/.test(b.replace(/\{\d+\}/g, ''))) out_.set(b, n2);
 }
 // patterns for NM values that are functions (T() runs the English one and translates its output with xtr)
-["{0} fortunes {1}/{2} · {3} more for the stamp", "Opens after {0} more", "My {0} fortune · {1}\n“{2}”\n{3}"].forEach(x => out_.set(x, 1));
+["{0} fortunes {1}/{2}", "Opens after {0} more", "My {0} fortune · {1}\n“{2}”\n{3}"].forEach(x => out_.set(x, 1));
 const list = [...out_.keys()];
 fs.writeFileSync(out, JSON.stringify(list, null, 1));
 console.log('dynamic English templates:', list.length);

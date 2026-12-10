@@ -1,0 +1,35 @@
+{
+"fr": {
+"{0} fortunes {1}/{2}": "{0} : {1}/{2} lectures"
+},
+"de": {
+"{0} fortunes {1}/{2}": "{0}: {1}/{2} Deutungen"
+},
+"ru": {
+"{0} fortunes {1}/{2}": "{0}: гаданий {1}/{2}"
+},
+"es": {
+"{0} fortunes {1}/{2}": "Lecturas de {0}: {1}/{2}"
+},
+"it": {
+"{0} fortunes {1}/{2}": "{0}: {1}/{2} letture"
+},
+"pt": {
+"{0} fortunes {1}/{2}": "{0}: {1}/{2} leituras"
+},
+"id": {
+"{0} fortunes {1}/{2}": "Ramalan {0} {1}/{2}"
+},
+"ms": {
+"{0} fortunes {1}/{2}": "Ramalan {0} {1}/{2}"
+},
+"th": {
+"{0} fortunes {1}/{2}": "ดวง{0} {1}/{2}"
+},
+"tl": {
+"{0} fortunes {1}/{2}": "Mga hula ng {0} {1}/{2}"
+},
+"vi": {
+"{0} fortunes {1}/{2}": "Bói {0} {1}/{2}"
+}
+}

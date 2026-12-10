@@ -2593,7 +2593,7 @@ const I18N={};
   function cpt(){return CPT_||(CPT_={t:NM('나라별 도장 모으기','Stamps by country','国別スタンプ','各国印章','နိုင်ငံအလိုက် တံဆိပ်'),
     h:NM('나라마다 운세 2~3개를 보면 도장 1개 (필요한 수는 칸마다 보여요)','2–3 fortunes from a country = 1 stamp (each box shows how many)','国ごとに占い2〜3つでスタンプ1つ（必要な数は各マスに表示）','每个国家/地区体验2～3种占卜＝1枚印章（所需数量见各格）','နိုင်ငံအလိုက် ဗေဒင် ၂–၃ မျိုး = တံဆိပ် ၁ ခု (လိုတဲ့ အရေအတွက်ကို အကွက်တိုင်းမှာ ပြထားတယ်)'),
     got:NM('도장 받음','Stamped','スタンプ獲得','已盖章','တံဆိပ်ရပြီ'),
-    toast:NM((c,n,t)=>`${c} 운세 ${n}/${t} · 도장까지 ${t-n}개 남았어요`,(c,n,t)=>`${c} fortunes ${n}/${t} · ${t-n} more for the stamp`,(c,n,t)=>`${c}の占い ${n}/${t}・スタンプまであと${t-n}つ`,(c,n,t)=>`${c}占卜 ${n}/${t} · 再体验${t-n}种即可盖章`,(c,n,t)=>`${c} ဗေဒင် ${n}/${t} · တံဆိပ်ရဖို့ ${t-n} ခု ကျန်`)})}
+    toast:NM((c,n,t)=>`${c} 운세 ${n}/${t}`,(c,n,t)=>`${c} fortunes ${n}/${t}`,(c,n,t)=>`${c}の占い ${n}/${t}`,(c,n,t)=>`${c}占卜 ${n}/${t}`,(c,n,t)=>`${c} ဗေဒင် ${n}/${t}`)})}
   function renderCProg(){const el=$('#cprog');if(!el)return;
     el.innerHTML=`<p class="prog-t">${T(CPT.t)} <b>${VISITED.length}</b> / ${STAMPS.length}</p><p class="prog-h">${T(CPT.h)}</p><div class="cgrid">${STAMPS.map(st=>{const c=st.id,n=Math.min(cDone(c).length,cNeed(c)),need=cNeed(c),ok=VISITED.includes(c);
       return `<button type="button" class="cpc${ok?' done':''}" data-st="${c}"><span class="cpc-n">${esc((L.kf.cty[c]||{}).n||c)}</span><span class="cpc-c">${ok?'✓ '+T(CPT.got):n+' / '+need}</span><i><em style="width:${(n/need*100).toFixed(0)}%"></em></i></button>`}).join('')}</div>`}
