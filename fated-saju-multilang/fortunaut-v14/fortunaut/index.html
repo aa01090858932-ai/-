@@ -1555,6 +1555,9 @@ html[lang="my"] .step.form .cta{margin-top:6px}
 .pw-ways li.pw-sh{background:#f1e2c2}
 .pw-ways li.pw-sh .pw-inv{color:#a0322a}
 .pw-ways li.pw-sh-done{color:#8a7f66;font-size:13px}
+
+/* paywall on short phones: the sheet grows to its content (was capped at 62vh, which pushed the buy button off a 375x667 screen) */
+.fn-cf-box.shs.pw{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);min-height:0}
 /* night:start */
 :root.fn-night body{background:#161616;color:#ededed}
 :root.fn-night{--brand:#d5c3a9;--backdrop:#1f1d22;--bg:#161616;--fg:#e1dfe5;--muted:#b8b6bd;--line:#38343e;--nav:#161616;--field:#1a191d;--seal:#d8a19e;--gold:#3c3423;--gold-2:#c99a52;--cream:#2b2618;--cream-fg:#e2c2c2}
