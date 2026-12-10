@@ -182,6 +182,9 @@ def decls(body):
 
 
 EXTRA = '''
+:root.fn-night .flow .opt input{border:2px solid rgba(255,255,255,.75);background:none}
+:root.fn-night .flow .opt input:checked{background:#fff;border-color:#fff}
+:root.fn-night .flow .opt input:checked::after{border:2px solid #1a1418;border-top:0;border-right:0}
 :root.fn-night{color-scheme:dark}
 :root.fn-night .logo-full.logo-on-light{display:none}
 :root.fn-night .logo-full.logo-on-dark{display:block}
