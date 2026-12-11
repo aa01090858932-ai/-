@@ -1,3 +1,0 @@
-[
- {"id":"wire-es-pt-id-it-tl","find":"<script src=\"i18n/x-ru.js\"></script>\n","replace":"<script src=\"i18n/x-ru.js\"></script>\n<script src=\"i18n/es.js\"></script>\n<script src=\"i18n/x-es.js\"></script>\n<script src=\"i18n/pt.js\"></script>\n<script src=\"i18n/x-pt.js\"></script>\n<script src=\"i18n/it.js\"></script>\n<script src=\"i18n/x-it.js\"></script>\n<script src=\"i18n/vi.js\"></script>\n<script src=\"i18n/x-vi.js\"></script>\n<script src=\"i18n/id.js\"></script>\n<script src=\"i18n/x-id.js\"></script>\n<script src=\"i18n/ms.js\"></script>\n<script src=\"i18n/x-ms.js\"></script>\n<script src=\"i18n/tl.js\"></script>\n<script src=\"i18n/x-tl.js\"></script>\n"}
-]

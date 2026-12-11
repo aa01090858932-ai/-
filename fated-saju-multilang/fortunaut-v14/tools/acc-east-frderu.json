@@ -1,5 +1,0 @@
-[
- {"id":"ACC-E6-dang-fr","file":"i18n/fr.js","find":"on compte année → mois lunaire → jour → heure)","replace":"on compte année (à partir du Nouvel An lunaire, pas d’Ipchun) → mois lunaire → jour → heure)"},
- {"id":"ACC-E6-dang-de","file":"i18n/de.js","find":"gezählt wird Jahr → Mondmonat → Tag → Stunde)","replace":"gezählt wird Jahr (ab dem Mondneujahr, nicht ab Ipchun) → Mondmonat → Tag → Stunde)"},
- {"id":"ACC-E6-dang-ru","file":"i18n/ru.js","find":"отсчёт: год → лунный месяц → день → час)","replace":"отсчёт: год (с Лунного Нового года, а не с Ипчхуна) → лунный месяц → день → час)"}
-]

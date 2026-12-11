@@ -1,3 +1,0 @@
-[
- {"id":"L-menu","find":".lang-menu button[aria-checked=\"true\"]{font-weight:700}","replace":".lang-menu button[aria-checked=\"true\"]{font-weight:700}\n/* one line per language: name and tag never wrap; Burmese gets the line height its stacked marks need */\n.lang-menu{min-width:208px}.lang-menu button>span{display:flex;align-items:center;gap:6px;white-space:nowrap;line-height:1.7}.lang-menu button>span .lpart{margin-left:0}\n.lang-menu [lang=\"my\"] span{line-height:2.1}"}
-]
