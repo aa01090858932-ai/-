@@ -183,6 +183,7 @@ def decls(body):
 
 EXTRA = '''
 :root.fn-night .pw h3{color:#e2c2c2}
+:root.fn-night .my-mini:not(.pri){color:#e2c2c2}
 :root.fn-night .pw-ways li.pw-sh{background:#4a3b22;box-shadow:inset 0 0 0 1px #7a6236}
 :root.fn-night .pw-ways li.pw-sh .pw-inv,:root.fn-night .pw-ways li.pw-sh .ico{color:#f6d9b8}
 :root.fn-night .flow .opt input{border:2px solid rgba(255,255,255,.75);background:none}
