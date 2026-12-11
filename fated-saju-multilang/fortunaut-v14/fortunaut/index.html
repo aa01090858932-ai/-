@@ -1558,6 +1558,9 @@ html[lang="my"] .step.form .cta{margin-top:6px}
 
 /* paywall on short phones: the sheet grows to its content (was capped at 62vh, which pushed the buy button off a 375x667 screen) */
 .fn-cf-box.shs.pw{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);min-height:0}
+
+/* Korean: wrap the limit popup's lines at spaces, not inside a word */
+html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 /* night:start */
 :root.fn-night body{background:#161616;color:#ededed}
 :root.fn-night{--brand:#d5c3a9;--backdrop:#1f1d22;--bg:#161616;--fg:#e1dfe5;--muted:#b8b6bd;--line:#38343e;--nav:#161616;--field:#1a191d;--seal:#d8a19e;--gold:#3c3423;--gold-2:#c99a52;--cream:#2b2618;--cream-fg:#e2c2c2}
@@ -2492,6 +2495,7 @@ html[lang="my"] .step.form .cta{margin-top:6px}
 :root.fn-night .pw-ways li.pw-sh{background:#312c20}
 :root.fn-night .pw-ways li.pw-sh .pw-inv{color:#daa9a6}
 :root.fn-night .pw-ways li.pw-sh-done{color:#bfbab0}
+:root.fn-night .pw h3{color:#e2c2c2}
 :root.fn-night .flow .opt input{border:2px solid rgba(255,255,255,.75);background:none}
 :root.fn-night .flow .opt input:checked{background:#fff;border-color:#fff}
 :root.fn-night .flow .opt input:checked::after{border:2px solid #1a1418;border-top:0;border-right:0}
