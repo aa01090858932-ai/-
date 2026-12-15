@@ -1,16 +1,17 @@
 """피팅룸 옷 천 검증 (Blender 스크립트, 2026-12-15)
 
 피팅룸의 '입혀 보기' 옷은 셰이더로 몸을 칠하고 여유만큼 띄운 근사다(천 시뮬레이션 아님, README '한계').
-이 스크립트는 같은 몸(GLB)에 진짜 천 시뮬레이션을 돌려, 가슴~밑단 높이별 '옷이 몸에서 떨어진 거리(cm)'를 잰다.
+이 스크립트는 같은 몸(STL 또는 GLB)에 진짜 천 시뮬레이션을 돌려, 가슴~밑단 높이별 '옷이 몸에서 떨어진 거리(cm)'를 잰다.
 앱이 계산한 여유(garmentShape)와 비교해 근사가 맞는지 확인하는 용도다.
 
 Blender MCP 단점 보완: AI에게 자유 모델링(execute_blender_code로 아무 코드)을 시키지 않고,
 이 검증된 스크립트만 정해진 인자로 부르게 한다 → 결과가 매번 같고, 파일 쓰기는 --out 폴더 하나뿐.
 
 실행 (MCP 없이도 됨):
-  blender -b -P fitroom_cloth_check.py -- --glb body.glb --chest 104 --length 70 --fabric cotton --out ./out
+  blender -b -P fitroom_cloth_check.py -- --body fitroom_body.stl --chest 104 --length 70 --fabric cotton --out ./out
   blender -b -P fitroom_cloth_check.py -- --demo --out ./out          # 몸 파일 없이 동작 확인
-몸 GLB: 피팅룸에서 개발자 콘솔에 `await __downloadBodyGLB()` (A자세 맨몸, 미터 단위)
+몸 파일: 피팅룸에서 개발자 콘솔에 `await __downloadBody()` → fitroom_body.stl (A자세 맨몸, 미터 단위, Y 위)
+  예전 GLB(`__downloadBodyGLB()`, 게시본 밖에서만 저장됨)도 --body 로 받는다
 """
 import argparse
 import json
@@ -38,7 +39,7 @@ LEVELS = {"가슴": 0.72, "명치": 0.67, "허리": 0.62, "배꼽 아래": 0.57,
 def parse(argv):
     argv = argv[argv.index("--") + 1:] if "--" in argv else []
     p = argparse.ArgumentParser(prog="fitroom_cloth_check")
-    p.add_argument("--glb", help="피팅룸에서 내려받은 몸 GLB")
+    p.add_argument("--body", "--glb", dest="body", help="피팅룸에서 내려받은 몸 파일 (.stl 또는 .glb)")
     p.add_argument("--demo", action="store_true", help="몸 파일 없이 단순한 마네킹으로 동작 확인")
     p.add_argument("--chest", type=float, default=104.0, help="옷 가슴 둘레 cm (사이즈표 가슴단면 × 2)")
     p.add_argument("--length", type=float, default=70.0, help="옷 총장 cm (어깨에서 밑단)")
@@ -47,8 +48,8 @@ def parse(argv):
     p.add_argument("--render", action="store_true", help="정면·옆 PNG도 저장 (Cycles, 느림)")
     p.add_argument("--out", required=True, help="결과 폴더 (이 폴더 밖에는 쓰지 않음)")
     a = p.parse_args(argv)
-    if not a.glb and not a.demo:
-        p.error("--glb 또는 --demo 가 필요해요")
+    if not a.body and not a.demo:
+        p.error("--body 또는 --demo 가 필요해요")
     if not (60 <= a.chest <= 200 and 30 <= a.length <= 130):
         p.error("가슴 60~200cm, 총장 30~130cm 안에서 넣어 주세요")
     return a
@@ -82,12 +83,17 @@ def demo_body():
 
 def load_body(path):
     path = os.path.abspath(path)
-    if not path.lower().endswith((".glb", ".gltf")) or not os.path.isfile(path):
-        raise SystemExit(f"GLB 파일이 아니거나 없어요: {path}")
-    bpy.ops.import_scene.gltf(filepath=path)
+    ext = os.path.splitext(path)[1].lower()
+    if ext not in (".stl", ".glb", ".gltf") or not os.path.isfile(path):
+        raise SystemExit(f"STL·GLB 파일이 아니거나 없어요: {path}")
+    if ext == ".stl":
+        # 피팅룸 STL은 GLB와 같은 좌표(Y 위, 앞 +Z): glTF 가져오기와 같은 축 변환으로 Blender(Z 위)에 세운다
+        bpy.ops.wm.stl_import(filepath=path, forward_axis="NEGATIVE_Z", up_axis="Y")
+    else:
+        bpy.ops.import_scene.gltf(filepath=path)
     meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
     if not meshes:
-        raise SystemExit("GLB 안에 메시가 없어요")
+        raise SystemExit("몸 파일 안에 메시가 없어요")
     body = max(meshes, key=lambda o: len(o.data.vertices))
     bpy.context.view_layer.objects.active = body
     body.select_set(True)
@@ -265,12 +271,12 @@ def main():
     out_dir = os.path.abspath(a.out)
     os.makedirs(out_dir, exist_ok=True)
     clear()
-    body = demo_body() if a.demo else load_body(a.glb)
+    body = demo_body() if a.demo else load_body(a.body)
     pts = world_verts(body)
     zmin, zmax = min(p.z for p in pts), max(p.z for p in pts)
     height = zmax - zmin
     if not (1.2 < height < 2.3):
-        raise SystemExit(f"몸 높이가 {height:.2f}m 예요. 미터 단위 A자세 몸 GLB인지 확인해 주세요")
+        raise SystemExit(f"몸 높이가 {height:.2f}m 예요. 미터 단위 A자세 몸 파일(피팅룸에서 내려받은 STL·GLB)인지 확인해 주세요")
     if abs(zmin) > 0.01:  # 발바닥을 0에
         body.location.z -= zmin
         bpy.ops.object.transform_apply(location=True, rotation=False, scale=False)

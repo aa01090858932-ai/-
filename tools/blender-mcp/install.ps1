@@ -119,6 +119,6 @@ Write-Host @"
   2) Blender 켜기 → 콘솔에 "[fitroom-safe] 자동 저장 2분…" → N 키 → MCP for Blender 탭에서 서버 켜짐 확인
   3) Claude에게: "Blender 장면 정보 알려줘" (get_scene_info)
 천 검증(MCP 없이도 됨):
-  & "$blender" -b -P "$tools\fitroom_cloth_check.py" -- --glb "$env:USERPROFILE\Downloads\fitroom_body.glb" --chest 104 --length 70 --fabric cotton --out "$tools\out"
+  & "$blender" -b -P "$tools\fitroom_cloth_check.py" -- --body "$env:USERPROFILE\Downloads\fitroom_body.stl" --chest 104 --length 70 --fabric cotton --out "$tools\out"
 되돌리기: 바뀐 파일 옆 .bak 을 원래 이름으로, startup 폴더의 fitroom_safe_session.py 삭제.
 "@

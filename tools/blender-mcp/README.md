@@ -40,11 +40,11 @@ bash install.sh
 
 ## 천 검증 (옷 근사가 맞는지)
 
-1. 피팅룸에서 아바타를 만든 뒤 개발자 콘솔(F12)에 `await __downloadBodyGLB()` → `fitroom_body.glb`(A자세 맨몸, 미터) 저장
+1. 피팅룸에서 아바타를 만든 뒤 개발자 콘솔(F12)에 `await __downloadBody()` → 저장 확인창에서 허용 → `fitroom_body.stl`(A자세 맨몸, 미터) 저장. 게시본 밖(로컬·배포본)에서는 `__downloadBody('glb')`로 GLB도 됨
 2. 옷 사이즈표의 가슴단면 × 2, 총장으로:
 
 ```bash
-blender -b -P ~/fitroom-blender/fitroom_cloth_check.py -- --glb ~/Downloads/fitroom_body.glb --chest 104 --length 70 --fabric cotton --out ~/fitroom-blender/out --render
+blender -b -P ~/fitroom-blender/fitroom_cloth_check.py -- --body ~/Downloads/fitroom_body.stl --chest 104 --length 70 --fabric cotton --out ~/fitroom-blender/out --render
 ```
 
 결과 `cloth_check.json`: 높이별 `ease_cm`(옷이 몸에서 떨어진 거리), `inside_ratio`(천이 몸을 뚫은 점 비율, 1% 넘으면 `ok: false`), `garment_smaller_than_body`. 앱 결론 카드의 부위별 여유와 비교합니다. `--render`면 정면·옆 PNG도 저장.
@@ -57,4 +57,5 @@ MCP로 부를 때 규칙: Claude에게 "fitroom_cloth_check.py를 이 인자로 
 - 고정 버전 MCP 서버를 안전 모드·텔레메트리 끔으로 띄워 도구 13개 목록 확인(권한 이름과 일치)
 - `safe_session.py`: Blender 5.0.1(파이썬 모듈)에서 자동 저장 2분·이전 판 3개 설정, 파일 열 때 백업 생성 확인
 - `fitroom_cloth_check.py`: Blender 5.0.1에서 데모 마네킹·GLB 두 경로, 면·데님, 렌더까지 실행. 데모(가슴 둘레 약 95cm 몸 + 104cm 옷): 높이별 여유 2.0~4.4cm, 천이 몸을 뚫은 점 0%
-- **확인 못 한 것**: `install.ps1`은 이 환경에 PowerShell이 없어 실행해 보지 못함(같은 단계의 `install.sh`로 확인). 실제 피팅룸 몸 GLB(`__downloadBodyGLB`)는 브라우저 WebGL이 필요해 여기서 내보내 보지 못함. Blender GUI의 애드온 사이드바·MCP 연결은 사용자 컴퓨터에서 확인 필요
+- **실제 피팅룸 몸 (2026-12-15)**: 브라우저(Playwright, 여 162cm·52kg)에서 `__downloadBody()`로 STL을 내보내 `--body`로 실행 → 키 1.62m로 바로 서서 들어옴, 가슴 92cm·총장 62cm 면 티: 높이별 여유 2.6~4.5cm. 단, 뚫림 2.9%로 `ok: false` — 소매 없는 통이라 A자세 팔과 겹치는 점까지 세는 것으로 보임(팔을 빼고 세는 보완 필요)
+- **확인 못 한 것**: `install.ps1`은 이 환경에 PowerShell이 없어 실행해 보지 못함(같은 단계의 `install.sh`로 확인). Blender GUI의 애드온 사이드바·MCP 연결은 사용자 컴퓨터에서 확인 필요
