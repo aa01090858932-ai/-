@@ -588,6 +588,10 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .kabout{background:#fff;border-radius:14px;padding:14px;text-align:left}
 .kabout p{margin:0;font-size:15px;line-height:1.85}
 .kabout .sec-t{margin-bottom:4px}
+.knext{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;width:100%;margin:14px 0 0;padding:12px 14px;border:1px solid var(--rule,#e3d6b8);border-radius:8px;background:#f1e2c2;color:#5a1d1d;text-align:left;font:inherit;cursor:pointer}
+.knext span{grid-column:1;font-size:12.5px;color:#74694f;font-weight:600}.knext b{grid-column:1;font-size:16px;font-family:var(--serif)}.knext i{grid-column:2;grid-row:1/3;font-style:normal;font-size:22px;line-height:1}
+.r-endshare{margin-top:14px}.r-endshare .share{margin-top:0}
+.k-free{margin:8px 0 0;text-align:center;font-size:13px;color:#74694f}
 .kstart{margin-top:4px;background:linear-gradient(180deg,#7a2a26,#5a1d1d);color:#fff}
 .jj-face{display:block;width:96px;height:96px;margin:6px auto 0;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 4px 14px rgba(29,43,79,.18)}
 .khero-img.kph{display:grid;place-items:center}
@@ -825,7 +829,12 @@ html.reduce-motion .prp-all[open] .prp-drop>*{animation:none}
 .ic-l{display:flex;gap:14px;height:9px}
 .ic-l i{flex:1;background:var(--ink,#2a2320);border-radius:2px}
 .ic-l.ch i{background:#b8892c}
-.geo-row{margin-top:10px}.geo-in{display:flex;gap:8px}.geo-in input{flex:1;min-width:0}
+.geo-row{margin-top:10px}
+/* 2026-12-18 (owner): coordinates are for the few who need them; folded by default (the city fills them) */
+.geo-fold>summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;opacity:.85}.geo-fold>summary::-webkit-details-marker{display:none}
+.geo-fold>summary::after{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}.geo-fold[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.geo-fold[open] .geo-in{margin-top:6px}
+.geo-in{display:flex;gap:8px}.geo-in input{flex:1;min-width:0}
 
 /* search results as web results, and encyclopedia article pages */
 .sr{cursor:pointer}.sr-u{margin:0 0 2px;font-size:12px;color:#5f6368;display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1293,6 +1302,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 #cv-hero .ccard{border-radius:10px;box-shadow:0 1px 0 rgba(120,96,50,.12),0 14px 28px -18px rgba(40,30,10,.45)}
 #cv-hero .ccard::after{inset:8px;border-radius:6px;border-color:rgba(243,217,164,.55)}
 #cv-hero .ccard::before{display:none}
+/* 2026-12-18 (owner): one line says what the app is; the photo card is shorter so today's card shows on the first screen */
+.home-lede{margin:0 2px 10px;font:600 13px/1.45 var(--serif);text-wrap:balance;color:var(--fn-navy,#1d2b4f);text-align:center}
+.cv.home #cv-hero .ccard{height:min(44vh,380px);min-height:280px}
+.cv.home #cv-hero .ccard-bg{object-position:50% 14%}
+.cv.home #cv-hero .ccard-st{top:6%;height:48%;width:auto;aspect-ratio:1}
 .nyb,.tcard,.xcards,.kcatline,.vlog,.kcard,.my-group,.my-prof{border-radius:8px}
 .sheet.kres{border-radius:6px}
 .tcard-go,.cta,.kedit,.tc-img{border-radius:8px}
@@ -1449,8 +1463,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .sum{border-radius:8px;background:var(--paper,#fffcf3);box-shadow:none;border:1px solid #cdb98f}
 .sum-line{font-family:var(--serif)}
 .share#share-box,.sum .share{border-radius:8px;background:#f8efdc;border:1px solid var(--rule,#e3d6b8);color:var(--fn-navy,#1d2b4f)}
-.sum .share h4{font-family:var(--serif);color:var(--fn-navy,#1d2b4f)}
-.sum .share p{color:#4c5570}
+.sum .share h4,.r-endshare .share h4{font-family:var(--serif);color:var(--fn-navy,#1d2b4f)}
+.sum .share p,.r-endshare .share p{color:#4c5570}
 .share .sbtn{border-radius:8px;background:var(--paper,#fffcf3);border:1px solid var(--rule,#e3d6b8);color:#5a1d1d;box-shadow:none}
 .share .sbtn.main{background:#5a1d1d;border-color:#5a1d1d;color:#fff}
 .sum-edit{border-radius:8px;border-color:var(--rule,#e3d6b8)}
@@ -1550,6 +1564,27 @@ html[lang="my"] .step.form .field{padding:5px 0 3px}
 html[lang="my"] .step.form .gbtn{height:40px}
 html[lang="my"] .step.form .cta{margin-top:6px}
 }
+/* 2026-12-18 (owner): the birth form uses the same paper look as the rest of the app (no dark photo) */
+.flow.pform{background:var(--paper-bg,#f4f1ea);color:var(--fn-navy,#1d2b4f)}
+.flow.pform .bg{visibility:hidden}.flow.pform::after{display:none}
+.flow.pform::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(58px + env(safe-area-inset-top,0px));background:var(--paper-bg,#f4f1ea);border-bottom:1px solid var(--rule,#e3d6b8);pointer-events:none}
+.flow.pform .f-head{color:#866a2e}
+.flow.pform .f-who{font-family:var(--serif)}
+.flow.pform .field{border-bottom:1px solid var(--rule,#e3d6b8)}.flow.pform .field.nb{border-bottom:0}
+.flow.pform .field input[type=text]{color:#1d1b22}
+.flow.pform .field input::placeholder{color:#7b7263}
+.flow.pform .err{color:#a0322a}
+.flow.pform .hint{color:#666270}
+.flow.pform .opt{color:#5c5547}
+.flow.pform .opt input{border-color:#8a7f66}
+.flow.pform .opt input:checked{background:#5a1d1d;border-color:#5a1d1d}
+.flow.pform .opt input:checked::after{border-color:#fff}
+.flow.pform .opt input:checked+span{color:#1d1b22}
+.flow.pform .f-select{border:1px solid var(--rule,#e3d6b8);background-color:var(--paper,#fffcf3);color:#1d1b22}
+.flow.pform .gbtn{border:1px solid var(--rule,#e3d6b8);border-radius:8px;background:var(--paper,#fffcf3);color:#1d1b22}
+.flow.pform .gbtn[aria-pressed="true"]{background:#f1e2c2;border-color:#d8bf8c;color:#5a1d1d}
+.flow.pform [data-submit]{background:#5a1d1d;color:#fff;box-shadow:none;border-radius:8px}
+.flow.pform [data-submit]:disabled{background:#d9d0bd;color:#fffcf3}
 
 /* paywall share +1 (2026-12-10) */
 .pw-ways li.pw-sh{background:#f1e2c2}
@@ -1841,6 +1876,9 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .f-select option,:root.fn-night .f-select optgroup{color:#dedde2}
 :root.fn-night .kselect{border:1px solid #4d483e;background:#161616;color:#dedde2}
 :root.fn-night .kabout{background:#161616}
+:root.fn-night .knext{border:1px solid var(--rule,#504938);background:#312c20;color:#e2c2c2}
+:root.fn-night .knext span{color:#c9c5b9}
+:root.fn-night .k-free{color:#c9c5b9}
 :root.fn-night .kstart{background:linear-gradient(180deg,#913c38,#732d2d);color:#fff}
 :root.fn-night .jj-face{box-shadow:0 0 0 3px #333333,0 4px 14px rgba(29,43,79,.18)}
 :root.fn-night .sum{background:#161616;box-shadow:0 2px 12px rgba(29,43,79,.08)}
@@ -1985,6 +2023,7 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .ic{color:var(--ink,#dedede)}
 :root.fn-night .ic-l i{background:var(--ink,#403733)}
 :root.fn-night .ic-l.ch i{background:#a37d33}
+:root.fn-night .geo-fold>summary::after{border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor}
 :root.fn-night .sr-u{color:#bec0c2}
 :root.fn-night .sr-links button{border:0;background:none;color:#9cb3e0}
 :root.fn-night .art{background:#201b0f;color:#dedde2}
@@ -2310,6 +2349,7 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .hl-chips .nat-tr{color:#c4bfb5}
 :root.fn-night #cv-hero .ccard{box-shadow:0 1px 0 rgba(120,96,50,.12),0 14px 28px -18px rgba(40,30,10,.45)}
 :root.fn-night #cv-hero .ccard::after{border-color:rgba(90,76,48,0.55)}
+:root.fn-night .home-lede{color:var(--fn-navy,#c7cfe3)}
 :root.fn-night .cta{box-shadow:none}
 :root.fn-night .tcard-k::after{border-top:1px solid var(--rule)}
 :root.fn-night .cdots i.on{background:#732d2d}
@@ -2423,8 +2463,8 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .rcat.on{background:#312c20;border-color:#5b513c;color:#e2c2c2}
 :root.fn-night .sum{background:var(--paper,#211d10);box-shadow:none;border:1px solid #5b5443}
 :root.fn-night .share#share-box,:root.fn-night .sum .share{background:#282319;border:1px solid var(--rule,#504938);color:var(--fn-navy,#c7cfe3)}
-:root.fn-night .sum .share h4{color:var(--fn-navy,#c7cfe3)}
-:root.fn-night .sum .share p{color:#bbbfcb}
+:root.fn-night .sum .share h4,:root.fn-night .r-endshare .share h4{color:var(--fn-navy,#c7cfe3)}
+:root.fn-night .sum .share p,:root.fn-night .r-endshare .share p{color:#bbbfcb}
 :root.fn-night .share .sbtn{background:var(--paper,#211d10);border:1px solid var(--rule,#504938);color:#e2c2c2;box-shadow:none}
 :root.fn-night .share .sbtn.main{background:#732d2d;border-color:#c48f8f;color:#fff}
 :root.fn-night .sum-edit{border-color:var(--rule,#504938)}
@@ -2473,6 +2513,25 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .flow .back:hover{background:#312c20}
 :root.fn-night .flow.res .back{box-shadow:none}
 :root.fn-night .hint.fold::after{border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+:root.fn-night .flow.pform{background:var(--paper-bg,#211f1a);color:var(--fn-navy,#c7cfe3)}
+:root.fn-night .flow.pform::before{background:var(--paper-bg,#211f1a);border-bottom:1px solid var(--rule,#504938)}
+:root.fn-night .flow.pform .f-head{color:#d9ccb1}
+:root.fn-night .flow.pform .field{border-bottom:1px solid var(--rule,#504938)}
+:root.fn-night .flow.pform .field.nb{border-bottom:0}
+:root.fn-night .flow.pform .field input[type=text]{color:#dedde2}
+:root.fn-night .flow.pform .field input::placeholder{color:#c0bcb6}
+:root.fn-night .flow.pform .err{color:#daa9a6}
+:root.fn-night .flow.pform .hint{color:#bdbbc1}
+:root.fn-night .flow.pform .opt{color:#cdcac4}
+:root.fn-night .flow.pform .opt input{border-color:#958f80}
+:root.fn-night .flow.pform .opt input:checked{background:#732d2d;border-color:#c48f8f}
+:root.fn-night .flow.pform .opt input:checked::after{border-color:#333333}
+:root.fn-night .flow.pform .opt input:checked+span{color:#dedde2}
+:root.fn-night .flow.pform .f-select{border:1px solid var(--rule,#504938);background-color:var(--paper,#211d10);color:#dedde2}
+:root.fn-night .flow.pform .gbtn{border:1px solid var(--rule,#504938);background:var(--paper,#211d10);color:#dedde2}
+:root.fn-night .flow.pform .gbtn[aria-pressed="true"]{background:#312c20;border-color:#5d533f;color:#e2c2c2}
+:root.fn-night .flow.pform [data-submit]{background:#732d2d;color:#fff;box-shadow:none}
+:root.fn-night .flow.pform [data-submit]:disabled{background:#34312b;color:#fffcf3}
 :root.fn-night .pw-ways li.pw-sh{background:#312c20}
 :root.fn-night .pw-ways li.pw-sh .pw-inv{color:#daa9a6}
 :root.fn-night .pw-ways li.pw-sh-done{color:#c9c5b9}
@@ -2482,6 +2541,7 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .el0{background:#2f6340}
 :root.fn-night .el2{background:#6b5822}
 :root.fn-night .today-score i,:root.fn-night .kscore i{color:#e8b23a}
+:root.fn-night .flow.pform .opt input:checked::after{border-color:#fff}
 :root.fn-night .pw-ways li.pw-sh{background:#4a3b22;box-shadow:inset 0 0 0 1px #7a6236}
 :root.fn-night .pw-ways li.pw-sh .pw-inv,:root.fn-night .pw-ways li.pw-sh .ico{color:#f6d9b8}
 :root.fn-night .flow .opt input{border:2px solid rgba(255,255,255,.75);background:none}
@@ -2652,9 +2712,9 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
       <label class="f-label" data-for="place" data-i="fPlace"></label>
       <select class="f-select" data-k="place"></select>
       <p class="hint fold" data-i="placeHint" tabindex="0" role="button" aria-expanded="false"></p>
-      <div class="geo-row"><span class="f-label geo-t" data-i="geoT"></span>
+      <details class="geo-row geo-fold"><summary class="f-label geo-t" data-i="geoT"></summary>
         <div class="geo-in"><input type="text" inputmode="decimal" data-k="lat" maxlength="9" data-ia="placeholder:geoLat,aria-label:geoLat" autocomplete="off"><input type="text" inputmode="decimal" data-k="lon" maxlength="10" data-ia="placeholder:geoLon,aria-label:geoLon" autocomplete="off"></div>
-        <p class="hint fold" data-i="geoHint" tabindex="0" role="button" aria-expanded="false"></p><p class="err" data-err="geo" hidden data-i="geoErr"></p></div>
+        <p class="hint fold" data-i="geoHint" tabindex="0" role="button" aria-expanded="false"></p><p class="err" data-err="geo" hidden data-i="geoErr"></p></details>
     </div>
     <div class="field nb">
       <span class="f-label" data-i="fGender"></span>
@@ -3140,7 +3200,7 @@ const I18N={};
   function show(i){
     nav(i<2?'/s'+(i+1):i===3?'/form':location.pathname);
     step=i;flow.dataset.step=i;if(i===0&&typeof renderCatFlow==='function')renderCatFlow();
-    flow.classList.toggle('blur',i>=3);flow.classList.toggle('res',i===5);
+    flow.classList.toggle('blur',i>=3);flow.classList.toggle('res',i===5);flow.classList.toggle('pform',i===3);
     steps.forEach(s=>{const k=+s.dataset.s;s.hidden=k!==i;if(k===i){s.scrollTop=0}});
   }
   function openFlow(){closeMenus();closeSearch();shared=null;CAT='love';forms.forEach(f=>{f.reset();f.fill(BIRTH)});flow.hidden=false;show(0)}
@@ -3491,10 +3551,10 @@ const I18N={};
   function renderPage(){
     nav('/r');
     const it=R[0],p=it.p.name?it.p:{...it.p,name:L.invFriend},S=curSet(),o=sajuOut(it.p,it.r,it.a);
-    const extra=(shared?'':shareBlock(it.p))+(shared?'':`<button type="button" class="kghost sum-edit" data-editbirth>${L.kf.editInfo}</button>`);
+    const extra=shared?'':`<button type="button" class="kghost sum-edit" data-editbirth>${L.kf.editInfo}</button>`;
     rpage.innerHTML=(shared?`<p class="shared-banner">${L.sharedBanner(esc(p.name))}</p>`:'')+`<div class="rcats" role="tablist" aria-label="${esc(L.kf.pickT)}">${CATS.map((c,i)=>`<button type="button" role="tab" class="rcat${c===CAT?' on':''}" aria-selected="${c===CAT}" data-rcat="${c}">${L.kf.cats[i]}</button>`).join('')}</div>`+summaryCard(o,p.name,extra,catFocus(it,o))+(shared?'':crossCards())+
       S.map((pg,i)=>{const h=pg.pg(p,it.r,it.a)+(pg.st?pg.st(p,it.r,it.a):'')+termsBox(pg.t),t=((h.match(/<h3>([\s\S]*?)<\/h3>/)||h.match(/<h4>([\s\S]*?)<\/h4>/)||[])[1]||'').replace(/<[^>]+>/g,'');
-        return `<details class="rsec"><summary>${t}</summary>${h}</details>`}).join('')+
+        return `<details class="rsec"${i===0?' open':''}><summary>${t}</summary>${h}</details>`}).join('')+(shared?'':`<div class="r-endshare">${shareBlock(it.p)}</div>`+nextBtn('KOR','saju'))+
       /* same closing note as every other fortune (kEnd) */`<p class="kdisc">${esc(T(KDISC()))}</p>`;
     bubble.textContent=L.quote(L.kf.sumGuide);rdots.innerHTML='';
     rnext.textContent=shared?L.tryMine:L.homeBtn;
@@ -3573,6 +3633,9 @@ const I18N={};
   const NOCOUNT=new Set(['son']);
   function cDone(c,all){const o=cOpen(c),s=new Set(c==='KOR'?KDONE:(WDONE[c]||[]));if(RES[c])Object.keys(RES[c]).forEach(k=>s.add(k));return o.filter(k=>s.has(k)&&(all||!NOCOUNT.has(k)))}
   function cNeed(c){return Math.max(1,Math.min(STAMP_N,cOpen(c).length))}
+  /* 2026-12-18 (owner): the end of a reading points to the next fortune of the same country until its stamp is in */
+  function nextBtn(c,cur){if(!c||VISITED.includes(c))return '';const done=cDone(c,true),nx=cOpen(c).find(k=>k!==cur&&!done.includes(k)&&!NOCOUNT.has(k));if(!nx)return '';
+    const dn=cDone(c),n=Math.min(dn.length+(dn.includes(cur)||NOCOUNT.has(cur)?0:1),cNeed(c));/* this reading is counted right after the page is drawn */return `<button type="button" class="knext" data-xopen="${nx}"><span>${esc(T(CPT.toast)((L.kf.cty[c]||{}).n||c,n,cNeed(c)))}</span><b>${esc(kTitle(nx))}</b><i aria-hidden="true">›</i></button>`}
   function markWDone(c,id){const a=WDONE[c]=WDONE[c]||[];if(a.includes(id))return false;a.push(id);try{localStorage.setItem(WDKEY,JSON.stringify(WDONE))}catch(e){}return true}
   /* C3: a stamp keeps the requirement it was earned under, so opening new methods in a country never takes a stamp away.
      STAMP_OLD restores stamps earned before this record existed (Myanmar needed 1 fortune until Mahabote opened, 2026-12-04). */
@@ -3595,7 +3658,7 @@ const I18N={};
     $('#mstamps').innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),sz=st.img?64:50,nm=(L.kf.cty[st.id]||{}).n||st.id;
       return `<button type="button" class="mstamp${done?' done':''}${st.img?'':' ph'}" data-st="${st.id}" aria-label="${esc(nm)}" style="left:${(st.at[0]/4).toFixed(2)}%;top:${(st.at[1]/4.3).toFixed(2)}%;width:${(sz/4).toFixed(2)}%;transform:translate(-50%,-50%) rotate(${ROT[st.id]||0}deg)">${stampFace(st)}</button>`}).join('');
   }
-  function onStamp(id){const st=STAMPS.find(x=>x.id===id);if(!st)return;ev('map_stamp',{country:id});if(!mapv.hidden)closeMap();openCountry(id)}
+  function onStamp(id){const st=STAMPS.find(x=>x.id===id);if(!st)return;ev('map_stamp',{country:id});if(!mapv.hidden)closeMap();openCountry(id);/* 2026-12-18 (owner): a stamp opens that country's own page, as the map's note says */if(id==='KOR')openJeomjip();else{CVS='page';renderCountry();cv.scrollTop=0;nav('/c/'+id.toLowerCase()+'/page')}}
 
   /* Country page: hero (stamp + tradition) and fortune cards. Korea has live fortunes; the others list candidate methods as Coming soon. */
   const cv=$('#cv'),cvT=$('#cv-t'),cvHero=$('#cv-hero'),cvKor=$('#cv-kor'),cvOther=$('#cv-other'),cvJJ=$('#cv-jj');let CV=null,CVS=null;
@@ -3603,7 +3666,7 @@ const I18N={};
     cvJJ.hidden=CVS!=='jj';
     if(!CVS){/* country card (home carousel) */
       cvT.textContent=c.n;cvKor.hidden=cvOther.hidden=cvJJ.hidden=true;const i=CORDER.indexOf(CV),kor=CV==='KOR',photo=CPHOTO[CV];
-      cvHero.innerHTML=`<div class="ccar${cvDir?' slide'+cvDir:''}"><button type="button" class="ccard${kor?' kor':''}${photo?' photo':''}${done?' done':''}" data-copen="${CV}" aria-label="${esc(kor?L.cardTitle:c.n)}">
+      cvHero.innerHTML=`${cv.classList.contains('home')?`<p class="home-lede">${esc(L.introS||'')}</p>`:''}<div class="ccar${cvDir?' slide'+cvDir:''}"><button type="button" class="ccard${kor?' kor':''}${photo?' photo':''}${done?' done':''}" data-copen="${CV}" aria-label="${esc(kor?L.cardTitle:c.n)}">
           ${photo?`<img class="ccard-bg${CV==='CHN'?' cn':''}" src="${photo}" alt="" onerror="this.hidden=true"><span class="ccard-badge">${stampFace(st)}</span>`:`<span class="ccard-st">${stampFace(st,1)}</span>`}
           <span class="ccard-copy"><span class="ccard-k">${esc(kor?c.n:Object.keys(WF).filter(k=>WF[k].c===CV&&!WF[k].soon).map(k=>NAT[k]?NAT[k][0]:T(WF[k].name)).join(' · '))}</span><span class="ccard-t">${esc(kor?L.cardTitle:c.n)}</span><span class="ccard-s">${esc(kor?L.cardSub:c.t)}</span></span></button>
         <button type="button" class="carr l" data-cstep="-1" aria-label="${esc(L.kf.prevC)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -3835,7 +3898,7 @@ const I18N={};
     let h='';
     if(K.step==='intro')h=`<div class="khero">${kImg(id,'khero-img')}<h3>${esc(kTitle(id))}</h3>${natTag(id,'p')}<p>${esc(kSub(id))}</p></div>
       ${orgChip(id)}<div class="kabout"><p class="sec-t">${L.kf.aboutT}</p><p>${WF[id]?esc(aboutOf(id)):id==='saju'?esc(T(sajuAbout())):L.kf.m[id].a}</p>${WF[id]&&WF[id].tag?`<p class="kneed">${esc(T(WF[id].tag))}</p>`:''}</div>${BIRTH&&needInfo(id)?meCard(id):''}
-      <button type="button" class="cta kstart" data-kstart>${id==='yut'?L.kf.yThrow:id==='son'?L.kf.sonGo:L.kf.go}</button>`;
+      <button type="button" class="cta kstart" data-kstart>${id==='yut'?L.kf.yThrow:id==='son'?L.kf.sonGo:L.kf.go}</button>${kFreeNote(id)}`;
     else if(K.step==='ok')h=BIRTH?checkCard(id):kForm(id);
     else if(K.step==='in')h=id==='tti'&&!BIRTH?ttiForm():id==='gung'&&BIRTH?gungForm():kForm(id);
     else if(K.step==='throw')h=yutThrowView();
@@ -3900,7 +3963,7 @@ const I18N={};
   const kEditBtn=()=>`<button type="button" class="kedit" data-kedit>${L.kf.editInfo}</button>`;
   const luckBadge=t=>`<span class="kluck l${t}">${L.kf.luck[t]}</span>`;
   let KD_=null;const KDISC=()=>KD_||(KD_=NM('운세는 전통 문화를 재미로 즐기는 콘텐츠예요. 중요한 결정은 스스로 판단해 주세요.','Fortunes here are cultural entertainment. Please make important decisions with your own judgement.','占いは伝統文化を楽しむためのコンテンツです。大切な決断はご自身で判断してください。','这些占卜是体验传统文化的娱乐内容，重要的决定请自己判断。','ဒီဗေဒင်တွေက ယဉ်ကျေးမှုကို ပျော်ရွှင်စွာ ခံစားဖို့ပါ။ အရေးကြီးတဲ့ ဆုံးဖြတ်ချက်တွေကို ကိုယ်တိုင် စဉ်းစားပါ။'));
-  const kEnd=()=>`${K&&K.m?crossCards(K.m):''}<p class="kdisc">${esc(T(KDISC()))}</p><div class="kend"><button type="button" class="cta" data-kagain>${L.kf.again}</button><button type="button" class="kghost" data-khome>${L.homeBtn}</button></div>`;
+  const kEnd=()=>`${K&&K.m?nextBtn(WF[K.m]?WF[K.m].c:'KOR',K.m):''}${K&&K.m?crossCards(K.m):''}<p class="kdisc">${esc(T(KDISC()))}</p><div class="kend"><button type="button" class="cta" data-kagain>${L.kf.again}</button><button type="button" class="kghost" data-khome>${L.homeBtn}</button></div>`;
 
   /* 윷점: three throws of four sticks; flat side up counts. 도1 개2 걸3, 윷·모 both 4 (encykorea). One result per category per day. */
   const YUT_H=['兒見慈母','鼠入倉中','昏夜得燭','蒼蠅遇春','大水逆流','罪中立功','飛蛾撲燈','金鐵遇火','鶴失羽翼','飢者得食','龍入大海','龜入筍中','樹木無根','死者復生','寒者得衣','貧者得寶',
@@ -5098,6 +5161,9 @@ const I18N={};
   const fill=(str,n)=>String(str).replace(/\{n\}/g,n);
   function crRoll(){const lt=localToday(),k=`${lt.y}-${pad(lt.m)}-${pad(lt.d)}`;if(CR.day!==k){CR.day=k;CR.used=[];crSave()}}
   function crFree(){crRoll();return Math.max(0,FREE_DAY-CR.used.length)}
+  /* 2026-12-18 (owner): the start screen says how many free readings are left, so a one-tap fortune never spends one by surprise */
+  function kFreeNote(id){crRoll();if(CR.used.includes(id))return '';try{if(localStorage.getItem('fn-nolimit'))return ''}catch(e){}
+    return `<p class="k-free">${esc(fill(T(BM.left),crFree()))}${CR.bonus?` · ${esc(fill(T(BM.bonus),CR.bonus))}`:''}</p>`}
   /* true = go ahead (and count it); false = the paywall sheet is shown */
   /* fn-nolimit: browser tests (tools/cdp.js) and owner previews skip the limit */
   function readGate(id){try{if(localStorage.getItem('fn-nolimit'))return true}catch(e){}crRoll();if(CR.used.includes(id))return true;
