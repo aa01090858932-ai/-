@@ -34,13 +34,15 @@ const HAIRS = [
 ];
 const HAIR_COLORS = ['#2B1E16', '#141414', '#4A2E1E', '#7A6656', '#C9A56A'];
 const EYES = [ { id: 'round', label: '둥근 눈' }, { id: 'narrow', label: '가는 눈' }, { id: 'happy', label: '웃는 눈' } ];
+const BROWS = [ { id: 'straight', label: '일자' }, { id: 'arch', label: '아치' }, { id: 'angled', label: '각진' } ];
+const EYE_SIZES = [ { id: 'S', label: '작게', k: 0.85 }, { id: 'M', label: '보통', k: 1 }, { id: 'L', label: '크게', k: 1.2 } ];
 const FACES = [ { id: 'round', label: '둥근형' }, { id: 'oval', label: '계란형' }, { id: 'square', label: '각진형' } ];
 const LIPS = [ { id: 'natural', label: '내추럴', color: '#9A5148' }, { id: 'coral', label: '코랄', color: '#D06A5A' },
   { id: 'rose', label: '로즈', color: '#B4505E' }, { id: 'nude', label: '누드', color: '#B07A6E' } ];
 const EXPRS = [ { id: 'basic', label: '기본' }, { id: 'smile', label: '미소' }, { id: 'chic', label: '시크' } ];
 
 const state = { preset: 'B2', skin: SKINS[1], shirt: 'stripe', pants: 'charcoal', cage: false, spin: true, grid: false,
-  hair: 'bob', hairColor: HAIR_COLORS[0], eye: 'round', expr: 'basic', blush: true, faceCam: false, face: 'oval', lip: 'natural' };
+  hair: 'bob', hairColor: HAIR_COLORS[0], eye: 'round', expr: 'basic', blush: true, faceCam: false, face: 'oval', lip: 'natural', brow: 'arch', eyeSize: 'M', freckles: false };
 
 // ---------- 장면 ----------
 const stage = document.getElementById('stage');
@@ -210,6 +212,18 @@ function headGeometry() {
     pos.setZ(i, pos.getZ(i) * (0.5 + 0.5 * w)); // 앞뒤는 절반만 줄여서 턱이 납작해지지 않게
   }
   geo.computeVertexNormals();
+  // 피부 혈색: 볼·코끝·귀 쪽을 따뜻하게 (스티커처럼 보이는 원 대신 피부에 번지게)
+  const col = new Float32Array(pos.count * 3);
+  const warm = state.blush ? 0.55 : 0.18;
+  const spots = [[-0.25, 6.86, 1], [0.25, 6.86, 1], [0, 6.87, 0.6], [0, 6.62, 0.25]]; // 볼, 볼, 코, 턱
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i) / U * (HEAD.a / 0.5), y = HEAD.y + pos.getY(i) / U, z = pos.getZ(i);
+    let w = 0;
+    if (z > 0) for (const [sx, sy, k] of spots) w += k * Math.exp(-(((x - sx) / 0.11) ** 2 + ((y - sy) / 0.075) ** 2));
+    w = Math.min(1, w) * warm;
+    col[i * 3] = 1; col[i * 3 + 1] = 1 - 0.2 * w; col[i * 3 + 2] = 1 - 0.18 * w;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   return geo;
 }
 
@@ -238,7 +252,9 @@ function shell(geo, mat) {
 
 function buildHead(g, skin) {
   const headPos = v(0, HEAD.y);
-  const headMesh = new THREE.Mesh(headGeometry(), skin);
+  const headSkin = skin.clone();
+  headSkin.vertexColors = true;
+  const headMesh = new THREE.Mesh(headGeometry(), headSkin);
   headMesh.scale.set(HEAD.a / 0.5, 1.0, HEAD.c / 0.5);
   headMesh.position.copy(headPos);
   headMesh.castShadow = headMesh.receiveShadow = true;
@@ -282,6 +298,7 @@ function buildHead(g, skin) {
       lidG.rotation.z = -s * 0.12;
       eye.add(lidG);
     }
+    eye.scale.setScalar(EYE_SIZES.find(e => e.id === state.eyeSize).k);
     g.add(place(eye, s * 0.155, 6.97, -0.005));
   }
 
@@ -289,12 +306,26 @@ function buildHead(g, skin) {
   const browY = { basic: 7.12, smile: 7.14, chic: 7.11 }[state.expr];
   const browSpin = { basic: 0.08, smile: 0.03, chic: -0.06 }[state.expr];
   const browR = state.expr === 'chic' ? 0.019 : 0.015;
+  // 눈썹 모양: 안쪽(-x) → 바깥쪽(+x) 점들. 왼쪽 눈썹은 좌우 반전
+  const browPts = {
+    straight: [[-0.065, 0], [0, 0.004], [0.065, -0.002]],
+    arch:     [[-0.065, -0.006], [0.0, 0.016], [0.035, 0.018], [0.07, -0.008]],
+    angled:   [[-0.065, -0.004], [0.03, 0.022], [0.072, -0.012]],
+  }[state.brow];
   for (const s of [-1, 1]) {
+    const curve = new THREE.CatmullRomCurve3(browPts.map(([x, y]) => new THREE.Vector3(x * U, y * U, 0)), false,
+      state.brow === 'angled' ? 'chordal' : 'centripetal');
+    const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 20, browR * U, 8, false), hairMat);
+    for (const end of [0, 1]) { // 끝을 둥글게
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(browR * U, 10, 8), hairMat);
+      cap.position.copy(curve.getPoint(end));
+      m.add(cap);
+    }
     const brow = new THREE.Group();
-    const m = new THREE.Mesh(new THREE.CapsuleGeometry(browR * U, 0.12 * U, 4, 10), hairMat);
-    m.rotation.z = Math.PI / 2;
     brow.add(m);
-    g.add(place(brow, s * 0.17, browY, 0.0, s * browSpin));
+    place(brow, s * 0.17, browY, 0.0, s * browSpin);
+    brow.scale.x = s; // 바깥쪽이 항상 얼굴 바깥을 향하게
+    g.add(brow);
   }
 
   // 입
@@ -316,13 +347,13 @@ function buildHead(g, skin) {
   // 코 (아주 작게)
   g.add(place(ellipsoid(0.045, 0.8, 1, 0.7, new THREE.Vector3(), skin), 0, 6.87, -0.012));
 
-  // 볼 터치
-  if (state.blush) {
-    const blushMat = new THREE.MeshBasicMaterial({ color: '#F08C8C', transparent: true, opacity: 0.28, depthWrite: false });
-    for (const s of [-1, 1]) {
-      const b = new THREE.Mesh(new THREE.CircleGeometry(0.065 * U, 24), blushMat);
-      b.scale.y = 0.62;
-      g.add(place(b, s * 0.25, 6.86, 0.004));
+  // 주근깨: 코와 볼 위의 작은 점 (고정된 배치)
+  if (state.freckles) {
+    const dotMat = new THREE.MeshStandardMaterial({ color: '#8A5A42', roughness: 0.9, transparent: true, opacity: 0.55 });
+    const dots = [[0.05, 6.9], [0.1, 6.88], [0.16, 6.87], [0.21, 6.89], [0.13, 6.84], [0.19, 6.83], [0.25, 6.86], [0.08, 6.85]];
+    for (const s of [-1, 1]) for (const [x, y] of dots) {
+      const d = new THREE.Mesh(new THREE.CircleGeometry(0.009 * U, 10), dotMat);
+      g.add(place(d, s * x, y, 0.003));
     }
   }
 
@@ -388,7 +419,9 @@ let gridLines = null;
 function build() {
   if (avatar) { scene.remove(avatar); avatar.traverse(o => { o.geometry?.dispose(); }); }
   const p = PRESETS.find(x => x.id === state.preset);
-  const skin = matte(state.skin);
+  // 피부: 매트하지만 가장자리에 아주 옅은 벨벳 느낌 (광택 아님)
+  const skin = new THREE.MeshPhysicalMaterial({ color: state.skin, roughness: 0.9, metalness: 0,
+    sheen: 0.35, sheenRoughness: 0.85, sheenColor: new THREE.Color('#FFD8C6') });
   const shirtDef = SHIRTS.find(s => s.id === state.shirt);
   const pantsDef = PANTS.find(s => s.id === state.pants);
   const shirt = fabric(shirtDef, 10);
@@ -530,6 +563,9 @@ chips(document.getElementById('shirts'), SHIRTS, 'shirt', (b, it) => {
 chips(document.getElementById('pants'), PANTS, 'pants', (b, it) => { b.className = 'sw'; b.style.background = it.color; b.title = it.label; b.setAttribute('aria-label', it.label); });
 chips(document.getElementById('hairs'), HAIRS, 'hair', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
 chips(document.getElementById('hairColors'), HAIR_COLORS, 'hairColor', (b, it) => { b.className = 'sw'; b.style.background = it; b.setAttribute('aria-label', '헤어 컬러 ' + it); });
+chips(document.getElementById('brows'), BROWS, 'brow', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
+chips(document.getElementById('eyeSizes'), EYE_SIZES, 'eyeSize', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
+document.getElementById('freckles').addEventListener('change', e => { state.freckles = e.target.checked; build(); });
 chips(document.getElementById('faces'), FACES, 'face', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
 chips(document.getElementById('lips'), LIPS, 'lip', (b, it) => { b.className = 'sw'; b.style.background = it.color; b.title = it.label; b.setAttribute('aria-label', '립 컬러 ' + it.label); });
 chips(document.getElementById('eyes'), EYES, 'eye', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
@@ -553,14 +589,15 @@ function setFaceCam(on) {
 
 // URL 파라미터로 초기 상태 지정 (예: ?preset=B5&shirt=black&spin=0)
 const q = new URLSearchParams(location.search);
-for (const k of ['preset', 'shirt', 'pants', 'hair', 'eye', 'expr', 'face', 'lip']) if (q.get(k)) state[k] = q.get(k);
+for (const k of ['preset', 'shirt', 'pants', 'hair', 'eye', 'expr', 'face', 'lip', 'brow', 'eyeSize']) if (q.get(k)) state[k] = q.get(k);
 if (q.get('hc')) state.hairColor = HAIR_COLORS[+q.get('hc')] ?? state.hairColor;
+if (q.get('freckles') === '1') { state.freckles = true; document.getElementById('freckles').checked = true; }
 if (q.get('blush') === '0') { state.blush = false; document.getElementById('blush').checked = false; }
 if (q.get('spin') === '0') { state.spin = false; document.getElementById('spin').checked = false; }
 if (q.get('cage') === '1') { state.cage = true; document.getElementById('cage').checked = true; }
 if (q.get('angle')) { const a = parseFloat(q.get('angle')) * Math.PI / 180; camera.position.set(Math.sin(a) * 5.2, 1.05, Math.cos(a) * 5.2); }
 for (const [id, key, list] of [['presets', 'preset', PRESETS], ['shirts', 'shirt', SHIRTS], ['pants', 'pants', PANTS],
-  ['hairs', 'hair', HAIRS], ['hairColors', 'hairColor', HAIR_COLORS], ['eyes', 'eye', EYES], ['exprs', 'expr', EXPRS], ['faces', 'face', FACES], ['lips', 'lip', LIPS]]) {
+  ['hairs', 'hair', HAIRS], ['hairColors', 'hairColor', HAIR_COLORS], ['eyes', 'eye', EYES], ['exprs', 'expr', EXPRS], ['faces', 'face', FACES], ['lips', 'lip', LIPS], ['brows', 'brow', BROWS], ['eyeSizes', 'eyeSize', EYE_SIZES]]) {
   [...document.getElementById(id).children].forEach((c, i) => c.setAttribute('aria-pressed', String((list[i].id ?? list[i]) === state[key])));
 }
 
