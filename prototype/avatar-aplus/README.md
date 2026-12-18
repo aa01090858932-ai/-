@@ -22,12 +22,15 @@ cd prototype/avatar-aplus && python3 -m http.server 8000
 - **눈썹 모양 3종**(일자, 아치, 각진), **눈 크기 3단계**(작게, 보통, 크게)
 - **립 컬러 4종**(내추럴, 코랄, 로즈, 누드)
 - **얼굴 가까이 보기**: 카메라를 얼굴 높이로 당겨서 확인
-- **체형 프리셋 5종** (슬림, 기본, 곡선, 어깨 넓음, 플러스): 같은 셔츠·바지가 체형에 맞춰 자동으로 바뀜
+- **체형 프리셋 5종** (슬림, 기본, 곡선, 어깨 넓음, 플러스): 같은 옷이 체형에 맞춰 자동으로 바뀜
 - **케이지 보기**: 옷이 따라가는 기준 틀(몸 + 일정 간격)을 파란 선으로 표시
-- **피부톤 5종, 셔츠 4종, 와이드 슬랙스 4종**
+- **옷 템플릿**: 상의(셔츠, 티셔츠, 니트) × 6색, 아우터(없음, 블레이저, 트렌치) × 4색, 하의(와이드 슬랙스, 스트레이트 데님, 플리츠 스커트) × 6색, 신발(로퍼, 스니커즈, 앵클 부츠)
+- **피부톤 5종**
 - **머리 단위 눈금**: 7.5등신 비율 확인
 
-URL 파라미터로 초기 상태를 정할 수 있습니다: `?preset=B5&shirt=black&pants=beige&face=square&lip=coral&hair=long&hc=3&expr=smile&eye=happy&cam=face&spin=0&cage=1&angle=30&brow=angled&eyeSize=L&freckles=1&blush=0`
+URL 파라미터로 초기 상태를 정할 수 있습니다: `?preset=B5&shirt=black&pants=beige&face=square&lip=coral&hair=long&hc=3&expr=smile&eye=happy&cam=face&spin=0&cage=1&angle=30&brow=angled&eyeSize=L&freckles=1&blush=0&top=knit&outer=trench&outerColor=navy&bottom=skirt&shoes=boots`
+
+색 파라미터: `shirt`는 상의 색, `pants`는 하의 색, `outerColor`는 아우터 색입니다.
 
 ## 구조
 

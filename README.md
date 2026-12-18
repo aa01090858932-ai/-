@@ -12,7 +12,7 @@ AI 코디·추천 패션 플랫폼에 들어갈 **아바타**를 설계하기 �
 | 2차 | [역설계 분석](docs/research/02-reverse-engineering.md) | 각 서비스의 파이프라인을 화면과 공개 자료에서 거꾸로 추정 |
 | 3 | [디자인 공통점·차이점](docs/research/03-design-patterns.md) | 시각 스타일, 비율, UI 패턴, 설계 제안 |
 | 4 | [아바타 구조 설계](docs/design/04-avatar-architecture.md) | 3D 캐릭터 + 실사 미리보기 + 핏 가이드 3층 구조, 3D 기술 설계 (초안) |
-| 5 | [3D 캐릭터 시안 방향](docs/design/05-3d-concept-directions.md) | 3방향 비교, A·B 무드보드, **A+ 확정** |
+| 5 | [3D 캐릭터 시안 방향](docs/design/05-3d-concept-directions.md) | 3방향 비교, A·B 무드보드, **A+ 확정**, 얼굴·헤어·옷 템플릿 사양 |
 
 ## 프로토타입
 

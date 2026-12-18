@@ -18,13 +18,28 @@ const SHIRTS = [
   { id: 'stripe', label: '네이비 스트라이프', color: '#F4F2EE', stripe: '#1F2A44' },
   { id: 'sky',    label: '스카이',          color: '#A9C4DE' },
   { id: 'black',  label: '블랙',            color: '#2B2B2D' },
+  { id: 'oat',    label: '오트밀',          color: '#D9CCB6' },
+  { id: 'sage',   label: '세이지',          color: '#A7B39E' },
 ];
 const PANTS = [
   { id: 'charcoal', label: '차콜',  color: '#3A3A3C' },
   { id: 'beige',    label: '베이지', color: '#C9B79C' },
   { id: 'cream',    label: '크림',  color: '#ECE4D6' },
   { id: 'olive',    label: '올리브', color: '#6B6B4E' },
+  { id: 'indigo',   label: '인디고', color: '#34476B' },
+  { id: 'black',    label: '블랙',  color: '#232325' },
 ];
+const OUTER_COLORS = [
+  { id: 'camel', label: '카멜',  color: '#B8875A' },
+  { id: 'black', label: '블랙',  color: '#262628' },
+  { id: 'navy',  label: '네이비', color: '#2A3247' },
+  { id: 'gray',  label: '그레이', color: '#8C8B87' },
+];
+// 옷 템플릿: 슬롯마다 형태(템플릿)와 색을 따로 고른다
+const TOPS    = [ { id: 'shirt', label: '셔츠' }, { id: 'tee', label: '티셔츠' }, { id: 'knit', label: '니트' } ];
+const OUTERS  = [ { id: 'none', label: '없음' }, { id: 'blazer', label: '블레이저' }, { id: 'trench', label: '트렌치' } ];
+const BOTTOMS = [ { id: 'wide', label: '와이드 슬랙스' }, { id: 'denim', label: '스트레이트 데님' }, { id: 'skirt', label: '플리츠 스커트' } ];
+const SHOES   = [ { id: 'loafer', label: '로퍼' }, { id: 'sneaker', label: '스니커즈' }, { id: 'boots', label: '앵클 부츠' } ];
 
 const HAIRS = [
   { id: 'short', label: '숏컷' },
@@ -42,7 +57,8 @@ const LIPS = [ { id: 'natural', label: '내추럴', color: '#9A5148' }, { id: 'c
 const EXPRS = [ { id: 'basic', label: '기본' }, { id: 'smile', label: '미소' }, { id: 'chic', label: '시크' } ];
 
 const state = { preset: 'B2', skin: SKINS[1], shirt: 'stripe', pants: 'charcoal', cage: false, spin: true, grid: false,
-  hair: 'bob', hairColor: HAIR_COLORS[0], eye: 'round', expr: 'basic', blush: true, faceCam: false, face: 'oval', lip: 'natural', brow: 'arch', eyeSize: 'M', freckles: false };
+  hair: 'bob', hairColor: HAIR_COLORS[0], eye: 'round', expr: 'basic', blush: true, faceCam: false, face: 'oval', lip: 'natural', brow: 'arch', eyeSize: 'M', freckles: false,
+  top: 'shirt', outer: 'none', outerColor: 'camel', bottom: 'wide', shoes: 'loafer' };
 
 // ---------- 장면 ----------
 const stage = document.getElementById('stage');
@@ -117,9 +133,40 @@ function stripeTexture(base, line) {
   t.anisotropy = 8;
   return t;
 }
-function fabric(def, repeatU = 10) {
-  const m = new THREE.MeshStandardMaterial({ color: def.stripe ? '#FFFFFF' : def.color, roughness: 0.86, metalness: 0 });
-  if (def.stripe) { m.map = stripeTexture(def.color, def.stripe); m.map.repeat.set(repeatU, 1); }
+function canvasTexture(w, h, draw) {
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 8;
+  return t;
+}
+const shade = (hex, k) => '#' + new THREE.Color(hex).multiplyScalar(k).getHexString();
+// 소재: cotton(기본), knit(골지), denim(능직), wool(약간 부드러운 광)
+function fabric(def, repeatU = 10, kind = 'cotton') {
+  const rough = { cotton: 0.86, knit: 0.97, denim: 0.9, wool: 0.78 }[kind];
+  const m = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: rough, metalness: 0 });
+  if (def.stripe) {
+    m.map = stripeTexture(def.color, def.stripe); m.map.repeat.set(repeatU, 1);
+  } else if (kind === 'knit') {
+    m.map = canvasTexture(64, 16, (g, w, h) => {
+      g.fillStyle = def.color; g.fillRect(0, 0, w, h);
+      g.fillStyle = shade(def.color, 0.86);
+      for (let x = 0; x < w; x += 8) g.fillRect(x, 0, 3, h);
+    });
+    m.map.repeat.set(repeatU * 3, 1);
+  } else if (kind === 'denim') {
+    m.map = canvasTexture(64, 64, (g, w, h) => {
+      g.fillStyle = def.color; g.fillRect(0, 0, w, h);
+      g.strokeStyle = shade(def.color, 1.22); g.lineWidth = 2;
+      for (let x = -h; x < w; x += 6) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + h, 0); g.stroke(); }
+    });
+    m.map.repeat.set(4, 6);
+  } else {
+    m.color.set(def.color);
+  }
   return m;
 }
 
@@ -155,6 +202,46 @@ function segment(a, b, ra, rb, mat, caps = true) {
     }
   }
   return g;
+}
+
+// 열린 lathe: 앞여밈 틈(gap, 라디안)과 주름(ripple)을 높이에 따라 바꿀 수 있는 회전체 (아우터, 스커트)
+function shapedLathe(profile, depth, mat, { gap = () => 0, ripple = () => 0, folds = 16, segments = 72 } = {}) {
+  const pts = profile.map(([r, y]) => new THREE.Vector2(Math.max(r, 0.001) * U, y * U));
+  const geo = new THREE.LatheGeometry(pts, segments);
+  const pos = geo.attributes.position, n = pts.length;
+  for (let k = 0; k < pos.count; k++) {
+    const i = Math.floor(k / n), j = k % n;
+    const y = pts[j].y / U, gp = gap(y);
+    const phi = gp + (i / segments) * (Math.PI * 2 - 2 * gp);
+    const r = pts[j].x * (1 + ripple(y) * Math.cos(phi * folds));
+    pos.setXYZ(k, r * Math.sin(phi), pts[j].y, r * Math.cos(phi) * depth);
+  }
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, mat);
+  if (gap(4.5) > 0 || gap(6) > 0) mat.side = THREE.DoubleSide;
+  m.castShadow = m.receiveShadow = true;
+  return m;
+}
+
+// 몸 표면 위 띠 (라펠). phiIn~phiOut 사이, 안쪽 끝을 더 띄워서 접힌 것처럼 보이게
+function lapelStrip(y0, y1, phiIn, phiOut, rAt, depth, mat, side) {
+  const steps = 16, verts = [], idx = [];
+  for (let k = 0; k <= steps; k++) {
+    const y = y0 + (y1 - y0) * k / steps, r = rAt(y);
+    for (const [phi, lift] of [[phiIn(y), 0.045], [phiOut(y), 0.008]]) {
+      const ph = side * phi, rr = (r + lift) * U;
+      verts.push(rr * Math.sin(ph), y * U, rr * Math.cos(ph) * depth);
+    }
+    if (k < steps) { const a = k * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, mat);
+  m.material.side = THREE.DoubleSide;
+  m.castShadow = true;
+  return m;
 }
 
 function ellipsoid(r, sx, sy, sz, pos, mat) {
@@ -422,28 +509,29 @@ function build() {
   // 피부: 매트하지만 가장자리에 아주 옅은 벨벳 느낌 (광택 아님)
   const skin = new THREE.MeshPhysicalMaterial({ color: state.skin, roughness: 0.9, metalness: 0,
     sheen: 0.35, sheenRoughness: 0.85, sheenColor: new THREE.Color('#FFD8C6') });
-  const shirtDef = SHIRTS.find(s => s.id === state.shirt);
-  const pantsDef = PANTS.find(s => s.id === state.pants);
-  const shirt = fabric(shirtDef, 10);
-  const sleeve = fabric(shirtDef, 3);
-  const pants = fabric(pantsDef);
+  const topDef = SHIRTS.find(s => s.id === state.shirt);
+  const bottomDef = PANTS.find(s => s.id === state.pants);
+  const outerDef = OUTER_COLORS.find(s => s.id === state.outerColor);
   const dark = new THREE.MeshStandardMaterial({ color: '#2A2522', roughness: 0.6 });
-  const leather = new THREE.MeshStandardMaterial({ color: '#4A2F22', roughness: 0.32, metalness: 0 }); // 광택은 옷 소재에만
   const DEPTH = 0.62;
+  const hasOuter = state.outer !== 'none';
 
   const g = new THREE.Group();
   const body = bodyProfile(p);
+  const R = y => radiusAt(body, y);
+  const zFront = (y, off) => (R(y) + off) * DEPTH;
 
-  // 몸통 (셔츠·바지에 대부분 가려짐)
+  // 몸통 (옷에 대부분 가려짐)
   g.add(lathe(body, DEPTH, skin));
 
   // 목·머리·얼굴·헤어
   g.add(segment(v(0, 6.2), v(0, 6.62), 0.2, 0.18, skin));
   buildHead(g, skin);
 
-  // 팔
+  // 팔 (아우터를 입으면 몸에서 조금 떨어뜨림)
+  const arms = [];
   for (const s of [-1, 1]) {
-    const armX = Math.max(0.92 * p.shoulder, 0.80 * p.hip + 0.22 * p.limb);
+    const armX = Math.max(0.92 * p.shoulder, 0.80 * p.hip + 0.22 * p.limb) + (state.outer === 'trench' ? 0.12 : hasOuter ? 0.06 : 0);
     const S = v(s * 0.92 * p.shoulder, 5.98);
     const E = v(s * (armX + 0.06), 4.95, -0.06);
     const W = v(s * (armX + 0.08), 3.98, 0.05);
@@ -451,11 +539,7 @@ function build() {
     g.add(segment(S, E, ru, re, skin));
     g.add(segment(E, W, re, rw, skin));
     g.add(ellipsoid(0.13, 0.75, 1.5, 0.55, W.clone().add(v(0, -0.22, 0.01)), skin)); // 손
-    // 셔츠 소매 (케이지: 팔 + 0.055)
-    const C = W.clone().add(v(0, 0.12, 0));
-    g.add(segment(S, E, ru + 0.07, re + 0.06, sleeve));
-    g.add(segment(E, C, re + 0.06, rw + 0.055, sleeve, false));
-    g.add(segment(C, C.clone().add(v(0, 0.12, 0)), rw + 0.07, rw + 0.07, shirt, false)); // 커프스
+    arms.push({ s, S, E, W, ru, re, rw, C: W.clone().add(v(0, 0.12, 0)) });
   }
 
   // 다리
@@ -466,55 +550,172 @@ function build() {
     const A = v(s * 0.28, 0.32);
     g.add(segment(H, K, 0.3 * p.limb * Math.sqrt(p.hip), 0.19 * p.limb, skin));
     g.add(segment(K, A, 0.2 * p.limb, 0.11 * p.limb, skin));
-    legs.push({ s, H, A });
-    // 로퍼
-    const shoe = new THREE.Mesh(new THREE.CapsuleGeometry(0.13 * U, 0.36 * U, 8, 16), leather);
-    shoe.rotation.x = Math.PI / 2;
-    shoe.scale.set(1, 1, 0.62);
-    shoe.position.copy(v(s * 0.28, 0.12, 0.14));
-    shoe.castShadow = true;
-    g.add(shoe);
-    const sole = new THREE.Mesh(new THREE.BoxGeometry(0.25 * U, 0.04 * U, 0.6 * U), dark);
-    sole.position.copy(v(s * 0.28, 0.02, 0.14));
-    g.add(sole);
+    legs.push({ s, H, K, A });
   }
 
-  // 와이드 슬랙스: 허리~엉덩이 케이지 + 일자로 넓게 떨어지는 다리
-  const pantsTop = offset(body, 0.06, 3.7, 4.8);
-  g.add(lathe([[0.42 * p.hip, 3.55], ...pantsTop], DEPTH, pants));
-  for (const { s, H } of legs) {
-    const top = H.clone().add(v(0, 0.05, 0));
-    const hem = v(s * 0.36 * p.hip, 0.4, 0.03); // 발목 기장: 로퍼가 보이게
-    const rTop = 0.44 * Math.max(p.hip, p.limb);
-    g.add(segment(hem, top, 0.4 * p.limb, rTop, pants, false));
+  // ---------- 신발 ----------
+  for (const { s } of legs) {
+    const foot = (r, len, mat, y) => {
+      const m = new THREE.Mesh(new THREE.CapsuleGeometry(r * U, len * U, 8, 16), mat);
+      m.rotation.x = Math.PI / 2;
+      m.scale.set(1, 1, 0.62);
+      m.position.copy(v(s * 0.28, y, 0.14));
+      m.castShadow = true;
+      return m;
+    };
+    const sole = (w, h, d, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w * U, h * U, d * U), mat); m.position.copy(v(s * 0.28, h / 2, 0.14)); return m; };
+    if (state.shoes === 'loafer') {
+      g.add(foot(0.13, 0.36, new THREE.MeshStandardMaterial({ color: '#4A2F22', roughness: 0.32 }), 0.12));
+      g.add(sole(0.25, 0.04, 0.6, dark));
+    } else if (state.shoes === 'sneaker') {
+      const white = new THREE.MeshStandardMaterial({ color: '#F1EFEA', roughness: 0.7 });
+      g.add(foot(0.145, 0.36, white, 0.17));
+      g.add(sole(0.3, 0.09, 0.68, new THREE.MeshStandardMaterial({ color: '#E0DBD1', roughness: 0.8 })));
+      const tab = new THREE.Mesh(new THREE.BoxGeometry(0.02 * U, 0.08 * U, 0.26 * U), new THREE.MeshStandardMaterial({ color: '#9A958C', roughness: 0.7 }));
+      tab.position.copy(v(s * (0.28 + 0.145), 0.17, 0.1));
+      g.add(tab);
+    } else {
+      const boot = new THREE.MeshStandardMaterial({ color: '#1E1A18', roughness: 0.28 });
+      g.add(foot(0.135, 0.36, boot, 0.13));
+      g.add(segment(v(s * 0.28, 0.14, 0.02), v(s * 0.28, 0.82, 0), 0.165, 0.155, boot, false));
+      g.add(sole(0.27, 0.06, 0.62, dark));
+    }
   }
-  const belt = new THREE.Mesh(new THREE.TorusGeometry((radiusAt(body, 4.78) + 0.075) * U, 0.035 * U, 10, 56), dark);
-  belt.scale.set(1, DEPTH, 1);
-  belt.rotation.x = Math.PI / 2;
-  belt.position.y = 4.78 * U;
-  g.add(belt);
 
-  // 셔츠: 몸통 케이지 + 0.07 (밑단은 바지 안으로)
-  g.add(lathe(offset(body, 0.07, 4.4, 6.34).concat([[0.3, 6.38]]), DEPTH, shirt));
-  // 스탠드 칼라: 짧은 원통이라 스트라이프가 세로로 이어짐
-  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * U, 0.27 * U, 0.17 * U, 40, 1, true), fabric(shirtDef, 3));
-  collar.material.side = THREE.DoubleSide;
-  collar.scale.z = 0.9;
-  collar.position.copy(v(0, 6.4, 0.01));
-  collar.castShadow = true;
-  g.add(collar);
-  // 앞여밈과 단추
-  const placketMat = new THREE.MeshStandardMaterial({ color: shirtDef.color, roughness: 0.86 });
-  for (let y = 4.9; y <= 6.1; y += 0.3) {
-    const z = (radiusAt(body, y) + 0.07) * DEPTH + 0.005;
-    const b = new THREE.Mesh(new THREE.SphereGeometry(0.03 * U, 10, 8), new THREE.MeshStandardMaterial({ color: '#E9E4DA', roughness: 0.4 }));
-    b.scale.z = 0.4;
-    b.position.copy(v(0, y, z));
-    g.add(b);
+  // ---------- 하의 ----------
+  const bottomMat = fabric(bottomDef, 10, state.bottom === 'denim' ? 'denim' : 'cotton');
+  const waistBand = (off) => {
+    if (state.top !== 'shirt') return; // 상의를 빼 입으면 벨트는 가려짐
+    const belt = new THREE.Mesh(new THREE.TorusGeometry((R(4.78) + off) * U, 0.035 * U, 10, 56), dark);
+    belt.scale.set(1, DEPTH, 1);
+    belt.rotation.x = Math.PI / 2;
+    belt.position.y = 4.78 * U;
+    g.add(belt);
+  };
+  if (state.bottom === 'skirt') {
+    // 플리츠 미디 스커트: 허리 케이지 + 무릎 아래까지 A라인, 아래로 갈수록 주름 깊게
+    const hipR = R(4.1) + 0.08;
+    const prof = [[hipR + 0.3, 2.3], [hipR + 0.16, 3.2], [hipR, 4.1], [R(4.75) + 0.06, 4.75], [R(4.85) + 0.06, 4.85]];
+    g.add(shapedLathe(prof, DEPTH, bottomMat, { ripple: y => 0.045 * Math.min(1, Math.max(0, (4.5 - y) / 2.2)), folds: 22 }));
+    waistBand(0.075);
+  } else {
+    const pantsTop = offset(body, 0.06, 3.7, 4.8);
+    g.add(lathe([[0.42 * p.hip, 3.55], ...pantsTop], DEPTH, bottomMat));
+    for (const { s, H } of legs) {
+      const top = H.clone().add(v(0, 0.05, 0));
+      if (state.bottom === 'wide') {
+        g.add(segment(v(s * 0.36 * p.hip, 0.4, 0.03), top, 0.4 * p.limb, 0.44 * Math.max(p.hip, p.limb), bottomMat, false));
+      } else { // 스트레이트 데님: 허벅지는 붙고 아래로 일자, 발등에 살짝 닿는 기장
+        g.add(segment(v(s * 0.3, 0.3, 0.02), top, 0.23 * p.limb, 0.36 * Math.max(Math.sqrt(p.hip), p.limb), bottomMat, false));
+      }
+    }
+    waistBand(0.075);
   }
-  const placket = new THREE.Mesh(new THREE.BoxGeometry(0.12 * U, 1.5 * U, 0.02 * U), placketMat);
-  placket.position.copy(v(0, 5.5, (radiusAt(body, 5.5) + 0.07) * DEPTH - 0.005));
-  g.add(placket);
+
+  // ---------- 상의 ----------
+  const sleeveFor = (kind) => fabric(topDef, 3, kind);
+  if (state.top === 'shirt') {
+    const shirt = fabric(topDef, 10), sleeve = sleeveFor('cotton');
+    for (const { S, E, C, ru, re, rw } of arms) {
+      g.add(segment(S, E, ru + 0.07, re + 0.06, sleeve));
+      g.add(segment(E, C, re + 0.06, rw + 0.055, sleeve, false));
+      g.add(segment(C, C.clone().add(v(0, 0.12, 0)), rw + 0.07, rw + 0.07, shirt, false)); // 커프스
+    }
+    // 셔츠: 몸통 케이지 + 0.07 (밑단은 하의 안으로)
+    g.add(lathe(offset(body, 0.07, 4.4, 6.34).concat([[0.3, 6.38]]), DEPTH, shirt));
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * U, 0.27 * U, 0.17 * U, 40, 1, true), fabric(topDef, 3));
+    collar.material.side = THREE.DoubleSide;
+    collar.scale.z = 0.9;
+    collar.position.copy(v(0, 6.4, 0.01));
+    collar.castShadow = true;
+    g.add(collar);
+    const btnMat = new THREE.MeshStandardMaterial({ color: '#E9E4DA', roughness: 0.4 });
+    for (let y = 4.9; y <= 6.1; y += 0.3) {
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.03 * U, 10, 8), btnMat);
+      b.scale.z = 0.4;
+      b.position.copy(v(0, y, zFront(y, 0.07) + 0.005));
+      g.add(b);
+    }
+    const placket = new THREE.Mesh(new THREE.BoxGeometry(0.12 * U, 1.5 * U, 0.02 * U), new THREE.MeshStandardMaterial({ color: topDef.color, roughness: 0.86 }));
+    placket.position.copy(v(0, 5.5, zFront(5.5, 0.07) - 0.005));
+    g.add(placket);
+  } else {
+    // 티셔츠·니트: 밑단을 하의 밖으로 내어 입음
+    const knit = state.top === 'knit';
+    const off = knit ? 0.13 : 0.09;
+    const mat = fabric(topDef, 10, knit ? 'knit' : 'cotton');
+    const hemY = knit ? 4.22 : 4.3;
+    const prof = [[R(hemY) + off + 0.02, hemY], ...offset(body, off, hemY + 0.01, 6.3), [0.3, 6.34]];
+    g.add(lathe(prof, DEPTH, mat));
+    const neck = new THREE.Mesh(new THREE.TorusGeometry(0.27 * U, (knit ? 0.05 : 0.03) * U, 10, 40), knit ? fabric(topDef, 4, 'knit') : mat);
+    neck.rotation.x = Math.PI / 2;
+    neck.scale.set(1, 0.85, 1);
+    neck.position.y = 6.32 * U;
+    g.add(neck);
+    if (knit) { // 골지 밑단
+      g.add(lathe([[R(4.1) + off - 0.01, 4.06], [R(4.22) + off + 0.01, 4.24]], DEPTH, fabric(topDef, 14, 'knit')));
+    }
+    for (const { S, E, C, ru, re, rw } of arms) {
+      const sl = sleeveFor(knit ? 'knit' : 'cotton');
+      if (knit) {
+        g.add(segment(S, E, ru + 0.085, re + 0.09, sl));
+        g.add(segment(E, C, re + 0.09, rw + 0.075, sl, false));
+        g.add(segment(C, C.clone().add(v(0, 0.13, 0)), rw + 0.055, rw + 0.06, sl, false)); // 소맷단
+      } else {
+        const P = S.clone().lerp(E, 0.45);
+        g.add(segment(S, P, ru + 0.08, ru * 0.85 + 0.08, sl, false));
+        const cap = new THREE.Mesh(new THREE.SphereGeometry((ru + 0.08) * U, 24, 16), sl);
+        cap.position.copy(S);
+        g.add(cap);
+      }
+    }
+  }
+
+  // ---------- 아우터 ----------
+  if (hasOuter) {
+    const trench = state.outer === 'trench';
+    const off = trench ? 0.21 : 0.18;
+    const mat = fabric(outerDef, 6, 'wool');
+    const hemY = trench ? 2.25 : 3.85;
+    const hipR = R(4.1) + off;
+    // 몸판: 어깨~엉덩이(블레이저) 또는 무릎 아래(트렌치), 뒷목은 칼라처럼 세움
+    const prof = trench
+      ? [[hipR + 0.3, hemY], [hipR + 0.12, 3.3], [hipR + 0.02, 4.1], ...offset(body, off, 4.3, 6.28), [0.36, 6.46]]
+      : [[hipR + 0.03, hemY], [hipR, 4.1], ...offset(body, off, 4.3, 6.28), [0.35, 6.44]];
+    const gap = trench
+      ? y => (y < 5.65 ? 0.03 + Math.max(0, 4.2 - y) * 0.06 : 0.03 + ((y - 5.65) / 0.8) ** 1.3 * 0.8)
+      : y => (y < 4.75 ? 0.05 + (4.75 - y) * 0.2 : 0.05 + ((y - 4.75) / 1.6) ** 1.25 * 0.8);
+    g.add(shapedLathe(prof, DEPTH, mat, { gap }));
+    // 라펠: V 라인을 따라 접힌 깃
+    const lapTop = 6.22, lapBot = trench ? 5.6 : 4.85;
+    const width = y => { const t = (y - lapBot) / (lapTop - lapBot); return (trench ? 0.42 : 0.34) * Math.sin(Math.min(1, t * 1.25) * Math.PI / 2) * (t > 0.85 ? 0.7 : 1); };
+    for (const side of [-1, 1]) g.add(lapelStrip(lapBot, lapTop, gap, y => gap(y) + width(y), y => R(y) + off, DEPTH, fabric(outerDef, 6, 'wool'), side));
+    // 소매: 셔츠 커프스가 살짝 보이게 손목 위에서 끝
+    for (const { S, E, C, ru, re, rw } of arms) {
+      const end = C.clone().add(v(0, 0.04, 0));
+      g.add(segment(S, E, ru + 0.13, re + 0.12, mat));
+      g.add(segment(E, end, re + 0.12, rw + 0.1, mat, false));
+      if (trench) g.add(segment(end, end.clone().add(v(0, 0.1, 0)), rw + 0.115, rw + 0.115, dark, false)); // 소매 스트랩
+    }
+    const btnMat = new THREE.MeshStandardMaterial({ color: '#2B211C', roughness: 0.35 });
+    const btn = (x, y, offZ) => {
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.035 * U, 0.035 * U, 0.015 * U, 16), btnMat);
+      b.rotation.x = Math.PI / 2;
+      const r = (R(y) + off) * U, ph = x;
+      b.position.set(r * Math.sin(ph), y * U, r * Math.cos(ph) * DEPTH + offZ);
+      g.add(b);
+    };
+    if (trench) {
+      for (const y of [4.45, 5.05]) for (const ph of [-0.2, 0.2]) btn(ph, y, 0.004);
+      const belt = new THREE.Mesh(new THREE.TorusGeometry((R(4.78) + off + 0.02) * U, 0.05 * U, 10, 64), mat);
+      belt.scale.set(1, DEPTH, 1);
+      belt.rotation.x = Math.PI / 2;
+      belt.position.y = 4.78 * U;
+      g.add(belt);
+    } else {
+      btn(0, 4.68, 0.006);
+    }
+  }
 
   // 케이지 보기
   cageMesh = lathe(offset(body, 0.07), DEPTH, new THREE.MeshBasicMaterial({ color: '#2F7BF6', wireframe: true, transparent: true, opacity: 0.35 }), 28);
@@ -556,6 +757,11 @@ function chips(el, items, key, render) {
 }
 chips(document.getElementById('presets'), PRESETS, 'preset', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
 chips(document.getElementById('skins'), SKINS, 'skin', (b, it) => { b.className = 'sw'; b.style.background = it; b.title = it; b.setAttribute('aria-label', '피부톤 ' + it); });
+chips(document.getElementById('tops'), TOPS, 'top', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
+chips(document.getElementById('outers'), OUTERS, 'outer', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
+chips(document.getElementById('outerColors'), OUTER_COLORS, 'outerColor', (b, it) => { b.className = 'sw'; b.style.background = it.color; b.title = it.label; b.setAttribute('aria-label', '아우터 ' + it.label); });
+chips(document.getElementById('bottoms'), BOTTOMS, 'bottom', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
+chips(document.getElementById('shoes'), SHOES, 'shoes', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
 chips(document.getElementById('shirts'), SHIRTS, 'shirt', (b, it) => {
   b.className = 'sw'; b.title = it.label; b.setAttribute('aria-label', it.label);
   b.style.background = it.stripe ? `repeating-linear-gradient(90deg, ${it.stripe} 0 3px, ${it.color} 3px 9px)` : it.color;
@@ -589,7 +795,7 @@ function setFaceCam(on) {
 
 // URL 파라미터로 초기 상태 지정 (예: ?preset=B5&shirt=black&spin=0)
 const q = new URLSearchParams(location.search);
-for (const k of ['preset', 'shirt', 'pants', 'hair', 'eye', 'expr', 'face', 'lip', 'brow', 'eyeSize']) if (q.get(k)) state[k] = q.get(k);
+for (const k of ['preset', 'shirt', 'pants', 'hair', 'eye', 'expr', 'face', 'lip', 'brow', 'eyeSize', 'top', 'outer', 'outerColor', 'bottom', 'shoes']) if (q.get(k)) state[k] = q.get(k);
 if (q.get('hc')) state.hairColor = HAIR_COLORS[+q.get('hc')] ?? state.hairColor;
 if (q.get('freckles') === '1') { state.freckles = true; document.getElementById('freckles').checked = true; }
 if (q.get('blush') === '0') { state.blush = false; document.getElementById('blush').checked = false; }
@@ -597,7 +803,8 @@ if (q.get('spin') === '0') { state.spin = false; document.getElementById('spin')
 if (q.get('cage') === '1') { state.cage = true; document.getElementById('cage').checked = true; }
 if (q.get('angle')) { const a = parseFloat(q.get('angle')) * Math.PI / 180; camera.position.set(Math.sin(a) * 5.2, 1.05, Math.cos(a) * 5.2); }
 for (const [id, key, list] of [['presets', 'preset', PRESETS], ['shirts', 'shirt', SHIRTS], ['pants', 'pants', PANTS],
-  ['hairs', 'hair', HAIRS], ['hairColors', 'hairColor', HAIR_COLORS], ['eyes', 'eye', EYES], ['exprs', 'expr', EXPRS], ['faces', 'face', FACES], ['lips', 'lip', LIPS], ['brows', 'brow', BROWS], ['eyeSizes', 'eyeSize', EYE_SIZES]]) {
+  ['hairs', 'hair', HAIRS], ['hairColors', 'hairColor', HAIR_COLORS], ['eyes', 'eye', EYES], ['exprs', 'expr', EXPRS], ['faces', 'face', FACES], ['lips', 'lip', LIPS], ['brows', 'brow', BROWS], ['eyeSizes', 'eyeSize', EYE_SIZES],
+  ['tops', 'top', TOPS], ['outers', 'outer', OUTERS], ['outerColors', 'outerColor', OUTER_COLORS], ['bottoms', 'bottom', BOTTOMS], ['shoes', 'shoes', SHOES]]) {
   [...document.getElementById(id).children].forEach((c, i) => c.setAttribute('aria-pressed', String((list[i].id ?? list[i]) === state[key])));
 }
 
