@@ -26,7 +26,18 @@ const PANTS = [
   { id: 'olive',    label: '올리브', color: '#6B6B4E' },
 ];
 
-const state = { preset: 'B2', skin: SKINS[1], shirt: 'stripe', pants: 'charcoal', cage: false, spin: true, grid: false };
+const HAIRS = [
+  { id: 'short', label: '숏컷' },
+  { id: 'bob',   label: '단발' },
+  { id: 'long',  label: '긴 머리' },
+  { id: 'bun',   label: '올림머리' },
+];
+const HAIR_COLORS = ['#2B1E16', '#141414', '#4A2E1E', '#7A6656', '#C9A56A'];
+const EYES = [ { id: 'round', label: '둥근 눈' }, { id: 'narrow', label: '가는 눈' } ];
+const EXPRS = [ { id: 'basic', label: '기본' }, { id: 'smile', label: '미소' }, { id: 'chic', label: '시크' } ];
+
+const state = { preset: 'B2', skin: SKINS[1], shirt: 'stripe', pants: 'charcoal', cage: false, spin: true, grid: false,
+  hair: 'bob', hairColor: HAIR_COLORS[0], eye: 'round', expr: 'basic', blush: true, faceCam: false };
 
 // ---------- 장면 ----------
 const stage = document.getElementById('stage');
@@ -174,6 +185,154 @@ function radiusAt(profile, y) {
   return profile[profile.length - 1][0];
 }
 
+// ---------- 머리 ----------
+// 머리는 중심 (0, 7.0U), 반지름 a=0.42(좌우) b=0.5(위아래) c=0.46(앞뒤)인 타원체
+const HEAD = { y: 7.0, a: 0.42, b: 0.5, c: 0.46 };
+
+// 얼굴 표면 위의 점과 바깥 방향(법선)
+function surf(x, y) {
+  const dy = y - HEAD.y;
+  const k = Math.max(0, 1 - (x / HEAD.a) ** 2 - (dy / HEAD.b) ** 2);
+  const z = HEAD.c * Math.sqrt(k);
+  const n = new THREE.Vector3(x / HEAD.a ** 2, dy / HEAD.b ** 2, z / HEAD.c ** 2).normalize();
+  return { p: v(x, y, z), n };
+}
+// 앞(+z)을 보고 만든 부품을 얼굴 표면에 붙임
+function place(obj, x, y, lift = 0, spin = 0) {
+  const { p, n } = surf(x, y);
+  obj.position.copy(p).addScaledVector(n, lift * U);
+  obj.lookAt(obj.position.clone().add(n));
+  obj.rotateZ(spin);
+  return obj;
+}
+function shell(geo, mat) {
+  const m = new THREE.Mesh(geo, mat);
+  m.castShadow = true;
+  return m;
+}
+
+function buildHead(g, skin) {
+  const headPos = v(0, HEAD.y);
+  g.add(ellipsoid(0.5, HEAD.a / 0.5, 1.0, HEAD.c / 0.5, headPos, skin));
+  for (const s of [-1, 1]) g.add(ellipsoid(0.1, 0.55, 1, 0.8, v(s * 0.42, 6.96, -0.02), skin)); // 귀
+
+  // --- 얼굴 ---
+  const ink = new THREE.MeshStandardMaterial({ color: '#241E1B', roughness: 0.5 });
+  const shine = new THREE.MeshBasicMaterial({ color: '#FFFFFF' });
+  const hairMat = new THREE.MeshStandardMaterial({ color: state.hairColor, roughness: 0.72, metalness: 0, side: THREE.DoubleSide });
+  const lip = new THREE.MeshStandardMaterial({ color: '#9A5148', roughness: 0.7 });
+
+  // 눈: 작고 단순하게 + 하이라이트 한 점
+  const narrow = state.eye === 'narrow';
+  for (const s of [-1, 1]) {
+    const eye = new THREE.Group();
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.052 * U, 20, 14), ink);
+    ball.scale.set(narrow ? 1.1 : 0.8, narrow ? 0.5 : 1.1, 0.45);
+    eye.add(ball);
+    if (!narrow) {
+      const hl = new THREE.Mesh(new THREE.SphereGeometry(0.013 * U, 10, 8), shine);
+      hl.position.set(0.014 * U * s, 0.02 * U, 0.02 * U);
+      eye.add(hl);
+    }
+    if (state.expr === 'smile' && !narrow) ball.scale.y = 0.85;
+    g.add(place(eye, s * 0.155, 6.97, -0.005));
+  }
+
+  // 눈썹: 표정을 가장 많이 담당
+  const browY = { basic: 7.12, smile: 7.14, chic: 7.11 }[state.expr];
+  const browSpin = { basic: 0.08, smile: 0.03, chic: -0.06 }[state.expr];
+  const browR = state.expr === 'chic' ? 0.019 : 0.015;
+  for (const s of [-1, 1]) {
+    const brow = new THREE.Group();
+    const m = new THREE.Mesh(new THREE.CapsuleGeometry(browR * U, 0.12 * U, 4, 10), hairMat);
+    m.rotation.z = Math.PI / 2;
+    brow.add(m);
+    g.add(place(brow, s * 0.17, browY, 0.0, s * browSpin));
+  }
+
+  // 입
+  const mouth = new THREE.Group();
+  if (state.expr === 'chic') {
+    const line = new THREE.Mesh(new THREE.CapsuleGeometry(0.011 * U, 0.08 * U, 4, 8), lip);
+    line.rotation.z = Math.PI / 2;
+    mouth.add(line);
+  } else {
+    const r = state.expr === 'smile' ? 0.08 : 0.06;
+    const arc = state.expr === 'smile' ? Math.PI * 0.8 : Math.PI * 0.6;
+    const t = new THREE.Mesh(new THREE.TorusGeometry(r * U, 0.012 * U, 8, 24, arc), lip);
+    t.rotation.z = -Math.PI / 2 - arc / 2;
+    t.position.y = r * U * 0.85;
+    mouth.add(t);
+  }
+  g.add(place(mouth, 0, 6.76, -0.004));
+
+  // 코 (아주 작게)
+  g.add(place(ellipsoid(0.045, 0.8, 1, 0.7, new THREE.Vector3(), skin), 0, 6.87, -0.012));
+
+  // 볼 터치
+  if (state.blush) {
+    const blushMat = new THREE.MeshBasicMaterial({ color: '#F08C8C', transparent: true, opacity: 0.28, depthWrite: false });
+    for (const s of [-1, 1]) {
+      const b = new THREE.Mesh(new THREE.CircleGeometry(0.065 * U, 24), blushMat);
+      b.scale.y = 0.62;
+      g.add(place(b, s * 0.25, 6.86, 0.004));
+    }
+  }
+
+  // --- 헤어 ---
+  const HS = [HEAD.a / 0.5 * 1.03, 1.0, HEAD.c / 0.5 * 1.03]; // 머리 비율을 따라감
+  const capOf = (theta, tilt = -0.32) => {
+    const cap = shell(new THREE.SphereGeometry(0.535 * U, 48, 32, 0, Math.PI * 2, 0, Math.PI * theta), hairMat);
+    cap.scale.set(...HS);
+    cap.position.copy(headPos).add(v(0, 0.02, -0.01));
+    cap.rotation.x = tilt;
+    return cap;
+  };
+  // 앞머리: 이마 위를 덮는 띠 (phi는 앞 방향 기준, gap은 가운데 가르마)
+  const bangs = (from, to, gap = 0, width = 1.6) => {
+    const grp = new THREE.Group();
+    const parts = gap ? [[-width / 2, -gap / 2], [gap / 2, width / 2]] : [[-width / 2, width / 2]];
+    for (const [p0, p1] of parts) {
+      const geo = new THREE.SphereGeometry(0.548 * U, 32, 12, Math.PI / 2 + p0, p1 - p0, Math.PI * from, Math.PI * (to - from));
+      grp.add(shell(geo, hairMat));
+    }
+    grp.scale.set(...HS);
+    grp.position.copy(headPos).add(v(0, 0.02, 0));
+    return grp;
+  };
+  // 옆·뒷머리: 앞이 트인 원통 (front 각도만큼 얼굴 쪽이 비어 있음)
+  const curtain = (yTop, yBot, rTop, rBot, front = 0.6, depth = 0.95) => {
+    const h = yTop - yBot;
+    const geo = new THREE.CylinderGeometry(rTop * U, rBot * U, h * U, 40, 6, true, Math.PI * front / 2, Math.PI * (2 - front));
+    const m = shell(geo, hairMat);
+    m.scale.z = depth;
+    m.position.copy(v(0, yBot + h / 2, -0.02));
+    return m;
+  };
+
+  if (state.hair === 'short') {
+    g.add(capOf(0.5));
+    g.add(ellipsoid(0.46, 0.9, 0.62, 0.62, v(0, 6.98, -0.2), hairMat));   // 뒷머리
+    for (const s of [-1, 1]) g.add(ellipsoid(0.1, 0.5, 1.1, 0.8, v(s * 0.41, 7.08, 0.02), hairMat)); // 구레나룻
+    const sweep = ellipsoid(0.2, 1.45, 0.34, 0.72, v(0.05, 7.37, 0.22), hairMat); // 옆으로 넘긴 앞머리
+    sweep.rotation.z = -0.18;
+    g.add(sweep);
+  } else if (state.hair === 'bob') {
+    g.add(capOf(0.55));
+    g.add(curtain(7.08, 6.5, 0.5, 0.53, 0.62));
+    g.add(bangs(0.17, 0.36));
+  } else if (state.hair === 'long') {
+    g.add(capOf(0.55));
+    g.add(curtain(7.08, 6.42, 0.5, 0.52, 0.7));
+    g.add(curtain(6.6, 5.55, 0.46, 0.5, 1.15, 0.7)); // 등 뒤로 내려오는 머리
+    g.add(bangs(0.16, 0.33, 0.22, 1.7));
+  } else if (state.hair === 'bun') {
+    g.add(capOf(0.5, -0.42));
+    g.add(ellipsoid(0.44, 0.88, 0.62, 0.6, v(0, 7.0, -0.2), hairMat));
+    g.add(ellipsoid(0.2, 1, 0.95, 1, v(0, 7.46, -0.3), hairMat)); // 번
+  }
+}
+
 // ---------- 아바타 생성 ----------
 let avatar = null;
 let cageMesh = null;
@@ -188,7 +347,6 @@ function build() {
   const shirt = fabric(shirtDef, 10);
   const sleeve = fabric(shirtDef, 3);
   const pants = fabric(pantsDef);
-  const hair = matte('#2B1E16');
   const dark = new THREE.MeshStandardMaterial({ color: '#2A2522', roughness: 0.6 });
   const leather = new THREE.MeshStandardMaterial({ color: '#4A2F22', roughness: 0.32, metalness: 0 }); // 광택은 옷 소재에만
   const DEPTH = 0.62;
@@ -199,37 +357,9 @@ function build() {
   // 몸통 (셔츠·바지에 대부분 가려짐)
   g.add(lathe(body, DEPTH, skin));
 
-  // 목·머리
+  // 목·머리·얼굴·헤어
   g.add(segment(v(0, 6.2), v(0, 6.62), 0.2, 0.18, skin));
-  const headPos = v(0, 7.0);
-  g.add(ellipsoid(0.5, 0.84, 1.0, 0.92, headPos, skin));
-  for (const s of [-1, 1]) g.add(ellipsoid(0.1, 0.6, 1, 0.8, v(s * 0.43, 6.98, 0), skin)); // 귀
-
-  // 헤어 (윗머리 + 뒷머리)
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.535 * U, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.5), hair);
-  cap.scale.set(0.86, 1.0, 0.95);
-  cap.position.copy(headPos).add(v(0, 0.02, -0.02));
-  cap.rotation.x = -0.32;
-  cap.castShadow = true;
-  g.add(cap);
-  g.add(ellipsoid(0.47, 0.88, 0.72, 0.6, v(0, 6.95, -0.2), hair));
-
-  // 얼굴: 작은 눈, 눈썹, 입 (단순화)
-  const zFace = 0.5 * 0.92 - 0.015;
-  for (const s of [-1, 1]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.045 * U, 16, 12), dark);
-    eye.position.copy(v(s * 0.16, 6.98, zFace - 0.04));
-    g.add(eye);
-    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.014 * U, 0.12 * U, 4, 8), hair);
-    brow.rotation.z = Math.PI / 2 + s * 0.12;
-    brow.position.copy(v(s * 0.17, 7.13, zFace - 0.06));
-    g.add(brow);
-  }
-  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.07 * U, 0.012 * U, 8, 24, Math.PI * 0.8), new THREE.MeshStandardMaterial({ color: '#8E4E45', roughness: 0.8 }));
-  mouth.rotation.z = Math.PI + Math.PI * 0.1;
-  mouth.position.copy(v(0, 6.78, zFace - 0.08));
-  g.add(mouth);
-  g.add(ellipsoid(0.05, 0.8, 1, 0.9, v(0, 6.88, zFace - 0.01), skin)); // 코 (아주 작게)
+  buildHead(g, skin);
 
   // 팔
   for (const s of [-1, 1]) {
@@ -286,10 +416,11 @@ function build() {
 
   // 셔츠: 몸통 케이지 + 0.07 (밑단은 바지 안으로)
   g.add(lathe(offset(body, 0.07, 4.4, 6.34).concat([[0.3, 6.38]]), DEPTH, shirt));
-  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.27 * U, 0.055 * U, 10, 40), shirt);
-  collar.scale.set(1, 0.8, 1);
-  collar.rotation.x = Math.PI / 2 - 0.25;
-  collar.position.copy(v(0, 6.36, 0.03));
+  // 스탠드 칼라: 짧은 원통이라 스트라이프가 세로로 이어짐
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * U, 0.27 * U, 0.17 * U, 40, 1, true), fabric(shirtDef, 3));
+  collar.material.side = THREE.DoubleSide;
+  collar.scale.z = 0.9;
+  collar.position.copy(v(0, 6.4, 0.01));
   collar.castShadow = true;
   g.add(collar);
   // 앞여밈과 단추
@@ -350,20 +481,38 @@ chips(document.getElementById('shirts'), SHIRTS, 'shirt', (b, it) => {
   b.style.background = it.stripe ? `repeating-linear-gradient(90deg, ${it.stripe} 0 3px, ${it.color} 3px 9px)` : it.color;
 });
 chips(document.getElementById('pants'), PANTS, 'pants', (b, it) => { b.className = 'sw'; b.style.background = it.color; b.title = it.label; b.setAttribute('aria-label', it.label); });
+chips(document.getElementById('hairs'), HAIRS, 'hair', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
+chips(document.getElementById('hairColors'), HAIR_COLORS, 'hairColor', (b, it) => { b.className = 'sw'; b.style.background = it; b.setAttribute('aria-label', '헤어 컬러 ' + it); });
+chips(document.getElementById('eyes'), EYES, 'eye', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
+chips(document.getElementById('exprs'), EXPRS, 'expr', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
+document.getElementById('blush').addEventListener('change', e => { state.blush = e.target.checked; build(); });
+document.getElementById('faceCam').addEventListener('change', e => setFaceCam(e.target.checked));
 document.getElementById('cage').addEventListener('change', e => { state.cage = e.target.checked; if (cageMesh) cageMesh.visible = state.cage; });
 document.getElementById('spin').addEventListener('change', e => { state.spin = e.target.checked; });
 document.getElementById('grid').addEventListener('change', e => { state.grid = e.target.checked; if (gridLines) gridLines.visible = state.grid; });
 
+function setFaceCam(on) {
+  state.faceCam = on;
+  document.getElementById('faceCam').checked = on;
+  const dir = camera.position.clone().sub(controls.target).setY(0).normalize();
+  const target = on ? new THREE.Vector3(0, 6.95 * U, 0) : new THREE.Vector3(0, 0.92, 0);
+  const dist = on ? 1.0 : 5.2;
+  controls.target.copy(target);
+  camera.position.copy(target).addScaledVector(dir, dist).setY(on ? 6.98 * U : 1.05);
+  controls.minDistance = on ? 0.6 : 1.6;
+}
+
 // URL 파라미터로 초기 상태 지정 (예: ?preset=B5&shirt=black&spin=0)
 const q = new URLSearchParams(location.search);
-for (const k of ['preset', 'shirt', 'pants']) if (q.get(k)) state[k] = q.get(k);
+for (const k of ['preset', 'shirt', 'pants', 'hair', 'eye', 'expr']) if (q.get(k)) state[k] = q.get(k);
+if (q.get('hc')) state.hairColor = HAIR_COLORS[+q.get('hc')] ?? state.hairColor;
+if (q.get('blush') === '0') { state.blush = false; document.getElementById('blush').checked = false; }
 if (q.get('spin') === '0') { state.spin = false; document.getElementById('spin').checked = false; }
 if (q.get('cage') === '1') { state.cage = true; document.getElementById('cage').checked = true; }
 if (q.get('angle')) { const a = parseFloat(q.get('angle')) * Math.PI / 180; camera.position.set(Math.sin(a) * 5.2, 1.05, Math.cos(a) * 5.2); }
-for (const id of ['presets', 'shirts', 'pants']) {
-  const key = id === 'presets' ? 'preset' : id === 'shirts' ? 'shirt' : 'pants';
-  const list = id === 'presets' ? PRESETS : id === 'shirts' ? SHIRTS : PANTS;
-  [...document.getElementById(id).children].forEach((c, i) => c.setAttribute('aria-pressed', String(list[i].id === state[key])));
+for (const [id, key, list] of [['presets', 'preset', PRESETS], ['shirts', 'shirt', SHIRTS], ['pants', 'pants', PANTS],
+  ['hairs', 'hair', HAIRS], ['hairColors', 'hairColor', HAIR_COLORS], ['eyes', 'eye', EYES], ['exprs', 'expr', EXPRS]]) {
+  [...document.getElementById(id).children].forEach((c, i) => c.setAttribute('aria-pressed', String((list[i].id ?? list[i]) === state[key])));
 }
 
 // ---------- 루프 ----------
@@ -376,6 +525,7 @@ function resize() {
 new ResizeObserver(resize).observe(stage);
 resize();
 build();
+if (q.get('cam') === 'face') setFaceCam(true);
 
 renderer.setAnimationLoop(() => {
   if (state.spin && avatar) avatar.rotation.y += 0.004;
