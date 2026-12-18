@@ -520,6 +520,29 @@ function build() {
   const body = bodyProfile(p);
   const R = y => radiusAt(body, y);
   const zFront = (y, off) => (R(y) + off) * DEPTH;
+  // 옷 표면 위의 점 (phi: 정면 0, 캐릭터 왼쪽 +)
+  const onBody = (y, phi, off) => { const r = (R(y) + off) * U; return new THREE.Vector3(r * Math.sin(phi), y * U, r * Math.cos(phi) * DEPTH); };
+  // 표면에 붙는 얇은 판 (주머니, 플랩)
+  const patch = (w, h, y, phi, off, mat, tilt = 0) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w * U, h * U, 0.018 * U), mat);
+    m.position.copy(onBody(y, phi, off));
+    m.rotation.set(0, Math.atan2(Math.sin(phi) * DEPTH, Math.cos(phi)), tilt); // 타원 단면의 법선 방향
+    m.castShadow = true;
+    g.add(m);
+    return m;
+  };
+  // 윗소매: 어깨는 납작한 타원체로 몸판에 이어지게 (공 모양 어깨 방지), 팔꿈치는 구로 이음
+  const upperSleeve = (a, rS, rE, mat) => {
+    g.add(segment(a.S, a.E, rS, rE, mat, false));
+    const sh = new THREE.Mesh(new THREE.SphereGeometry(rS * U, 28, 18), mat);
+    sh.scale.set(1, 0.88, 0.94);
+    sh.position.copy(a.S).add(v(-a.s * 0.01, -0.01, 0));
+    sh.castShadow = true;
+    g.add(sh);
+    const el = new THREE.Mesh(new THREE.SphereGeometry(rE * U, 20, 14), mat);
+    el.position.copy(a.E);
+    g.add(el);
+  };
 
   // 몸통 (옷에 대부분 가려짐)
   g.add(lathe(body, DEPTH, skin));
@@ -536,7 +559,8 @@ function build() {
     const E = v(s * (armX + 0.06), 4.95, -0.06);
     const W = v(s * (armX + 0.08), 3.98, 0.05);
     const ru = 0.17 * p.limb, re = 0.135 * p.limb, rw = 0.1 * p.limb;
-    g.add(segment(S, E, ru, re, skin));
+    g.add(segment(S, E, ru * 0.9, re, skin, false));
+    g.add(ellipsoid(re, 1, 1, 1, E, skin)); // 팔꿈치
     g.add(segment(E, W, re, rw, skin));
     g.add(ellipsoid(0.13, 0.75, 1.5, 0.55, W.clone().add(v(0, -0.22, 0.01)), skin)); // 손
     arms.push({ s, S, E, W, ru, re, rw, C: W.clone().add(v(0, 0.12, 0)) });
@@ -563,22 +587,36 @@ function build() {
       m.castShadow = true;
       return m;
     };
-    const sole = (w, h, d, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w * U, h * U, d * U), mat); m.position.copy(v(s * 0.28, h / 2, 0.14)); return m; };
+    // 밑창: 발 모양을 따라 둥근 납작한 캡슐 (상자 밑창은 벽돌처럼 보였음)
+    const sole = (r, len, h, mat) => {
+      const m = new THREE.Mesh(new THREE.CapsuleGeometry(r * U, len * U, 6, 20), mat);
+      m.rotation.x = Math.PI / 2;
+      m.scale.set(1, 1, h / (2 * r));
+      m.position.copy(v(s * 0.28, h / 2, 0.14));
+      m.receiveShadow = true;
+      return m;
+    };
+    const bar = (w, h, d, mat, pos, rx = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w * U, h * U, d * U), mat); m.position.copy(pos); m.rotation.x = rx; return m; };
     if (state.shoes === 'loafer') {
-      g.add(foot(0.13, 0.36, new THREE.MeshStandardMaterial({ color: '#4A2F22', roughness: 0.32 }), 0.12));
-      g.add(sole(0.25, 0.04, 0.6, dark));
+      const leather = new THREE.MeshStandardMaterial({ color: '#4A2F22', roughness: 0.32 });
+      g.add(foot(0.13, 0.36, leather, 0.12));
+      g.add(sole(0.138, 0.36, 0.05, dark));
+      // 발등 스트랩(페니 로퍼)과 굽
+      g.add(bar(0.24, 0.025, 0.07, new THREE.MeshStandardMaterial({ color: '#3A241A', roughness: 0.35 }), v(s * 0.28, 0.205, 0.26), -0.5));
+      g.add(bar(0.2, 0.05, 0.14, dark, v(s * 0.28, 0.025, -0.08)));
     } else if (state.shoes === 'sneaker') {
       const white = new THREE.MeshStandardMaterial({ color: '#F1EFEA', roughness: 0.7 });
       g.add(foot(0.145, 0.36, white, 0.17));
-      g.add(sole(0.3, 0.09, 0.68, new THREE.MeshStandardMaterial({ color: '#E0DBD1', roughness: 0.8 })));
-      const tab = new THREE.Mesh(new THREE.BoxGeometry(0.02 * U, 0.08 * U, 0.26 * U), new THREE.MeshStandardMaterial({ color: '#9A958C', roughness: 0.7 }));
-      tab.position.copy(v(s * (0.28 + 0.145), 0.17, 0.1));
-      g.add(tab);
+      g.add(sole(0.16, 0.36, 0.1, new THREE.MeshStandardMaterial({ color: '#E2DDD3', roughness: 0.85 })));
+      const grey = new THREE.MeshStandardMaterial({ color: '#9A958C', roughness: 0.7 });
+      for (const z of [0.2, 0.28, 0.36]) g.add(bar(0.13, 0.014, 0.025, grey, v(s * 0.28, 0.265 - (z - 0.2) * 0.35, z), -0.35)); // 끈
+      g.add(bar(0.02, 0.07, 0.24, grey, v(s * (0.28 + 0.14), 0.18, 0.06))); // 옆 포인트
     } else {
       const boot = new THREE.MeshStandardMaterial({ color: '#1E1A18', roughness: 0.28 });
       g.add(foot(0.135, 0.36, boot, 0.13));
       g.add(segment(v(s * 0.28, 0.14, 0.02), v(s * 0.28, 0.82, 0), 0.165, 0.155, boot, false));
-      g.add(sole(0.27, 0.06, 0.62, dark));
+      g.add(sole(0.142, 0.36, 0.06, dark));
+      g.add(bar(0.2, 0.09, 0.16, dark, v(s * 0.28, 0.045, -0.1))); // 블록 굽
     }
   }
 
@@ -600,13 +638,20 @@ function build() {
     waistBand(0.075);
   } else {
     const pantsTop = offset(body, 0.06, 3.7, 4.8);
-    g.add(lathe([[0.42 * p.hip, 3.55], ...pantsTop], DEPTH, bottomMat));
+    g.add(lathe([[0.2 * p.hip, 3.3], [0.4 * p.hip, 3.45], [0.5 * p.hip, 3.62], ...pantsTop], DEPTH, bottomMat)); // 밑위를 둥글게
     for (const { s, H } of legs) {
       const top = H.clone().add(v(0, 0.05, 0));
       if (state.bottom === 'wide') {
-        g.add(segment(v(s * 0.36 * p.hip, 0.4, 0.03), top, 0.4 * p.limb, 0.44 * Math.max(p.hip, p.limb), bottomMat, false));
-      } else { // 스트레이트 데님: 허벅지는 붙고 아래로 일자, 발등에 살짝 닿는 기장
-        g.add(segment(v(s * 0.3, 0.3, 0.02), top, 0.23 * p.limb, 0.36 * Math.max(Math.sqrt(p.hip), p.limb), bottomMat, false));
+        const hem = v(s * 0.36 * p.hip, 0.4, 0.03), rH = 0.4 * p.limb, rT = 0.44 * Math.max(p.hip, p.limb);
+        g.add(segment(hem, top, rH, rT, bottomMat, false));
+        // 앞 주름선 (프레스 라인)
+        const crease = new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 1.12), roughness: 0.8 });
+        g.add(segment(hem.clone().add(v(0, 0, rH + 0.003)), top.clone().add(v(0, -0.25, rT * 0.97 + 0.003)), 0.008, 0.008, crease, false));
+      } else { // 스트레이트 데님: 허벅지는 붙고 아래로 일자, 발등에 살짝 닿는 기장, 밑단 롤업
+        const rH = 0.23 * p.limb;
+        g.add(segment(v(s * 0.3, 0.3, 0.02), top, rH, 0.36 * Math.max(Math.sqrt(p.hip), p.limb), bottomMat, false));
+        const cuff = new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 1.35), roughness: 0.92 });
+        g.add(segment(v(s * 0.3, 0.32, 0.02), v(s * 0.3, 0.44, 0.02), rH + 0.025, rH + 0.022, cuff, false));
       }
     }
     waistBand(0.075);
@@ -616,8 +661,9 @@ function build() {
   const sleeveFor = (kind) => fabric(topDef, 3, kind);
   if (state.top === 'shirt') {
     const shirt = fabric(topDef, 10), sleeve = sleeveFor('cotton');
-    for (const { S, E, C, ru, re, rw } of arms) {
-      g.add(segment(S, E, ru + 0.07, re + 0.06, sleeve));
+    for (const a of arms) {
+      const { E, C, ru, re, rw } = a;
+      upperSleeve(a, ru + 0.07, re + 0.06, sleeve);
       g.add(segment(E, C, re + 0.06, rw + 0.055, sleeve, false));
       g.add(segment(C, C.clone().add(v(0, 0.12, 0)), rw + 0.07, rw + 0.07, shirt, false)); // 커프스
     }
@@ -639,6 +685,7 @@ function build() {
     const placket = new THREE.Mesh(new THREE.BoxGeometry(0.12 * U, 1.5 * U, 0.02 * U), new THREE.MeshStandardMaterial({ color: topDef.color, roughness: 0.86 }));
     placket.position.copy(v(0, 5.5, zFront(5.5, 0.07) - 0.005));
     g.add(placket);
+    patch(0.2, 0.22, 5.62, 0.38, 0.082, fabric({ color: shade(topDef.color, 0.96), stripe: topDef.stripe }, 1)); // 가슴 주머니 (캐릭터 왼쪽)
   } else {
     // 티셔츠·니트: 밑단을 하의 밖으로 내어 입음
     const knit = state.top === 'knit';
@@ -655,18 +702,22 @@ function build() {
     if (knit) { // 골지 밑단
       g.add(lathe([[R(4.1) + off - 0.01, 4.06], [R(4.22) + off + 0.01, 4.24]], DEPTH, fabric(topDef, 14, 'knit')));
     }
-    for (const { S, E, C, ru, re, rw } of arms) {
+    for (const a of arms) {
+      const { S, E, C, ru, re, rw } = a;
       const sl = sleeveFor(knit ? 'knit' : 'cotton');
       if (knit) {
-        g.add(segment(S, E, ru + 0.085, re + 0.09, sl));
+        upperSleeve(a, ru + 0.085, re + 0.09, sl);
         g.add(segment(E, C, re + 0.09, rw + 0.075, sl, false));
         g.add(segment(C, C.clone().add(v(0, 0.13, 0)), rw + 0.055, rw + 0.06, sl, false)); // 소맷단
       } else {
         const P = S.clone().lerp(E, 0.45);
         g.add(segment(S, P, ru + 0.08, ru * 0.85 + 0.08, sl, false));
-        const cap = new THREE.Mesh(new THREE.SphereGeometry((ru + 0.08) * U, 24, 16), sl);
-        cap.position.copy(S);
-        g.add(cap);
+        const sh = new THREE.Mesh(new THREE.SphereGeometry((ru + 0.08) * U, 28, 18), sl);
+        sh.scale.set(1, 0.88, 0.94);
+        sh.position.copy(S).add(v(-a.s * 0.01, -0.01, 0));
+        g.add(sh);
+        // 소매 밑단 접단
+        g.add(segment(P.clone().lerp(S, 0.12), P, ru * 0.87 + 0.088, ru * 0.85 + 0.088, sl, false));
       }
     }
   }
@@ -689,11 +740,14 @@ function build() {
     // 라펠: V 라인을 따라 접힌 깃
     const lapTop = 6.22, lapBot = trench ? 5.6 : 4.85;
     const width = y => { const t = (y - lapBot) / (lapTop - lapBot); return (trench ? 0.42 : 0.34) * Math.sin(Math.min(1, t * 1.25) * Math.PI / 2) * (t > 0.85 ? 0.7 : 1); };
-    for (const side of [-1, 1]) g.add(lapelStrip(lapBot, lapTop, gap, y => gap(y) + width(y), y => R(y) + off, DEPTH, fabric(outerDef, 6, 'wool'), side));
+    // 라펠은 몸판보다 아주 조금 밝게 해서 어두운 색에서도 깃 모양이 읽히게
+    const lapelMat = fabric({ color: shade(outerDef.color, 1.12) }, 6, 'wool');
+    for (const side of [-1, 1]) g.add(lapelStrip(lapBot, lapTop, gap, y => gap(y) + width(y), y => R(y) + off, DEPTH, lapelMat, side));
     // 소매: 셔츠 커프스가 살짝 보이게 손목 위에서 끝
-    for (const { S, E, C, ru, re, rw } of arms) {
+    for (const a of arms) {
+      const { E, C, ru, re, rw } = a;
       const end = C.clone().add(v(0, 0.04, 0));
-      g.add(segment(S, E, ru + 0.13, re + 0.12, mat));
+      upperSleeve(a, ru + 0.13, re + 0.12, mat);
       g.add(segment(E, end, re + 0.12, rw + 0.1, mat, false));
       if (trench) g.add(segment(end, end.clone().add(v(0, 0.1, 0)), rw + 0.115, rw + 0.115, dark, false)); // 소매 스트랩
     }
@@ -712,8 +766,24 @@ function build() {
       belt.rotation.x = Math.PI / 2;
       belt.position.y = 4.78 * U;
       g.add(belt);
+      // 버클과 견장
+      const buckle = new THREE.Mesh(new THREE.TorusGeometry(0.075 * U, 0.016 * U, 8, 4), btnMat);
+      buckle.rotation.z = Math.PI / 4;
+      buckle.position.copy(onBody(4.78, 0, off + 0.08));
+      g.add(buckle);
+      for (const a of arms) {
+        const ep = new THREE.Mesh(new THREE.BoxGeometry(0.34 * U, 0.025 * U, 0.12 * U), mat);
+        ep.position.copy(a.S).add(v(-a.s * 0.18, 0.2, 0));
+        ep.rotation.z = a.s * -0.32;
+        ep.castShadow = true;
+        g.add(ep);
+      }
+      for (const ph of [-0.72, 0.72]) patch(0.3, 0.08, 4.15, ph, off + 0.04, mat); // 주머니 플랩
     } else {
       btn(0, 4.68, 0.006);
+      // 허리 주머니 플랩과 가슴 웰트 주머니
+      for (const ph of [-0.78, 0.78]) patch(0.32, 0.08, 4.25, ph, off + 0.012, mat);
+      patch(0.2, 0.035, 5.55, 0.62, off + 0.01, mat);
     }
   }
 
@@ -819,6 +889,14 @@ new ResizeObserver(resize).observe(stage);
 resize();
 build();
 if (q.get('cam') === 'face') setFaceCam(true);
+// 옷 클로즈업용 시점: cam=top(상반신), cam=feet(발)
+if (q.get('cam') === 'top' || q.get('cam') === 'feet') {
+  const top = q.get('cam') === 'top', a = parseFloat(q.get('angle') || '0') * Math.PI / 180;
+  const ty = (top ? 5.3 : 0.6) * U, d = top ? 2.1 : 1.3;
+  controls.target.set(0, ty, 0);
+  camera.position.set(Math.sin(a) * d, ty + (top ? 0.05 : 0.25), Math.cos(a) * d);
+  controls.minDistance = 0.6;
+}
 
 renderer.setAnimationLoop(() => {
   if (state.spin && avatar) avatar.rotation.y += 0.004;
