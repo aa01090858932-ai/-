@@ -737,7 +737,7 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .vday.on i{border:0;background:#5a1d1d}.vday.today i{box-shadow:0 0 0 3px #f0d48a}.vday small{font-size:11px;color:#716b79}
 .vsum{margin:10px 0 0;font-size:13px;line-height:1.5;color:#6b6575}
 .prp-all>summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer}.prp-all>summary::-webkit-details-marker{display:none}
-.prp-sum b{font-weight:900}.prp-sum small{font-weight:600}.prp-chev{margin-left:auto;font-style:normal;font-size:20px;line-height:1;transition:transform .25s}.prp-all[open] .prp-chev{transform:rotate(90deg)}
+.prp-sum b{font-weight:900}.prp-sum small{font-weight:600}.prp-chev{flex:none;width:30px;height:30px;display:grid;place-items:center;margin-left:auto;border:1px solid var(--rule,#e3d6b8);border-radius:50%;background:var(--paper,#fffcf3);color:var(--fn-navy,#1d2b4f);transition:transform .25s,background .15s}@media (hover:hover){.prp-sum:hover .prp-chev{background:#f1e2c2}}.prp-all[open] .prp-chev{transform:rotate(180deg)}
 .prp-all[open] .prp-drop>*{animation:prpdrop .38s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0)*45ms)}
 @keyframes prpdrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
 html.reduce-motion .prp-all[open] .prp-drop>*{animation:none}
@@ -1376,6 +1376,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .sr-go p,.sr-did p,.sr-try p{font-family:var(--serif);font-weight:800}
 .sr-n{font-family:var(--serif);color:#7b725b}
 .results article.sr{border-bottom-color:var(--rule,#e3d6b8)}
+/* 2026-12-18 (owner): search overlay: a card under the search bar, the page blurred behind it */
+html.sr-on,html.sr-on body{overflow:hidden}
+.sr-veil{position:fixed;left:0;right:0;top:var(--sr-top,57px);bottom:0;z-index:20;background:rgba(255,252,243,.45);-webkit-backdrop-filter:blur(8px) saturate(.9);backdrop-filter:blur(8px) saturate(.9)}
+.sr-veil[hidden]{display:none}
+html.sr-on .results{position:fixed;left:0;right:0;top:var(--sr-top,57px);z-index:21;max-height:calc(100dvh - var(--sr-top,57px) - 40px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;padding-bottom:18px;background:var(--paper,#fffcf3);border-bottom:1px solid var(--rule,#e3d6b8);border-radius:0 0 8px 8px;box-shadow:0 14px 30px -18px rgba(40,30,10,.45)}
 .sr-u{color:#7b725b}
 .sr-t{font-family:var(--serif);color:var(--fn-navy,#1d2b4f)}
 .sr-c{color:#a0322a}
@@ -1494,6 +1499,9 @@ table.saju tbody tr:last-child th,table.saju tbody tr:last-child td{border-botto
 .kv-head .icon-btn{width:38px;height:38px;border:1px solid var(--rule,#e3d6b8);border-radius:6px;background:var(--paper,#fffcf3);color:var(--fn-navy,#1d2b4f)}
 .kv-head .icon-btn:hover{background:#f1e2c2}
 .kv-head .icon-btn:focus-visible{outline:2px solid rgba(160,50,42,.5);outline-offset:2px}
+/* 2026-12-18 (owner): passport and My back buttons match the map back button (plain 40px, no box) */
+#pv .kv-head .icon-btn,#sv .kv-head .icon-btn,#pv .kv-head .icon-btn:hover,#sv .kv-head .icon-btn:hover{width:40px;height:40px;border:0;border-radius:10px;background:none}
+#pv .kv-head,#sv .kv-head{gap:4px}
 /* saju result: plain paper top (no blurred photo strip), back button like the other views */
 .flow.res .bg{visibility:hidden}
 .flow.res::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:calc(58px + env(safe-area-inset-top,0px));background:var(--paper-bg,#f4f1ea);border-bottom:1px solid var(--rule,#e3d6b8);pointer-events:none}
@@ -1921,6 +1929,8 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .vday.today i{box-shadow:0 0 0 3px #615433}
 :root.fn-night .vday small{color:#b9b7bd}
 :root.fn-night .vsum{color:#bbb9c0}
+:root.fn-night .prp-chev{border:1px solid var(--rule,#504938);background:var(--paper,#211d10);color:var(--fn-navy,#c7cfe3)}
+@media (hover:hover){:root.fn-night .prp-sum:hover .prp-chev{background:#312c20}}
 :root.fn-night .shub-b{border:1px solid #4d4535;background:#201c0f;color:inherit}
 :root.fn-night .shub-b b{color:#e2c2c2}
 :root.fn-night .shub-b small{color:#b6b4ba}
@@ -2352,6 +2362,8 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .sr-did,:root.fn-night .sr-try,:root.fn-night .sr-go{background:var(--paper,#211d10);box-shadow:inset 0 0 0 1px var(--rule,#504938)}
 :root.fn-night .sr-n{color:#c4c0b6}
 :root.fn-night .results article.sr{border-bottom-color:var(--rule,#504938)}
+:root.fn-night .sr-veil{background:rgba(33,29,16,0.45)}
+:root.fn-night.sr-on .results{background:var(--paper,#211d10);border-bottom:1px solid var(--rule,#504938);box-shadow:0 14px 30px -18px rgba(40,30,10,.45)}
 :root.fn-night .sr-u{color:#c4c0b6}
 :root.fn-night .sr-t{color:var(--fn-navy,#c7cfe3)}
 :root.fn-night .sr-c{color:#daa9a6}
@@ -2453,6 +2465,7 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .kv-head .icon-btn{border:1px solid var(--rule,#504938);background:var(--paper,#211d10);color:var(--fn-navy,#c7cfe3)}
 :root.fn-night .kv-head .icon-btn:hover{background:#312c20}
 :root.fn-night .kv-head .icon-btn:focus-visible{outline:2px solid rgba(186,116,111,0.5)}
+:root.fn-night #pv .kv-head .icon-btn,:root.fn-night #sv .kv-head .icon-btn,:root.fn-night #pv .kv-head .icon-btn:hover,:root.fn-night #sv .kv-head .icon-btn:hover{border:0;background:none}
 :root.fn-night .flow.res::before{background:var(--paper-bg,#211f1a);border-bottom:1px solid var(--rule,#504938)}
 :root.fn-night .flow.res .back{border:1px solid var(--rule,#504938);background:var(--paper,#211d10);color:var(--fn-navy,#c7cfe3)}
 :root.fn-night .flow.res .back:hover{background:#312c20}
@@ -2515,7 +2528,6 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
             <button type="button" role="menuitem" data-mm="fortune"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16M4 20h16M7 7v10M10.3 7v10M13.7 7v10M17 7v10"/></svg><span data-i="navSaju"></span></button>
             <button type="button" role="menuitem" data-mm="country" aria-expanded="false" aria-controls="mm-countries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9M12 3c-2.6 2.8-3.9 5.8-3.9 9s1.3 6.2 3.9 9"/></svg><span data-i="menuCountry"></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
             <div class="mm-countries" id="mm-countries" hidden></div>
-            <button type="button" role="menuitem" data-mm="gloss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg><span data-i="glossTitle"></span></button>
             <hr class="mm-sep">
             <button type="button" role="menuitem" data-mm="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.9M12 17.2h.01"/></svg><span>Help</span></button>
             <button type="button" role="menuitem" data-mm="install" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v6.5M9.2 11.5 12 14.3l2.8-2.8"/></svg><span>App</span></button>
@@ -2536,6 +2548,7 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
   </header>
 
   <main>
+    <div class="sr-veil" id="sr-veil" hidden></div>
     <div class="results" id="results" hidden>
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5"/></svg>
       <span data-i="noResults"></span>
@@ -3107,13 +3120,15 @@ const I18N={};
 
   /* Search: any query shows "no results" */
   const barD=$('#bar-default'),barS=$('#bar-search'),q=$('#q'),results=$('#results'),home=$('#home');
-  function openSearch(v){v=typeof v==='string'?v:'';closeMenus();cv.hidden=true;barD.hidden=true;barS.hidden=false;q.value=v;update();if(v)requestAnimationFrame(()=>scrollTo(0,retY));else q.focus();nav('/search')}
+  /* 2026-12-18 (owner): search floats over the page as a card; the page stays behind, blurred */
+  const srVeil=$('#sr-veil');
+  function openSearch(v){v=typeof v==='string'?v:'';closeMenus();barD.hidden=true;barS.hidden=false;document.documentElement.classList.add('sr-on');srVeil.hidden=false;document.documentElement.style.setProperty('--sr-top',Math.round($('.top').getBoundingClientRect().bottom)+'px');q.value=v;update();if(v)requestAnimationFrame(()=>{results.scrollTop=retY});else q.focus();nav('/search')}
   /* coming back from something opened in search brings the search back, with its query and scroll position */
   function backToSearch(){if(!retQ)return false;const v=retQ;retQ='';openSearch(v);return true}
-  function closeSearch(){barS.hidden=true;barD.hidden=false;results.hidden=true;home.hidden=false;if(typeof CV!=='undefined'&&CV)cv.hidden=false}
+  function closeSearch(){barS.hidden=true;barD.hidden=false;results.hidden=true;srVeil.hidden=true;document.documentElement.classList.remove('sr-on');home.hidden=false;if(typeof CV!=='undefined'&&CV)cv.hidden=false}
   $('#open-search').onclick=openSearch;
   $('#close-search').onclick=()=>{q.value='';update();q.focus()};
-  $('#search-back').onclick=back;
+  $('#search-back').onclick=back;srVeil.onclick=back;
   $('#home-back').onclick=closeSearch;
   barS.addEventListener('submit',e=>{e.preventDefault();q.blur();recentAdd(q.value);update()});
   let qT=0;q.addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(update,60)});
@@ -3147,7 +3162,7 @@ const I18N={};
   flow.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
   flow.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
   let shared=null;
-  function uiBack(){if(!kv.hidden){kBack();if(kv.hidden)backToSearch();return}if(flow.hidden&&(!pv.hidden||!sv.hidden)){closeTabs();backToSearch();return}if(!mapv.hidden){closeMap();backToSearch();return}if(flow.hidden&&!cv.hidden){if(backToSearch())return;closeCountry();return}if(!flow.hidden){if(step===5||step===0||(step===3&&SAJU_K)){closeFlow();backToSearch();return}show(step===3?0:step-1)}else if(!barS.hidden)closeSearch()}
+  function uiBack(){if(!kv.hidden){kBack();if(kv.hidden)backToSearch();return}if(flow.hidden&&(!pv.hidden||!sv.hidden)){closeTabs();backToSearch();return}if(!mapv.hidden){closeMap();backToSearch();return}if(flow.hidden&&!barS.hidden){closeSearch();return}if(flow.hidden&&!cv.hidden){if(backToSearch())return;closeCountry();return}if(!flow.hidden){if(step===5||step===0||(step===3&&SAJU_K)){closeFlow();backToSearch();return}show(step===3?0:step-1)}else if(!barS.hidden)closeSearch()}
   $('#back').onclick=back;
 
   /* Birth info forms (me, partner) */
@@ -4198,7 +4213,7 @@ const I18N={};
   /* 2026-12-08 (owner): the bold "overall report" heading opens every country's report card, Korea's included */
   let PRP_OPEN=false;
   function prpAllHTML(){const op=STAMPS.filter(st=>isUnlocked(st.id)).length;
-    return `<details class="prp-all"${PRP_OPEN?' open':''}><summary class="cv-sec prp-sum"><b>${L.kf.ppReports}</b> <small>${op} / ${STAMPS.length}</small><i class="prp-chev" aria-hidden="true">›</i></summary>
+    return `<details class="prp-all"${PRP_OPEN?' open':''}><summary class="cv-sec prp-sum"><b>${L.kf.ppReports}</b> <small>${op} / ${STAMPS.length}</small><i class="prp-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></summary>
       <div class="prps prp-drop">${STAMPS.map((st,i)=>rpCardHTML(st.id,'data-rpopen').replace('class="kcard','style="--i:'+i+'" class="kcard')).join('')}</div></details>`}
   function renderPass(){
     const stamps=STAMPS.map(st=>{const done=VISITED.includes(st.id),nm=(L.kf.cty[st.id]||{}).n||st.id;
@@ -4935,7 +4950,7 @@ const I18N={};
   $('#art-back').addEventListener('click',closeArticle);
   artBox.addEventListener('click',e=>{const g=e.target.closest('[data-artgo]');if(g){e.preventDefault();const el=artBody.querySelector(`[data-artsec="${g.dataset.artgo}"]`);if(el)el.scrollIntoView({block:'start',behavior:'smooth'});return}
     const r=e.target.closest('[data-artopen]');if(r){openArticle(r.dataset.artopen);return}
-    const o=e.target.closest('[data-sropen]');if(o){closeArticle();const id=o.dataset.sropen;ev('article_try',{m:id});if(!barS.hidden&&q.value){retQ=q.value;retY=scrollY}openMethod(id)}});
+    const o=e.target.closest('[data-sropen]');if(o){closeArticle();const id=o.dataset.sropen;ev('article_try',{m:id});if(!barS.hidden&&q.value){retQ=q.value;retY=results.scrollTop}openMethod(id)}});
   const SUI={res:NM('검색 결과','Results','検索結果','搜索结果','ရှာဖွေမှု ရလဒ်'),open:NM('운세 보기','Open','占う','去占卜','ကြည့်မယ်'),org:NM('유래·원리','Origin & method','由来・しくみ','由来与原理','မူလနဲ့ နည်းလမ်း'),
     did:NM('혹시 이걸 찾으셨나요?','Did you mean?','もしかして？','您是不是要找？','ဒါကို ရှာနေတာလား?'),
     near:NM('딱 맞는 결과는 없지만 비슷한 내용을 찾았어요.','No exact match, but here is something close.','完全一致はありませんが、近い内容です。','没有完全匹配的结果，这些比较接近。','တိတိကျကျ မတွေ့ပေမယ့် ဆင်တူတာ တွေ့ပါတယ်။'),
@@ -5307,8 +5322,8 @@ const I18N={};
     return `<div class="sr-start">${rec.length?`<p class="sr-sh">${T(SUI.recent)}<button type="button" class="sr-clr" data-recentclear>${T(SUI.clearRecent)}</button></p>${chips(rec)}`:''}
       <p class="sr-sh">${T(SUI.popular)}</p>${chips(pop)}<p class="sr-sh">${T(SUI.countriesT)}</p>${chips(cs)}</div>`}
   function renderSearch(raw){raw=String(raw||'');const has=raw.trim().length>0;
-    if(!has){if(barS.hidden){results.hidden=true;home.hidden=false;return}results.hidden=false;home.hidden=true;lastRQ='';results.innerHTML=startPanel();return}
-    results.hidden=false;home.hidden=true;
+    if(!has){if(barS.hidden){results.hidden=true;home.hidden=false;return}results.hidden=false;lastRQ='';results.innerHTML=startPanel();results.scrollTop=0;return}
+    results.hidden=false;
     const fresh=raw!==lastRQ;if(fresh){srLimit=12;lastRQ=raw}
     const r=runSearch(raw,srLimit);let h='';
     const go=r.empty?[]:shortcuts(raw);
@@ -5332,9 +5347,9 @@ const I18N={};
       if(r.total>r.list.length)h+=`<button type="button" class="sr-more" data-srmore>${T(SUI.more)}</button>`;if(r.anyExact)h+=termH}
     else if(!cd&&!terms.length&&!go.length)h+=`<p class="sr-n">${esc(T(SUI.noneQ).replace('{q}',raw.trim().slice(0,30)))}</p>`;
     h+=`<div class="sr-try"><p><b>${T(SUI.tryT)}</b></p>${suggestions(r).map(sq=>`<button type="button" class="sr-chip" data-sq="${esc(sq)}">${esc(sq)}</button>`).join('')}</div>`;
-    results.innerHTML=h;if(fresh)scrollTo(0,0);ev('search',{q:raw.replace(/\d/g,'#').slice(0,40),n:r.list.length,exact:r.anyExact})}
+    results.innerHTML=h;if(fresh)results.scrollTop=0;ev('search',{q:raw.replace(/\d/g,'#').slice(0,40),n:r.list.length,exact:r.anyExact})}
   /* shortcut targets; opening one remembers the search so the back button returns to it */
-  function goTo(act){retQ=q.value;retY=scrollY;
+  function goTo(act){retQ=q.value;retY=results.scrollTop;
     if(act==='today'){retQ='';closeSearch();goHome();return}
     if(act==='saju'){openSaju();return}
     if(act.startsWith('cat:')){CAT=act.slice(4);ev('fortune_start',{country:'KOR',method:'saju',cat:CAT});startSaju();return}
@@ -5349,7 +5364,7 @@ const I18N={};
     if(e.target.closest('[data-srmore]')){srLimit+=12;renderSearch(q.value);return}
     const g=e.target.closest('[data-go]');if(g){recentAdd(q.value);goTo(g.dataset.go);return}
     const tm=e.target.closest('[data-gterm]');if(tm){recentAdd(q.value);openGloss([tm.dataset.gterm]);return}
-    const o=e.target.closest('[data-sropen]');if(o){const id=o.dataset.sropen;const w=WF[id];if(w&&w.soon){toast(L.cvSoonToast(kTitle(id)));return}recentAdd(q.value);retQ=q.value;retY=scrollY;ev('search_open',{m:id});openMethod(id);return}
+    const o=e.target.closest('[data-sropen]');if(o){const id=o.dataset.sropen;const w=WF[id];if(w&&w.soon){toast(L.cvSoonToast(kTitle(id)));return}recentAdd(q.value);retQ=q.value;retY=results.scrollTop;ev('search_open',{m:id});openMethod(id);return}
     const a=e.target.closest('[data-artopen]');if(a){recentAdd(q.value);ev('search_article',{m:a.dataset.artopen,sec:a.dataset.artsecq||''});openArticle(a.dataset.artopen,a.dataset.artsecq&&a.dataset.artsecq!=='mean'?a.dataset.artsecq:'')}});
 
 
