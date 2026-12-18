@@ -17,14 +17,16 @@ cd prototype/avatar-aplus && python3 -m http.server 8000
 ## 확인할 수 있는 것
 
 - **헤어 스타일 4종**(숏컷, 단발, 긴 머리, 올림머리)과 **헤어 컬러 5종**
-- **눈 2종**(둥근 눈, 가는 눈), **표정 3종**(기본, 미소, 시크), 볼 터치 켜기/끄기
+- **얼굴형 3종**(둥근형, 계란형, 각진형)
+- **눈 3종**(둥근 눈, 가는 눈, 웃는 눈), **표정 3종**(기본, 미소, 시크), 볼 터치 켜기/끄기
+- **립 컬러 4종**(내추럴, 코랄, 로즈, 누드)
 - **얼굴 가까이 보기**: 카메라를 얼굴 높이로 당겨서 확인
 - **체형 프리셋 5종** (슬림, 기본, 곡선, 어깨 넓음, 플러스): 같은 셔츠·바지가 체형에 맞춰 자동으로 바뀜
 - **케이지 보기**: 옷이 따라가는 기준 틀(몸 + 일정 간격)을 파란 선으로 표시
 - **피부톤 5종, 셔츠 4종, 와이드 슬랙스 4종**
 - **머리 단위 눈금**: 7.5등신 비율 확인
 
-URL 파라미터로 초기 상태를 정할 수 있습니다: `?preset=B5&shirt=black&pants=beige&hair=long&hc=3&expr=smile&eye=narrow&cam=face&spin=0&cage=1&angle=30`
+URL 파라미터로 초기 상태를 정할 수 있습니다: `?preset=B5&shirt=black&pants=beige&face=square&lip=coral&hair=long&hc=3&expr=smile&eye=happy&cam=face&spin=0&cage=1&angle=30`
 
 ## 구조
 

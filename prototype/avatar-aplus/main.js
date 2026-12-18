@@ -33,11 +33,14 @@ const HAIRS = [
   { id: 'bun',   label: '올림머리' },
 ];
 const HAIR_COLORS = ['#2B1E16', '#141414', '#4A2E1E', '#7A6656', '#C9A56A'];
-const EYES = [ { id: 'round', label: '둥근 눈' }, { id: 'narrow', label: '가는 눈' } ];
+const EYES = [ { id: 'round', label: '둥근 눈' }, { id: 'narrow', label: '가는 눈' }, { id: 'happy', label: '웃는 눈' } ];
+const FACES = [ { id: 'round', label: '둥근형' }, { id: 'oval', label: '계란형' }, { id: 'square', label: '각진형' } ];
+const LIPS = [ { id: 'natural', label: '내추럴', color: '#9A5148' }, { id: 'coral', label: '코랄', color: '#D06A5A' },
+  { id: 'rose', label: '로즈', color: '#B4505E' }, { id: 'nude', label: '누드', color: '#B07A6E' } ];
 const EXPRS = [ { id: 'basic', label: '기본' }, { id: 'smile', label: '미소' }, { id: 'chic', label: '시크' } ];
 
 const state = { preset: 'B2', skin: SKINS[1], shirt: 'stripe', pants: 'charcoal', cage: false, spin: true, grid: false,
-  hair: 'bob', hairColor: HAIR_COLORS[0], eye: 'round', expr: 'basic', blush: true, faceCam: false };
+  hair: 'bob', hairColor: HAIR_COLORS[0], eye: 'round', expr: 'basic', blush: true, faceCam: false, face: 'oval', lip: 'natural' };
 
 // ---------- 장면 ----------
 const stage = document.getElementById('stage');
@@ -190,12 +193,34 @@ function radiusAt(profile, y) {
 const HEAD = { y: 7.0, a: 0.42, b: 0.5, c: 0.46 };
 
 // 얼굴 표면 위의 점과 바깥 방향(법선)
+// 얼굴형: 눈 아래부터 턱까지 가로·앞뒤 폭을 줄이는 비율 (y는 머리 단위)
+function faceWidth(y) {
+  const t = Math.min(1, Math.max(0, (HEAD.y - 0.05 - y) / 0.45)); // 0: 눈 높이, 1: 턱 끝
+  if (state.face === 'oval') return 1 - 0.3 * t ** 1.6;              // 턱으로 갈수록 갸름하게
+  if (state.face === 'square') return 1 + 0.03 * t - 0.16 * t ** 4;  // 턱선까지 폭 유지, 끝만 줄임
+  return 1 - 0.06 * t * t;                                           // 둥근형
+}
+function headGeometry() {
+  const geo = new THREE.SphereGeometry(0.5 * U, 64, 48);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const yHead = HEAD.y + pos.getY(i) / U;
+    const w = faceWidth(yHead);
+    pos.setX(i, pos.getX(i) * w);
+    pos.setZ(i, pos.getZ(i) * (0.5 + 0.5 * w)); // 앞뒤는 절반만 줄여서 턱이 납작해지지 않게
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
 function surf(x, y) {
   const dy = y - HEAD.y;
-  const k = Math.max(0, 1 - (x / HEAD.a) ** 2 - (dy / HEAD.b) ** 2);
-  const z = HEAD.c * Math.sqrt(k);
-  const n = new THREE.Vector3(x / HEAD.a ** 2, dy / HEAD.b ** 2, z / HEAD.c ** 2).normalize();
-  return { p: v(x, y, z), n };
+  const w = faceWidth(y), wz = 0.5 + 0.5 * w;
+  const x0 = x / w;
+  const k = Math.max(0, 1 - (x0 / HEAD.a) ** 2 - (dy / HEAD.b) ** 2);
+  const z0 = HEAD.c * Math.sqrt(k);
+  const n = new THREE.Vector3(x0 / HEAD.a ** 2 / w, dy / HEAD.b ** 2, z0 / HEAD.c ** 2 / wz).normalize();
+  return { p: v(x, y, z0 * wz), n };
 }
 // 앞(+z)을 보고 만든 부품을 얼굴 표면에 붙임
 function place(obj, x, y, lift = 0, spin = 0) {
@@ -213,28 +238,50 @@ function shell(geo, mat) {
 
 function buildHead(g, skin) {
   const headPos = v(0, HEAD.y);
-  g.add(ellipsoid(0.5, HEAD.a / 0.5, 1.0, HEAD.c / 0.5, headPos, skin));
+  const headMesh = new THREE.Mesh(headGeometry(), skin);
+  headMesh.scale.set(HEAD.a / 0.5, 1.0, HEAD.c / 0.5);
+  headMesh.position.copy(headPos);
+  headMesh.castShadow = headMesh.receiveShadow = true;
+  g.add(headMesh);
   for (const s of [-1, 1]) g.add(ellipsoid(0.1, 0.55, 1, 0.8, v(s * 0.42, 6.96, -0.02), skin)); // 귀
 
   // --- 얼굴 ---
   const ink = new THREE.MeshStandardMaterial({ color: '#241E1B', roughness: 0.5 });
   const shine = new THREE.MeshBasicMaterial({ color: '#FFFFFF' });
   const hairMat = new THREE.MeshStandardMaterial({ color: state.hairColor, roughness: 0.72, metalness: 0, side: THREE.DoubleSide });
-  const lip = new THREE.MeshStandardMaterial({ color: '#9A5148', roughness: 0.7 });
+  const lip = new THREE.MeshStandardMaterial({ color: LIPS.find(l => l.id === state.lip).color, roughness: 0.65 });
 
   // 눈: 작고 단순하게 + 하이라이트 한 점
+  // 위쪽이 볼록한 호 (눈꺼풀 라인, 웃는 눈)
+  const arcUp = (r, tube, arc, mat) => {
+    const t = new THREE.Mesh(new THREE.TorusGeometry(r * U, tube * U, 8, 24, arc), mat);
+    t.rotation.z = Math.PI / 2 - arc / 2;
+    t.position.y = -r * U * 0.8;
+    return t;
+  };
   const narrow = state.eye === 'narrow';
   for (const s of [-1, 1]) {
     const eye = new THREE.Group();
-    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.052 * U, 20, 14), ink);
-    ball.scale.set(narrow ? 1.1 : 0.8, narrow ? 0.5 : 1.1, 0.45);
-    eye.add(ball);
-    if (!narrow) {
-      const hl = new THREE.Mesh(new THREE.SphereGeometry(0.013 * U, 10, 8), shine);
-      hl.position.set(0.014 * U * s, 0.02 * U, 0.02 * U);
-      eye.add(hl);
+    if (state.eye === 'happy') {
+      eye.add(arcUp(0.05, 0.013, Math.PI * 0.75, ink)); // ^ ^
+    } else {
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.052 * U, 20, 14), ink);
+      ball.scale.set(narrow ? 1.1 : 0.8, narrow ? 0.5 : 1.1, 0.45);
+      if (state.expr === 'smile' && !narrow) ball.scale.y = 0.85;
+      eye.add(ball);
+      if (!narrow) {
+        const hl = new THREE.Mesh(new THREE.SphereGeometry(0.013 * U, 10, 8), shine);
+        hl.position.set(0.014 * U * s, 0.02 * U, 0.02 * U);
+        eye.add(hl);
+      }
+      // 눈꺼풀 라인: 눈 위에 얇은 호, 바깥쪽 끝을 살짝 올림
+      const lid = arcUp(narrow ? 0.07 : 0.055, 0.008, Math.PI * (narrow ? 0.4 : 0.6), ink);
+      const lidG = new THREE.Group();
+      lidG.add(lid);
+      lidG.position.set(0, (narrow ? 0.012 : 0.04) * U, 0.004 * U); // 눈 윗부분에 붙임
+      lidG.rotation.z = -s * 0.12;
+      eye.add(lidG);
     }
-    if (state.expr === 'smile' && !narrow) ball.scale.y = 0.85;
     g.add(place(eye, s * 0.155, 6.97, -0.005));
   }
 
@@ -483,6 +530,8 @@ chips(document.getElementById('shirts'), SHIRTS, 'shirt', (b, it) => {
 chips(document.getElementById('pants'), PANTS, 'pants', (b, it) => { b.className = 'sw'; b.style.background = it.color; b.title = it.label; b.setAttribute('aria-label', it.label); });
 chips(document.getElementById('hairs'), HAIRS, 'hair', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
 chips(document.getElementById('hairColors'), HAIR_COLORS, 'hairColor', (b, it) => { b.className = 'sw'; b.style.background = it; b.setAttribute('aria-label', '헤어 컬러 ' + it); });
+chips(document.getElementById('faces'), FACES, 'face', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
+chips(document.getElementById('lips'), LIPS, 'lip', (b, it) => { b.className = 'sw'; b.style.background = it.color; b.title = it.label; b.setAttribute('aria-label', '립 컬러 ' + it.label); });
 chips(document.getElementById('eyes'), EYES, 'eye', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
 chips(document.getElementById('exprs'), EXPRS, 'expr', (b, it) => { b.className = 'chip'; b.textContent = it.label; });
 document.getElementById('blush').addEventListener('change', e => { state.blush = e.target.checked; build(); });
@@ -504,14 +553,14 @@ function setFaceCam(on) {
 
 // URL 파라미터로 초기 상태 지정 (예: ?preset=B5&shirt=black&spin=0)
 const q = new URLSearchParams(location.search);
-for (const k of ['preset', 'shirt', 'pants', 'hair', 'eye', 'expr']) if (q.get(k)) state[k] = q.get(k);
+for (const k of ['preset', 'shirt', 'pants', 'hair', 'eye', 'expr', 'face', 'lip']) if (q.get(k)) state[k] = q.get(k);
 if (q.get('hc')) state.hairColor = HAIR_COLORS[+q.get('hc')] ?? state.hairColor;
 if (q.get('blush') === '0') { state.blush = false; document.getElementById('blush').checked = false; }
 if (q.get('spin') === '0') { state.spin = false; document.getElementById('spin').checked = false; }
 if (q.get('cage') === '1') { state.cage = true; document.getElementById('cage').checked = true; }
 if (q.get('angle')) { const a = parseFloat(q.get('angle')) * Math.PI / 180; camera.position.set(Math.sin(a) * 5.2, 1.05, Math.cos(a) * 5.2); }
 for (const [id, key, list] of [['presets', 'preset', PRESETS], ['shirts', 'shirt', SHIRTS], ['pants', 'pants', PANTS],
-  ['hairs', 'hair', HAIRS], ['hairColors', 'hairColor', HAIR_COLORS], ['eyes', 'eye', EYES], ['exprs', 'expr', EXPRS]]) {
+  ['hairs', 'hair', HAIRS], ['hairColors', 'hairColor', HAIR_COLORS], ['eyes', 'eye', EYES], ['exprs', 'expr', EXPRS], ['faces', 'face', FACES], ['lips', 'lip', LIPS]]) {
   [...document.getElementById(id).children].forEach((c, i) => c.setAttribute('aria-pressed', String((list[i].id ?? list[i]) === state[key])));
 }
 
