@@ -716,6 +716,7 @@ function build() {
       const seam = new THREE.MeshStandardMaterial({ color: '#C9C4BA', roughness: 0.7 });
       g.add(stitchOn(0.145, 0.17, Array.from({ length: 17 }, (_, i) => { const t = -1 + i / 8; return [0.13 * t, 0.27 + 0.05 * Math.cos(t * Math.PI / 2)]; }), seam, false)); // 토캡 경계
       g.add(bar(0.09, 0.09, 0.03, new THREE.MeshStandardMaterial({ color: '#9A958C', roughness: 0.7 }), v(s * 0.28, 0.26, -0.18))); // 뒤꿈치 탭
+      g.add(bar(0.11, 0.09, 0.025, new THREE.MeshStandardMaterial({ color: '#E8E4DC', roughness: 0.8 }), v(s * 0.28, 0.3, 0.145), -0.25)); // 발목 앞으로 올라온 혀(텅)
       g.add(sole(0.16, 0.36, 0.1, new THREE.MeshStandardMaterial({ color: '#E2DDD3', roughness: 0.85 })));
       const grey = new THREE.MeshStandardMaterial({ color: '#9A958C', roughness: 0.7 });
       for (const z of [0.2, 0.28, 0.36]) g.add(bar(0.13, 0.014, 0.025, grey, v(s * 0.28, 0.265 - (z - 0.2) * 0.35, z), -0.35)); // 끈
@@ -828,6 +829,12 @@ function build() {
         rv.position.copy(onBody(4.7, side * 0.56, 0.072));
         g.add(rv);
       }
+    }
+    // 데님 뒤 요크: 가운데로 내려가는 V자 이음새, 머스터드 2줄 스티치
+    if (denim && tucked) for (const dy of [0, 0.03]) {
+      const pts = [];
+      for (let k = 0; k <= 24; k++) { const d = -1.1 + 2.2 * k / 24; pts.push(onBody(4.48 + dy + 0.12 * Math.abs(d) / 1.1, Math.PI + d, 0.07)); }
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 0.005 * U, 4, false), stitch));
     }
     // 뒷주머니: 데님은 패치 주머니 + 스티치, 슬랙스는 가로 웰트
     if (tucked) for (const side of [-1, 1]) {
@@ -951,6 +958,16 @@ function build() {
       if (knit) {
         upperSleeve(a, ru + 0.085, re + 0.09, sl);
         g.add(segment(E, C, re + 0.09, rw + 0.075, sl, false, { at: 0.82, width: 0.18, amp: 0.06, n: 7 }));
+        // 소매 앞쪽 꽈배기: 앞판 케이블과 이어지는 작은 꼬임
+        const cab = fabric({ color: shade(topDef.color, 1.03) }, 1, 'knit');
+        for (let k = 0; k < 6; k++) {
+          const t = 0.08 + k * 0.105, r = (re + 0.09) + (rw + 0.075 - re - 0.09) * t;
+          const tw = new THREE.Mesh(new THREE.SphereGeometry(0.036 * U, 10, 6), cab);
+          tw.scale.set(1, 1.45, 0.45);
+          tw.rotation.z = k % 2 ? 0.55 : -0.55;
+          tw.position.copy(E.clone().lerp(C, t)).add(v(k % 2 ? 0.022 : -0.022, 0, r + 0.004));
+          g.add(tw);
+        }
         g.add(segment(C, C.clone().add(v(0, 0.13, 0)), rw + 0.055, rw + 0.06, sl, false)); // 소맷단
       } else {
         const P = S.clone().lerp(E, 0.45);
@@ -961,6 +978,11 @@ function build() {
         g.add(sh);
         // 소매 밑단 접단
         g.add(segment(P.clone().lerp(S, 0.12), P, ru * 0.87 + 0.088, ru * 0.85 + 0.088, sl, false));
+        // 접단 박음질: 소매 축에 맞춰 기울인 고리
+        const ring = new THREE.Mesh(new THREE.TorusGeometry((ru * 0.868 + 0.093) * U, 0.005 * U, 5, 40), seamOf(mat));
+        ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), S.clone().sub(P).normalize());
+        ring.position.copy(P.clone().lerp(S, 0.09));
+        g.add(ring);
       }
     }
   }
