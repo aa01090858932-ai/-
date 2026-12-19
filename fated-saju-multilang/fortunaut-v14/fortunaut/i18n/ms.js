@@ -17,7 +17,7 @@ I18N.ms={
   lunarHint:'Ini ialah kalendar lunar Korea, seperti yang diterbitkan oleh KASI (institut astronomi Korea); sekali-sekala ada bulan yang berbeza daripada kalendar Cina. Jika tidak pasti, pilih Masihi (tarikh lahir biasa anda).',
   errDate:'Sila masukkan tarikh yang sah',fTime:'Masa lahir',noTime:'Saya tidak tahu',fTimePh:'Masukkan masa lahir anda (cth. 13:20)',
   tzHint:'Masukkan waktu tempatan di tempat anda dilahirkan.',errTime:'Sila masukkan masa yang sah (00:00 – 23:59)',
-  fGender:'Jantina',fNeed:'Masih perlu diisi: {x}',cardGo:'Lihat bacaan',male:'Lelaki',female:'Perempuan',
+  fGender:'Jantina',fNeed:'Masih perlu diisi: {x}',cardGo:'Lihat bacaan',homeLede:"Cuba 2–3 ramalan dari sesebuah negara, dan copnya masuk ke dalam pasport anda.",male:'Lelaki',female:'Perempuan',
   whoMe:'Tentang anda',whoYou:'Tentang dia',submit:'Lihat saju saya',
   glossAll:'Lihat semua istilah',
   toastNet:'Masalah sambungan. Semak internet anda dan cuba lagi sebentar lagi',

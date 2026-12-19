@@ -1,0 +1,101 @@
+{
+ "fr": {
+  "A good day to start something new": "Une bonne journée pour commencer quelque chose de nouveau",
+  "A good day to speak your mind": "Une bonne journée pour dire ce que vous pensez",
+  "A good day to take things steadily": "Une bonne journée pour avancer pas à pas",
+  "A good day to sort things out and decide": "Une bonne journée pour faire le tri et décider",
+  "A good day to think and learn": "Une bonne journée pour réfléchir et apprendre",
+  "Lucky color today: {c}": "Couleur porte-bonheur du jour : {c}",
+  "Today’s weekday animal: {a}": "Animal du jour de la semaine : {a}"
+ },
+ "de": {
+  "A good day to start something new": "Ein guter Tag, um etwas Neues anzufangen",
+  "A good day to speak your mind": "Ein guter Tag, um zu sagen, was du denkst",
+  "A good day to take things steadily": "Ein guter Tag, um in Ruhe voranzukommen",
+  "A good day to sort things out and decide": "Ein guter Tag, um Ordnung zu schaffen und zu entscheiden",
+  "A good day to think and learn": "Ein guter Tag zum Nachdenken und Lernen",
+  "Lucky color today: {c}": "Glücksfarbe heute: {c}",
+  "Today’s weekday animal: {a}": "Tier des heutigen Wochentags: {a}"
+ },
+ "ru": {
+  "A good day to start something new": "Хороший день, чтобы начать что-то новое",
+  "A good day to speak your mind": "Хороший день, чтобы высказать своё мнение",
+  "A good day to take things steadily": "Хороший день, чтобы спокойно идти шаг за шагом",
+  "A good day to sort things out and decide": "Хороший день, чтобы навести порядок и принять решение",
+  "A good day to think and learn": "Хороший день, чтобы подумать и поучиться",
+  "Lucky color today: {c}": "Цвет удачи сегодня: {c}",
+  "Today’s weekday animal: {a}": "Животное сегодняшнего дня недели: {a}"
+ },
+ "es": {
+  "A good day to start something new": "Un buen día para empezar algo nuevo",
+  "A good day to speak your mind": "Un buen día para decir lo que piensas",
+  "A good day to take things steadily": "Un buen día para avanzar con calma",
+  "A good day to sort things out and decide": "Un buen día para ordenar las cosas y decidir",
+  "A good day to think and learn": "Un buen día para pensar y aprender",
+  "Lucky color today: {c}": "Color de la suerte hoy: {c}",
+  "Today’s weekday animal: {a}": "Animal del día de la semana: {a}"
+ },
+ "it": {
+  "A good day to start something new": "Una buona giornata per iniziare qualcosa di nuovo",
+  "A good day to speak your mind": "Una buona giornata per dire ciò che pensi",
+  "A good day to take things steadily": "Una buona giornata per procedere con calma",
+  "A good day to sort things out and decide": "Una buona giornata per fare ordine e decidere",
+  "A good day to think and learn": "Una buona giornata per riflettere e imparare",
+  "Lucky color today: {c}": "Colore fortunato di oggi: {c}",
+  "Today’s weekday animal: {a}": "Animale del giorno della settimana: {a}"
+ },
+ "pt": {
+  "A good day to start something new": "Um bom dia para começar algo novo",
+  "A good day to speak your mind": "Um bom dia para dizer o que você pensa",
+  "A good day to take things steadily": "Um bom dia para seguir com calma",
+  "A good day to sort things out and decide": "Um bom dia para organizar as coisas e decidir",
+  "A good day to think and learn": "Um bom dia para pensar e aprender",
+  "Lucky color today: {c}": "Cor da sorte hoje: {c}",
+  "Today’s weekday animal: {a}": "Animal do dia da semana: {a}"
+ },
+ "id": {
+  "A good day to start something new": "Hari yang baik untuk memulai hal baru",
+  "A good day to speak your mind": "Hari yang baik untuk menyampaikan pendapatmu",
+  "A good day to take things steadily": "Hari yang baik untuk melangkah dengan tenang",
+  "A good day to sort things out and decide": "Hari yang baik untuk membereskan sesuatu dan memutuskan",
+  "A good day to think and learn": "Hari yang baik untuk berpikir dan belajar",
+  "Lucky color today: {c}": "Warna keberuntungan hari ini: {c}",
+  "Today’s weekday animal: {a}": "Hewan hari ini: {a}"
+ },
+ "ms": {
+  "A good day to start something new": "Hari yang baik untuk memulakan sesuatu yang baharu",
+  "A good day to speak your mind": "Hari yang baik untuk menyatakan pendapat anda",
+  "A good day to take things steadily": "Hari yang baik untuk melangkah dengan tenang",
+  "A good day to sort things out and decide": "Hari yang baik untuk menyusun perkara dan membuat keputusan",
+  "A good day to think and learn": "Hari yang baik untuk berfikir dan belajar",
+  "Lucky color today: {c}": "Warna bertuah hari ini: {c}",
+  "Today’s weekday animal: {a}": "Haiwan hari ini: {a}"
+ },
+ "th": {
+  "A good day to start something new": "วันที่ดีสำหรับเริ่มสิ่งใหม่",
+  "A good day to speak your mind": "วันที่ดีสำหรับบอกความคิดของคุณ",
+  "A good day to take things steadily": "วันที่ดีสำหรับค่อยๆ ทำอย่างมั่นคง",
+  "A good day to sort things out and decide": "วันที่ดีสำหรับจัดการเรื่องต่างๆ และตัดสินใจ",
+  "A good day to think and learn": "วันที่ดีสำหรับคิดและเรียนรู้",
+  "Lucky color today: {c}": "สีมงคลวันนี้: {c}",
+  "Today’s weekday animal: {a}": "สัตว์ประจำวันนี้: {a}"
+ },
+ "tl": {
+  "A good day to start something new": "Magandang araw para magsimula ng bago",
+  "A good day to speak your mind": "Magandang araw para sabihin ang iniisip mo",
+  "A good day to take things steadily": "Magandang araw para kumilos nang dahan-dahan at tiyak",
+  "A good day to sort things out and decide": "Magandang araw para mag-ayos at magpasya",
+  "A good day to think and learn": "Magandang araw para mag-isip at matuto",
+  "Lucky color today: {c}": "Kulay na swerte ngayon: {c}",
+  "Today’s weekday animal: {a}": "Hayop ng araw ngayon: {a}"
+ },
+ "vi": {
+  "A good day to start something new": "Ngày tốt để bắt đầu điều mới",
+  "A good day to speak your mind": "Ngày tốt để nói ra suy nghĩ của bạn",
+  "A good day to take things steadily": "Ngày tốt để làm từng bước vững vàng",
+  "A good day to sort things out and decide": "Ngày tốt để sắp xếp và quyết định",
+  "A good day to think and learn": "Ngày tốt để suy nghĩ và học hỏi",
+  "Lucky color today: {c}": "Màu may mắn hôm nay: {c}",
+  "Today’s weekday animal: {a}": "Con vật của thứ hôm nay: {a}"
+ }
+}

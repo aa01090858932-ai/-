@@ -1628,5 +1628,12 @@
  "You’ve already got today’s share bonus": "Бонус за репост сегодня уже получен",
  "{n} free readings a day, and reopening one is free. Share with a friend for +1 a day, or get +1 by visiting all 7 days or inviting a friend. Need more? Buy a pass.": "{n} бесплатных гадания в день, повторный просмотр бесплатен. Поделитесь с другом — +1 в день; ещё +1 за 7 дней подряд или приглашение друга. Нужно больше? Купите пропуск.",
  "You’ve used today’s free limit. But share with a friend and you get 1 more today.": "Бесплатный лимит на сегодня исчерпан. Но поделитесь с другом — и получите ещё 1 сегодня.",
- "Thanks for sharing! +1 reading today. Tap the fortune again.": "Спасибо, что поделились! +1 гадание сегодня. Нажмите на него ещё раз."
+ "Thanks for sharing! +1 reading today. Tap the fortune again.": "Спасибо, что поделились! +1 гадание сегодня. Нажмите на него ещё раз.",
+ "A good day to start something new": "Хороший день, чтобы начать что-то новое",
+ "A good day to speak your mind": "Хороший день, чтобы высказать своё мнение",
+ "A good day to take things steadily": "Хороший день, чтобы спокойно идти шаг за шагом",
+ "A good day to sort things out and decide": "Хороший день, чтобы навести порядок и принять решение",
+ "A good day to think and learn": "Хороший день, чтобы подумать и поучиться",
+ "Lucky color today: {c}": "Цвет удачи сегодня: {c}",
+ "Today’s weekday animal: {a}": "Животное сегодняшнего дня недели: {a}"
 }

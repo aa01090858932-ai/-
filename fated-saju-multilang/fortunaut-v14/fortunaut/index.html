@@ -1240,6 +1240,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .tc-cd{margin:10px 0 2px}
 .tc-cd .tc-row{border:0;border-radius:6px;background:#f5e9cf;padding:9px 10px}
 .tc-cd .tc-row{grid-template-columns:auto 1fr;gap:12px}
+.tc-cd .tc-t{-webkit-line-clamp:3;line-clamp:3}
+.tc-left{display:block;white-space:normal;margin-top:2px;font-size:12px;font-weight:500;color:#7a5a2a}
+.tcard-go.tc-add{margin:12px 0 2px}
 .tc-row{grid-template-columns:64px 1fr 12px}.tc-asia .tc-row{grid-template-columns:58px 1fr 12px}.tc-cd .tc-row{grid-template-columns:auto 1fr 12px}
 .tc-row::after{content:"\203A";justify-self:end;color:#a0322a;font:400 19px/1 var(--serif,serif)}
 .tcard .tc-sub{font-size:12.5px}
@@ -2332,6 +2335,7 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .tc-asia .tc-row:last-child{border-bottom:0}
 :root.fn-night .tc-asia .tc-row:hover{background:#26221a}
 :root.fn-night .tc-cd .tc-row{border:0;background:#2c271c}
+:root.fn-night .tc-left{color:#dbccb6}
 :root.fn-night .tc-row::after{color:#daa9a6}
 :root.fn-night .tcard-l{color:#d1ced4}
 :root.fn-night .xc{border:1px solid var(--rule);background:var(--paper,#211d10)}
@@ -2561,6 +2565,7 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .flow.pform .opt input:checked::after{border-color:#fff}
 :root.fn-night .tc-row::after{color:#ddb7b5}
 :root.fn-night .f-need{color:#d9c28f}
+:root.fn-night .tc-left{color:#d9c28f}
 :root.fn-night .pw-ways li.pw-info{color:#a9a6ae}
 :root.fn-night .pw-inv::after{color:#daa9a6}
 :root.fn-night .pw-ways li.pw-sh{background:#4a3b22;box-shadow:inset 0 0 0 1px #7a6236}
@@ -3697,7 +3702,7 @@ const I18N={};
     cvJJ.hidden=CVS!=='jj';
     if(!CVS){/* country card (home carousel) */
       cvT.textContent=c.n;cvKor.hidden=cvOther.hidden=cvJJ.hidden=true;const i=CORDER.indexOf(CV),kor=CV==='KOR',photo=CPHOTO[CV];
-      cvHero.innerHTML=`${cv.classList.contains('home')?`<p class="home-lede">${esc(L.introS||'')}</p>`:''}<div class="ccar${cvDir?' slide'+cvDir:''}"><button type="button" class="ccard${kor?' kor':''}${photo?' photo':''}${done?' done':''}" data-copen="${CV}" aria-label="${esc(kor?L.cardTitle:c.n)}">
+      cvHero.innerHTML=`${cv.classList.contains('home')?`<p class="home-lede">${esc(L.homeLede||L.introS||'')}</p>`:''}<div class="ccar${cvDir?' slide'+cvDir:''}"><button type="button" class="ccard${kor?' kor':''}${photo?' photo':''}${done?' done':''}" data-copen="${CV}" aria-label="${esc(kor?L.cardTitle:c.n)}">
           ${photo?`<img class="ccard-bg${CV==='CHN'?' cn':''}" src="${photo}" alt="" onerror="this.hidden=true"><span class="ccard-badge">${stampFace(st)}</span>`:`<span class="ccard-st">${stampFace(st,1)}</span>`}
           <span class="ccard-copy"><span class="ccard-k">${esc(kor?c.n:Object.keys(WF).filter(k=>WF[k].c===CV&&!WF[k].soon).map(k=>NAT[k]?NAT[k][0]:T(WF[k].name)).join(' · '))}</span><span class="ccard-t">${esc(kor?L.cardTitle:c.n)}</span><span class="ccard-s">${esc(kor?L.cardSub:c.t)}</span>${L.cardGo?`<span class="ccard-go" aria-hidden="true">${esc(L.cardGo)}<i>›</i></span>`:''}</span></button>
         <button type="button" class="carr l" data-cstep="-1" aria-label="${esc(L.kf.prevC)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -5133,6 +5138,10 @@ const I18N={};
     visitT:NM('방문 기록','Visit log','訪問の記録','访问记录','လာရောက်မှု မှတ်တမ်း'),visitS:NM('이번 달 {n}일 들렀어요. 빠진 날이 있어도 괜찮아요.','Days you stopped by this month: {n}. Missing a day is fine.','今月は{n}日立ち寄りました。休んだ日があっても大丈夫です。','本月来过{n}天，漏掉几天也没关系。','ဒီလ {n} ရက် ဝင်ခဲ့တယ်။ ရက်ကျော်သွားလည်း ရပါတယ်။'),
     crossT:NM('같은 생년월일, 다른 나라 방식으로','Same birthday, another country’s way','同じ生年月日を、別の国の方法で','同一生日，换个国家/地区的方法看','မွေးနေ့တူ၊ တခြားနိုင်ငံ နည်းနဲ့'),crossNew:NM('도장 아직 없음','No stamp yet','スタンプ未取得','还没有印章','တံဆိပ် မရသေး'),
     crossNowT:NM('입력 없이 바로 보는 다른 나라 운세','Other countries’ fortunes, no details needed','入力なしで見られる他の国の占い','无需填写，看看其他国家/地区的占卜','အချက်အလက် မလိုဘဲ ကြည့်လို့ရတဲ့ တခြားနိုင်ငံ ဗေဒင်'),
+    /* 2026-12-19: the Asia rows lead with plain words; the term (day pillar, rokuyō) comes after */
+    elDay:[NM('새로 시작하기 좋은 날','A good day to start something new','新しく始めるのによい日','适合开始新事情的日子','အသစ် စတင်ဖို့ ကောင်းတဲ့ နေ့'),NM('내 생각을 표현하기 좋은 날','A good day to speak your mind','気持ちを伝えるのによい日','适合表达自己的日子','ကိုယ့်အတွေးကို ပြောပြဖို့ ကောင်းတဲ့ နေ့'),NM('차분히 다지기 좋은 날','A good day to take things steadily','落ち着いて足元を固めるのによい日','适合稳扎稳打的日子','အေးအေးဆေးဆေး ခိုင်မာအောင် လုပ်ဖို့ ကောင်းတဲ့ နေ့'),NM('정리하고 결정하기 좋은 날','A good day to sort things out and decide','整理して決めるのによい日','适合整理和做决定的日子','စီစဉ်ပြီး ဆုံးဖြတ်ဖို့ ကောင်းတဲ့ နေ့'),NM('생각하고 배우기 좋은 날','A good day to think and learn','考えて学ぶのによい日','适合思考和学习的日子','စဉ်းစားပြီး သင်ယူဖို့ ကောင်းတဲ့ နေ့')],
+    thCol:NM('오늘의 행운색 · {c}','Lucky color today: {c}','今日のラッキーカラー：{c}','今日幸运色：{c}','ဒီနေ့ ကံကောင်းတဲ့ အရောင်- {c}'),
+    mmAni:NM('오늘 요일의 동물 · {a}','Today’s weekday animal: {a}','今日の曜日の動物：{a}','今天的星期动物：{a}','ဒီနေ့ရဲ့ နေ့နံ တိရစ္ဆာန်- {a}'),
     todayC:NM('오늘의 나라','Country of the day','今日の国','今日一站','ဒီနေ့ နိုင်ငံ'),
     todayCLeft:NM('도장까지 {n}개','{n} more for its stamp','スタンプまであと{n}つ','再体验{n}种即可盖章','တံဆိပ်ရဖို့ {n} ခု'),
     passK:NM('Fortunaut · 아시아 운세 여권','Fortunaut · Asia fortune passport','Fortunaut・アジア占いパスポート','Fortunaut · 亚洲占卜护照','Fortunaut · အာရှ ဗေဒင် ပတ်စပို့'),
@@ -5146,10 +5155,10 @@ const I18N={};
   const firstSent=s=>{s=String(s||'');const m=s.match(/^.*?[.。!?！？](?=\s|$)/);return (m?m[0]:s).trim()};
   /* today in four traditions that need no birth data: Korean day pillar, Japanese rokuyō, Thai day colour, Burmese weekday sign */
   function asiaRows(){const lt=localToday(),wd=new Date(lt.y,lt.m-1,lt.d).getDay(),cn=c=>(L.kf.cty[c]||{}).n||c,rows=[];
-    try{const P=SAJU.compute({y:lt.y,m:lt.m,d:lt.d,lunar:false,time:'12:00',tz:lt.tz,lmt:0}).P.day;rows.push({id:'saju',c:cn('KOR'),t:`${gj(P.s,P.z)}${LANG==='ko'?` (${gjk(P.s,P.z)})일`:''}`})}catch(e){}
-    try{const r=rkOf(lt.y,lt.m,lt.d);rows.push({id:'rokuyo',c:cn('JPN'),t:`${r[0]} · ${firstSent(T(P4(r[3])))}`})}catch(e){}
-    try{rows.push({id:'thcolor',c:cn('THA'),t:T(THC[wd][0]),dot:THC[wd][1]})}catch(e){}
-    try{rows.push({id:'mmday',c:cn('MMR'),t:T(MWD[wd][0])})}catch(e){}
+    try{const P=SAJU.compute({y:lt.y,m:lt.m,d:lt.d,lunar:false,time:'12:00',tz:lt.tz,lmt:0}).P.day;rows.push({id:'saju',c:cn('KOR'),t:`${T(FX.elDay[Math.floor(P.s/2)])} · ${gj(P.s,P.z)}`})}catch(e){}
+    try{const r=rkOf(lt.y,lt.m,lt.d);rows.push({id:'rokuyo',c:cn('JPN'),t:`${firstSent(T(P4(r[3]))).split(/[。！？]/)[0].replace(/[.!]$/,'')} · ${r[0]}`})}catch(e){}
+    try{const v=T(THC[wd][0]),i=v.search(/\s*[·・]\s*/),col=i<0?'':v.slice(i).replace(/^\s*[·・]\s*/,'');rows.push({id:'thcolor',c:cn('THA'),t:col?T(FX.thCol).replace('{c}',col):v,dot:THC[wd][1]})}catch(e){}
+    try{const v=T(MWD[wd][0]),i=v.search(/\s*[·・]\s*/),an=i<0?'':v.slice(i).replace(/^\s*[·・]\s*/,'');rows.push({id:'mmday',c:cn('MMR'),t:an?T(FX.mmAni).replace('{a}',an):v})}catch(e){}
     return rows}
   /* daily visit log: one date per day the home opens; kept 400 days; never a streak warning */
   const VLOG='fn-visits';
@@ -5240,11 +5249,11 @@ const I18N={};
   /* P1: one country a day, picked from those without a stamp yet (all ten once the passport is full); taps open it */
   function todayCountryRow(){const lt=localToday(),day=Math.floor(Date.UTC(lt.y,lt.m-1,lt.d)/864e5),all=STAMPS.map(s=>s.id),left=all.filter(c=>!VISITED.includes(c)),pool=left.length?left:all,c=pool[day%pool.length];
     const nm=(L.kf.cty[c]||{}).n||c,done=VISITED.includes(c),k=Math.max(0,cNeed(c)-cDone(c).length);
-    return `<div class="tc-asia tc-cd"><button type="button" class="tc-row" data-tcc="${c}"><span class="tc-c">${esc(T(FX.todayC))}</span><span class="tc-t"><b>${esc(nm)}</b></span></button></div>`}
+    return `<div class="tc-asia tc-cd"><button type="button" class="tc-row" data-tcc="${c}"><span class="tc-c">${esc(T(FX.todayC))}</span><span class="tc-t"><b>${esc(nm)}</b>${!done&&k>0?`<small class="tc-left">${esc(T(FX.todayCLeft).replace('{n}',k))}</small>`:''}</span></button></div>`}
   function todayCard(){markVisit();
     const rows=asiaRows(),asia=rows.length?`<p class="tc-sub">${esc(T(FX.asia))}</p><div class="tc-asia">${rows.map(r=>`<button type="button" class="tc-row" data-xopen="${r.id}"><span class="tc-c">${esc(r.c)}</span><span class="tc-t">${r.dot?`<i class="tc-dot" style="background:${r.dot}"></i>`:''}${esc(r.t)}</span></button>`).join('')}</div>`:'';
     const lt=localToday(),day=fmtDay(lt.y,lt.m,lt.d,true);
-    if(!BIRTH)return `<section class="tcard"><p class="tcard-k">${esc(T(FX.title))} · ${esc(day)}</p><p class="tcard-l">${esc(T(FX.empty))}</p>${todayCountryRow()}${asia}<button type="button" class="tcard-go" data-tgo="form">${esc(T(FX.add))}</button></section>`;
+    if(!BIRTH)return `<section class="tcard"><p class="tcard-k">${esc(T(FX.title))} · ${esc(day)}</p><p class="tcard-l">${esc(T(FX.empty))}</p><button type="button" class="tcard-go tc-add" data-tgo="form">${esc(T(FX.add))}</button>${todayCountryRow()}${asia}</section>`;
     if(typeof Solar==='undefined')return '';
     const key=[LANG,lt.y,lt.m,lt.d,JSON.stringify(BIRTH)].join('|');if(tcCache.k===key)return tcCache.h.replace('%%TCC%%',todayCountryRow());
     let h='';try{const t=todayOf(),G=L.tgToday[t.god]||[],g=LANG==='ko'?`${SAJU.KO[t.god]}(${t.god})`:(LANG==='ja'||LANG==='zh')?t.god:(()=>{const i=['比肩','劫財','食神','傷官','偏財','正財','偏官','正官','偏印','正印'].indexOf(t.god),s=i<0?'':((L.kf.grp||[])[i>>1]||'');return s?`${t.god} (${s})`:t.god})();

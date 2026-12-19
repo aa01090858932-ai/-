@@ -17,7 +17,7 @@ I18N.de={
   lunarHint:'Das ist der koreanische Mondkalender, wie ihn KASI (Koreas Astronomie-Institut) veröffentlicht; ab und zu weicht ein Monat vom chinesischen Kalender ab. Wenn du unsicher bist, wähle Sonnenkalender (dein normaler Geburtstag).',
   errDate:'Bitte gib ein gültiges Datum ein',fTime:'Geburtszeit',noTime:'Weiß ich nicht',fTimePh:'Geburtszeit (z. B. 13:20)',
   tzHint:'Gib die Ortszeit an deinem Geburtsort ein.',errTime:'Bitte gib eine gültige Uhrzeit ein (00:00–23:59)',
-  fGender:'Geschlecht',fNeed:'Noch auszufüllen: {x}',cardGo:'Deutungen ansehen',male:'Männlich',female:'Weiblich',
+  fGender:'Geschlecht',fNeed:'Noch auszufüllen: {x}',cardGo:'Deutungen ansehen',homeLede:"Probiere 2–3 Deutungen eines Landes aus, dann kommt sein Stempel in deinen Pass.",male:'Männlich',female:'Weiblich',
   whoMe:'Über dich',whoYou:'Über die andere Person',submit:'Mein Saju ansehen',
   glossAll:'Alle Begriffe ansehen',
   toastNet:'Verbindungsproblem. Prüfe dein Internet und versuch es gleich noch einmal',
