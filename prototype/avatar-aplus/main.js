@@ -709,6 +709,18 @@ function build() {
         g.add(rv);
       }
     }
+    // 뒷주머니: 데님은 패치 주머니 + 스티치, 슬랙스는 가로 웰트
+    if (tucked) for (const side of [-1, 1]) {
+      const ph = Math.PI + side * 0.5;
+      if (denim) {
+        patch(0.24, 0.26, 4.3, ph, 0.075, fabric({ color: shade(bottomDef.color, 1.1) }, 1, 'denim'));
+        // 주머니 테두리 스티치 (위·아래·양옆)
+        for (const dy of [-0.12, 0.12]) patch(0.22, 0.012, 4.3 + dy, ph, 0.1, stitch);
+        for (const dp of [-0.11, 0.11]) patch(0.012, 0.24, 4.3, ph + dp, 0.09, stitch);
+      } else {
+        patch(0.22, 0.03, 4.3, ph, 0.068, new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 0.75), roughness: 0.85 }));
+      }
+    }
     if (denim && tucked) { // 허리 밴드 스티치
       const ws = new THREE.Mesh(new THREE.TorusGeometry((R(4.64) + 0.062) * U, 0.005 * U, 6, 64), stitch);
       ws.scale.set(1, DEPTH, 1); ws.rotation.x = Math.PI / 2; ws.position.y = 4.64 * U;
@@ -727,6 +739,13 @@ function build() {
       upperSleeve(a, ru + 0.07, re + 0.06, sleeve);
       g.add(segment(E, C, re + 0.06, rw + 0.055, sleeve, false));
       g.add(segment(C, C.clone().add(v(0, 0.12, 0)), rw + 0.07, rw + 0.07, shirt, false)); // 커프스
+      g.add(cuffRim(C, rw + 0.07, shirt, 0.012));
+      // 커프스 위 소매가 살짝 모이는 주름과 커프스 단추
+      g.add(segment(C.clone().add(v(0, 0.12, 0)), C.clone().add(v(0, 0.2, 0)), rw + 0.075, rw + 0.065, sleeve, false));
+      const cb = new THREE.Mesh(new THREE.SphereGeometry(0.022 * U, 10, 8), new THREE.MeshStandardMaterial({ color: '#E9E4DA', roughness: 0.4 }));
+      cb.scale.set(0.4, 1, 1);
+      cb.position.copy(C).add(v(a.s * (rw + 0.072), 0.06, 0.02));
+      g.add(cb);
     }
     // 셔츠: 몸통 케이지 + 0.07 (밑단은 하의 안으로)
     // 넣어 입은 셔츠는 허리 위로 살짝 부풀게 (블라우징)
@@ -821,6 +840,26 @@ function build() {
       const edge = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 0.02 * U, 6, false), edgeMat);
       edge.castShadow = true;
       g.add(edge);
+    }
+    // 뒤판: 가운데 솔기와 트임(벤트)
+    {
+      const seamTop = trench ? 5.7 : 6.15, pts = [];
+      for (let k = 0; k <= 24; k++) {
+        const y = hemY + (seamTop - hemY) * k / 24, r = (radiusAt(prof, y) + 0.004) * U;
+        pts.push(new THREE.Vector3(0, y * U, -r * DEPTH));
+      }
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 48, 0.008 * U, 5, false), edgeMat));
+      const ventTop = trench ? 3.4 : 4.3;
+      const vent = new THREE.Mesh(new THREE.BoxGeometry(0.06 * U, (ventTop - hemY) * U, 0.02 * U), mat);
+      vent.position.set(0.03 * U, (hemY + ventTop) / 2 * U, -(radiusAt(prof, (hemY + ventTop) / 2) + 0.012) * DEPTH * U);
+      vent.castShadow = true;
+      g.add(vent);
+    }
+    if (trench) { // 등판 요크(스톰 플랩): 어깨 뒤를 덮는 한 겹
+      const yokeGap = Math.PI - 1.05;
+      const yp = [[R(5.6) + off + 0.025, 5.6], [R(5.9) + off + 0.025, 5.9], [R(6.12) + off + 0.025, 6.12], [0.5 + off, 6.26]];
+      g.add(shapedLathe(yp, DEPTH, mat, { gap: () => yokeGap }));
+      g.add(hemRim(5.6, R(5.6) + off + 0.025, edgeMat, { gap: yokeGap, tube: 0.016 }));
     }
     // 라펠: V 라인을 따라 접힌 깃
     const lapTop = 6.22, lapBot = trench ? 5.6 : 4.85;
