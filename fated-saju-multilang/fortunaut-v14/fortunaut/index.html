@@ -1243,6 +1243,14 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .tc-cd .tc-t{-webkit-line-clamp:3;line-clamp:3}
 .tc-left{display:block;white-space:normal;margin-top:2px;font-size:12px;font-weight:500;color:#7a5a2a}
 .tcard-go.tc-add{margin:12px 0 2px}
+/* 2026-12-19 home (mid-level fixes): banner and cards show they open; plain sentence leads the today card; carousel count; room under the legal notice */
+.nyb-go{margin-left:6px;font:400 17px/1 var(--serif,serif);font-style:normal;color:#a0322a}
+@media (max-width:360px){.xhome .xc{padding-left:8px;padding-right:8px}.xhome .xc b{font-size:15px}html:lang(ko) .xhome .xc b{word-break:keep-all}}
+.xhome .xc{position:relative}.xhome .xc .xc-d{padding-right:12px}.xhome .xc::after{content:"\203A";position:absolute;right:8px;bottom:8px;font:400 17px/1 var(--serif,serif);color:#a0322a}
+.tcard-lead{margin:2px 0 6px;font:700 17px/1.45 var(--serif,serif);color:#1d2b4f;text-wrap:pretty}.tcard-lead::first-letter{text-transform:uppercase}
+.tcard-h.tcard-hs{margin:0 0 8px;font-size:13.5px;gap:6px}.tcard-hs .tcard-gj{font-size:17px}
+.cdots{position:relative;align-items:center}.cdots-n{position:absolute;right:4px;font-size:11.5px;font-weight:600;color:#7a7264;letter-spacing:.02em}
+body.lg-on #cv .cv-body::after{content:"";display:block;height:80px}
 .tc-row{grid-template-columns:64px 1fr 12px}.tc-asia .tc-row{grid-template-columns:58px 1fr 12px}.tc-cd .tc-row{grid-template-columns:auto 1fr 12px}
 .tc-row::after{content:"\203A";justify-self:end;color:#a0322a;font:400 19px/1 var(--serif,serif)}
 .tcard .tc-sub{font-size:12.5px}
@@ -2336,6 +2344,10 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .tc-asia .tc-row:hover{background:#26221a}
 :root.fn-night .tc-cd .tc-row{border:0;background:#2c271c}
 :root.fn-night .tc-left{color:#dbccb6}
+:root.fn-night .nyb-go{color:#daa9a6}
+:root.fn-night .xhome .xc::after{color:#daa9a6}
+:root.fn-night .tcard-lead{color:#c7cfe3}
+:root.fn-night .cdots-n{color:#c0bcb6}
 :root.fn-night .tc-row::after{color:#daa9a6}
 :root.fn-night .tcard-l{color:#d1ced4}
 :root.fn-night .xc{border:1px solid var(--rule);background:var(--paper,#211d10)}
@@ -2566,6 +2578,10 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .tc-row::after{color:#ddb7b5}
 :root.fn-night .f-need{color:#d9c28f}
 :root.fn-night .tc-left{color:#d9c28f}
+:root.fn-night .nyb-go{color:#f6d38a}
+:root.fn-night .xhome .xc::after{color:#ddb7b5}
+:root.fn-night .tcard-lead{color:#e4e2ea}
+:root.fn-night .cdots-n{color:#a9a6ae}
 :root.fn-night .pw-ways li.pw-info{color:#a9a6ae}
 :root.fn-night .pw-inv::after{color:#daa9a6}
 :root.fn-night .pw-ways li.pw-sh{background:#4a3b22;box-shadow:inset 0 0 0 1px #7a6236}
@@ -3707,7 +3723,7 @@ const I18N={};
           <span class="ccard-copy"><span class="ccard-k">${esc(kor?c.n:Object.keys(WF).filter(k=>WF[k].c===CV&&!WF[k].soon).map(k=>NAT[k]?NAT[k][0]:T(WF[k].name)).join(' · '))}</span><span class="ccard-t">${esc(kor?L.cardTitle:c.n)}</span><span class="ccard-s">${esc(kor?L.cardSub:c.t)}</span>${L.cardGo?`<span class="ccard-go" aria-hidden="true">${esc(L.cardGo)}<i>›</i></span>`:''}</span></button>
         <button type="button" class="carr l" data-cstep="-1" aria-label="${esc(L.kf.prevC)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
         <button type="button" class="carr r" data-cstep="1" aria-label="${esc(L.kf.nextC)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
-        <div class="cdots" aria-hidden="true">${CORDER.map((x,j)=>`<i${j===i?' class="on"':''}></i>`).join('')}</div>${nyBanner()}${todayCard()}${crossCards('home')}`;
+        <div class="cdots" aria-hidden="true">${CORDER.map((x,j)=>`<i${j===i?' class="on"':''}></i>`).join('')}<span class="cdots-n">${i+1} / ${CORDER.length}</span></div>${nyBanner()}${todayCard()}${crossCards('home')}`;
       cvDir='';cvNavState();return}
     if(CVS==='report'){cvT.textContent=cf(L.kf.rpCardT,CV);cvKor.hidden=cvOther.hidden=true;cvJJ.hidden=true;
       cvHero.innerHTML=`<div class="cv-stamp done">${stampFace(st,1)}</div>`+reportHTML(CV);cvNavState();return}
@@ -5258,8 +5274,8 @@ const I18N={};
     const key=[LANG,lt.y,lt.m,lt.d,JSON.stringify(BIRTH)].join('|');if(tcCache.k===key)return tcCache.h.replace('%%TCC%%',todayCountryRow());
     let h='';try{const t=todayOf(),G=L.tgToday[t.god]||[],g=LANG==='ko'?`${SAJU.KO[t.god]}(${t.god})`:(LANG==='ja'||LANG==='zh')?t.god:(()=>{const i=['比肩','劫財','食神','傷官','偏財','正財','偏官','正官','偏印','正印'].indexOf(t.god),s=i<0?'':((L.kf.grp||[])[i>>1]||'');return s?`${t.god} (${s})`:t.god})();
       h=`<section class="tcard"><p class="tcard-k">${esc(T(FX.title))} · ${esc(day)}${BIRTH.name?` · ${esc(BIRTH.name)}`:''}</p>
-        <p class="tcard-h"><span class="tcard-gj">${gj(t.T.s,t.T.z)}</span><span>${esc(T(FX.dayOf).replace('{g}',g))}</span><span class="kluck l${t.tier}">${L.kf.luck[t.tier]}</span></p>
-        <p class="tcard-l">${esc(G[0]||'')}</p>${G[2]?`<p class="tc-do"><b>${esc(T(FX.doT))}</b> ${esc(G[2])}</p>`:''}
+        <p class="tcard-lead">${esc(G[0]||'')}</p>
+        <p class="tcard-h tcard-hs"><span class="tcard-gj">${gj(t.T.s,t.T.z)}</span><span>${esc(T(FX.dayOf).replace('{g}',g))}</span><span class="kluck l${t.tier}">${L.kf.luck[t.tier]}</span></p>${G[2]?`<p class="tc-do"><b>${esc(T(FX.doT))}</b> ${esc(G[2])}</p>`:''}
         <p class="tcard-lk"><b>${esc(T(FX.lucky))}</b> ${esc(L.elColor[t.a.yong])} · ${esc(L.elDir[t.a.yong])}${t.luckyH.length?' · '+esc(t.luckyH[0]):''}</p>
         %%TCC%%${asia}<div class="tc-btns"><button type="button" class="tcard-go" data-tgo="more">${esc(T(FX.more))}</button><button type="button" class="tc-img" data-shimg="today">${esc(T(FX.img))}</button></div></section>`}catch(e){h=''}
     tcCache={k:key,h};return h.replace('%%TCC%%',todayCountryRow())}
@@ -5275,13 +5291,13 @@ const I18N={};
     const pool=(now?XNOW:XBIRTH).filter(id=>WF[id]&&!WF[id].soon&&id!==m&&WF[id].c!==curC&&!skip.includes(id));if(!pool.length)return '';
     const day=Math.floor(Date.now()/864e5),seen=new Set();
     const list=pool.map((id,i)=>({id,c:WF[id].c,done:VISITED.includes(WF[id].c),r:(i+day)%pool.length})).sort((a,b)=>a.done-b.done||a.r-b.r).filter(x=>!seen.has(x.c)&&seen.add(x.c)).slice(0,3);
-    return `<section class="xcards${home?' xhome':''}"><h3>${esc(T(now?FX.crossNowT:FX.crossT))}</h3><div class="xgrid">${list.map(x=>`<button type="button" class="xc" data-xopen="${x.id}"><span class="xc-c">${esc((L.kf.cty[x.c]||{}).n||x.c)}</span>${(()=>{const [n,...d]=uiName(x.id).split(' · ');return `<b>${esc(n)}</b>${d.length?`<span class="xc-d">${esc(d.join(' · '))}</span>`:''}`})()}</button>`).join('')}</div></section>`}
+    return `<section class="xcards${home?' xhome':''}"><h3>${esc(T(now?FX.crossNowT:FX.crossT))}</h3><div class="xgrid">${list.map(x=>`<button type="button" class="xc" data-xopen="${x.id}"><span class="xc-c">${esc((L.kf.cty[x.c]||{}).n||x.c)}</span>${(()=>{const [n,...d]=uiName(x.id).replace(/）$/,'').split(/ · |・|（/);return `<b>${esc(n)}</b>${d.length?`<span class="xc-d">${esc(d.join(' · '))}</span>`:''}`})()}</button>`).join('')}</div></section>`}
   /* ===== R7 (2026-12-05): 2027 New Year passport tour =====
      Asia's new years run from 1 January through the Lunar New Year to the April water festivals. The home shows a banner
      from 1 Dec 2026 to 20 Apr 2027; the page lists each country's custom, its date and, where a real custom ties them, a fortune to open.
      Lunar New Year 2027 from lunarInTZ at each country's own offset: Korea (UTC+9) 7 Feb; China, Taiwan (UTC+8) and Vietnam (UTC+7) 6 Feb.
      No fear wording, no charms: the page is about how people welcome the year. */
-  const NYX={title:NM('아시아 새해 운세 여행','Asian New Year fortune trip','アジア新年占いの旅','亚洲新年运势之旅','အာရှ နှစ်သစ် ဗေဒင်ခရီး'),bNext:NM('다음은 {k} · {d}','Next: {k} · {d}','次は{k}・{d}','下一站：{k} · {d}','နောက်တစ်ခု {k} · {d}'),bNow:NM('지금은 {k} · {d}','Now: {k} · {d}','いまは{k}・{d}','现在：{k} · {d}','ယခု {k} · {d}'),
+  const NYX={title:NM('아시아 새해 운세 여행','Asian New Year fortune trip','アジア新年占いの旅','亚洲新年运势之旅','အာရှ နှစ်သစ် ဗေဒင်ခရီး'),bNext:NM('{d} {k}부터 나라별 새해 운세','Country by country, starting with {k} · {d}','{d}の{k}から、国ごとの新年占い','从{d}{k}起，看各地新年运势','{k} ({d}) ကစပြီး နိုင်ငံအလိုက် နှစ်သစ် ဗေဒင်'),bNow:NM('지금은 {k} · {d}','Now: {k} · {d}','いまは{k}・{d}','现在：{k} · {d}','ယခု {k} · {d}'),
     year:NM('붉은 양의 해, 정미년(丁未年)','Year of the Fire Goat (丁未)','丁未（ひのとひつじ）の年','丁未羊年','မီးဆိတ်နှစ် (丁未)'),
     intro:NM('아시아의 새해는 한 번이 아니에요. 1월 1일, 음력 설, 4월 물 축제 새해까지 세 번 이어져요. 나라마다 새해에 해 오던 운세로 2027년을 시작해 보세요.','In Asia the new year comes more than once: 1 January, the Lunar New Year, then the water-festival new years of April. Start 2027 with the fortunes each country turns to at New Year.','アジアの新年は一度ではありません。1月1日、旧正月、そして4月の水かけ祭りの新年へと続きます。国ごとに新年に親しまれてきた占いで2027年を始めましょう。','亚洲的新年不止一次：1月1日、农历新年，再到4月的泼水节新年。用各地过年时会看的占卜开启2027年吧。','အာရှမှာ နှစ်သစ်က တစ်ကြိမ်တည်း မဟုတ်ပါဘူး။ ဇန်နဝါရီ ၁ ရက်၊ လပြက္ခဒိန် နှစ်သစ်၊ ဧပြီလ ရေပွဲတော် နှစ်သစ်အထိ ဆက်လာပါတယ်။ နိုင်ငံတိုင်းက နှစ်သစ်မှာ ကြည့်လေ့ရှိတဲ့ ဗေဒင်နဲ့ ၂၀၂၇ ကို စလိုက်ပါ။'),
     me:NM('나의 2027년 보기','See my 2027','私の2027年を見る','看我的2027年','ကျွန်ုပ်ရဲ့ ၂၀၂၇ ကို ကြည့်မယ်'),
@@ -5318,7 +5334,7 @@ const I18N={};
   const nyDate=r=>r.dl?T(r.dl):fmtDay(r.d[0],r.d[1],r.d[2],false);
   function nyBanner(){if(!nyOn())return '';const s=NYSTOPS.find(x=>nyState(x).k!=='past');if(!s)return '';
     const r=s.rows.find(x=>x.c===NYHOME[LANG])||s.rows[0],n=nyToday(),dn=dno(...r.d),soon=dn>n;
-    return `<button type="button" class="nyb" data-nyx><span class="nyb-k">2027 · 丁未</span><b class="nyb-t">${esc(T(NYX.title))}</b><span class="nyb-s">${esc(T(soon?NYX.bNext:NYX.bNow).replace('{k}',T(NYX[s.k])).replace('{d}',nyDate(r)))}</span><em class="nyb-d">${esc(soon?`D-${dn-n}`:T(NYX.now))}</em></button>`}
+    return `<button type="button" class="nyb" data-nyx><span class="nyb-k">2027 · 丁未</span><b class="nyb-t">${esc(T(NYX.title))}</b><span class="nyb-s">${esc(T(soon?NYX.bNext:NYX.bNow).replace('{k}',T(NYX[s.k])).replace('{d}',nyDate(r)))}<i class="nyb-go" aria-hidden="true">›</i></span><em class="nyb-d">${esc(soon?`D-${dn-n}`:T(NYX.now))}</em></button>`}
   const nyBox=$('#nyx'),nyBody=$('#nyx-body');
   function openNY(){closeMenus();closeSearch();const cn=c=>(L.kf.cty[c]||{}).n||c;$('#nyx-t').textContent=T(NYX.title);
     nyBody.innerHTML=`<div class="ny-hero"><p class="ny-k">2027 · 丁未</p><h1 class="art-h">${esc(T(NYX.year))}</h1><p class="ny-in">${esc(T(NYX.intro))}</p>
@@ -6632,8 +6648,8 @@ const I18N={};
    else{const LGN=NM('개인정보 처리방침과 이용약관을 새로 고쳤어요','We updated our Privacy Policy and Terms','プライバシーポリシーと利用規約を更新しました','我们更新了隐私政策和使用条款','ကိုယ်ရေးအချက်အလက် မူဝါဒနဲ့ စည်းကမ်းချက်တွေကို ပြင်ဆင်ထားပါတယ်'),bar=document.createElement('div');
      bar.className='lgbar';bar.setAttribute('role','status');
      const paint=()=>{bar.innerHTML=`<span>${esc(t(LGN))} · ${esc(LEGAL.ver)}</span><button type="button" class="lgbar-v" data-lgv>${t(AT.view)}</button><button type="button" class="lgbar-x" data-lgx aria-label="${esc(L.close||'Close')}">×</button>`};
-     setTimeout(()=>{paint();document.body.appendChild(bar)},1200);
-     bar.addEventListener('click',e=>{if(e.target.closest('[data-lgv]')){mark();bar.remove();ST.step='set';docScreen('policy')}else if(e.target.closest('[data-lgx]')){mark();bar.remove()}})}}
+     setTimeout(()=>{paint();document.body.appendChild(bar);document.body.classList.add('lg-on')},1200);
+     bar.addEventListener('click',e=>{if(e.target.closest('[data-lgv]')){mark();bar.remove();document.body.classList.remove('lg-on');ST.step='set';docScreen('policy')}else if(e.target.closest('[data-lgx]')){mark();bar.remove();document.body.classList.remove('lg-on')}})}}
   })();
 
   revalStamps();

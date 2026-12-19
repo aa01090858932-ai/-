@@ -191,6 +191,10 @@ EXTRA = '''
 :root.fn-night .tc-row::after{color:#ddb7b5}
 :root.fn-night .f-need{color:#d9c28f}
 :root.fn-night .tc-left{color:#d9c28f}
+:root.fn-night .nyb-go{color:#f6d38a}
+:root.fn-night .xhome .xc::after{color:#ddb7b5}
+:root.fn-night .tcard-lead{color:#e4e2ea}
+:root.fn-night .cdots-n{color:#a9a6ae}
 :root.fn-night .pw-ways li.pw-info{color:#a9a6ae}
 :root.fn-night .pw-inv::after{color:#daa9a6}
 :root.fn-night .pw-ways li.pw-sh{background:#4a3b22;box-shadow:inset 0 0 0 1px #7a6236}
