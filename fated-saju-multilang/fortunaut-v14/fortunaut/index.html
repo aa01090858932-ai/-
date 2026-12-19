@@ -3951,7 +3951,7 @@ const I18N={};
     if(K.step==='res'&&K.m==='yut'){K.yut=null;K.step='intro'}else if(K.step==='res'&&BIRTH&&s.includes('ok'))K.step='intro';else if(K.step==='in'||K.step==='ok'){K.step='intro'}else K.step=s[i-1];renderK()}
   $('#kv-back').onclick=back;
   /* long hints on the input step: one line, tap to open (2026-12-10) */
-  const foldT=e=>{const h=e.target.closest('.hint.fold');if(!h)return;if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}const o=h.classList.toggle('open');h.setAttribute('aria-expanded',o)};
+  const foldT=e=>{const h=e.target&&e.target.closest&&e.target.closest('.hint.fold');if(!h)return;if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}const o=h.classList.toggle('open');h.setAttribute('aria-expanded',o)};
   document.addEventListener('click',foldT);document.addEventListener('keydown',foldT);
   const mmToday=localToday;
   const ymd=o=>`${o.y}-${pad(o.m)}-${pad(o.d)}`;

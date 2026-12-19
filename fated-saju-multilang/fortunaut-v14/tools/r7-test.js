@@ -1,4 +1,4 @@
-// R7 (2026-12-05): 2027 New Year passport tour — home banner (1 Dec 2026 – 20 Apr 2027), the tour page,
+// R7 (2026-12-05; banner wording updated 2026-12-19): 2027 New Year passport tour — home banner (1 Dec 2026 – 20 Apr 2027), the tour page,
 // per-country dates (Lunar New Year: Korea 7 Feb, China/Taiwan/Vietnam 6 Feb), links, and the 12-month strip in the Korean New Year fortune.
 // The page clock is faked per scenario (Page.addScriptToEvaluateOnNewDocument), so the test does not depend on today's date.
 // node r7-test.js <app dir> <out dir> [lang] [WxH]
@@ -35,12 +35,12 @@ const path = require('path'), fs = require('fs');
     // 1. 5 Dec 2026, Korean, no birth: banner counts down to 1 January
     await setDay(2026, 12, 5); await seed('ko');
     let bn = await banner();
-    ok('banner shown in December (ko)', bn && bn.t === '2027 새해 여권 투어', JSON.stringify(bn));
-    ok('banner: next is New Year’s Day, D-27', bn && /다음 새해 · 양력 새해 · 1월 1일/.test(bn.s) && bn.d === 'D-27', JSON.stringify(bn));
+    ok('banner shown in December (ko)', bn && bn.t === '아시아 새해 운세 여행', JSON.stringify(bn));
+    ok('banner: next is New Year’s Day, D-27', bn && /^1월 1일 양력 새해부터 나라별 새해 운세/.test(bn.s) && bn.d === 'D-27', JSON.stringify(bn));
     await E(`document.querySelector('.nyb').scrollIntoView({block:'center'});1`); await b.wait(300); await shot('1-banner');
     await E(`document.querySelector('.nyb').click();1`); await b.wait(600);
     let p = await page();
-    ok('banner opens the tour page', p.open && p.title === '2027 새해 여권 투어', JSON.stringify({ open: p.open, title: p.title }));
+    ok('banner opens the tour page', p.open && p.title === '아시아 새해 운세 여행', JSON.stringify({ open: p.open, title: p.title }));
     ok('three stops: solar D-27, lunar D-63, water D-129', p.stops.map(s => s.k + ':' + s.chip).join(',') === 'solar:D-27,lunar:D-63,water:D-129', JSON.stringify(p.stops));
     ok('ten countries, one row each', p.rows.length === 10 && new Set(p.rows.map(r => r.c)).size === 10, p.rows.map(r => r.c).join(','));
     const R = Object.fromEntries(p.rows.map(r => [r.c, r]));
@@ -69,23 +69,23 @@ const path = require('path'), fs = require('fs');
     // 2. other languages on the same day
     await seed('en');
     bn = await banner();
-    ok('en banner', bn && bn.t === '2027 New Year passport tour' && /Next new year · New Year’s Day/.test(bn.s) && bn.d === 'D-27', JSON.stringify(bn));
+    ok('en banner', bn && bn.t === 'Asian New Year fortune trip' && /^Country by country, starting with New Year’s Day · January 1/.test(bn.s) && bn.d === 'D-27', JSON.stringify(bn));
     await seed('de');
     bn = await banner();
-    ok('de banner translated', bn && bn.t === '2027 Neujahrs-Passtour' && /Nächstes Neujahr · Neujahrstag/.test(bn.s), JSON.stringify(bn));
+    ok('de banner translated', bn && bn.t === 'Neujahrsreise durch Asien' && /Neujahrstag · 1\. Januar/.test(bn.s), JSON.stringify(bn));
     await E(`document.querySelector('.nyb').click();1`); await b.wait(500);
     p = await page();
     ok('de page: Lunar New Year stop translated, note translated', p.stops[1] && /Februar/.test(p.note) && p.rows.length === 10, p.note.slice(0, 80));
     await closeAll();
     await seed('my');
     bn = await banner();
-    ok('my banner', bn && bn.t === '၂၀၂၇ နှစ်သစ် ပတ်စပို့ ခရီးစဉ်', JSON.stringify(bn));
+    ok('my banner', bn && bn.t === 'အာရှ နှစ်သစ် ဗေဒင်ခရီး', JSON.stringify(bn));
 
     // 3. 6 Feb 2027: China is in its new year, Korea's is tomorrow
     await setDay(2027, 2, 6);
     await seed('ko');
     bn = await banner();
-    ok('6 Feb (ko): next is Korea’s Lunar New Year on 2월 7일, D-1', bn && /다음 새해 · 음력 설 · 2월 7일/.test(bn.s) && bn.d === 'D-1', JSON.stringify(bn));
+    ok('6 Feb (ko): next is Korea’s Lunar New Year on 2월 7일, D-1', bn && /^2월 7일 음력 설부터/.test(bn.s) && bn.d === 'D-1', JSON.stringify(bn));
     await E(`document.querySelector('.nyb').click();1`); await b.wait(500);
     p = await page();
     ok('6 Feb page: solar passed, lunar now, water ahead', p.stops.map(s => s.st).join(',') === 'past,now,next' && p.stops[0].chip === '지났어요' && p.stops[1].chip === '지금 새해', JSON.stringify(p.stops));
@@ -93,7 +93,7 @@ const path = require('path'), fs = require('fs');
     await closeAll();
     await seed('zh');
     bn = await banner();
-    ok('6 Feb (zh): China’s new year is now', bn && /正在过年 · 农历新年/.test(bn.s) && bn.d === '正在过年', JSON.stringify(bn));
+    ok('6 Feb (zh): China’s new year is now', bn && /^现在：农历新年 · 2月6日/.test(bn.s) && bn.d === '正在过年', JSON.stringify(bn));
 
     // 4. after the season: no banner
     await setDay(2027, 4, 21);
