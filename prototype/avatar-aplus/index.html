@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A+ 3D 아바타 프로토타입</title>
+<meta name="claude:search" content="패션 플랫폼용 3D 캐릭터 아바타 프로토타입. 받침대 위에 선 7.5등신 캐릭터를 돌려보며 체형 프리셋 5종, 피부톤, 셔츠와 와이드 슬랙스 색을 바꿔 볼 수 있습니다. 뉴트럴 스튜디오 조명과 매트한 질감의 웹 3D(three.js) 장면이며, 옷이 몸을 따라 맞춰지는 케이지 틀도 켜 볼 수 있습니다. 가상 피팅, 아바타 커스터마이저, 3D 마네킹 뷰어와 비슷합니다.">
+<meta name="color-scheme" content="light">
+<style>
+  :root { --bg:#ECEAE6; --ink:#24221F; --muted:#7A766F; --line:#D6D2CB; --accent:#24221F; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; }
+  #app { display:grid; grid-template-columns: 1fr 320px; height:100%; }
+  #stage { position:relative; min-height:0; }
+  #stage canvas { display:block; width:100%; height:100%; touch-action:none; }
+  .badge { position:absolute; left:16px; top:16px; font-size:12px; color:var(--muted);
+    background:rgba(255,255,255,.7); padding:6px 10px; border-radius:999px; }
+  aside { border-left:1px solid var(--line); background:#F6F5F2; padding:20px; overflow:auto; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  .sub { font-size:12px; color:var(--muted); margin:0 0 20px; line-height:1.5; }
+  h2 { font-size:12px; font-weight:600; letter-spacing:.04em; color:var(--muted); margin:20px 0 8px; }
+  .row { display:flex; flex-wrap:wrap; gap:6px; }
+  button.chip { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:999px;
+    padding:7px 12px; font-size:13px; cursor:pointer; }
+  button.chip[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button.sw { width:30px; height:30px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); cursor:pointer; padding:0; }
+  button.sw[aria-pressed="true"] { box-shadow:0 0 0 2px var(--accent); }
+  label.toggle { display:flex; align-items:center; gap:8px; font-size:13px; margin-top:6px; }
+  .note { font-size:11px; color:var(--muted); line-height:1.6; margin-top:24px; border-top:1px solid var(--line); padding-top:12px; }
+  @media (max-width: 760px) {
+    #app { grid-template-columns: 1fr; grid-template-rows: 58vh auto; }
+    aside { border-left:0; border-top:1px solid var(--line); }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="stage"><span class="badge">드래그로 회전 · 휠/핀치로 확대</span></div>
+  <aside>
+    <h1>A+ 3D 아바타</h1>
+    <p class="sub">7.5등신 · 매트 피부 · 단순한 얼굴 · 뉴트럴 스튜디오 조명.<br>기본 도형으로 만든 비율·연출 확인용 프로토타입입니다.</p>
+
+    <h2>얼굴형</h2>
+    <div class="row" id="faces"></div>
+
+    <h2>헤어 스타일</h2>
+    <div class="row" id="hairs"></div>
+
+    <h2>헤어 컬러</h2>
+    <div class="row" id="hairColors"></div>
+
+    <h2>눈</h2>
+    <div class="row" id="eyes"></div>
+    <div class="row" id="eyeSizes" style="margin-top:6px"></div>
+
+    <h2>눈썹</h2>
+    <div class="row" id="brows"></div>
+
+    <h2>표정</h2>
+    <div class="row" id="exprs"></div>
+    <label class="toggle"><input type="checkbox" id="blush" checked> 볼 혈색</label>
+    <label class="toggle"><input type="checkbox" id="freckles"> 주근깨</label>
+
+    <h2>립 컬러</h2>
+    <div class="row" id="lips"></div>
+
+    <h2>체형 프리셋</h2>
+    <div class="row" id="presets"></div>
+
+    <h2>피부톤</h2>
+    <div class="row" id="skins"></div>
+
+    <h2>상의</h2>
+    <div class="row" id="tops"></div>
+    <div class="row" id="shirts" style="margin-top:6px"></div>
+
+    <h2>아우터</h2>
+    <div class="row" id="outers"></div>
+    <div class="row" id="outerColors" style="margin-top:6px"></div>
+
+    <h2>원피스</h2>
+    <div class="row" id="dresses"></div>
+    <div class="row" id="dressColors" style="margin-top:6px"></div>
+    <p class="note">원피스를 고르면 상의·하의 대신 입어요. 아우터는 위에 겹쳐 입을 수 있어요.</p>
+
+    <h2>하의</h2>
+    <div class="row" id="bottoms"></div>
+    <div class="row" id="pants" style="margin-top:6px"></div>
+
+    <h2>신발</h2>
+    <div class="row" id="shoes"></div>
+
+    <h2>보기</h2>
+    <label class="toggle"><input type="checkbox" id="faceCam"> 얼굴 가까이 보기</label>
+    <label class="toggle"><input type="checkbox" id="cage"> 케이지(옷 기준 틀) 보기</label>
+    <label class="toggle"><input type="checkbox" id="spin" checked> 자동 회전</label>
+    <label class="toggle"><input type="checkbox" id="grid"> 머리 단위 눈금 (7.5등신)</label>
+    <label class="toggle"><input type="checkbox" id="ao" checked> 접촉 그림자 (AO)</label>
+
+    <h2>내보내기</h2>
+    <button class="chip" id="exportGlb" type="button">옷만 GLB로 내보내기</button>
+    <p class="note">아바타 몸은 빼고 옷 템플릿 15개(상의 3, 원피스 2, 아우터 2, 하의 3, 신발 3, 양말 2)를 지금 고른 색으로 한 파일에 담습니다. Blender에서는 File → Import → glTF 2.0으로 엽니다.</p>
+
+    <p class="note">옷은 몸 치수에서 일정 간격을 띄운 "케이지"를 따라 만들어져서, 체형 프리셋을 바꾸면 같은 옷이 자동으로 맞춰집니다. 로퍼에만 광택을 넣었습니다(광택은 옷 소재에만 원칙).</p>
+  </aside>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
