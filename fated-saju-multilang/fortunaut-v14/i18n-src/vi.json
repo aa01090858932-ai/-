@@ -1636,5 +1636,7 @@
  "A good day to think and learn": "Ngày tốt để suy nghĩ và học hỏi",
  "Lucky color today: {c}": "Màu may mắn hôm nay: {c}",
  "Today’s weekday animal: {a}": "Con vật của thứ hôm nay: {a}",
- "Country by country, starting with {k} · {d}": "Lần lượt từng nước, bắt đầu từ {k} · {d}"
+ "Country by country, starting with {k} · {d}": "Lần lượt từng nước, bắt đầu từ {k} · {d}",
+ "Next stamp: {c} · {n} to go": "Con dấu tiếp theo: {c} · còn {n}",
+ "{n} open": "Đã mở {n}"
 }

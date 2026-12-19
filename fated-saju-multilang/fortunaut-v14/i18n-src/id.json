@@ -1636,5 +1636,7 @@
  "A good day to think and learn": "Hari yang baik untuk berpikir dan belajar",
  "Lucky color today: {c}": "Warna keberuntungan hari ini: {c}",
  "Today’s weekday animal: {a}": "Hewan hari ini: {a}",
- "Country by country, starting with {k} · {d}": "Negara demi negara, dimulai dari {k} · {d}"
+ "Country by country, starting with {k} · {d}": "Negara demi negara, dimulai dari {k} · {d}",
+ "Next stamp: {c} · {n} to go": "Stempel berikutnya: {c} · kurang {n}",
+ "{n} open": "{n} terbuka"
 }

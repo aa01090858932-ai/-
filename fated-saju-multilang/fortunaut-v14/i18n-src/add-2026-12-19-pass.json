@@ -1,0 +1,13 @@
+{
+"fr":{"Next stamp: {c} · {n} to go":"Prochain tampon : {c} · encore {n}","{n} open":"{n} ouvert(s)"},
+"de":{"Next stamp: {c} · {n} to go":"Nächster Stempel: {c} · noch {n}","{n} open":"{n} offen"},
+"ru":{"Next stamp: {c} · {n} to go":"Следующий штамп: {c} · осталось {n}","{n} open":"Открыто: {n}"},
+"es":{"Next stamp: {c} · {n} to go":"Próximo sello: {c} · faltan {n}","{n} open":"{n} abiertos"},
+"it":{"Next stamp: {c} · {n} to go":"Prossimo timbro: {c} · ne mancano {n}","{n} open":"{n} aperti"},
+"pt":{"Next stamp: {c} · {n} to go":"Próximo carimbo: {c} · faltam {n}","{n} open":"{n} abertos"},
+"id":{"Next stamp: {c} · {n} to go":"Stempel berikutnya: {c} · kurang {n}","{n} open":"{n} terbuka"},
+"ms":{"Next stamp: {c} · {n} to go":"Setem seterusnya: {c} · tinggal {n}","{n} open":"{n} dibuka"},
+"th":{"Next stamp: {c} · {n} to go":"แสตมป์ถัดไป: {c} · อีก {n}","{n} open":"เปิดแล้ว {n}"},
+"tl":{"Next stamp: {c} · {n} to go":"Susunod na tatak: {c} · {n} pa","{n} open":"{n} bukas na"},
+"vi":{"Next stamp: {c} · {n} to go":"Con dấu tiếp theo: {c} · còn {n}","{n} open":"Đã mở {n}"}
+}

@@ -619,6 +619,8 @@
  "Today’s weekday animal: {a}",
  "Country of the day",
  "{n} more for its stamp",
+ "Next stamp: {c} · {n} to go",
+ "{n} open",
  "Fortunaut · Asia fortune passport",
  "Asia fortune passport complete!",
  "You’ve collected all 10 stamps. Save your finished passport as an image.",

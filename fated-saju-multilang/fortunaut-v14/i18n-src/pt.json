@@ -1636,5 +1636,7 @@
  "A good day to think and learn": "Um bom dia para pensar e aprender",
  "Lucky color today: {c}": "Cor da sorte hoje: {c}",
  "Today’s weekday animal: {a}": "Animal do dia da semana: {a}",
- "Country by country, starting with {k} · {d}": "País por país, começando por {k} · {d}"
+ "Country by country, starting with {k} · {d}": "País por país, começando por {k} · {d}",
+ "Next stamp: {c} · {n} to go": "Próximo carimbo: {c} · faltam {n}",
+ "{n} open": "{n} abertos"
 }

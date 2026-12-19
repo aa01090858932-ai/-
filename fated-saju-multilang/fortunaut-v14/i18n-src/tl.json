@@ -1636,5 +1636,7 @@
  "A good day to think and learn": "Magandang araw para mag-isip at matuto",
  "Lucky color today: {c}": "Kulay na swerte ngayon: {c}",
  "Today’s weekday animal: {a}": "Hayop ng araw ngayon: {a}",
- "Country by country, starting with {k} · {d}": "Isa-isang bansa, simula sa {k} · {d}"
+ "Country by country, starting with {k} · {d}": "Isa-isang bansa, simula sa {k} · {d}",
+ "Next stamp: {c} · {n} to go": "Susunod na tatak: {c} · {n} pa",
+ "{n} open": "{n} bukas na"
 }

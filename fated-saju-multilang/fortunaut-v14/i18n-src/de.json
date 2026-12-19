@@ -1636,5 +1636,7 @@
  "A good day to think and learn": "Ein guter Tag zum Nachdenken und Lernen",
  "Lucky color today: {c}": "Glücksfarbe heute: {c}",
  "Today’s weekday animal: {a}": "Tier des heutigen Wochentags: {a}",
- "Country by country, starting with {k} · {d}": "Land für Land, los geht’s mit {k} · {d}"
+ "Country by country, starting with {k} · {d}": "Land für Land, los geht’s mit {k} · {d}",
+ "Next stamp: {c} · {n} to go": "Nächster Stempel: {c} · noch {n}",
+ "{n} open": "{n} offen"
 }

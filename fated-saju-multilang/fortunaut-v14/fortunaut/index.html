@@ -1388,6 +1388,14 @@ body.lg-on #cv .cv-body::after{content:"";display:block;height:80px}
 .pdone b{font:800 14px var(--serif);color:var(--fn-navy,#1d2b4f)}
 .pdone span{color:#4c5570}
 .pdone li{padding:0}.pdo{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:2px;width:100%;padding:11px 34px 11px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}.pdo:focus-visible{outline:2px solid #a0322a;outline-offset:-2px}@media (hover:hover){.pdo:hover{background:#f6ecd6}}.pdo:active{background:#f1e2c2}.pdo-m{font-size:12px;font-weight:600;color:#7a5a2a}.pdo-go{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:20px;color:#a0322a}
+.pst-f{position:relative;display:block;width:100%}.pst-ok{position:absolute;right:-2px;top:-2px;width:18px;height:18px;border-radius:50%;background:#a0322a;color:#fff;font:800 11px/18px var(--font);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--paper,#fffcf3)}
+.pstamp:not(.done) img{filter:grayscale(1) sepia(.2) brightness(var(--k,1)) opacity(calc(.36*var(--o,1)))}.pstamp:not(.done) .pst-f{border-radius:50%;outline:1.5px dashed #cdb98f;outline-offset:-1px}
+.pstamp.go .pst-n{color:#a0322a;font-weight:800}
+.pnext{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:14px 0 0;padding:11px 14px;border:1px solid var(--rule,#e3d6b8);border-radius:8px;background:#f1e2c2;color:#5a1d1d;font:700 14px/1.4 var(--font);cursor:pointer}.pnext i{font-style:normal;font-size:20px;color:#a0322a}.pnext:focus-visible{outline:2px solid #a0322a;outline-offset:2px}
+.crd-more summary{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#7a5a2a;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:3px}.crd-more summary::-webkit-details-marker{display:none}.crd-more[open] summary{display:none}
+.prps.prp-drop .rpcard:not(.off){background:#f1e2c2}.prps.prp-drop .rpcard.off{padding-top:9px;padding-bottom:9px}.prps.prp-drop .rpcard.off .kcard-t b{font-size:14.5px}
+.rp-lk{font-style:normal;margin-right:3px;vertical-align:-1px;opacity:.75}.rp-go{font-size:20px;font-weight:400;color:#a0322a}
+.vweek{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.vday i{width:min(36px,100%);height:auto;aspect-ratio:1}
 .rpcard .kcard-t b{font-family:var(--serif)}
 .prps.prp-drop{display:flex;flex-direction:column;gap:0;margin-top:10px;border:1px solid var(--rule,#e3d6b8);border-radius:8px;background:var(--paper,#fffcf3);overflow:hidden}
 .prps.prp-drop .rpcard{margin:0;border:0;border-radius:0;box-shadow:none;background:none;padding:12px 14px}
@@ -2428,6 +2436,15 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .pdo:active{background:#312c20}
 :root.fn-night .pdo-m{color:#dbccb6}
 :root.fn-night .pdo-go{color:#daa9a6}
+:root.fn-night .pst-ok{background:#a03d36;color:#fff;box-shadow:0 0 0 2px var(--paper,#4a4020)}
+:root.fn-night .pstamp:not(.done) .pst-f{outline:1.5px dashed #5b5443}
+:root.fn-night .pstamp.go .pst-n{color:#daa9a6}
+:root.fn-night .pnext{border:1px solid var(--rule,#504938);background:#312c20;color:#e2c2c2}
+:root.fn-night .pnext i{color:#daa9a6}
+:root.fn-night .pnext:focus-visible{outline:2px solid #ba746f}
+:root.fn-night .crd-more summary{color:#dbccb6}
+:root.fn-night .prps.prp-drop .rpcard:not(.off){background:#312c20}
+:root.fn-night .rp-go{color:#daa9a6}
 :root.fn-night .prps.prp-drop{border:1px solid var(--rule,#504938);background:var(--paper,#211d10)}
 :root.fn-night .prps.prp-drop .rpcard{border:0;box-shadow:none;background:none}
 :root.fn-night .prps.prp-drop .rpcard+.rpcard{border-top:1px solid var(--rule,#504938)}
@@ -2598,6 +2615,14 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .pdo-go{color:#e7a49e}
 @media (hover:hover){:root.fn-night .pdo:hover{background:#2a2518}}
 :root.fn-night .pdo:active{background:#312c20}
+:root.fn-night .pst-ok{background:#b8463c;box-shadow:0 0 0 2px var(--paper,#211d10)}
+:root.fn-night .pstamp:not(.done) .pst-f{outline-color:#5d5545}
+:root.fn-night .pstamp.go .pst-n{color:#e7a49e}
+:root.fn-night .pstamp:not(.done) img{background:#cfc4ab;box-shadow:0 0 0 2px #cfc4ab;filter:grayscale(1) brightness(var(--k,1)) opacity(.55)}
+:root.fn-night .pnext{background:#312c20;border-color:#5b513c;color:#f0e2c4}
+:root.fn-night .pnext i,:root.fn-night .rp-go{color:#e7a49e}
+:root.fn-night .crd-more summary{color:#d9c28f}
+:root.fn-night .prps.prp-drop .rpcard:not(.off){background:#312c20}
 :root.fn-night .xhome .xc::after{color:#ddb7b5}
 :root.fn-night .tcard-lead{color:#e4e2ea}
 :root.fn-night .cdots-n{color:#a9a6ae}
@@ -4321,7 +4346,7 @@ const I18N={};
   const rpReq=c=>Math.min(REPORT_N,(RPOOL[c]||[]).length);
   function cf(str,c){const n=(L.kf.cty[c]||{}).n||c;return String(str).replace(/\{c\}/g,n).replace(/\{이\}/g,jo(n,'이','가'))}
   function rpCardHTML(c,attr){const pool=(RPOOL[c]||[]).length,r=rpReq(c),n=Math.min(rpDone(c).length,r),u=isUnlocked(c);
-    return `<button type="button" class="kcard rpcard${u?'':' off'}" ${attr}="${c}"><span class="kcard-t"><b>${esc(cf(L.kf.rpCardT,c))}</b><small>${!pool?L.kf.rpSoon:u?L.kf.rpOpen:L.kf.rpLock(n,r)}</small></span><em class="rp-lock">${u?ICO.arrow:ICO.lock}</em></button>`}
+    return `<button type="button" class="kcard rpcard${u?'':' off'}" ${attr}="${c}"><span class="kcard-t"><b>${esc(cf(L.kf.rpCardT,c))}</b><small>${!pool?L.kf.rpSoon:u?L.kf.rpOpen:(attr==='data-rpopen'&&r?`<i class="rp-lk">${ICO.lock}</i>`:'')+L.kf.rpLock(n,r)}</small></span><em class="rp-lock">${u?ICO.arrow:attr==='data-rpopen'&&r?'<b class="rp-go">›</b>':ICO.lock}</em></button>`}
   function rpProgHTML(c){const r=rpReq(c),n=Math.min(rpDone(c).length,r),u=isUnlocked(c);
     return r?`<p class="cv-prog">${u?L.kf.rpReady:L.kf.rpProg(n,r)}</p><div class="prog-bar cv-bar"><span style="width:${(n/r*100).toFixed(0)}%"></span></div>`:`<p class="cv-prog soon">${L.soon}</p>`}
   const rpDone=c=>(RPOOL[c]||[]).filter(id=>RES[c]&&RES[c][id]);
@@ -4354,16 +4379,20 @@ const I18N={};
   /* 2026-12-08 (owner): the bold "overall report" heading opens every country's report card, Korea's included */
   let PRP_OPEN=null;/* 2026-12-19: unset = open once a report is ready */
   function prpAllHTML(){const op=STAMPS.filter(st=>isUnlocked(st.id)).length;
-    return `<details class="prp-all"${(PRP_OPEN===null?op>0:PRP_OPEN)?' open':''}><summary class="cv-sec prp-sum"><b>${L.kf.ppReports}</b> <small>${op} / ${STAMPS.length}</small><i class="prp-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></summary>
+    return `<details class="prp-all"${(PRP_OPEN===null?op>0:PRP_OPEN)?' open':''}><summary class="cv-sec prp-sum"><b>${L.kf.ppReports}</b> <small>${esc(T(FX.repOpenN).replace('{n}',op))}</small><i class="prp-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></summary>
       <div class="prps prp-drop">${[...STAMPS].sort((a,b)=>isUnlocked(b.id)-isUnlocked(a.id)).map((st,i)=>rpCardHTML(st.id,'data-rpopen').replace('class="kcard','style="--i:'+i+'" class="kcard')).join('')}</div></details>`}
   function pdoDate(t){try{return new Date(t).toLocaleDateString(LANG==='my'?'my-MM':LANG,{month:'short',day:'numeric'})}catch(e){return ''}}
   function renderPass(){
     const stamps=STAMPS.map(st=>{const done=VISITED.includes(st.id),nm=(L.kf.cty[st.id]||{}).n||st.id;
-      return `<button type="button" class="pstamp${done?' done':''}${st.img?'':' ph'}" data-pst="${st.id}" aria-label="${esc(nm)}">${stampFace(st)}<span>${esc(nm)}</span>${done?'':`<small class="pst-n">${Math.min(cDone(st.id).length,cNeed(st.id))} / ${cNeed(st.id)}</small>`}</button>`}).join('');
+      const k=Math.min(cDone(st.id).length,cNeed(st.id));
+      return `<button type="button" class="pstamp${done?' done':''}${!done&&k?' go':''}${st.img?'':' ph'}" data-pst="${st.id}" aria-label="${esc(nm)}"><span class="pst-f">${stampFace(st)}${done?'<i class="pst-ok" aria-hidden="true">✓</i>':''}</span><span>${esc(nm)}</span>${done?'':`<small class="pst-n">${k} / ${cNeed(st.id)}</small>`}</button>`}).join('');
+    /* 2026-12-19: the closest stamp to earn, as one tappable line */
+    const nx=STAMPS.filter(st=>!VISITED.includes(st.id)).map(st=>({id:st.id,k:Math.min(cDone(st.id).length,cNeed(st.id)),n:cNeed(st.id)})).sort((a,b)=>(b.k/b.n)-(a.k/a.n))[0];
+    const nextL=nx?`<button type="button" class="pnext" data-pst="${nx.id}"><span>${esc(T(FX.passNext).replace('{c}',(L.kf.cty[nx.id]||{}).n||nx.id).replace('{n}',nx.n-nx.k))}</span><i aria-hidden="true">›</i></button>`:'';
 
     const done=Object.keys(RES).flatMap(c=>Object.keys(RES[c]).map(id=>({c,id,r:RES[c][id]}))).sort((a,b)=>b.r.at-a.r.at);
     const full=VISITED.length>=STAMPS.length;/* P1: a finished passport gets its own card and image */
-    pvBody.innerHTML=`${full?`<section class="pfull"><b>${esc(T(FX.passDoneT))}</b><p>${esc(T(FX.passDoneS))}</p><button type="button" class="tc-img" data-shimg="passport">${esc(T(FX.img))}</button></section>`:''}<p class="cv-sec">${L.kf.ppStamps} <small>${VISITED.length} / ${STAMPS.length}</small></p><div class="pstamps">${stamps}</div>${visitHTML()}
+    pvBody.innerHTML=`${full?`<section class="pfull"><b>${esc(T(FX.passDoneT))}</b><p>${esc(T(FX.passDoneS))}</p><button type="button" class="tc-img" data-shimg="passport">${esc(T(FX.img))}</button></section>`:''}<p class="cv-sec">${L.kf.ppStamps} <small>${VISITED.length} / ${STAMPS.length}</small></p><div class="pstamps">${stamps}</div>${nextL}${visitHTML()}
       ${prpAllHTML()}
       <p class="cv-sec">${L.kf.ppDone}</p>${done.length?`<ul class="pdone">${done.map(x=>`<li><button type="button" class="pdo" data-pdo="${x.c}|${x.id}"><small class="pdo-m">${esc((L.kf.cty[x.c]||{}).n||x.c)} · ${esc(pdoDate(x.r.at))}</small><b>${esc(x.id==='saju'?natName('saju',L.kf.sajuN):kTitle(x.id))}</b><span>${lineOf(x.r)}</span><i class="pdo-go" aria-hidden="true">›</i></button></li>`).join('')}</ul>`:`<p class="kpick-s" style="margin:0;text-align:left">${L.kf.ppNone}</p>`}`}
   function renderSet(){
@@ -5184,6 +5213,8 @@ const I18N={};
     mmAni:NM('오늘 요일의 동물 · {a}','Today’s weekday animal: {a}','今日の曜日の動物：{a}','今天的星期动物：{a}','ဒီနေ့ရဲ့ နေ့နံ တိရစ္ဆာန်- {a}'),
     todayC:NM('오늘의 나라','Country of the day','今日の国','今日一站','ဒီနေ့ နိုင်ငံ'),
     todayCLeft:NM('도장까지 {n}개','{n} more for its stamp','スタンプまであと{n}つ','再体验{n}种即可盖章','တံဆိပ်ရဖို့ {n} ခု'),
+    passNext:NM('다음 도장 · {c}, {n}개 남았어요','Next stamp: {c} · {n} to go','次のスタンプ：{c}・あと{n}つ','下一个印章：{c}，还差{n}种','နောက်တံဆိပ် · {c}၊ နောက်ထပ် {n} ခု'),
+    repOpenN:NM('{n}개 열림','{n} open','{n}件 読めます','已解锁 {n} 个','{n} ခု ဖွင့်ပြီး'),
     passK:NM('Fortunaut · 아시아 운세 여권','Fortunaut · Asia fortune passport','Fortunaut・アジア占いパスポート','Fortunaut · 亚洲占卜护照','Fortunaut · အာရှ ဗေဒင် ပတ်စပို့'),
     passDoneT:NM('아시아 운세 여권 완성!','Asia fortune passport complete!','アジア占いパスポート完成！','亚洲占卜护照集齐啦！','အာရှ ဗေဒင် ပတ်စပို့ ပြည့်ပြီ!'),
     passDoneS:NM('10개 나라 도장을 모두 모았어요. 완성한 여권을 이미지로 남겨 보세요.','You’ve collected all 10 stamps. Save your finished passport as an image.','10か国のスタンプをすべて集めました。完成したパスポートを画像で残しましょう。','10枚印章全部集齐了。把完成的护照保存成图片吧。','တံဆိပ် ၁၀ ခုလုံး စုပြီးပါပြီ။ ပြည့်သွားတဲ့ ပတ်စပို့ကို ပုံအဖြစ် သိမ်းထားပါ။'),
@@ -5261,7 +5292,7 @@ const I18N={};
   function shareBonus(){const k=crToday();if(CR.sd===k)return false;CR.sd=k;CR.bonus++;CR.got.s=(CR.got.s||0)+1;crSave();ev('bonus_share');return true}
   function creditHTML(){const f=crFree();
     return `<div class="crd"><p class="crd-t"><b>${esc(T(BM.t))}</b><span>${esc(fill(T(BM.left),f))}${CR.bonus?` · ${esc(fill(T(BM.bonus),CR.bonus))}`:''}</span></p>
-      <p class="crd-s">${esc(fill(T(BM.rules),FREE_DAY))}</p></div>`}
+      <details class="crd-more"><summary>${esc(T(FX.more))}</summary><p class="crd-s">${esc(fill(T(BM.rules),FREE_DAY))}</p></details></div>`}
   function paywall(){const w=document.createElement('div'),wk=weekDays().n;w.className='fn-cf shs-w';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
     w.innerHTML=`<div class="fn-cf-box shs pw"><div class="shs-h"><h3>${esc(T(BM.outT))}</h3><button type="button" class="shs-x" data-pwx aria-label="${esc(L.close||'Close')}">×</button></div>
       <p class="ck-s">${esc(CR.sd!==crToday()?T(BM.outShare):fill(T(BM.outS),FREE_DAY))}</p>
