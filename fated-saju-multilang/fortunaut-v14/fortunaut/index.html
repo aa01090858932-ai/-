@@ -3955,8 +3955,11 @@ const I18N={};
       ${needsGender(id)?(()=>{const g0=(BIRTH&&BIRTH.gender)||'';return `<span class="klab">${L.fGender}</span><div class="genders au-g kgen">${['m','f'].map(g=>`<button type="button" class="gbtn" data-kg="${g}" aria-pressed="${g0===g}">${g==='m'?L.male:L.female}</button>`).join('')}</div>`})():''}
       <label class="klab" for="k-place">${L.fPlace}</label><select id="k-place" class="kselect">${placeOptions(pre.place)}</select>
       ${(WF[id]&&WF[id].need==='time')?(()=>{const g=birthGeo(BIRTH)||placeGeo(pre.place);return `<div class="geo-row"><span class="klab">${L.geoT}</span><div class="geo-in"><input id="k-lat" type="text" inputmode="decimal" maxlength="9" placeholder="${esc(L.geoLat)}" aria-label="${esc(L.geoLat)}" value="${g?g.lat:''}"${g&&g.src!=='manual'?' data-auto="1"':''}><input id="k-lon" type="text" inputmode="decimal" maxlength="10" placeholder="${esc(L.geoLon)}" aria-label="${esc(L.geoLon)}" value="${g?g.lon:''}"${g&&g.src!=='manual'?' data-auto="1"':''}></div><p class="khint">${L.geoHint}</p><p class="kerr" id="k-gerr" hidden>${L.geoErr}</p></div>`})():''}
-      <button type="button" class="cta" id="k-go">${L.kf.calc}</button></div>`;
+      <p class="f-need" id="k-need" aria-live="polite" hidden></p><button type="button" class="cta" id="k-go">${L.kf.calc}</button></div>`;
   }
+  /* 2026-12-19: the same 'still needed' line as the saju form, on every fortune's input form (labels without their '(…)' note) */
+  const kLab=x=>String(x||'').replace(/\s*[（(][^（()）]*[)）]\s*$/,'');
+  function kNeed(miss){const nd=$('#k-need');if(!nd)return;const on=miss.length&&L.fNeed;nd.hidden=!on;nd.textContent=on?L.fNeed.replace('{x}',miss.map(kLab).join(' · ')):''}
   function bindKForm(){
     const di=$('#k-date'),ti=$('#k-time'),nt=$('#k-notime'),go=$('#k-go');
     const fmt=(v,parts,sep)=>{const dg=v.replace(/\D/g,'');let o='',i=0;parts.forEach((n,k)=>{const sg=dg.slice(i,i+n);if(!sg)return;o+=(k?sep:'')+sg;i+=n});return o};
@@ -3964,7 +3967,7 @@ const I18N={};
     const ptm=()=>{if(!ti||nt.checked)return '';const m=ti.value.match(/^(\d{2}):(\d{2})$/);return m&&+m[1]<24&&+m[2]<60?ti.value:null};
     const gb=[...document.querySelectorAll('[data-kg]')];let kg=(BIRTH&&BIRTH.gender)||'';
     gb.forEach(b=>b.onclick=()=>{kg=b.dataset.kg;gb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));val()});
-    const val=()=>{const a=pd(),b=ptm(),g=!gb.length||kg==='m'||kg==='f';$('#k-derr').hidden=!(di.value.length===10&&!a);if(ti)$('#k-terr').hidden=!(ti.value.length===5&&b===null);go.disabled=!(a&&b!==null&&g);return !!(a&&b!==null&&g)};
+    const val=()=>{const a=pd(),b=ptm(),g=!gb.length||kg==='m'||kg==='f';$('#k-derr').hidden=!(di.value.length===10&&!a);if(ti)$('#k-terr').hidden=!(ti.value.length===5&&b===null);go.disabled=!(a&&b!==null&&g);kNeed([!a&&L.kf.fDate,b===null&&kLab(L.kf.fTime)+' / '+L.noTime,!g&&L.fGender].filter(Boolean));return !!(a&&b!==null&&g)};
     di.addEventListener('input',()=>{di.value=fmt(di.value,[4,2,2],'.');val()});
     const la=$('#k-lat'),lo=$('#k-lon');if(la){$('#k-place').addEventListener('change',e=>{const g=placeGeo(e.target.value);la.value=g?g.lat:'';lo.value=g?g.lon:'';la.dataset.auto=lo.dataset.auto='1'});[la,lo].forEach(x=>x.addEventListener('input',()=>{x.dataset.auto='';$('#k-gerr').hidden=geoOK(la.value,lo.value)||(!la.value&&!lo.value)}))}
     if(ti){ti.addEventListener('input',()=>{ti.value=fmt(ti.value,[2,2],':');val()});nt.addEventListener('change',()=>{ti.disabled=nt.checked;if(nt.checked)ti.value='';val()})}
@@ -4078,8 +4081,8 @@ const I18N={};
   /* ===== New Korean fortunes ===== */
   /* 띠 운세: this year's branch against your zodiac branch (합·삼합·충·원진). Birth year only. */
   function ttiForm(){return `<div class="kform"><h3>${L.kf.ttiYearT}</h3><label class="klab" for="k-year">${L.kf.ttiYear}</label>
-    <input id="k-year" type="text" inputmode="numeric" maxlength="4" placeholder="1996" autocomplete="off" value="${K.ttiY||''}"><div class="krow"><label class="kopt"><input type="checkbox" id="k-early"${K.ttiEarly?' checked':''}><span>${L.kf.ttiEarly}</span></label></div><p class="r-note" style="margin-top:8px">${L.kf.ttiBasis}</p><button type="button" class="cta" id="k-go" disabled>${L.kf.calc}</button></div>`}
-  function bindTtiForm(){const yi=$('#k-year'),go=$('#k-go');const ok=()=>{const v=+yi.value;go.disabled=!(yi.value.length===4&&v>=1901&&v<=2099)};
+    <input id="k-year" type="text" inputmode="numeric" maxlength="4" placeholder="1996" autocomplete="off" value="${K.ttiY||''}"><div class="krow"><label class="kopt"><input type="checkbox" id="k-early"${K.ttiEarly?' checked':''}><span>${L.kf.ttiEarly}</span></label></div><p class="r-note" style="margin-top:8px">${L.kf.ttiBasis}</p><p class="f-need" id="k-need" aria-live="polite" hidden></p><button type="button" class="cta" id="k-go" disabled>${L.kf.calc}</button></div>`}
+  function bindTtiForm(){const yi=$('#k-year'),go=$('#k-go');const ok=()=>{const v=+yi.value;const okY=yi.value.length===4&&v>=1901&&v<=2099;go.disabled=!okY;kNeed(okY?[]:[L.kf.ttiYear])};
     yi.addEventListener('input',()=>{yi.value=yi.value.replace(/\D/g,'');ok()});ok();go.onclick=()=>{K.ttiY=+yi.value;K.ttiEarly=$('#k-early').checked;markK('tti');kGo('res')}}
   function curYear(){const t=mmToday(),z=SAJU.compute({y:t.y,m:t.m,d:t.d,lunar:false,time:'12:00',tz:t.tz,lmt:0}).P.year;return {y:t.y-((zhiOfYear(t.y)-z.z+12)%12===0?0:1),s:z.s,z:z.z}}
   function relOf(a,b){return a===b?2:SAJU.isLiuhe(a,b)?0:SAJU.isSamhap(a,b)?1:SAJU.isClash(a,b)?5:SAJU.isWonjin(a,b)?4:3}
@@ -4103,12 +4106,12 @@ const I18N={};
     <input id="k-ptime" type="text" inputmode="numeric" maxlength="5" placeholder="${esc(L.fTimePh)}" autocomplete="off" value="${esc(GP&&GP.time||'')}">
     <label class="klab" for="k-pplace">${L.fPlace}</label><select id="k-pplace" class="kselect">${placeOptions(GP&&GP.place||(BIRTH&&BIRTH.place)||defaultPlace())}</select>
     ${inv?'':`<label class="kopt kkeep"><input type="checkbox" id="k-pkeep"${GPID?' disabled':''}><span>${T(PPL.keep)}</span></label>`}
-    <button type="button" class="cta" id="k-go">${L.kf.calc}</button></div>`}
+    <p class="f-need" id="k-need" aria-live="polite" hidden></p><button type="button" class="cta" id="k-go">${L.kf.calc}</button></div>`}
   function bindGungForm(){const di=$('#k-pdate'),ti=$('#k-ptime'),nt=$('#k-pnotime'),go=$('#k-go'),nm=$('#k-pname');
     const fmt=(v,parts,sep)=>{const dg=v.replace(/\D/g,'');let o='',i=0;parts.forEach((n,k)=>{const sg=dg.slice(i,i+n);if(!sg)return;o+=(k?sep:'')+sg;i+=n});return o};
     const pd=()=>{const m=di.value.match(/^(\d{4})\.(\d{2})\.(\d{2})$/);if(!m)return null;const y=+m[1],mo=+m[2],d=+m[3];if(y<1901||y>2099)return null;const t=new Date(Date.UTC(y,mo-1,d));return t.getUTCMonth()===mo-1&&t.getUTCDate()===d?{y,m:mo,d}:null};
     const pt=()=>{if(nt.checked)return '';const m=ti.value.match(/^(\d{2}):(\d{2})$/);return m&&+m[1]<24&&+m[2]<60?ti.value:null};
-    const val=()=>{const a=pd(),b=pt();$('#k-derr').hidden=!(di.value.length===10&&!a);go.disabled=!(a&&b!==null);return a&&b!==null};
+    const val=()=>{const a=pd(),b=pt();$('#k-derr').hidden=!(di.value.length===10&&!a);go.disabled=!(a&&b!==null);kNeed([!a&&L.kf.ghPDate,b===null&&kLab(L.kf.fTime)+' / '+L.noTime].filter(Boolean));return a&&b!==null};
     di.addEventListener('input',()=>{di.value=fmt(di.value,[4,2,2],'.');val()});ti.addEventListener('input',()=>{ti.value=fmt(ti.value,[2,2],':');val()});
     nt.addEventListener('change',()=>{ti.disabled=nt.checked;if(nt.checked)ti.value='';val()});ti.disabled=nt.checked;val();
     document.querySelectorAll('[data-gpick]').forEach(b=>b.onclick=()=>{const p=people().find(x=>x.id===b.dataset.gpick);if(!p)return;if(nm)nm.value=p.name;di.value=`${p.y}.${pad(p.m)}.${pad(p.d)}`;nt.checked=!p.time;ti.disabled=!p.time;ti.value=p.time||'';const pl=$('#k-pplace');if(pl&&p.place)pl.value=p.place;GPID=p.id;
