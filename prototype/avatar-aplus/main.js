@@ -705,6 +705,15 @@ function build() {
       const grey = new THREE.MeshStandardMaterial({ color: '#9A958C', roughness: 0.7 });
       for (const z of [0.2, 0.28, 0.36]) g.add(bar(0.13, 0.014, 0.025, grey, v(s * 0.28, 0.265 - (z - 0.2) * 0.35, z), -0.35)); // 끈
       g.add(bar(0.02, 0.07, 0.24, grey, v(s * (0.28 + 0.14), 0.18, 0.06))); // 옆 포인트
+      const fox = sole(0.163, 0.36, 0.016, grey); // 밑창 둘레 가는 띠(폭싱 라인)
+      fox.position.y = 0.072 * U;
+      g.add(fox);
+      const eyelet = new THREE.MeshStandardMaterial({ color: '#5E5A54', roughness: 0.4, metalness: 0.5 });
+      for (const z of [0.2, 0.28, 0.36]) for (const ex of [-0.068, 0.068]) { // 끈 구멍
+        const e = new THREE.Mesh(new THREE.SphereGeometry(0.014 * U, 8, 6), eyelet);
+        e.position.copy(v(s * 0.28 + ex, 0.262 - (z - 0.2) * 0.35, z));
+        g.add(e);
+      }
     } else {
       const boot = new THREE.MeshStandardMaterial({ color: '#1E1A18', roughness: 0.28 });
       g.add(foot(0.135, 0.36, boot, 0.13));
@@ -754,6 +763,7 @@ function build() {
   } else {
     const pantsTop = offset(body, 0.06, 3.7, 4.8);
     g.add(lathe([[0.2 * p.hip, 3.3], [0.4 * p.hip, 3.45], [0.5 * p.hip, 3.62], ...pantsTop], DEPTH, bottomMat)); // 밑위를 둥글게
+    const outseam = new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 0.8), roughness: 0.9 });
     for (const { s, H } of legs) {
       const top = H.clone().add(v(0, 0.05, 0));
       if (state.bottom === 'wide') {
@@ -764,6 +774,7 @@ function build() {
         // 앞 주름선 (프레스 라인)
         const crease = new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 1.12), roughness: 0.8 });
         g.add(segment(hem.clone().add(v(0, 0, rH + 0.003)), top.clone().add(v(0, -0.25, rT * 0.97 + 0.003)), 0.008, 0.008, crease, false));
+        g.add(segment(hem.clone().add(v(s * (rH + 0.006), 0.12, 0)), top.clone().add(v(s * (rT * 0.97 + 0.006), -0.25, 0)), 0.006, 0.006, outseam, false)); // 바깥 옆선
       } else { // 스트레이트 데님: 허벅지는 붙고 아래로 일자, 발등에 살짝 닿는 기장, 밑단 롤업
         const rH = 0.23 * p.limb;
         const rT = 0.36 * Math.max(Math.sqrt(p.hip), p.limb);
@@ -771,6 +782,7 @@ function build() {
         g.add(ellipsoid(rT, 1, 0.9, 1, top, bottomMat)); // 엉덩이 쪽 이음새를 둥글게
         const cuff = new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 1.35), roughness: 0.92 });
         g.add(segment(v(s * 0.3, 0.32, 0.02), v(s * 0.3, 0.44, 0.02), rH + 0.025, rH + 0.022, cuff, false));
+        g.add(segment(v(s * (0.3 + rH + 0.006), 0.62, 0.02), top.clone().add(v(s * (rT * 0.97 + 0.006), -0.25, 0)), 0.006, 0.006, outseam, false)); // 바깥 옆선
       }
     }
     waistBand(0.075);
@@ -798,6 +810,10 @@ function build() {
       } else {
         patch(0.22, 0.03, 4.3, ph, 0.068, new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 0.75), roughness: 0.85 }));
       }
+    }
+    if (denim && tucked) { // 동전 주머니 (캐릭터 오른쪽 앞주머니 안쪽)
+      patch(0.105, 0.012, 4.6, -0.84, 0.085, stitch); // 앞주머니 사선 바깥쪽, 허리 밴드 바로 아래
+      for (const dp of [-0.06, 0.06]) patch(0.012, 0.09, 4.553, -0.84 + dp, 0.085, stitch);
     }
     if (denim && tucked) { // 허리 밴드 스티치
       const ws = new THREE.Mesh(new THREE.TorusGeometry((R(4.64) + 0.062) * U, 0.005 * U, 6, 64), stitch);
@@ -995,6 +1011,8 @@ function build() {
       buckle.rotation.z = Math.PI / 4;
       buckle.position.copy(onBody(4.78, 0, off + 0.08));
       g.add(buckle);
+      for (const ph of [-1.2, 1.2]) patch(0.06, 0.17, 4.78, ph, off + 0.075, mat); // 벨트 고리
+      patch(0.1, 0.32, 4.6, 0.14, off + 0.065, mat, 0.12); // 버클 아래로 늘어진 벨트 끝
       for (const a of arms) {
         const ep = new THREE.Mesh(new THREE.BoxGeometry(0.34 * U, 0.025 * U, 0.12 * U), mat);
         ep.position.copy(a.S).add(v(-a.s * 0.18, 0.2, 0));
