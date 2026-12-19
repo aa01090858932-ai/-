@@ -795,6 +795,10 @@ function build() {
         const hem = v(s * 0.36 * p.hip, 0.4, 0.03), rH = 0.4 * p.limb, rT = 0.44 * Math.max(p.hip, p.limb);
         g.add(segment(hem, top, rH, rT, bottomMat, false, { at: 0.05, width: 0.08, amp: 0.055, n: 4 })); // 신발 위에서 접히는 주름(브레이크)
         g.add(cuffRim(hem, rH, bottomMat));
+        // 밑단 턴업(접어 올린 단): 한 겹 두꺼운 띠와 윗단 테두리
+        const turnUp = hem.clone().add(v(0, 0.13, -0.002));
+        g.add(segment(hem.clone().add(v(0, -0.005, 0)), turnUp, rH + 0.022, rH + 0.02, bottomMat, false));
+        g.add(cuffRim(turnUp, rH + 0.021, new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 0.85), roughness: 0.9 }), 0.012));
         g.add(ellipsoid(rT, 1, 0.9, 1, top, bottomMat)); // 엉덩이 쪽 이음새를 둥글게
         // 앞 주름선 (프레스 라인)
         const crease = new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 1.12), roughness: 0.8 });
@@ -1093,6 +1097,13 @@ function build() {
       for (const ph of [-0.72, 0.72]) patch(0.3, 0.08, 4.15, ph, off + 0.04, mat); // 주머니 플랩
     } else {
       btn(0, 4.68, 0.006);
+      // 앞판 다트: 허리 주머니에서 가슴 쪽으로 올라가는 세로 박음질(허리선을 잡아 줌)
+      const dartMat = new THREE.MeshStandardMaterial({ color: shade(outerDef.color, 0.84), roughness: 0.9 });
+      for (const ph of [-0.78, 0.78]) {
+        const pts = [];
+        for (let y = 4.32; y <= 5.15; y += 0.083) pts.push(onBody(y, ph * (1 - (y - 4.32) * 0.12), off + 0.006));
+        g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.006 * U, 4, false), dartMat));
+      }
       // 허리 주머니 플랩과 가슴 웰트 주머니
       for (const ph of [-0.78, 0.78]) patch(0.32, 0.08, 4.25, ph, off + 0.012, mat);
       patch(0.2, 0.035, 5.55, 0.62, off + 0.01, mat);
