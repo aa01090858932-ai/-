@@ -890,6 +890,21 @@ function build() {
     neck.scale.set(1, 0.85, 1);
     neck.position.y = 6.32 * U;
     g.add(neck);
+    if (knit) { // 앞판 가운데 꽈배기(케이블) 무늬와 양옆 굵은 골
+      const cable = fabric({ color: shade(topDef.color, 1.03) }, 1, 'knit');
+      for (let y = 4.42, k = 0; y < 6.02; y += 0.11, k++) {
+        const tw = new THREE.Mesh(new THREE.SphereGeometry(0.05 * U, 12, 8), cable);
+        tw.scale.set(1, 1.45, 0.45);
+        tw.rotation.z = k % 2 ? 0.55 : -0.55;
+        tw.position.copy(onBody(y, k % 2 ? 0.035 : -0.035, off + 0.005));
+        g.add(tw);
+      }
+      for (const ph of [-0.17, 0.17]) {
+        const pts = [];
+        for (let y = 4.4; y <= 6.05; y += 0.1) pts.push(onBody(y, ph, off + 0.006));
+        g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, 0.016 * U, 6, false), cable));
+      }
+    }
     if (knit) { // 골지 밑단
       g.add(hemRim(4.06, R(4.1) + off - 0.01, fabric(topDef, 14, 'knit'), { tube: 0.02 }));
       g.add(lathe([[R(4.1) + off - 0.01, 4.06], [R(4.22) + off + 0.01, 4.24]], DEPTH, fabric(topDef, 14, 'knit')));
@@ -969,6 +984,23 @@ function build() {
     // 라펠은 몸판보다 아주 조금 밝게 해서 어두운 색에서도 깃 모양이 읽히게
     const lapelMat = fabric({ color: shade(outerDef.color, 1.12) }, 6, 'wool');
     for (const side of [-1, 1]) g.add(lapelStrip(lapBot, lapTop, gap, y => gap(y) + width(y), y => R(y) + off, DEPTH, lapelMat, side));
+    // 라펠 바깥 가장자리 상침과 왼쪽 라펠 단춧구멍(부토니에르)
+    const lapAt = (y, phi, lift) => { const r = (R(y) + off + lift) * U; return new THREE.Vector3(r * Math.sin(phi), y * U, r * Math.cos(phi) * DEPTH); };
+    const pickMat = new THREE.MeshStandardMaterial({ color: shade(outerDef.color, 0.8), roughness: 0.9 });
+    for (const side of [-1, 1]) {
+      const pts = [];
+      for (let k = 0; k <= 20; k++) {
+        const y = lapBot + 0.06 + (lapTop - 0.04 - lapBot - 0.06) * k / 20, w = width(y);
+        const t = w > 0.06 ? (w - 0.035) / w : 0.4; // 바깥 끝에서 조금 안쪽
+        pts.push(lapAt(y, side * (gap(y) + w * t), 0.045 - 0.037 * t + 0.006));
+      }
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.005 * U, 4, false), pickMat));
+    }
+    {
+      const y = lapTop - 0.3, w = width(y);
+      const a = lapAt(y + 0.02, gap(y) + w * 0.45, 0.045 - 0.037 * 0.45 + 0.008), b = lapAt(y - 0.02, gap(y) + w * 0.75, 0.045 - 0.037 * 0.75 + 0.008);
+      g.add(segment(a, b, 0.011, 0.011, pickMat, false));
+    }
     // 소매: 셔츠 커프스가 살짝 보이게 손목 위에서 끝
     for (const a of arms) {
       const { E, C, ru, re, rw } = a;
