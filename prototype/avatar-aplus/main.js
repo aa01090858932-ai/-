@@ -840,12 +840,27 @@ function build() {
     if (tucked) for (const side of [-1, 1]) {
       const ph = Math.PI + side * 0.5;
       if (denim) {
-        patch(0.24, 0.26, 4.3, ph, 0.075, fabric({ color: shade(bottomDef.color, 1.1) }, 1, 'denim'));
-        // 주머니 테두리 스티치 (위·아래·양옆)
-        for (const dy of [-0.12, 0.12]) patch(0.22, 0.012, 4.3 + dy, ph, 0.1, stitch);
-        for (const dp of [-0.11, 0.11]) patch(0.012, 0.24, 4.3, ph + dp, 0.09, stitch);
+        // 오각형 패치 주머니(아래가 뾰족): 평평한 판 하나에 스티치를 같은 평면으로 붙임
+        // (몸 곡면 기준으로 스티치를 띄우면 엉덩이 위쪽에서 판 뒤로 숨었음)
+        const w = 0.26, h = 0.3, sh = new THREE.Shape();
+        sh.moveTo(-w / 2 * U, h / 2 * U); sh.lineTo(w / 2 * U, h / 2 * U); sh.lineTo(w / 2 * U, (-h / 2 + 0.06) * U);
+        sh.lineTo(0, -h / 2 * U); sh.lineTo(-w / 2 * U, (-h / 2 + 0.06) * U); sh.closePath();
+        const pk = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.012 * U, bevelEnabled: false }), fabric({ color: shade(bottomDef.color, 1.1) }, 1, 'denim'));
+        pk.position.copy(onBody(4.28, ph, 0.07));
+        pk.rotation.set(0, Math.atan2(Math.sin(ph) * DEPTH, Math.cos(ph)), 0);
+        pk.castShadow = true;
+        const ins = 0.025, ol = [[-w / 2 + ins, h / 2 - ins], [w / 2 - ins, h / 2 - ins], [w / 2 - ins, -h / 2 + 0.06], [0, -h / 2 + ins * 1.4], [-w / 2 + ins, -h / 2 + 0.06]];
+        const sp = ol.map(([x, y]) => new THREE.Vector3(x * U, y * U, 0.016 * U));
+        pk.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp, true, 'catmullrom', 0.05), 60, 0.005 * U, 4, true), stitch));
+        g.add(pk);
       } else {
         patch(0.22, 0.03, 4.3, ph, 0.068, new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 0.75), roughness: 0.85 }));
+        if (side < 0) { // 캐릭터 오른쪽 뒷주머니 단추
+          const wb = new THREE.Mesh(new THREE.CylinderGeometry(0.02 * U, 0.02 * U, 0.01 * U, 12), new THREE.MeshStandardMaterial({ color: '#2B211C', roughness: 0.35 }));
+          wb.rotation.set(Math.PI / 2, 0, 0);
+          wb.position.copy(onBody(4.272, ph, 0.072));
+          g.add(wb);
+        }
       }
     }
     if (denim && tucked) { // 동전 주머니 (캐릭터 오른쪽 앞주머니 안쪽)
