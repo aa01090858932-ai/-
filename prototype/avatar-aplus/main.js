@@ -2,6 +2,10 @@
 // 기본 도형만으로 만든 비율·연출 확인용 모델입니다. 실제 제작에서는 리깅된 메시로 바뀝니다.
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
+import { EffectComposer } from './vendor/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from './vendor/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from './vendor/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from './vendor/addons/postprocessing/OutputPass.js';
 
 const U = 0.24; // 머리 1단위(m). 전체 키 = 7.5U = 1.8m
 
@@ -58,7 +62,7 @@ const EXPRS = [ { id: 'basic', label: '기본' }, { id: 'smile', label: '미소'
 
 const state = { preset: 'B2', skin: SKINS[1], shirt: 'stripe', pants: 'charcoal', cage: false, spin: true, grid: false,
   hair: 'bob', hairColor: HAIR_COLORS[0], eye: 'round', expr: 'basic', blush: true, faceCam: false, face: 'oval', lip: 'natural', brow: 'arch', eyeSize: 'M', freckles: false,
-  top: 'shirt', outer: 'none', outerColor: 'camel', bottom: 'wide', shoes: 'loafer' };
+  top: 'shirt', outer: 'none', outerColor: 'camel', bottom: 'wide', shoes: 'loafer', ao: true };
 
 // ---------- 장면 ----------
 const stage = document.getElementById('stage');
@@ -147,7 +151,12 @@ const shade = (hex, k) => '#' + new THREE.Color(hex).multiplyScalar(k).getHexStr
 // 소재: cotton(기본), knit(골지), denim(능직), wool(약간 부드러운 광)
 function fabric(def, repeatU = 10, kind = 'cotton') {
   const rough = { cotton: 0.86, knit: 0.97, denim: 0.9, wool: 0.78 }[kind];
-  const m = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: rough, metalness: 0 });
+  // 니트·울은 가장자리에 부드러운 솜털 광(sheen)을 줌. 코튼·데님은 그대로
+  const soft = kind === 'knit' || kind === 'wool';
+  const m = soft
+    ? new THREE.MeshPhysicalMaterial({ color: '#FFFFFF', roughness: rough, metalness: 0, sheen: kind === 'knit' ? 0.6 : 0.35, sheenRoughness: 0.8,
+        sheenColor: new THREE.Color(def.color).lerp(new THREE.Color('#FFFFFF'), 0.5) })
+    : new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: rough, metalness: 0 });
   if (def.stripe) {
     m.map = stripeTexture(def.color, def.stripe); m.map.repeat.set(repeatU, 1);
   } else if (kind === 'knit') {
@@ -591,6 +600,22 @@ function build() {
     const el = new THREE.Mesh(new THREE.SphereGeometry(rE * U, 20, 14), mat);
     el.position.copy(a.E);
     g.add(el);
+    // 진동 둘레 솔기: 소매가 몸판에 붙는 자리
+    const dir = new THREE.Vector3().subVectors(a.E, a.S).normalize();
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(rS * 1.005 * U, 0.006 * U, 5, 40), seamOf(mat));
+    ring.position.copy(a.S).addScaledVector(dir, 0.1 * U);
+    ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dir);
+    g.add(ring);
+  };
+  // 솔기 색: 옷 색보다 살짝 어둡게
+  function seamOf(mat) { return new THREE.MeshStandardMaterial({ color: (mat.map ? new THREE.Color('#d8d4cc') : mat.color.clone()).multiplyScalar(0.82), roughness: 0.9 }); }
+  // 옆선: 몸판 양옆(φ = ±90°)을 따라 내려가는 솔기
+  const sideSeams = (prof, y0, y1, mat) => {
+    for (const side of [-1, 1]) {
+      const pts = [];
+      for (let k = 0; k <= 20; k++) { const y = y0 + (y1 - y0) * k / 20; pts.push(new THREE.Vector3(side * (radiusAt(prof, y) + 0.003) * U, y * U, 0)); }
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, 0.006 * U, 5, false), seamOf(mat)));
+    }
   };
 
   // 몸통 (옷에 대부분 가려짐)
@@ -778,6 +803,7 @@ function build() {
     // 넣어 입은 셔츠는 허리 위로 살짝 부풀게 (블라우징)
     const shirtProf = offset(body, 0.07, 4.4, 6.34).concat([[R(4.95) + 0.115, 4.95], [0.3, 6.38]]).sort((a, b) => a[1] - b[1]);
     g.add(lathe(shirtProf, DEPTH, shirt));
+    sideSeams(shirtProf, 4.45, 5.7, shirt);
     const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * U, 0.27 * U, 0.17 * U, 40, 1, true), fabric(topDef, 3));
     collar.material.side = THREE.DoubleSide;
     collar.scale.z = 0.9;
@@ -810,6 +836,7 @@ function build() {
     const prof = [[R(hemY) + off + 0.02, hemY], ...offset(body, off, hemY + 0.01, 6.3), [0.3, 6.34]];
     g.add(lathe(prof, DEPTH, mat));
     if (!knit) g.add(hemRim(hemY, R(hemY) + off + 0.02, mat, { tube: 0.014 }));
+    sideSeams(prof, hemY + 0.02, 5.7, mat);
     const neck = new THREE.Mesh(new THREE.TorusGeometry(0.27 * U, (knit ? 0.05 : 0.03) * U, 10, 40), knit ? fabric(topDef, 4, 'knit') : mat);
     neck.rotation.x = Math.PI / 2;
     neck.scale.set(1, 0.85, 1);
@@ -1056,9 +1083,47 @@ if (q.get('cam') === 'top' || q.get('cam') === 'feet') {
   controls.minDistance = 0.6;
 }
 
+// 앰비언트 오클루전(GTAO): 깃 아래, 벨트, 주머니, 겹친 옷 사이에 옅은 접촉 그림자
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { samples: 4, type: THREE.HalfFloatType }));
+composer.addPass(new RenderPass(scene, camera));
+const gtao = new GTAOPass(scene, camera, 1, 1);
+gtao.updateGtaoMaterial({ radius: 0.12, distanceExponent: 1.5, thickness: 1, scale: 1, samples: 16 });
+gtao.blendIntensity = 0.8;
+// 넓은 바닥은 AO 계산에서 빼서 지평선에 어두운 띠가 생기지 않게 (발밑은 그림자와 받침대가 맡음)
+const gtaoRender = gtao.render.bind(gtao);
+gtao.render = (...args) => { floor.visible = false; gtaoRender(...args); floor.visible = true; };
+composer.addPass(gtao);
+composer.addPass(new OutputPass());
+function resizeComposer() {
+  const w = stage.clientWidth, h = stage.clientHeight, pr = renderer.getPixelRatio();
+  composer.setPixelRatio(pr);
+  composer.setSize(w, h);
+}
+new ResizeObserver(resizeComposer).observe(stage);
+resizeComposer();
+// 후처리 경로에서는 배경색도 톤매핑을 거쳐 바닥 끝과 배경 사이에 띠가 생김.
+// 톤매핑 결과가 원래 배경색이 되도록 배경색을 거꾸로 맞춰 둔다.
+function neutralTone(c) {
+  const start = 0.76, desat = 0.15, x = Math.min(c.r, c.g, c.b), off = x < 0.08 ? x - 6.25 * x * x : 0.04;
+  let r = c.r - off, g = c.g - off, b = c.b - off;
+  const peak = Math.max(r, g, b);
+  if (peak < start) return new THREE.Color(r, g, b);
+  const d = 1 - start, np = 1 - d * d / (peak + d - start), k = np / peak;
+  r *= k; g *= k; b *= k;
+  const t = 1 - 1 / (desat * (peak - np) + 1);
+  return new THREE.Color(r + (np - r) * t, g + (np - g) * t, b + (np - b) * t);
+}
+const bgDirect = scene.background.clone(), bgComposed = bgDirect.clone();
+for (let i = 0; i < 60; i++) { const o = neutralTone(bgComposed); bgComposed.r += bgDirect.r - o.r; bgComposed.g += bgDirect.g - o.g; bgComposed.b += bgDirect.b - o.b; }
+const fogDirect = scene.fog.color.clone();
+function setAO(on) { state.ao = on; scene.background = on ? bgComposed : bgDirect; scene.fog.color.copy(on ? bgComposed : fogDirect); }
+if (q.get('ao') === '0') document.getElementById('ao').checked = false;
+setAO(document.getElementById('ao').checked);
+document.getElementById('ao').addEventListener('change', e => setAO(e.target.checked));
+
 renderer.setAnimationLoop(() => {
   if (state.spin && avatar) avatar.rotation.y += 0.004;
   controls.update();
-  renderer.render(scene, camera);
+  if (state.ao) composer.render(); else renderer.render(scene, camera);
 });
 window.__avatarReady = true;
