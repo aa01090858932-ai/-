@@ -16,7 +16,7 @@ I18N.zh={
   lunarHint:'这里是韩国农历（以韩国天文研究院为准），个别月份的日期与中国农历不同。不确定的话，请选择公历（普通日期）。',
   errDate:'请输入正确的日期',fTime:'出生时间',noTime:'不知道时间',fTimePh:'输入出生时间（例：13:20）',
   tzHint:'请按出生地的当地时间填写。',errTime:'请输入正确的时间（00:00 – 23:59）',
-  fGender:'性别',male:'男',female:'女',
+  fGender:'性别',fNeed:'还需填写：{x}',male:'男',female:'女',
   whoMe:'我的信息',whoYou:'对方的信息',submit:'查看八字',
   glossAll:'查看全部术语',
   toastNet:'网络连接有问题，请检查网络后稍后再试',

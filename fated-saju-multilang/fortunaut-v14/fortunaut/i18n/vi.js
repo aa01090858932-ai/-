@@ -17,7 +17,7 @@ I18N.vi={
   lunarHint:'Đây là âm lịch Hàn Quốc do KASI (viện thiên văn Hàn Quốc) công bố; đôi khi có tháng khác với lịch Trung Quốc. Nếu không chắc, hãy chọn Dương lịch (ngày sinh nhật thông thường của bạn).',
   errDate:'Vui lòng nhập ngày hợp lệ',fTime:'Giờ sinh',noTime:'Tôi không biết',fTimePh:'Nhập giờ sinh (ví dụ 13:20)',
   tzHint:'Nhập giờ địa phương tại nơi bạn sinh ra.',errTime:'Vui lòng nhập giờ hợp lệ (00:00 – 23:59)',
-  fGender:'Giới tính',male:'Nam',female:'Nữ',
+  fGender:'Giới tính',fNeed:'Còn cần điền: {x}',male:'Nam',female:'Nữ',
   whoMe:'Về bạn',whoYou:'Về người ấy',submit:'Xem saju của tôi',
   glossAll:'Xem tất cả thuật ngữ',
   toastNet:'Lỗi kết nối. Hãy kiểm tra internet và thử lại sau giây lát',

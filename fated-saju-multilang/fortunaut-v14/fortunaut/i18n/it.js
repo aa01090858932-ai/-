@@ -17,7 +17,7 @@ I18N.it={
   lunarHint:'È il calendario lunare coreano pubblicato dal KASI (l’istituto coreano di astronomia); ogni tanto un mese differisce dal calendario cinese. Nel dubbio, scegli Solare (il tuo compleanno normale).',
   errDate:'Inserisci una data valida',fTime:'Ora di nascita',noTime:'Non lo so',fTimePh:'Inserisci l’ora di nascita (es. 13:20)',
   tzHint:'Inserisci l’ora locale del luogo di nascita.',errTime:'Inserisci un’ora valida (00:00 – 23:59)',
-  fGender:'Genere',male:'Uomo',female:'Donna',
+  fGender:'Genere',fNeed:'Da compilare: {x}',male:'Uomo',female:'Donna',
   whoMe:'Su di te',whoYou:'Sull’altra persona',submit:'Vedi il mio saju',
   glossAll:'Vedi tutti i termini',
   toastNet:'Problema di connessione. Controlla internet e riprova tra un attimo',

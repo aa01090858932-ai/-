@@ -592,6 +592,7 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .knext span{grid-column:1;font-size:12.5px;color:#74694f;font-weight:600}.knext b{grid-column:1;font-size:16px;font-family:var(--serif)}.knext i{grid-column:2;grid-row:1/3;font-style:normal;font-size:22px;line-height:1}
 .r-endshare{margin-top:14px}.r-endshare .share{margin-top:0}
 .k-free{margin:8px 0 0;text-align:center;font-size:13px;color:#74694f}
+.f-need{margin:14px 0 -6px;font-size:12.5px;line-height:1.45;color:#7a5a2a;text-align:center}.f-need[hidden]{display:none}
 .kstart{margin-top:4px;background:linear-gradient(180deg,#7a2a26,#5a1d1d);color:#fff}
 .jj-face{display:block;width:96px;height:96px;margin:6px auto 0;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #fff,0 4px 14px rgba(29,43,79,.18)}
 .khero-img.kph{display:grid;place-items:center}
@@ -1881,6 +1882,7 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .knext{border:1px solid var(--rule,#504938);background:#312c20;color:#e2c2c2}
 :root.fn-night .knext span{color:#c9c5b9}
 :root.fn-night .k-free{color:#c9c5b9}
+:root.fn-night .f-need{color:#dbccb6}
 :root.fn-night .kstart{background:linear-gradient(180deg,#913c38,#732d2d);color:#fff}
 :root.fn-night .jj-face{box-shadow:0 0 0 3px #333333,0 4px 14px rgba(29,43,79,.18)}
 :root.fn-night .sum{background:#161616;box-shadow:0 2px 12px rgba(29,43,79,.08)}
@@ -2546,6 +2548,7 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .today-score i,:root.fn-night .kscore i{color:#e8b23a}
 :root.fn-night .flow.pform .opt input:checked::after{border-color:#fff}
 :root.fn-night .tc-row::after{color:#ddb7b5}
+:root.fn-night .f-need{color:#d9c28f}
 :root.fn-night .pw-ways li.pw-sh{background:#4a3b22;box-shadow:inset 0 0 0 1px #7a6236}
 :root.fn-night .pw-ways li.pw-sh .pw-inv,:root.fn-night .pw-ways li.pw-sh .ico{color:#f6d9b8}
 :root.fn-night .flow .opt input{border:2px solid rgba(255,255,255,.75);background:none}
@@ -2727,6 +2730,7 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
         <button type="button" class="gbtn" data-g="f" aria-pressed="false" data-i="female"></button>
       </div>
     </div>
+    <p class="f-need" data-need aria-live="polite"></p>
     <button class="cta" data-submit disabled data-i="submit"></button>
   </template>
 
@@ -3269,6 +3273,8 @@ const I18N={};
       errD.hidden=!(date.value.length===10&&!pd);
       errT.hidden=!(time.value.length===5&&pt===null);
       submit.disabled=!(pd&&pt!==null&&gender);
+      /* 2026-12-19: say what is still missing, so a grey button is never a puzzle */
+      {const miss=[!pd&&L.fDate,pt===null&&(L.noTime?L.fTime+' / '+L.noTime:L.fTime),!gender&&L.fGender].filter(Boolean),nd=root.querySelector('[data-need]');if(nd){nd.hidden=!miss.length||!L.fNeed;nd.textContent=miss.length&&L.fNeed?L.fNeed.replace('{x}',miss.join(' · ')):''}}
     }
     date.addEventListener('input',()=>{date.value=fmt(date.value,dParts);validate()});
     time.addEventListener('input',()=>{time.value=fmt(time.value,tParts);validate()});
@@ -3288,7 +3294,7 @@ const I18N={};
       data(){const pd=parseDate(),t=parseTime()||null,pl=placeSel.value;let sy=pd.y,sm=pd.m,sd=pd.d;
         if(cal()==='lunar')[sy,sm,sd]=KRCAL.solarOf(pd.y,pd.m,leap.checked,pd.d);
         const gk=geoOK(latI.value,lonI.value);return {name:clean(name.value),...pd,lunar:cal()==='lunar',leap:leap.checked,time:t,gender,place:pl,lat:gk?+latI.value:null,lon:gk?+lonI.value:null,geoSrc:gk?(latI.dataset.auto&&lonI.dataset.auto?'city':'manual'):null,...(z=>gk?{...z,lmt:Math.round(+lonI.value*4-z.tz)}:z)(placeTZ(pl,sy,sm,sd,t))}},
-      relabel(){const v=placeSel.value;placeSel.innerHTML=placeOptions(v)},
+      relabel(){const v=placeSel.value;placeSel.innerHTML=placeOptions(v);validate()},
       go,
       fill(b){if(!b)return;name.value=b.name||'';date.value=`${b.y}.${pad(b.m)}.${pad(b.d)}`;root.querySelector(`input[value="${b.lunar?'lunar':'solar'}"]`).checked=true;
         leapWrap.hidden=!b.lunar;root.querySelector('[data-lhint]').hidden=!b.lunar;leap.checked=!!b.leap;
