@@ -7,6 +7,7 @@ import { RenderPass } from './vendor/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from './vendor/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from './vendor/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from './vendor/addons/environments/RoomEnvironment.js';
+import { GLTFExporter } from './vendor/addons/exporters/GLTFExporter.js';
 
 const U = 0.24; // 머리 1단위(m). 전체 키 = 7.5U = 1.8m
 
@@ -579,6 +580,9 @@ function build() {
   const hasOuter = state.outer !== 'none';
 
   const g = new THREE.Group();
+  // 내보내기용: 넣는 부품마다 어느 슬롯(몸·양말·신발·하의·상의·아우터)인지 표시
+  let slot = 'body';
+  g.add = (...objs) => { for (const o of objs) o.userData.slot = slot; return THREE.Group.prototype.add.apply(g, objs); };
   const body = bodyProfile(p);
   const R = y => radiusAt(body, y);
   const zFront = (y, off) => (R(y) + off) * DEPTH;
@@ -656,6 +660,7 @@ function build() {
   }
 
   // ---------- 양말 (스커트일 때 발목 위로 보임) ----------
+  slot = 'socks';
   if (state.bottom === 'skirt' && state.shoes !== 'boots') {
     const sockColor = state.shoes === 'sneaker' ? '#F2EFE8' : '#3A3633'; // 스니커즈엔 흰 크루 삭스, 로퍼엔 짙은 양말
     const sockMat = fabric({ color: sockColor }, 3, 'knit'), ribMat = fabric({ color: shade(sockColor, 0.96) }, 5, 'knit');
@@ -670,6 +675,7 @@ function build() {
   }
 
   // ---------- 신발 ----------
+  slot = 'shoes';
   for (const { s } of legs) {
     const foot = (r, len, mat, y) => {
       const m = new THREE.Mesh(new THREE.CapsuleGeometry(r * U, len * U, 8, 16), mat);
@@ -759,6 +765,7 @@ function build() {
   }
 
   // ---------- 하의 ----------
+  slot = 'bottom';
   const bottomMat = fabric(bottomDef, 10, state.bottom === 'denim' ? 'denim' : 'cotton');
   const waistBand = (off) => {
     if (state.top !== 'shirt') return; // 상의를 빼 입으면 벨트는 가려짐
@@ -897,6 +904,7 @@ function build() {
   if (state.top === 'shirt') for (const ph of [-1.25, -0.62, 0.62, 1.25, Math.PI]) patch(0.05, 0.15, 4.78, ph, 0.11, bottomMat);
 
   // ---------- 상의 ----------
+  slot = 'top';
   const sleeveFor = (kind) => fabric(topDef, 3, kind);
   if (state.top === 'shirt') {
     const shirt = fabric(topDef, 10), sleeve = sleeveFor('cotton');
@@ -1035,6 +1043,7 @@ function build() {
   }
 
   // ---------- 아우터 ----------
+  slot = 'outer';
   if (hasOuter) {
     const trench = state.outer === 'trench';
     const off = trench ? 0.21 : 0.18;
@@ -1199,6 +1208,7 @@ function build() {
   }
 
   // 케이지 보기
+  slot = 'cage';
   cageMesh = lathe(offset(body, 0.07), DEPTH, new THREE.MeshBasicMaterial({ color: '#2F7BF6', wireframe: true, transparent: true, opacity: 0.35 }), 28);
   cageMesh.castShadow = false;
   cageMesh.visible = state.cage;
@@ -1219,6 +1229,41 @@ function updateGrid() {
   gridLines.visible = state.grid;
   scene.add(gridLines);
 }
+
+// ---------- 옷만 GLB로 내보내기 (Blender 등) ----------
+// 템플릿마다 한 번씩 만들어서 그 슬롯의 부품만 떼어 냄. 다른 슬롯은 디테일이 다 보이는 조합으로 둠
+// (하의는 셔츠를 넣어 입은 상태라 벨트·주머니까지, 양말은 스커트일 때만 생기므로 스커트로)
+const EXPORT_LIST = [
+  ...TOPS.map(t => ({ name: `Top_${t.id}`, slot: 'top', set: { top: t.id, outer: 'none' } })),
+  ...OUTERS.filter(o => o.id !== 'none').map(o => ({ name: `Outer_${o.id}`, slot: 'outer', set: { outer: o.id } })),
+  ...BOTTOMS.map(b => ({ name: `Bottom_${b.id}`, slot: 'bottom', set: { bottom: b.id, top: 'shirt' } })),
+  ...SHOES.map(sh => ({ name: `Shoes_${sh.id}`, slot: 'shoes', set: { shoes: sh.id } })),
+  { name: 'Socks_crew_white', slot: 'socks', set: { bottom: 'skirt', shoes: 'sneaker' } },
+  { name: 'Socks_dark', slot: 'socks', set: { bottom: 'skirt', shoes: 'loafer' } },
+];
+async function exportGarments() {
+  const saved = { ...state };
+  const root = new THREE.Group();
+  root.name = 'Garments';
+  const groups = {};
+  let i = 0;
+  for (const item of EXPORT_LIST) {
+    Object.assign(state, saved, item.set);
+    build();
+    avatar.updateMatrixWorld(true);
+    const piece = new THREE.Group();
+    piece.name = item.name;
+    for (const c of avatar.children) if (c.userData.slot === item.slot) piece.add(c.clone(true));
+    // 옷마다 원래 높이 그대로, 옆으로 0.75m씩 한 줄로 늘어놓음 (정면에서 겹치지 않게)
+    piece.position.set(i++ * 0.75, 0, 0);
+    if (!groups[item.slot]) { groups[item.slot] = new THREE.Group(); groups[item.slot].name = item.slot[0].toUpperCase() + item.slot.slice(1); root.add(groups[item.slot]); }
+    groups[item.slot].add(piece);
+  }
+  Object.assign(state, saved);
+  build();
+  return new GLTFExporter().parseAsync(root, { binary: true });
+}
+window.__exportGarments = exportGarments;
 
 // ---------- UI ----------
 function chips(el, items, key, render) {
@@ -1346,6 +1391,18 @@ function setAO(on) { state.ao = on; scene.background = on ? bgComposed : bgDirec
 if (q.get('ao') === '0') document.getElementById('ao').checked = false;
 setAO(document.getElementById('ao').checked);
 document.getElementById('ao').addEventListener('change', e => setAO(e.target.checked));
+document.getElementById('exportGlb').addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true; btn.textContent = '내보내는 중…';
+  try {
+    const buf = await exportGarments();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([buf], { type: 'model/gltf-binary' }));
+    a.download = 'avatar-garments.glb';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  } finally { btn.disabled = false; btn.textContent = '옷만 GLB로 내보내기'; }
+});
 
 renderer.setAnimationLoop(() => {
   if (state.spin && avatar) avatar.rotation.y += 0.004;

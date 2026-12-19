@@ -34,13 +34,29 @@ URL 파라미터로 초기 상태를 정할 수 있습니다: `?preset=B5&shirt=
 
 색 파라미터: `shirt`는 상의 색, `pants`는 하의 색, `outerColor`는 아우터 색입니다.
 
+## 옷만 내보내기 (Blender 등)
+
+조작 패널 맨 아래 **옷만 GLB로 내보내기** 버튼을 누르면 아바타 몸·얼굴·머리는 빼고 옷 템플릿 13개를 한 파일(`avatar-garments.glb`)로 받습니다.
+
+- 담기는 것: `Top_shirt`, `Top_tee`, `Top_knit`, `Outer_blazer`, `Outer_trench`, `Bottom_wide`, `Bottom_denim`, `Bottom_skirt`, `Shoes_loafer`, `Shoes_sneaker`, `Shoes_boots`, `Socks_crew_white`, `Socks_dark`. 슬롯별 묶음(Top, Outer, Bottom, Shoes, Socks) 아래에 있음
+- 배치: 옷마다 입었을 때 높이 그대로, 옆으로 0.75m씩 한 줄. 단위는 미터(키 1.8m 기준 체형)
+- 색: 내보낼 때 고른 색. 하의는 셔츠를 넣어 입은 상태로 만들어 벨트·주머니 디테일까지 들어감
+- 미리 만든 파일: `exports/avatar-garments.glb` (상의 화이트, 하의 차콜, 아우터 카멜)
+- Blender에서 여는 법: File → Import → glTF 2.0 (.glb/.gltf)
+
+Blender에서 알아 둘 점:
+- 옷 하나가 원통·판·관 같은 기본 도형 여러 개로 되어 있어서 한 장짜리 메시가 아님. 천 시뮬레이션·리깅용으로 쓰려면 이 모델을 참고해 새로 모델링(리토폴로지)해야 함
+- 뼈대(리깅)와 UV 전개가 없음
+- 데님 능직 같은 결은 범프맵(`EXT_materials_bump`)으로 들어 있어서, 이 확장을 읽지 못하는 프로그램에서는 빠짐. 색·무늬 텍스처와 니트·울 솜털 광(sheen)은 들어감
+
 ## 구조
 
 | 파일 | 내용 |
 |---|---|
 | `index.html` | 화면 레이아웃과 조작 패널 |
 | `main.js` | 장면, 조명, 아바타 생성 (몸 치수 → 케이지 → 옷) |
-| `vendor/` | three.js r187 (MIT, `THREE_LICENSE`). `vendor/addons/`는 AO용 후처리 모듈(EffectComposer, GTAOPass 등)과 반사 환경(RoomEnvironment) |
+| `vendor/` | three.js r187 (MIT, `THREE_LICENSE`). `vendor/addons/`는 AO용 후처리 모듈(EffectComposer, GTAOPass 등), 반사 환경(RoomEnvironment), GLB 내보내기(GLTFExporter) |
+| `exports/avatar-garments.glb` | 옷만 내보낸 GLB (Blender 등에서 열기) |
 
 ## 한계
 
