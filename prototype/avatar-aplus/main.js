@@ -6,6 +6,7 @@ import { EffectComposer } from './vendor/addons/postprocessing/EffectComposer.js
 import { RenderPass } from './vendor/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from './vendor/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from './vendor/addons/postprocessing/OutputPass.js';
+import { RoomEnvironment } from './vendor/addons/environments/RoomEnvironment.js';
 
 const U = 0.24; // 머리 1단위(m). 전체 키 = 7.5U = 1.8m
 
@@ -89,7 +90,10 @@ controls.maxPolarAngle = Math.PI * 0.53;
 controls.enablePan = false;
 
 // 뉴트럴 스튜디오 조명
-scene.add(new THREE.HemisphereLight('#FFFFFF', '#D9D3C9', 1.25));
+scene.add(new THREE.HemisphereLight('#FFFFFF', '#D9D3C9', 0.95));
+// 스튜디오 반사 환경: 가죽 신발·단추·버클에 부드러운 반사, 옷에는 사방에서 오는 은은한 빛
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.32;
 const key = new THREE.DirectionalLight('#FFF6EC', 2.3);
 key.position.set(2.2, 4.2, 3.0);
 key.castShadow = true;
@@ -717,6 +721,14 @@ function build() {
     belt.rotation.x = Math.PI / 2;
     belt.position.y = 4.78 * U;
     g.add(belt);
+    // 버클(금속 사각 프레임)과 벨트 끝
+    const metal = new THREE.MeshStandardMaterial({ color: '#B9B4AA', roughness: 0.25, metalness: 1 });
+    const buckle = new THREE.Mesh(new THREE.TorusGeometry(0.085 * U, 0.016 * U, 6, 4), metal);
+    buckle.rotation.z = Math.PI / 4;
+    buckle.scale.set(1, 0.85, 1);
+    buckle.position.copy(onBody(4.78, 0, off + 0.04));
+    g.add(buckle);
+    patch(0.16, 0.06, 4.78, 0.2, off + 0.035, dark);
   };
   if (state.bottom === 'skirt') {
     // 플리츠 미디 스커트: 허리 케이지 + 무릎 아래까지 A라인, 아래로 갈수록 주름 깊게
@@ -804,6 +816,7 @@ function build() {
     const shirtProf = offset(body, 0.07, 4.4, 6.34).concat([[R(4.95) + 0.115, 4.95], [0.3, 6.38]]).sort((a, b) => a[1] - b[1]);
     g.add(lathe(shirtProf, DEPTH, shirt));
     sideSeams(shirtProf, 4.45, 5.7, shirt);
+    g.add(hemRim(5.95, R(5.95) + 0.075, seamOf(shirt), { gap: Math.PI - 1.15, tube: 0.006 })); // 뒤 요크 솔기
     const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * U, 0.27 * U, 0.17 * U, 40, 1, true), fabric(topDef, 3));
     collar.material.side = THREE.DoubleSide;
     collar.scale.z = 0.9;
@@ -823,8 +836,8 @@ function build() {
       b.position.copy(v(0, y, zFront(y, 0.07) + 0.005));
       g.add(b);
     }
-    const placket = new THREE.Mesh(new THREE.BoxGeometry(0.12 * U, 1.5 * U, 0.02 * U), new THREE.MeshStandardMaterial({ color: topDef.color, roughness: 0.86 }));
-    placket.position.copy(v(0, 5.5, zFront(5.5, 0.07) - 0.005));
+    const placket = new THREE.Mesh(new THREE.BoxGeometry(0.12 * U, 1.3 * U, 0.02 * U), new THREE.MeshStandardMaterial({ color: topDef.color, roughness: 0.86 }));
+    placket.position.copy(v(0, 5.6, zFront(5.6, 0.07) - 0.005)); // 벨트 위에서 끝남(버클이 보이게)
     g.add(placket);
     patch(0.2, 0.22, 5.62, 0.38, 0.082, fabric({ color: shade(topDef.color, 0.96), stripe: topDef.stripe }, 1)); // 가슴 주머니 (캐릭터 왼쪽)
   } else {
@@ -946,6 +959,13 @@ function build() {
     };
     if (trench) {
       for (const y of [4.45, 5.05]) for (const ph of [-0.2, 0.2]) btn(ph, y, 0.004);
+      // 건 플랩: 캐릭터 오른쪽 가슴에 덧댄 한 겹 (트렌치의 비대칭 포인트)
+      g.add(lapelStrip(5.3, 5.95, () => 0.24, () => 0.92, y => R(y) + off + 0.012, DEPTH, mat, -1));
+      { // 플랩 아래 가장자리
+        const pts = [];
+        for (let k = 0; k <= 12; k++) { const ph = -(0.24 + 0.68 * k / 12), r = (R(5.3) + off + 0.012 + (k === 0 ? 0.045 : 0.045 - 0.037 * k / 12)) * U; pts.push(new THREE.Vector3(r * Math.sin(ph), 5.3 * U, r * Math.cos(ph) * DEPTH)); }
+        g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.012 * U, 5, false), edgeMat));
+      }
       const belt = new THREE.Mesh(new THREE.TorusGeometry((R(4.78) + off + 0.02) * U, 0.05 * U, 10, 64), mat);
       belt.scale.set(1, DEPTH, 1);
       belt.rotation.x = Math.PI / 2;
