@@ -655,6 +655,20 @@ function build() {
     legs.push({ s, H, K, A });
   }
 
+  // ---------- 양말 (스커트일 때 발목 위로 보임) ----------
+  if (state.bottom === 'skirt' && state.shoes !== 'boots') {
+    const sockColor = state.shoes === 'sneaker' ? '#F2EFE8' : '#3A3633'; // 스니커즈엔 흰 크루 삭스, 로퍼엔 짙은 양말
+    const sockMat = fabric({ color: sockColor }, 3, 'knit'), ribMat = fabric({ color: shade(sockColor, 0.96) }, 5, 'knit');
+    for (const { K, A } of legs) {
+      const t = y => (y * U - A.y) / (K.y - A.y);
+      const at = y => A.clone().lerp(K, t(y));
+      const rAt = y => (0.11 + 0.09 * t(y)) * p.limb + 0.012;
+      g.add(segment(at(0.12), at(0.78), rAt(0.12), rAt(0.78), sockMat, false));
+      g.add(segment(at(0.7), at(0.8), rAt(0.7) + 0.01, rAt(0.8) + 0.01, ribMat, false)); // 골지 입구
+      g.add(cuffRim(at(0.8), rAt(0.8) + 0.008, ribMat, 0.012));
+    }
+  }
+
   // ---------- 신발 ----------
   for (const { s } of legs) {
     const foot = (r, len, mat, y) => {
@@ -694,6 +708,7 @@ function build() {
       g.add(sole(0.146, 0.36, 0.04, dark));
       // 발등 스트랩(페니 로퍼)과 굽
       g.add(bar(0.24, 0.025, 0.07, new THREE.MeshStandardMaterial({ color: '#3A241A', roughness: 0.35 }), v(s * 0.28, 0.205, 0.26), -0.5));
+      g.add(bar(0.1, 0.006, 0.026, new THREE.MeshStandardMaterial({ color: '#140C08', roughness: 0.6 }), v(s * 0.28, 0.2165, 0.2535), -0.5)); // 페니 슬롯
       g.add(bar(0.2, 0.05, 0.14, dark, v(s * 0.28, 0.025, -0.08)));
     } else if (state.shoes === 'sneaker') {
       const white = new THREE.MeshStandardMaterial({ color: '#F1EFEA', roughness: 0.7 });
@@ -792,6 +807,7 @@ function build() {
         g.add(ellipsoid(rT, 1, 0.9, 1, top, bottomMat)); // 엉덩이 쪽 이음새를 둥글게
         const cuff = new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 1.35), roughness: 0.92 });
         g.add(segment(v(s * 0.3, 0.32, 0.02), v(s * 0.3, 0.44, 0.02), rH + 0.025, rH + 0.022, cuff, false));
+        g.add(cuffRim(v(s * 0.3, 0.43, 0.02), rH + 0.026, new THREE.MeshStandardMaterial({ color: '#C9A14E', roughness: 0.8 }), 0.005)); // 롤업 끝 머스터드 스티치
         g.add(segment(v(s * (0.3 + rH + 0.006), 0.62, 0.02), top.clone().add(v(s * (rT * 0.97 + 0.006), -0.25, 0)), 0.006, 0.006, outseam, false)); // 바깥 옆선
       }
     }
@@ -901,7 +917,7 @@ function build() {
       patch(0.2, 0.014, 5.7, 0.36, off + 0.02, seamOf(mat));
     }
     sideSeams(prof, hemY + 0.02, 5.7, mat);
-    const neck = new THREE.Mesh(new THREE.TorusGeometry(0.27 * U, (knit ? 0.05 : 0.03) * U, 10, 40), knit ? fabric(topDef, 4, 'knit') : mat);
+    const neck = new THREE.Mesh(new THREE.TorusGeometry(0.27 * U, (knit ? 0.05 : 0.034) * U, 10, 40), knit ? fabric(topDef, 4, 'knit') : fabric({ color: shade(topDef.color, 0.93) }, 4, 'knit')); // 티셔츠 넥은 골지 밴드(살짝 어둡게)
     neck.rotation.x = Math.PI / 2;
     neck.scale.set(1, 0.85, 1);
     neck.position.y = 6.32 * U;
