@@ -725,6 +725,12 @@ function build() {
       fox.position.y = 0.072 * U;
       g.add(fox);
       const eyelet = new THREE.MeshStandardMaterial({ color: '#5E5A54', roughness: 0.4, metalness: 0.5 });
+      for (const side of [-1, 1]) { // 맨 위 끈의 리본 고리 두 개
+        const bow = new THREE.Mesh(new THREE.TorusGeometry(0.028 * U, 0.008 * U, 5, 16), grey);
+        bow.rotation.set(-1.25, side * 0.6, 0);
+        bow.position.copy(v(s * 0.28 + side * 0.035, 0.282, 0.205));
+        g.add(bow);
+      }
       for (const z of [0.2, 0.28, 0.36]) for (const ex of [-0.068, 0.068]) { // 끈 구멍
         const e = new THREE.Mesh(new THREE.SphereGeometry(0.014 * U, 8, 6), eyelet);
         e.position.copy(v(s * 0.28 + ex, 0.262 - (z - 0.2) * 0.35, z));
@@ -892,6 +898,13 @@ function build() {
       cb.scale.set(0.4, 1, 1);
       cb.position.copy(C).add(v(a.s * (rw + 0.072), 0.06, 0.02));
       g.add(cb);
+      // 소매 트임 덧단(건틀릿): 커프스 위 손등 쪽으로 올라가는 좁은 띠와 작은 단추
+      const out = new THREE.Vector3(a.s * 0.62, 0, -0.78).normalize();
+      const onSleeve = t => { const r = (rw + 0.055 + (re + 0.06 - rw - 0.055) * t + 0.008) * U; return C.clone().lerp(E, t).add(out.clone().multiplyScalar(r)); };
+      g.add(segment(onSleeve(0.07), onSleeve(0.36), 0.016, 0.016, shirt, true));
+      const gb = new THREE.Mesh(new THREE.SphereGeometry(0.017 * U, 8, 6), cb.material);
+      gb.position.copy(onSleeve(0.22)).add(out.clone().multiplyScalar(0.014 * U));
+      g.add(gb);
     }
     // 셔츠: 몸통 케이지 + 0.07 (밑단은 하의 안으로)
     // 넣어 입은 셔츠는 허리 위로 살짝 부풀게 (블라우징)
@@ -1143,6 +1156,7 @@ function build() {
       }
       // 허리 주머니 플랩과 가슴 웰트 주머니
       for (const ph of [-0.78, 0.78]) patch(0.32, 0.08, 4.25, ph, off + 0.012, mat);
+      patch(0.2, 0.06, 4.47, -0.74, off + 0.012, mat); // 티켓 포켓(캐릭터 오른쪽 주머니 위 작은 플랩)
       patch(0.2, 0.035, 5.55, 0.62, off + 0.01, mat);
       // 포켓 스퀘어: 웰트 위로 두 끝이 살짝 올라옴
       const sq = new THREE.MeshStandardMaterial({ color: '#F3F0E8', roughness: 0.8 });
