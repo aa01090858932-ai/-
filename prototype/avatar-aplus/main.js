@@ -837,6 +837,17 @@ function build() {
         g.add(rv);
       }
     }
+    // 앞 지퍼 덧단 스티치: 허리 밴드 아래로 내려오다 가운데로 휘는 J자 (데님은 머스터드, 슬랙스는 톤온톤)
+    if (tucked) {
+      const fly = [];
+      for (let k = 0; k <= 14; k++) {
+        const t = k / 14, y = 4.6 - 0.42 * t;
+        const ph = t < 0.7 ? 0.14 : 0.14 * Math.cos((t - 0.7) / 0.3 * Math.PI / 2);
+        fly.push(onBody(y, ph, 0.07));
+      }
+      const flyMat = denim ? stitch : new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 0.8), roughness: 0.9 });
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(fly), 28, 0.005 * U, 4, false), flyMat));
+    }
     // 슬랙스 앞 주름(턱): 허리에서 아래로 접힌 짧은 선
     if (!denim && tucked) for (const side of [-1, 1]) g.add(segment(onBody(4.7, side * 0.27, 0.066), onBody(4.36, side * 0.3, 0.068), 0.006, 0.006, new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 0.8), roughness: 0.9 }), false));
     // 데님 뒤 요크: 가운데로 내려가는 V자 이음새, 머스터드 2줄 스티치
@@ -915,6 +926,7 @@ function build() {
     g.add(lathe(shirtProf, DEPTH, shirt));
     sideSeams(shirtProf, 4.45, 5.7, shirt);
     g.add(hemRim(5.95, R(5.95) + 0.075, seamOf(shirt), { gap: Math.PI - 1.15, tube: 0.006 })); // 뒤 요크 솔기
+    for (const dp of [-0.07, 0.07]) g.add(segment(onBody(5.93, Math.PI + dp, 0.076), onBody(5.55, Math.PI + dp * 1.3, 0.074), 0.005, 0.005, seamOf(shirt), false)); // 요크 아래 등 주름(박스 플리츠)
     const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * U, 0.27 * U, 0.17 * U, 40, 1, true), fabric(topDef, 3));
     collar.material.side = THREE.DoubleSide;
     collar.scale.z = 0.9;
@@ -1077,6 +1089,14 @@ function build() {
     // 라펠은 몸판보다 아주 조금 밝게 해서 어두운 색에서도 깃 모양이 읽히게
     const lapelMat = fabric({ color: shade(outerDef.color, 1.12) }, 6, 'wool');
     for (const side of [-1, 1]) g.add(lapelStrip(lapBot, lapTop, gap, y => gap(y) + width(y), y => R(y) + off, DEPTH, lapelMat, side));
+    if (trench) { // 목 여밈 탭(스로트 래치): 캐릭터 오른쪽 라펠 위쪽에 단추로 고정된 작은 띠
+      const ty = 6.02, tph = -(gap(ty) + width(ty) * 0.55);
+      patch(0.17, 0.055, ty, tph, off + 0.05, mat, 0.25);
+      const tb = new THREE.Mesh(new THREE.SphereGeometry(0.022 * U, 10, 8), new THREE.MeshStandardMaterial({ color: '#2B211C', roughness: 0.35 }));
+      tb.scale.set(1, 1, 0.45);
+      tb.position.copy(onBody(ty, tph - 0.05, off + 0.064));
+      g.add(tb);
+    }
     // 라펠 바깥 가장자리 상침과 왼쪽 라펠 단춧구멍(부토니에르)
     const lapAt = (y, phi, lift) => { const r = (R(y) + off + lift) * U; return new THREE.Vector3(r * Math.sin(phi), y * U, r * Math.cos(phi) * DEPTH); };
     const pickMat = new THREE.MeshStandardMaterial({ color: shade(outerDef.color, 0.8), roughness: 0.9 });
