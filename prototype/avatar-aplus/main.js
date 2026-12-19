@@ -739,6 +739,7 @@ function build() {
     } else {
       const boot = new THREE.MeshStandardMaterial({ color: '#1E1A18', roughness: 0.28 });
       g.add(foot(0.135, 0.36, boot, 0.13));
+      g.add(stitchOn(0.135, 0.13, Array.from({ length: 17 }, (_, i) => { const t = -1 + i / 8; return [0.12 * t, 0.25 + 0.05 * Math.cos(t * Math.PI / 2)]; }), new THREE.MeshStandardMaterial({ color: '#4E4843', roughness: 0.6 }), false)); // 앞코 덮개 이음새
       g.add(segment(v(s * 0.28, 0.14, 0.02), v(s * 0.28, 0.82, 0), 0.165, 0.155, boot, false));
       g.add(sole(0.142, 0.36, 0.06, dark));
       g.add(bar(0.2, 0.09, 0.16, dark, v(s * 0.28, 0.045, -0.1))); // 블록 굽
@@ -836,6 +837,8 @@ function build() {
         g.add(rv);
       }
     }
+    // 슬랙스 앞 주름(턱): 허리에서 아래로 접힌 짧은 선
+    if (!denim && tucked) for (const side of [-1, 1]) g.add(segment(onBody(4.7, side * 0.27, 0.066), onBody(4.36, side * 0.3, 0.068), 0.006, 0.006, new THREE.MeshStandardMaterial({ color: shade(bottomDef.color, 0.8), roughness: 0.9 }), false));
     // 데님 뒤 요크: 가운데로 내려가는 V자 이음새, 머스터드 2줄 스티치
     if (denim && tucked) for (const dy of [0, 0.03]) {
       const pts = [];
@@ -916,6 +919,10 @@ function build() {
     collar.material.side = THREE.DoubleSide;
     collar.scale.z = 0.9;
     collar.position.copy(v(0, 6.4, 0.01));
+    const topBtn = new THREE.Mesh(new THREE.SphereGeometry(0.02 * U, 10, 8), new THREE.MeshStandardMaterial({ color: '#E9E4DA', roughness: 0.4 }));
+    topBtn.scale.set(1, 1, 0.4);
+    topBtn.position.copy(v(0, 6.37, 0.238)); // 칼라 단추
+    g.add(topBtn);
     collar.castShadow = true;
     g.add(collar);
     // 셔츠 깃: 스탠드 칼라 위로 접혀 내려오는 두 장, 앞쪽 끝이 뾰족하게
@@ -1137,6 +1144,12 @@ function build() {
       g.add(buckle);
       for (const ph of [-1.2, 1.2]) patch(0.06, 0.17, 4.78, ph, off + 0.075, mat); // 벨트 고리
       patch(0.1, 0.32, 4.6, 0.14, off + 0.065, mat, 0.12); // 버클 아래로 늘어진 벨트 끝
+      for (const y of [4.66, 4.57, 4.48]) { // 벨트 끝의 금속 구멍(아일릿)
+        const ey = new THREE.Mesh(new THREE.TorusGeometry(0.014 * U, 0.005 * U, 5, 12), new THREE.MeshStandardMaterial({ color: '#B9B4AA', roughness: 0.3, metalness: 1 }));
+        ey.position.copy(onBody(y, 0.14 + (4.6 - y) * 0.1, off + 0.077));
+        ey.rotation.y = 0.14;
+        g.add(ey);
+      }
       for (const a of arms) {
         const ep = new THREE.Mesh(new THREE.BoxGeometry(0.34 * U, 0.025 * U, 0.12 * U), mat);
         ep.position.copy(a.S).add(v(-a.s * 0.18, 0.2, 0));
