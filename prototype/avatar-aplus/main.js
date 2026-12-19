@@ -689,7 +689,9 @@ function build() {
       const leather = new THREE.MeshStandardMaterial({ color: '#4A2F22', roughness: 0.32 });
       g.add(foot(0.13, 0.36, leather, 0.12));
       g.add(stitchOn(0.13, 0.12, ellipsePts(0.2, 0.07, 0.12), new THREE.MeshStandardMaterial({ color: '#2A1912', roughness: 0.5 }))); // 앞코 덮개(에이프런) 스티치
-      g.add(sole(0.138, 0.36, 0.05, dark));
+      // 밑창: 아래는 짙은 바닥, 위로 가죽색 웰트 띠가 한 줄 보이게
+      g.add(sole(0.141, 0.36, 0.075, new THREE.MeshStandardMaterial({ color: '#6E4B36', roughness: 0.55 })));
+      g.add(sole(0.146, 0.36, 0.04, dark));
       // 발등 스트랩(페니 로퍼)과 굽
       g.add(bar(0.24, 0.025, 0.07, new THREE.MeshStandardMaterial({ color: '#3A241A', roughness: 0.35 }), v(s * 0.28, 0.205, 0.26), -0.5));
       g.add(bar(0.2, 0.05, 0.14, dark, v(s * 0.28, 0.025, -0.08)));
@@ -709,6 +711,18 @@ function build() {
       g.add(segment(v(s * 0.28, 0.14, 0.02), v(s * 0.28, 0.82, 0), 0.165, 0.155, boot, false));
       g.add(sole(0.142, 0.36, 0.06, dark));
       g.add(bar(0.2, 0.09, 0.16, dark, v(s * 0.28, 0.045, -0.1))); // 블록 굽
+      // 첼시 부츠: 양옆 고무 밴드(무광)와 뒤 당김 고리
+      const elastic = new THREE.MeshStandardMaterial({ color: '#3B3734', roughness: 0.95 });
+      for (const side of [-1, 1]) {
+        // 부츠 목을 감싸는 얇은 원통 조각 (평평한 판은 둥근 목에서 튀어나와 보였음)
+        const th = side > 0 ? Math.PI / 2 : Math.PI * 1.5;
+        const gus = new THREE.Mesh(new THREE.CylinderGeometry(0.163 * U, 0.169 * U, 0.38 * U, 10, 1, true, th - 0.32, 0.64), elastic);
+        gus.position.copy(v(s * 0.28, 0.61, 0.005));
+        g.add(gus);
+      }
+      const tab = new THREE.Mesh(new THREE.TorusGeometry(0.045 * U, 0.012 * U, 6, 16, Math.PI), elastic);
+      tab.position.copy(v(s * 0.28, 0.82, -0.155));
+      g.add(tab);
     }
   }
 
@@ -836,9 +850,14 @@ function build() {
       b.position.copy(v(0, y, zFront(y, 0.07) + 0.005));
       g.add(b);
     }
-    const placket = new THREE.Mesh(new THREE.BoxGeometry(0.12 * U, 1.3 * U, 0.02 * U), new THREE.MeshStandardMaterial({ color: topDef.color, roughness: 0.86 }));
+    const placket = new THREE.Mesh(new THREE.BoxGeometry(0.12 * U, 1.3 * U, 0.02 * U), fabric(topDef, 0.6)); // 몸판과 같은 원단(스트라이프가 이어지게)
     placket.position.copy(v(0, 5.6, zFront(5.6, 0.07) - 0.005)); // 벨트 위에서 끝남(버클이 보이게)
     g.add(placket);
+    for (const dx of [-0.05, 0.05]) { // 앞여밈 양쪽 상침
+      const st = new THREE.Mesh(new THREE.BoxGeometry(0.006 * U, 1.28 * U, 0.004 * U), seamOf(shirt));
+      st.position.copy(v(dx, 5.6, zFront(5.6, 0.07) + 0.007));
+      g.add(st);
+    }
     patch(0.2, 0.22, 5.62, 0.38, 0.082, fabric({ color: shade(topDef.color, 0.96), stripe: topDef.stripe }, 1)); // 가슴 주머니 (캐릭터 왼쪽)
   } else {
     // 티셔츠·니트: 밑단을 하의 밖으로 내어 입음
@@ -989,6 +1008,10 @@ function build() {
       // 허리 주머니 플랩과 가슴 웰트 주머니
       for (const ph of [-0.78, 0.78]) patch(0.32, 0.08, 4.25, ph, off + 0.012, mat);
       patch(0.2, 0.035, 5.55, 0.62, off + 0.01, mat);
+      // 포켓 스퀘어: 웰트 위로 두 끝이 살짝 올라옴
+      const sq = new THREE.MeshStandardMaterial({ color: '#F3F0E8', roughness: 0.8 });
+      patch(0.09, 0.09, 5.6, 0.6, off + 0.004, sq, 0.35);
+      patch(0.08, 0.08, 5.6, 0.65, off + 0.002, sq, -0.3);
     }
   }
 
