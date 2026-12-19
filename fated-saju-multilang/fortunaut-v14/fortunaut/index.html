@@ -1251,6 +1251,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .tcard-h.tcard-hs{margin:0 0 8px;font-size:13.5px;gap:6px}.tcard-hs .tcard-gj{font-size:17px}
 .cdots{position:relative;align-items:center}.cdots-n{position:absolute;right:4px;font-size:11.5px;font-weight:600;color:#7a7264;letter-spacing:.02em}
 body.lg-on #cv .cv-body::after{content:"";display:block;height:80px}
+/* 2026-12-19 home (low-level fixes) */
+.ccard-badge img{filter:grayscale(1) brightness(4) drop-shadow(0 0 1.5px rgba(0,0,0,.55));opacity:.95}.ccard.done .ccard-badge img{filter:none;opacity:1}
+.ccard.photo .ccard-k{font-size:13px;color:#f8dcae;text-shadow:0 1px 3px rgba(0,0,0,.65)}
+.lang-btn{position:relative}.lang-btn::before{content:"";position:absolute;inset:-7px -2px}
+.cv.home .tcard-k{font-size:16.5px;color:#1d2b4f;letter-spacing:0}
+.cv.home .tc-sub{font:700 13.5px/1.4 var(--serif,serif);letter-spacing:0;color:#1d2b4f}
 .tc-row{grid-template-columns:64px 1fr 12px}.tc-asia .tc-row{grid-template-columns:58px 1fr 12px}.tc-cd .tc-row{grid-template-columns:auto 1fr 12px}
 .tc-row::after{content:"\203A";justify-self:end;color:#a0322a;font:400 19px/1 var(--serif,serif)}
 .tcard .tc-sub{font-size:12.5px}
@@ -2348,6 +2354,9 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .xhome .xc::after{color:#daa9a6}
 :root.fn-night .tcard-lead{color:#c7cfe3}
 :root.fn-night .cdots-n{color:#c0bcb6}
+:root.fn-night .ccard.photo .ccard-k{color:#f8dcae}
+:root.fn-night .cv.home .tcard-k{color:#c7cfe3}
+:root.fn-night .cv.home .tc-sub{color:#c7cfe3}
 :root.fn-night .tc-row::after{color:#daa9a6}
 :root.fn-night .tcard-l{color:#d1ced4}
 :root.fn-night .xc{border:1px solid var(--rule);background:var(--paper,#211d10)}
@@ -2582,6 +2591,8 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .xhome .xc::after{color:#ddb7b5}
 :root.fn-night .tcard-lead{color:#e4e2ea}
 :root.fn-night .cdots-n{color:#a9a6ae}
+:root.fn-night .cv.home .tcard-k,:root.fn-night .cv.home .tc-sub{color:#c7cfe3}
+:root.fn-night .ccard.photo .ccard-k{color:#f8dcae}
 :root.fn-night .pw-ways li.pw-info{color:#a9a6ae}
 :root.fn-night .pw-inv::after{color:#daa9a6}
 :root.fn-night .pw-ways li.pw-sh{background:#4a3b22;box-shadow:inset 0 0 0 1px #7a6236}

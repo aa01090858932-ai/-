@@ -195,6 +195,8 @@ EXTRA = '''
 :root.fn-night .xhome .xc::after{color:#ddb7b5}
 :root.fn-night .tcard-lead{color:#e4e2ea}
 :root.fn-night .cdots-n{color:#a9a6ae}
+:root.fn-night .cv.home .tcard-k,:root.fn-night .cv.home .tc-sub{color:#c7cfe3}
+:root.fn-night .ccard.photo .ccard-k{color:#f8dcae}
 :root.fn-night .pw-ways li.pw-info{color:#a9a6ae}
 :root.fn-night .pw-inv::after{color:#daa9a6}
 :root.fn-night .pw-ways li.pw-sh{background:#4a3b22;box-shadow:inset 0 0 0 1px #7a6236}
