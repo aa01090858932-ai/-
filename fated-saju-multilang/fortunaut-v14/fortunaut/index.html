@@ -1387,6 +1387,7 @@ body.lg-on #cv .cv-body::after{content:"";display:block;height:80px}
 .pdone li+li{border-top:1px solid var(--rule,#e3d6b8)}
 .pdone b{font:800 14px var(--serif);color:var(--fn-navy,#1d2b4f)}
 .pdone span{color:#4c5570}
+.pdone li{padding:0}.pdo{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:2px;width:100%;padding:11px 34px 11px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}.pdo:focus-visible{outline:2px solid #a0322a;outline-offset:-2px}@media (hover:hover){.pdo:hover{background:#f6ecd6}}.pdo:active{background:#f1e2c2}.pdo-m{font-size:12px;font-weight:600;color:#7a5a2a}.pdo-go{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:20px;color:#a0322a}
 .rpcard .kcard-t b{font-family:var(--serif)}
 .prps.prp-drop{display:flex;flex-direction:column;gap:0;margin-top:10px;border:1px solid var(--rule,#e3d6b8);border-radius:8px;background:var(--paper,#fffcf3);overflow:hidden}
 .prps.prp-drop .rpcard{margin:0;border:0;border-radius:0;box-shadow:none;background:none;padding:12px 14px}
@@ -2422,6 +2423,11 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .pdone li+li{border-top:1px solid var(--rule,#504938)}
 :root.fn-night .pdone b{color:var(--fn-navy,#c7cfe3)}
 :root.fn-night .pdone span{color:#bbbfcb}
+:root.fn-night .pdo:focus-visible{outline:2px solid #ba746f}
+@media (hover:hover){:root.fn-night .pdo:hover{background:#2a251b}}
+:root.fn-night .pdo:active{background:#312c20}
+:root.fn-night .pdo-m{color:#dbccb6}
+:root.fn-night .pdo-go{color:#daa9a6}
 :root.fn-night .prps.prp-drop{border:1px solid var(--rule,#504938);background:var(--paper,#211d10)}
 :root.fn-night .prps.prp-drop .rpcard{border:0;box-shadow:none;background:none}
 :root.fn-night .prps.prp-drop .rpcard+.rpcard{border-top:1px solid var(--rule,#504938)}
@@ -2588,6 +2594,10 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .f-need{color:#d9c28f}
 :root.fn-night .tc-left{color:#d9c28f}
 :root.fn-night .nyb-go{color:#f6d38a}
+:root.fn-night .pdo-m{color:#d9c28f}
+:root.fn-night .pdo-go{color:#e7a49e}
+@media (hover:hover){:root.fn-night .pdo:hover{background:#2a2518}}
+:root.fn-night .pdo:active{background:#312c20}
 :root.fn-night .xhome .xc::after{color:#ddb7b5}
 :root.fn-night .tcard-lead{color:#e4e2ea}
 :root.fn-night .cdots-n{color:#a9a6ae}
@@ -3283,7 +3293,7 @@ const I18N={};
   flow.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
   flow.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
   let shared=null;
-  function uiBack(){if(!$('#auth').hidden){if(AUTHUI&&AUTHUI.back)AUTHUI.back();else $('#auth').hidden=true;return}if(!$('#gloss').hidden){$('#gloss').hidden=true;return}if(!$('#art').hidden){$('#art').hidden=true;return}if(!$('#nyx').hidden){$('#nyx').hidden=true;return}if(!kv.hidden){kBack();if(kv.hidden)backToSearch();return}if(flow.hidden&&(!pv.hidden||!sv.hidden)){closeTabs();backToSearch();return}if(!mapv.hidden){closeMap();backToSearch();return}if(flow.hidden&&!barS.hidden){closeSearch();return}if(flow.hidden&&!cv.hidden){if(backToSearch())return;closeCountry();return}if(!flow.hidden){if(step===5||step===0||(step===3&&SAJU_K)){closeFlow();backToSearch();return}show(step===3?0:step-1)}else if(!barS.hidden)closeSearch()}
+  function uiBack(){if(!$('#auth').hidden){if(AUTHUI&&AUTHUI.back)AUTHUI.back();else $('#auth').hidden=true;return}if(!$('#gloss').hidden){$('#gloss').hidden=true;return}if(!$('#art').hidden){$('#art').hidden=true;return}if(!$('#nyx').hidden){$('#nyx').hidden=true;return}if(!kv.hidden){if(kFromPass&&K.step==='res'){kFromPass=false;closeK();closeCountry();return}kBack();if(kv.hidden)backToSearch();return}if(flow.hidden&&(!pv.hidden||!sv.hidden)){closeTabs();backToSearch();return}if(!mapv.hidden){closeMap();backToSearch();return}if(flow.hidden&&!barS.hidden){closeSearch();return}if(flow.hidden&&!cv.hidden){if(backToSearch())return;closeCountry();return}if(!flow.hidden){if(step===5||step===0||(step===3&&SAJU_K)){closeFlow();backToSearch();return}show(step===3?0:step-1)}else if(!barS.hidden)closeSearch()}
   $('#back').onclick=back;
 
   /* Birth info forms (me, partner) */
@@ -3721,7 +3731,7 @@ const I18N={};
     $('#mstamps').innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),sz=st.img?64:50,nm=(L.kf.cty[st.id]||{}).n||st.id;
       return `<button type="button" class="mstamp${done?' done':''}${st.img?'':' ph'}" data-st="${st.id}" aria-label="${esc(nm)}" style="left:${(st.at[0]/4).toFixed(2)}%;top:${(st.at[1]/4.3).toFixed(2)}%;width:${(sz/4).toFixed(2)}%;transform:translate(-50%,-50%) rotate(${ROT[st.id]||0}deg)">${stampFace(st)}</button>`}).join('');
   }
-  function onStamp(id,from){const st=STAMPS.find(x=>x.id===id);if(!st)return;ev('map_stamp',{country:id});from=from||(!mapv.hidden?'map':'');if(!mapv.hidden)closeMap();openCountry(id);cvFrom=from;/* 2026-12-18 (owner): a stamp opens that country's own page, as the map's note says */if(id==='KOR')openJeomjip();else{CVS='page';renderCountry();cv.scrollTop=0;nav('/c/'+id.toLowerCase()+'/page')}}
+  function onStamp(id,from){const st=STAMPS.find(x=>x.id===id);if(!st)return;ev('map_stamp',{country:id});from=from||(!mapv.hidden?'map':'');if(!mapv.hidden)closeMap();openCountry(id);cvFrom=from;if(from==='pass'||from==='map')setNav(from);/* 2026-12-18 (owner): a stamp opens that country's own page, as the map's note says */if(id==='KOR')openJeomjip();else{CVS='page';renderCountry();cv.scrollTop=0;nav('/c/'+id.toLowerCase()+'/page')}}
 
   /* Country page: hero (stamp + tradition) and fortune cards. Korea has live fortunes; the others list candidate methods as Coming soon. */
   const cv=$('#cv'),cvT=$('#cv-t'),cvHero=$('#cv-hero'),cvKor=$('#cv-kor'),cvOther=$('#cv-other'),cvJJ=$('#cv-jj');let CV=null,CVS=null;
@@ -3899,7 +3909,8 @@ const I18N={};
   const kv=$('#kv'),kvBody=$('#kv-body'),kvT=$('#kv-t');
   let K={m:null,step:'intro',inp:null,yut:null};
   const STEPS={saju:['intro'],tti:['intro','ok','in','res'],gung:['intro','in','res'],ny:['intro','ok','in','res'],yut:['intro','throw','res'],samjae:['intro','ok','in','res'],dang:['intro','ok','in','res'],son:['intro','res']};
-  function openK(id){closeMenus();closeSearch();K={m:id,step:'intro',inp:null,yut:null};kv.hidden=false;renderK()}
+  let kFromPass=false;/* a result reopened from the passport: back returns straight there */
+  function openK(id){kFromPass=false;closeMenus();closeSearch();K={m:id,step:'intro',inp:null,yut:null};kv.hidden=false;renderK()}
   function closeK(){kv.hidden=true;K.m=null}
   function kGo(step){K.step=step;nav('/k/'+K.m+(step==='intro'?'':'/'+step));renderK()}
   const stepsOf=id=>WF[id]?(WF[id].need==='none'?['intro','res']:['intro','ok','in','res']):STEPS[id];
@@ -4341,10 +4352,11 @@ const I18N={};
   function prpsHTML(){const rs=STAMPS.map(st=>({id:st.id,u:isUnlocked(st.id),p:rpReq(st.id)?rpDone(st.id).length/rpReq(st.id):-1})),op=rs.filter(x=>x.u),lk=rs.filter(x=>!x.u).sort((a,b)=>b.p-a.p),top=[...op,...lk.slice(0,1)],rest=lk.slice(1),card=x=>rpCardHTML(x.id,'data-rpopen');
     return `<div class="prps">${top.map(card).join('')}</div>${rest.length?`<details class="prps-more"><summary>${L.kf.ppReports} +${rest.length}</summary><div class="prps">${rest.map(card).join('')}</div></details>`:''}`}
   /* 2026-12-08 (owner): the bold "overall report" heading opens every country's report card, Korea's included */
-  let PRP_OPEN=false;
+  let PRP_OPEN=null;/* 2026-12-19: unset = open once a report is ready */
   function prpAllHTML(){const op=STAMPS.filter(st=>isUnlocked(st.id)).length;
-    return `<details class="prp-all"${PRP_OPEN?' open':''}><summary class="cv-sec prp-sum"><b>${L.kf.ppReports}</b> <small>${op} / ${STAMPS.length}</small><i class="prp-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></summary>
-      <div class="prps prp-drop">${STAMPS.map((st,i)=>rpCardHTML(st.id,'data-rpopen').replace('class="kcard','style="--i:'+i+'" class="kcard')).join('')}</div></details>`}
+    return `<details class="prp-all"${(PRP_OPEN===null?op>0:PRP_OPEN)?' open':''}><summary class="cv-sec prp-sum"><b>${L.kf.ppReports}</b> <small>${op} / ${STAMPS.length}</small><i class="prp-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></summary>
+      <div class="prps prp-drop">${[...STAMPS].sort((a,b)=>isUnlocked(b.id)-isUnlocked(a.id)).map((st,i)=>rpCardHTML(st.id,'data-rpopen').replace('class="kcard','style="--i:'+i+'" class="kcard')).join('')}</div></details>`}
+  function pdoDate(t){try{return new Date(t).toLocaleDateString(LANG==='my'?'my-MM':LANG,{month:'short',day:'numeric'})}catch(e){return ''}}
   function renderPass(){
     const stamps=STAMPS.map(st=>{const done=VISITED.includes(st.id),nm=(L.kf.cty[st.id]||{}).n||st.id;
       return `<button type="button" class="pstamp${done?' done':''}${st.img?'':' ph'}" data-pst="${st.id}" aria-label="${esc(nm)}">${stampFace(st)}<span>${esc(nm)}</span>${done?'':`<small class="pst-n">${Math.min(cDone(st.id).length,cNeed(st.id))} / ${cNeed(st.id)}</small>`}</button>`}).join('');
@@ -4353,7 +4365,7 @@ const I18N={};
     const full=VISITED.length>=STAMPS.length;/* P1: a finished passport gets its own card and image */
     pvBody.innerHTML=`${full?`<section class="pfull"><b>${esc(T(FX.passDoneT))}</b><p>${esc(T(FX.passDoneS))}</p><button type="button" class="tc-img" data-shimg="passport">${esc(T(FX.img))}</button></section>`:''}<p class="cv-sec">${L.kf.ppStamps} <small>${VISITED.length} / ${STAMPS.length}</small></p><div class="pstamps">${stamps}</div>${visitHTML()}
       ${prpAllHTML()}
-      <p class="cv-sec">${L.kf.ppDone}</p>${done.length?`<ul class="pdone">${done.map(x=>`<li><b>${esc(x.id==='saju'?natName('saju',L.kf.sajuN):kTitle(x.id))}</b><span>${lineOf(x.r)}</span></li>`).join('')}</ul>`:`<p class="kpick-s" style="margin:0;text-align:left">${L.kf.ppNone}</p>`}`}
+      <p class="cv-sec">${L.kf.ppDone}</p>${done.length?`<ul class="pdone">${done.map(x=>`<li><button type="button" class="pdo" data-pdo="${x.c}|${x.id}"><small class="pdo-m">${esc((L.kf.cty[x.c]||{}).n||x.c)} · ${esc(pdoDate(x.r.at))}</small><b>${esc(x.id==='saju'?natName('saju',L.kf.sajuN):kTitle(x.id))}</b><span>${lineOf(x.r)}</span><i class="pdo-go" aria-hidden="true">›</i></button></li>`).join('')}</ul>`:`<p class="kpick-s" style="margin:0;text-align:left">${L.kf.ppNone}</p>`}`}
   function renderSet(){
     svBody.innerHTML=`<p class="cv-sec">${L.kf.setLang}</p><select class="f-select sl-sel" data-slangsel aria-label="${esc(L.kf.setLang)}">${['ko','en','ja','zh','my',...Object.keys(XLANG)].map(c=>`<option value="${c}"${c===LANG?' selected':''}>${({ko:'한국어',en:'English',ja:'日本語',zh:'中文',my:'မြန်မာ'})[c]||XLANG[c].name}${I18N[c]&&I18N[c].partial?' · '+esc(L.partialT||'partial'):''}</option>`).join('')}</select>
       <p class="cv-sec">${L.kf.setBirth}</p><div class="kcatline"><p>${esc(birthText(BIRTH))}</p>
@@ -4367,7 +4379,8 @@ const I18N={};
   document.querySelectorAll('[data-tclose]').forEach(b=>b.onclick=back);
   pvBody.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('prp-all'))PRP_OPEN=e.target.open},true);
   pvBody.addEventListener('click',e=>{const s=e.target.closest('[data-pst]');if(s){closeTabs();onStamp(s.dataset.pst,'pass');return}
-    const r=e.target.closest('[data-rpopen]');if(r){const c=r.dataset.rpopen;if(!isUnlocked(c)){toast(rpReq(c)?L.kf.rpLock(rpDone(c).length,rpReq(c)):L.kf.rpSoon);if(rpReq(c)){closeTabs();onStamp(c,'pass')}return}closeTabs();openCountry(c);openReport(c);cvFrom='pass'}});
+    const r=e.target.closest('[data-rpopen]');if(r){const c=r.dataset.rpopen;if(!isUnlocked(c)){toast(rpReq(c)?L.kf.rpLock(rpDone(c).length,rpReq(c)):L.kf.rpSoon);if(rpReq(c)){closeTabs();onStamp(c,'pass')}return}closeTabs();openCountry(c);openReport(c);cvFrom='pass';setNav('pass');return}
+    const d=e.target.closest('[data-pdo]');if(d){const [c,id]=d.dataset.pdo.split('|');closeTabs();openMethod(id);cvFrom='pass';setNav('pass');ev('pass_reopen',{country:c,method:id});/* seen today: it is free and the same, so go straight to the result */const o=RES[c]&&RES[c][id];if(WF[id]&&o&&new Date(o.at).toDateString()===new Date().toDateString()){const k=$('#kv-body [data-kstart]');if(k){k.click();kFromPass=K.step==='res'}}}});
   svBody.addEventListener('change',e=>{if(e.target.matches('[data-slangsel]')){applyLang(e.target.value);renderSet();ev('lang',{lang:e.target.value})}});
   svBody.addEventListener('click',e=>{const lg=e.target.closest('[data-slang]');if(lg){applyLang(lg.dataset.slang);renderSet();ev('lang',{lang:lg.dataset.slang});return}
     if(e.target.closest('[data-sedit]')){closeTabs();openFlow();show(3);return}

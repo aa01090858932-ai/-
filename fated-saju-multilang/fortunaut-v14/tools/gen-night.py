@@ -192,6 +192,10 @@ EXTRA = '''
 :root.fn-night .f-need{color:#d9c28f}
 :root.fn-night .tc-left{color:#d9c28f}
 :root.fn-night .nyb-go{color:#f6d38a}
+:root.fn-night .pdo-m{color:#d9c28f}
+:root.fn-night .pdo-go{color:#e7a49e}
+@media (hover:hover){:root.fn-night .pdo:hover{background:#2a2518}}
+:root.fn-night .pdo:active{background:#312c20}
 :root.fn-night .xhome .xc::after{color:#ddb7b5}
 :root.fn-night .tcard-lead{color:#e4e2ea}
 :root.fn-night .cdots-n{color:#a9a6ae}
