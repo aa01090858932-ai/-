@@ -190,6 +190,8 @@ EXTRA = '''
 :root.fn-night .flow.pform .opt input:checked::after{border-color:#fff}
 :root.fn-night .tc-row::after{color:#ddb7b5}
 :root.fn-night .f-need{color:#d9c28f}
+:root.fn-night .pw-ways li.pw-info{color:#a9a6ae}
+:root.fn-night .pw-inv::after{color:#daa9a6}
 :root.fn-night .pw-ways li.pw-sh{background:#4a3b22;box-shadow:inset 0 0 0 1px #7a6236}
 :root.fn-night .pw-ways li.pw-sh .pw-inv,:root.fn-night .pw-ways li.pw-sh .ico{color:#f6d9b8}
 :root.fn-night .flow .opt input{border:2px solid rgba(255,255,255,.75);background:none}

@@ -17,7 +17,7 @@ I18N.id={
   lunarHint:'Ini kalender lunar Korea yang diterbitkan KASI (lembaga astronomi Korea); sesekali ada bulan yang berbeda dari kalender Imlek Tiongkok. Kalau ragu, pilih Masehi (ulang tahunmu yang biasa).',
   errDate:'Masukkan tanggal yang valid',fTime:'Jam lahir',noTime:'Aku tidak tahu',fTimePh:'Masukkan jam lahirmu (mis. 13:20)',
   tzHint:'Masukkan waktu setempat di tempat kamu lahir.',errTime:'Masukkan jam yang valid (00:00 – 23:59)',
-  fGender:'Jenis kelamin',fNeed:'Masih perlu diisi: {x}',male:'Laki-laki',female:'Perempuan',
+  fGender:'Jenis kelamin',fNeed:'Masih perlu diisi: {x}',cardGo:'Lihat ramalan',male:'Laki-laki',female:'Perempuan',
   whoMe:'Tentang kamu',whoYou:'Tentang dia',submit:'Lihat saju-ku',
   glossAll:'Lihat semua istilah',
   toastNet:'Ada masalah koneksi. Periksa internetmu dan coba lagi sebentar lagi',

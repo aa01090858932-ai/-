@@ -17,7 +17,7 @@ I18N.tl={
   lunarHint:'Ito ang Korean lunar calendar ayon sa inilalathala ng KASI (astronomy institute ng Korea); paminsan-minsan, may buwang naiiba sa Chinese calendar. Kung hindi ka sigurado, piliin ang Solar (ang karaniwan mong kaarawan).',
   errDate:'Pakilagay ang tamang petsa',fTime:'Oras ng kapanganakan',noTime:'Hindi ko alam',fTimePh:'Ilagay ang oras ng kapanganakan mo (hal. 13:20)',
   tzHint:'Ilagay ang lokal na oras sa lugar kung saan ka ipinanganak.',errTime:'Pakilagay ang tamang oras (00:00 – 23:59)',
-  fGender:'Kasarian',fNeed:'Kailangan pang punan: {x}',male:'Lalaki',female:'Babae',
+  fGender:'Kasarian',fNeed:'Kailangan pang punan: {x}',cardGo:'Tingnan ang kapalaran',male:'Lalaki',female:'Babae',
   whoMe:'Tungkol sa iyo',whoYou:'Tungkol sa kanya',submit:'Tingnan ang saju ko',
   glossAll:'Tingnan lahat ng termino',
   toastNet:'May problema sa koneksyon. I-check ang internet mo at subukan ulit mamaya',

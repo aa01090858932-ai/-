@@ -16,7 +16,7 @@ I18N.en={
   lunarHint:'This is the Korean lunar calendar, as published by KASI (Korea’s astronomy institute); now and then a month differs from the Chinese calendar. If you’re not sure, choose Solar (your regular birthday).',
   errDate:'Please enter a valid date',fTime:'Time of birth',noTime:'I don’t know',fTimePh:'Enter your birth time (e.g. 13:20)',
   tzHint:'Enter the local time where you were born.',errTime:'Please enter a valid time (00:00 – 23:59)',
-  fGender:'Gender',fNeed:'Still needed: {x}',male:'Male',female:'Female',
+  fGender:'Gender',fNeed:'Still needed: {x}',cardGo:'See fortunes',male:'Male',female:'Female',
   whoMe:'About you',whoYou:'About them',submit:'See my saju',
   glossAll:'See all terms',
   toastNet:'Connection problem. Check your internet and try again in a moment',
