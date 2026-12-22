@@ -190,6 +190,8 @@ EXTRA = '''
 :root.fn-night .flow.pform .opt input:checked::after{border-color:#fff}
 :root.fn-night .tc-row::after{color:#ddb7b5}
 :root.fn-night .f-need{color:#d9c28f}
+:root.fn-night .my-free b{color:#e0a59c}
+:root.fn-night .fn-cf-b button.dg.dg{background:#a33c33;color:#fff}
 :root.fn-night .tc-left{color:#d9c28f}
 :root.fn-night .nyb-go{color:#f6d38a}
 :root.fn-night .pdo-m{color:#d9c28f}

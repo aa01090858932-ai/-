@@ -1639,5 +1639,12 @@
  "Country by country, starting with {k} · {d}": "Страна за страной, начиная с праздника «{k}» · {d}",
  "Next stamp: {c} · {n} to go": "Следующий штамп: {c} · осталось {n}",
  "{n} open": "Открыто: {n}",
- "No fortunes yet. Try one from the Asia map first.": "Пока нет гаданий. Сначала попробуйте какое-нибудь на карте Азии."
+ "No fortunes yet. Try one from the Asia map first.": "Пока нет гаданий. Сначала попробуйте какое-нибудь на карте Азии.",
+ "Birth details saved.": "Данные о рождении сохранены.",
+ "Erase all": "Стереть всё",
+ "We suggest making a backup first.": "Советуем сначала создать резервную копию.",
+ "Terms & info": "Условия и информация",
+ "Theme": "Тема",
+ "Link, invite, fortunes, reports": "Ссылка, приглашение, гадания, отчёты",
+ "Find a fortune on the map": "Выбрать гадание на карте"
 }

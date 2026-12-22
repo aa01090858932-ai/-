@@ -1639,5 +1639,12 @@
  "Country by country, starting with {k} · {d}": "Isa-isang bansa, simula sa {k} · {d}",
  "Next stamp: {c} · {n} to go": "Susunod na tatak: {c} · {n} pa",
  "{n} open": "{n} bukas na",
- "No fortunes yet. Try one from the Asia map first.": "Wala ka pang hula. Sumubok muna ng isa mula sa mapa ng Asya."
+ "No fortunes yet. Try one from the Asia map first.": "Wala ka pang hula. Sumubok muna ng isa mula sa mapa ng Asya.",
+ "Birth details saved.": "Na-save ang detalye ng kapanganakan.",
+ "Erase all": "Burahin lahat",
+ "We suggest making a backup first.": "Mas mabuting gumawa muna ng backup.",
+ "Terms & info": "Mga tuntunin at impormasyon",
+ "Theme": "Tema",
+ "Link, invite, fortunes, reports": "Link, imbitasyon, hula, ulat",
+ "Find a fortune on the map": "Pumili ng hula sa mapa"
 }

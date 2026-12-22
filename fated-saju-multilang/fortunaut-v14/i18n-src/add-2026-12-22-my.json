@@ -1,0 +1,101 @@
+{
+ "fr": {
+  "Birth details saved.": "Informations de naissance enregistrées.",
+  "Erase all": "Tout effacer",
+  "We suggest making a backup first.": "Nous conseillons de créer d’abord une sauvegarde.",
+  "Terms & info": "Conditions et infos",
+  "Theme": "Thème",
+  "Link, invite, fortunes, reports": "Lien, invitation, tirages, bilans",
+  "Find a fortune on the map": "Choisir une divination sur la carte"
+ },
+ "de": {
+  "Birth details saved.": "Geburtsdaten gespeichert.",
+  "Erase all": "Alles löschen",
+  "We suggest making a backup first.": "Am besten vorher ein Backup erstellen.",
+  "Terms & info": "Bedingungen & Infos",
+  "Theme": "Design",
+  "Link, invite, fortunes, reports": "Link, Einladung, Deutungen, Berichte",
+  "Find a fortune on the map": "Deutung auf der Karte wählen"
+ },
+ "ru": {
+  "Birth details saved.": "Данные о рождении сохранены.",
+  "Erase all": "Стереть всё",
+  "We suggest making a backup first.": "Советуем сначала создать резервную копию.",
+  "Terms & info": "Условия и информация",
+  "Theme": "Тема",
+  "Link, invite, fortunes, reports": "Ссылка, приглашение, гадания, отчёты",
+  "Find a fortune on the map": "Выбрать гадание на карте"
+ },
+ "es": {
+  "Birth details saved.": "Datos de nacimiento guardados.",
+  "Erase all": "Borrar todo",
+  "We suggest making a backup first.": "Te recomendamos crear antes una copia de seguridad.",
+  "Terms & info": "Condiciones e información",
+  "Theme": "Tema",
+  "Link, invite, fortunes, reports": "Enlace, invitación, lecturas, informes",
+  "Find a fortune on the map": "Elegir una lectura en el mapa"
+ },
+ "it": {
+  "Birth details saved.": "Dati di nascita salvati.",
+  "Erase all": "Cancella tutto",
+  "We suggest making a backup first.": "Ti consigliamo di creare prima un backup.",
+  "Terms & info": "Termini e informazioni",
+  "Theme": "Tema",
+  "Link, invite, fortunes, reports": "Link, invito, letture, report",
+  "Find a fortune on the map": "Scegli una lettura sulla mappa"
+ },
+ "pt": {
+  "Birth details saved.": "Dados de nascimento salvos.",
+  "Erase all": "Apagar tudo",
+  "We suggest making a backup first.": "Recomendamos criar um backup antes.",
+  "Terms & info": "Termos e informações",
+  "Theme": "Tema",
+  "Link, invite, fortunes, reports": "Link, convite, leituras, relatórios",
+  "Find a fortune on the map": "Escolher uma leitura no mapa"
+ },
+ "id": {
+  "Birth details saved.": "Data kelahiran disimpan.",
+  "Erase all": "Hapus semua",
+  "We suggest making a backup first.": "Sebaiknya buat cadangan dulu.",
+  "Terms & info": "Ketentuan & info",
+  "Theme": "Tema",
+  "Link, invite, fortunes, reports": "Tautan, undangan, ramalan, laporan",
+  "Find a fortune on the map": "Pilih ramalan di peta"
+ },
+ "ms": {
+  "Birth details saved.": "Maklumat kelahiran disimpan.",
+  "Erase all": "Padam semua",
+  "We suggest making a backup first.": "Sebaiknya buat sandaran dahulu.",
+  "Terms & info": "Terma & maklumat",
+  "Theme": "Tema",
+  "Link, invite, fortunes, reports": "Pautan, jemputan, ramalan, laporan",
+  "Find a fortune on the map": "Pilih ramalan pada peta"
+ },
+ "th": {
+  "Birth details saved.": "บันทึกข้อมูลวันเกิดแล้ว",
+  "Erase all": "ลบทั้งหมด",
+  "We suggest making a backup first.": "แนะนำให้สร้างข้อมูลสำรองก่อน",
+  "Terms & info": "ข้อกำหนดและข้อมูล",
+  "Theme": "ธีม",
+  "Link, invite, fortunes, reports": "ลิงก์ คำเชิญ ดวง รายงาน",
+  "Find a fortune on the map": "เลือกดูดวงจากแผนที่"
+ },
+ "tl": {
+  "Birth details saved.": "Na-save ang detalye ng kapanganakan.",
+  "Erase all": "Burahin lahat",
+  "We suggest making a backup first.": "Mas mabuting gumawa muna ng backup.",
+  "Terms & info": "Mga tuntunin at impormasyon",
+  "Theme": "Tema",
+  "Link, invite, fortunes, reports": "Link, imbitasyon, hula, ulat",
+  "Find a fortune on the map": "Pumili ng hula sa mapa"
+ },
+ "vi": {
+  "Birth details saved.": "Đã lưu thông tin ngày sinh.",
+  "Erase all": "Xóa tất cả",
+  "We suggest making a backup first.": "Bạn nên tạo bản sao lưu trước.",
+  "Terms & info": "Điều khoản & thông tin",
+  "Theme": "Giao diện",
+  "Link, invite, fortunes, reports": "Liên kết, lời mời, lá bói, báo cáo",
+  "Find a fortune on the map": "Chọn cách xem bói trên bản đồ"
+ }
+}

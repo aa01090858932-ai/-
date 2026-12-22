@@ -1639,5 +1639,12 @@
  "Country by country, starting with {k} · {d}": "Negara demi negara, dimulai dari {k} · {d}",
  "Next stamp: {c} · {n} to go": "Stempel berikutnya: {c} · kurang {n}",
  "{n} open": "{n} terbuka",
- "No fortunes yet. Try one from the Asia map first.": "Belum ada ramalan. Coba satu dari peta Asia dulu."
+ "No fortunes yet. Try one from the Asia map first.": "Belum ada ramalan. Coba satu dari peta Asia dulu.",
+ "Birth details saved.": "Data kelahiran disimpan.",
+ "Erase all": "Hapus semua",
+ "We suggest making a backup first.": "Sebaiknya buat cadangan dulu.",
+ "Terms & info": "Ketentuan & info",
+ "Theme": "Tema",
+ "Link, invite, fortunes, reports": "Tautan, undangan, ramalan, laporan",
+ "Find a fortune on the map": "Pilih ramalan di peta"
 }

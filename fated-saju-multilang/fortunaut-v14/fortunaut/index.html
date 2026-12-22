@@ -955,7 +955,6 @@ html.reduce-motion .prp-all[open] .prp-drop>*{animation:none}
 .my-who{flex:1;min-width:0;display:flex;flex-direction:column}.my-who b{font:800 17px/1.35 var(--serif);color:var(--fn-ink,#1d1b22);overflow-wrap:anywhere}.my-who small{color:var(--fn-muted,#6b6250);font-size:12.5px;line-height:1.5}
 .my-btn{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #cfc6b4;background:#fff;color:var(--fn-maroon,#5a1d1d);font:700 14px var(--font);cursor:pointer}
 .my-btn.pri,.my-mini.pri{background:linear-gradient(180deg,var(--fn-maroon-2,#7a2a2a),var(--fn-maroon,#5a1d1d));border-color:transparent;color:#fff}
-.my-nudge{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--fn-soft,#f6efe1);font-size:13px;line-height:1.55;color:#6a5426}
 .my-birth{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #f1eadb}
 .my-birth>div{flex:1;min-width:0}.my-birth small{display:block;color:var(--fn-muted,#6b6250);font-size:12px}.my-birth p{margin:2px 0 0;font-size:14.5px;line-height:1.5;color:var(--fn-ink,#1d1b22)}
 .my-mini{flex:none;min-height:38px;padding:0 13px;border-radius:10px;border:1px solid #cfc6b4;background:#fff;color:var(--fn-maroon,#5a1d1d);font:700 13.5px var(--font);cursor:pointer}
@@ -1368,7 +1367,12 @@ body.lg-on #cv .cv-body::after{content:"";display:block;height:80px}
 .my-prof::before{display:none}
 .my-btn,.my-mini{border-radius:8px;border-color:var(--rule);background:var(--paper,#fffcf3)}
 .my-btn.pri,.my-mini.pri{background:#5a1d1d;border-color:#5a1d1d}
-.my-nudge{border-radius:6px;background:#f5e9cf;color:#5e4a22}
+.my-free{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin:12px 0 0;padding:9px 12px;border-radius:6px;background:#f5e9cf;color:#5e4a22;font-size:13px;line-height:1.5}.my-free b{color:#a0322a}
+.my-cur{display:inline;margin-left:6px;font-weight:600}.slang.fs5 button{flex:1 1 0}
+.my-fold>summary{box-sizing:border-box;list-style:none}.my-fold>summary::-webkit-details-marker{display:none}.my-fold>summary .my-chev{transform:rotate(90deg)}.my-fold[open]>summary .my-chev{transform:rotate(-90deg)}
+.fn-cf-box .cta.shs-go{margin-top:4px;background:#5a1d1d;color:#fff;border-radius:8px;box-shadow:none}.fn-cf-b button.dg.dg{padding:0 16px}.slang.th3{flex-wrap:nowrap;gap:6px}.slang.th3 button{flex:1 1 auto;padding:4px 5px;font-size:13px;line-height:1.3}
+@media (max-width:340px){.my-who small{overflow-wrap:anywhere;hyphens:auto}.my-id{gap:8px}.my-id .au-av{width:40px;height:40px}.my-id .my-btn{padding:0 11px;font-size:13px}}
+.fn-cf-b button.dg.dg{background:#a0322a;color:#fff}
 .my-sel{border-radius:8px;border-color:var(--rule)}
 .slang button{border-radius:6px;border-color:var(--rule);background:var(--paper,#fffcf3)}
 .slang button[aria-pressed="true"]{background:#f1e2c2;border-color:#dcc595;color:var(--fn-navy,#1d2b4f);font-weight:800}
@@ -2185,7 +2189,6 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .my-who small{color:var(--fn-muted,#c9c5bd)}
 :root.fn-night .my-btn{border:1px solid #4f4b42;background:#161616;color:var(--fn-maroon,#e2c2c2)}
 :root.fn-night .my-btn.pri,:root.fn-night .my-mini.pri{background:linear-gradient(180deg,var(--fn-maroon-2,#913c3c),var(--fn-maroon,#732d2d));border-color:transparent;color:#fff}
-:root.fn-night .my-nudge{background:var(--fn-soft,#25211a);color:#ddd3bc}
 :root.fn-night .my-birth{border-top:1px solid #464031}
 :root.fn-night .my-birth small{color:var(--fn-muted,#c9c5bd)}
 :root.fn-night .my-birth p{color:var(--fn-ink,#dedde2)}
@@ -2427,7 +2430,10 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .prog-bar span{background:#a03d36}
 :root.fn-night .my-btn,:root.fn-night .my-mini{border-color:var(--rule);background:var(--paper,#211d10)}
 :root.fn-night .my-btn.pri,:root.fn-night .my-mini.pri{background:#732d2d;border-color:#c48f8f}
-:root.fn-night .my-nudge{background:#2c271c;color:#e0d5c1}
+:root.fn-night .my-free{background:#2c271c;color:#e0d5c1}
+:root.fn-night .my-free b{color:#daa9a6}
+:root.fn-night .fn-cf-box .cta.shs-go{background:#732d2d;color:#fff;box-shadow:none}
+:root.fn-night .fn-cf-b button.dg.dg{background:#a03d36;color:#fff}
 :root.fn-night .my-sel{border-color:var(--rule)}
 :root.fn-night .slang button{border-color:var(--rule);background:var(--paper,#211d10)}
 :root.fn-night .slang button[aria-pressed="true"]{background:#312c20;border-color:#5b513c;color:var(--fn-navy,#c7cfe3)}
@@ -2627,6 +2633,8 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .flow.pform .opt input:checked::after{border-color:#fff}
 :root.fn-night .tc-row::after{color:#ddb7b5}
 :root.fn-night .f-need{color:#d9c28f}
+:root.fn-night .my-free b{color:#e0a59c}
+:root.fn-night .fn-cf-b button.dg.dg{background:#a33c33;color:#fff}
 :root.fn-night .tc-left{color:#d9c28f}
 :root.fn-night .nyb-go{color:#f6d38a}
 :root.fn-night .pdo-m{color:#d9c28f}
@@ -3139,6 +3147,7 @@ const I18N={};
       moon:w('<path d="M19.5 14.2A7.5 7.5 0 1 1 9.8 4.5a6 6 0 0 0 9.7 9.7z"/>'),
       cal:w('<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/><path d="M8 14l2 2 4-4"/>'),
       pin:w('<path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),
+      doc:w('<path d="M6.5 3.5h7.5l3.5 3.5v13.5h-11z"/><path d="M14 3.5V7h3.5M9 11.5h6M9 14.5h6M9 17.5h4"/>'),
       arrow:w('<path d="M5 12h14M13 6l6 6-6 6"/>')}})();
   /* Analytics (hosted build only): each screen gets its own URL so Vercel Web Analytics counts it; UTM query is kept on every screen */
   const HOSTED=!!document.querySelector('meta[name="chill-hosted"]');
@@ -3158,10 +3167,11 @@ const I18N={};
   let INSTALL_EVT=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL_EVT=e});
   const IS_IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
   /* in-page confirmation (native confirm() is blocked in embedded viewers and looks out of place in apps) */
-  function askConfirm(msg,danger){return new Promise(res=>{const L2={ko:['확인','취소'],en:['OK','Cancel'],ja:['OK','キャンセル'],zh:['确定','取消'],my:['အိုကေ','မလုပ်တော့']}[typeof LANG!=='undefined'?LANG:'en']||['OK','Cancel'];
+  /* okL: what the button does ("Erase all"), so a destructive step never hides behind a plain OK; the focus then starts on Cancel */
+  function askConfirm(msg,danger,okL){return new Promise(res=>{const L2={ko:['확인','취소'],en:['OK','Cancel'],ja:['OK','キャンセル'],zh:['确定','取消'],my:['အိုကေ','မလုပ်တော့']}[typeof LANG!=='undefined'?LANG:'en']||['OK',T(NM('취소','Cancel','キャンセル','取消','မလုပ်တော့'))];
     const w=document.createElement('div');w.className='fn-cf';w.setAttribute('role','alertdialog');w.setAttribute('aria-modal','true');
-    w.innerHTML=`<div class="fn-cf-box"><p></p><div class="fn-cf-b"><button type="button" data-cf="0">${L2[1]}</button><button type="button" data-cf="1" class="${danger?'dg':''}">${L2[0]}</button></div></div>`;
-    w.querySelector('p').textContent=msg;document.body.appendChild(w);w.querySelector('[data-cf="1"]').focus();
+    w.innerHTML=`<div class="fn-cf-box"><p></p><div class="fn-cf-b"><button type="button" data-cf="0">${L2[1]}</button><button type="button" data-cf="1" class="${danger?'dg':''}">${esc(okL||L2[0])}</button></div></div>`;
+    w.querySelector('p').textContent=msg;document.body.appendChild(w);w.querySelector(`[data-cf="${danger?0:1}"]`).focus();
     const done=v=>{w.remove();res(v)};w.addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(b)done(b.dataset.cf==='1');else if(e.target===w)done(false)});
     w.addEventListener('keydown',e=>{if(e.key==='Escape')done(false)})})}
 
@@ -3272,6 +3282,23 @@ const I18N={};
     ['los','Lagos','Africa/Lagos',3.38,6.52],['nyc','New York','America/New_York',-74.01,40.71],['chi','Chicago','America/Chicago',-87.63,41.88],['den','Denver','America/Denver',-104.99,39.74],
     ['lax','Los Angeles','America/Los_Angeles',-118.24,34.05],['yto','Toronto','America/Toronto',-79.38,43.65],['mex','Mexico City','America/Mexico_City',-99.13,19.43],
     ['sao','São Paulo','America/Sao_Paulo',-46.63,-23.55],['syd','Sydney','Australia/Sydney',151.21,-33.87],['akl','Auckland','Pacific/Auckland',174.76,-36.85]];
+  /* 2026-12-22: city names in the reader's language; a city missing here keeps its English name */
+  const PLN={ko:"양곤|만달레이|서울|부산|인천|대구|광주|대전|울산|강릉|제주|도쿄|오사카|베이징|상하이|홍콩|타이베이|방콕|하노이|호찌민|마닐라|싱가포르|쿠알라룸푸르|자카르타|다카|콜카타|델리|뭄바이|두바이|이스탄불|모스크바|런던|파리|베를린|카이로|라고스|뉴욕|시카고|덴버|로스앤젤레스|토론토|멕시코시티|상파울루|시드니|오클랜드".split('|'),
+    ja:"ヤンゴン|マンダレー|ソウル|釜山|仁川|大邱|光州|大田|蔚山|江陵|済州|東京|大阪|北京|上海|香港|台北|バンコク|ハノイ|ホーチミン|マニラ|シンガポール|クアラルンプール|ジャカルタ|ダッカ|コルカタ|デリー|ムンバイ|ドバイ|イスタンブール|モスクワ|ロンドン|パリ|ベルリン|カイロ|ラゴス|ニューヨーク|シカゴ|デンバー|ロサンゼルス|トロント|メキシコシティ|サンパウロ|シドニー|オークランド".split('|'),
+    zh:"仰光|曼德勒|首尔|釜山|仁川|大邱|光州|大田|蔚山|江陵|济州|东京|大阪|北京|上海|香港|台北|曼谷|河内|胡志明市|马尼拉|新加坡|吉隆坡|雅加达|达卡|加尔各答|德里|孟买|迪拜|伊斯坦布尔|莫斯科|伦敦|巴黎|柏林|开罗|拉各斯|纽约|芝加哥|丹佛|洛杉矶|多伦多|墨西哥城|圣保罗|悉尼|奥克兰".split('|'),
+    my:"ရန်ကုန်|မန္တလေး|ဆိုးလ်|ဘူဆန်|အင်ချွန်း|ဒယ်ဂူး|ဂွမ်ဂျူး|ဒယ်ဂျွန်း|အူလ်ဆန်|ဂန်းနုန်း|ဂျယ်ဂျူး|တိုကျို|အိုဆာကာ|ပေကျင်း|ရှန်ဟိုင်း|ဟောင်ကောင်|တိုင်ပေ|ဘန်ကောက်|ဟနွိုင်း|ဟိုချီမင်းစီးတီး|မနီလာ|စင်ကာပူ|ကွာလာလမ်ပူ|ဂျာကာတာ|ဒါကာ|ကိုလ်ကတ္တား|ဒေလီ|မွမ်ဘိုင်း|ဒူဘိုင်း|အစ္စတန်ဘူလ်|မော်စကို|လန်ဒန်|ပါရီ|ဘာလင်|ကိုင်ရို|လာဂို့စ်|နယူးယောက်|ချီကာဂို|ဒင်ဗာ|လော့စ်အိန်ဂျလိစ်|တိုရွန်တို|မက္ကစီကိုစီးတီး|ဆောပေါလို|ဆစ်ဒနီ|အော့ကလန်".split('|'),
+    ru:"Янгон|Мандалай|Сеул|Пусан|Инчхон|Тэгу|Кванджу|Тэджон|Ульсан|Каннын|Чеджу|Токио|Осака|Пекин|Шанхай|Гонконг|Тайбэй|Бангкок|Ханой|Хошимин|Манила|Сингапур|Куала-Лумпур|Джакарта|Дакка|Калькутта|Дели|Мумбаи|Дубай|Стамбул|Москва|Лондон|Париж|Берлин|Каир|Лагос|Нью-Йорк|Чикаго|Денвер|Лос-Анджелес|Торонто|Мехико|Сан-Паулу|Сидней|Окленд".split('|'),
+    th:"ย่างกุ้ง|มัณฑะเลย์|โซล|ปูซาน|อินชอน|แทกู|ควังจู|แทจอน|อุลซาน|คังนึง|เชจู|โตเกียว|โอซาก้า|ปักกิ่ง|เซี่ยงไฮ้|ฮ่องกง|ไทเป|กรุงเทพฯ|ฮานอย|โฮจิมินห์|มะนิลา|สิงคโปร์|กัวลาลัมเปอร์|จาการ์ตา|ธากา|โกลกาตา|เดลี|มุมไบ|ดูไบ|อิสตันบูล|มอสโก|ลอนดอน|ปารีส|เบอร์ลิน|ไคโร|ลากอส|นิวยอร์ก|ชิคาโก|เดนเวอร์|ลอสแอนเจลิส|โทรอนโต|เม็กซิโกซิตี|เซาเปาลู|ซิดนีย์|โอ๊คแลนด์".split('|'),
+    fr:{"sel":"Séoul","bjs":"Pékin","hkg":"Hong Kong","han":"Hanoï","sgn":"Hô Chi Minh-Ville","mnl":"Manille","sin":"Singapour","dac":"Dacca","ccu":"Calcutta","dxb":"Dubaï","mow":"Moscou","lon":"Londres","cai":"Le Caire","mex":"Mexico"},
+    de:{"bjs":"Peking","hkg":"Hongkong","tpe":"Taipeh","tyo":"Tokio","sgn":"Ho-Chi-Minh-Stadt","sin":"Singapur","mow":"Moskau","cai":"Kairo","mex":"Mexiko-Stadt"},
+    es:{"sel":"Seúl","tyo":"Tokio","bjs":"Pekín","sha":"Shanghái","tpe":"Taipéi","han":"Hanói","sgn":"Ciudad Ho Chi Minh","sin":"Singapur","jkt":"Yakarta","dac":"Daca","ccu":"Calcuta","dxb":"Dubái","ist":"Estambul","mow":"Moscú","lon":"Londres","par":"París","ber":"Berlín","cai":"El Cairo","nyc":"Nueva York","lax":"Los Ángeles","mex":"Ciudad de México","syd":"Sídney"},
+    it:{"sel":"Seul","bjs":"Pechino","sgn":"Ho Chi Minh","dac":"Dacca","ccu":"Calcutta","mow":"Mosca","lon":"Londra","par":"Parigi","ber":"Berlino","cai":"Il Cairo","mex":"Città del Messico","sao":"San Paolo"},
+    pt:{"sel":"Seul","tyo":"Tóquio","bjs":"Pequim","sha":"Xangai","tpe":"Taipé","bkk":"Bangkok","han":"Hanói","sgn":"Cidade de Ho Chi Minh","sin":"Singapura","jkt":"Jacarta","dac":"Daca","ccu":"Calcutá","ist":"Istambul","mow":"Moscou","lon":"Londres","ber":"Berlim","cai":"Cairo","nyc":"Nova York","mex":"Cidade do México","del":"Délhi"},
+    id:{"sin":"Singapura","mow":"Moskwa","cai":"Kairo","mex":"Kota Meksiko","sgn":"Kota Ho Chi Minh"},
+    ms:{"sin":"Singapura","cai":"Kaherah","sgn":"Bandar Ho Chi Minh"},
+    tl:{"mnl":"Maynila"},
+    vi:{"bjs":"Bắc Kinh","sha":"Thượng Hải","hkg":"Hồng Kông","tpe":"Đài Bắc","bkk":"Băng Cốc","han":"Hà Nội","sgn":"TP. Hồ Chí Minh","mow":"Mát-xcơ-va","mex":"Thành phố Mexico"}};
+  const placeName=c=>{const d=PLN[LANG];return d&&(Array.isArray(d)?d[PLACES.indexOf(c)]:d[c[0]])||c[1]};
   const placeById=id=>PLACES.find(x=>x[0]===id);
   /* birthplace coordinates, reusable by any fortune: manual lat/lon wins, else the chosen city; null when unknown */
   const placeGeo=code=>{const c=code&&code.startsWith('c:')&&placeById(code.slice(2));return c?{lat:c[4],lon:c[3]}:null};
@@ -3293,7 +3320,7 @@ const I18N={};
     const c=PLACES.find(x=>x[2]===z);return c?'c:'+c[0]:'o:'+(-new Date().getTimezoneOffset())}
   const OFFS=[];for(let o=-720;o<=840;o+=30)OFFS.push(o);
   const offLabel=o=>`UTC${o<0?'−':'+'}${Math.floor(Math.abs(o)/60)}${Math.abs(o)%60?':'+String(Math.abs(o)%60).padStart(2,'0'):''}`;
-  function placeOptions(sel){return PLACES.map(c=>`<option value="c:${c[0]}"${sel==='c:'+c[0]?' selected':''}>${c[1]}</option>`).join('')+
+  function placeOptions(sel){return PLACES.map(c=>`<option value="c:${c[0]}"${sel==='c:'+c[0]?' selected':''}>${placeName(c)}</option>`).join('')+
     `<optgroup label="${esc(L.placeOther)}">${OFFS.map(o=>`<option value="o:${o}"${sel==='o:'+o?' selected':''}>${offLabel(o)}</option>`).join('')}</optgroup>`}
   /* the device's own date and offset, for "today" */
   const localToday=()=>{const t=new Date();return {y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate(),tz:-t.getTimezoneOffset()}};
@@ -3323,8 +3350,13 @@ const I18N={};
     flow.classList.toggle('blur',i>=3);flow.classList.toggle('res',i===5);flow.classList.toggle('pform',i===3);
     steps.forEach(s=>{const k=+s.dataset.s;s.hidden=k!==i;if(k===i){s.scrollTop=0}});
   }
-  function openFlow(){closeMenus();closeSearch();shared=null;CAT='love';forms.forEach(f=>{f.reset();f.fill(BIRTH)});flow.hidden=false;show(0)}
-  function closeFlow(){flow.hidden=true;setNav('home');if(SAJU_K){SAJU_K=false;if(!shared)openK('saju')}}
+  function openFlow(){BEDIT=false;birthBtn();closeMenus();closeSearch();shared=null;CAT='love';forms.forEach(f=>{f.reset();f.fill(BIRTH)});flow.hidden=false;show(0)}
+  /* 2026-12-22: MY tab → edit birth details. Same form, but the button says Save and both Save and back return to MY */
+  let BEDIT=false;
+  function birthBtn(){const x=flow.querySelector('[data-submit]');if(x)x.textContent=BEDIT?T(FX.save):L.submit}
+  function openBirthEdit(){openFlow();BEDIT=true;birthBtn();show(3);setNav('set')}
+  function endBirthEdit(){BEDIT=false;birthBtn();flow.hidden=true;openTab('set')}
+  function closeFlow(){if(BEDIT){BEDIT=false;birthBtn()}flow.hidden=true;setNav('home');if(SAJU_K){SAJU_K=false;if(!shared)openK('saju')}}
   /* F8 (2026-12-06): Korean saju starts like every other fortune — the method intro (openK('saju')), then the result.
      The category is picked with tabs on the result; the old category step (step 0) is no longer shown. */
   let SAJU_K=false;
@@ -3334,7 +3366,7 @@ const I18N={};
     '用出生年、月、日、时的八个字（四柱八字）解读爱情、财运、事业、幸福、家庭和未来。可在结果页顶部的标签切换领域。',
     'မွေးနှစ်၊ လ၊ ရက်၊ နာရီ စာလုံးရှစ်လုံး (ဆာဂျူ) နဲ့ အချစ်၊ ငွေကြေး၊ အလုပ်၊ ပျော်ရွှင်မှု၊ မိသားစု၊ အနာဂတ်ကို ဖတ်ပေးပါတယ်။ ရလဒ်စာမျက်နှာ အပေါ်က ခလုတ်တွေနဲ့ အကြောင်းအရာ ပြောင်းကြည့်လို့ရပါတယ်။'));
   function openSaju(cat){if(cat)CAT=cat;openK('saju')}
-  function startSaju(edit){closeMenus();closeSearch();shared=null;if(!CATS.includes(CAT))CAT='love';forms.forEach(f=>{f.reset();f.fill(BIRTH)});
+  function startSaju(edit){BEDIT=false;birthBtn();closeMenus();closeSearch();shared=null;if(!CATS.includes(CAT))CAT='love';forms.forEach(f=>{f.reset();f.fill(BIRTH)});
     if(!kv.hidden)closeK();flow.hidden=false;SAJU_K=true;
     if(!edit&&BIRTH&&BIRTH.gender){forms[0].go()}else show(3)}
   $('#card').onclick=()=>openJeomjip();
@@ -3342,7 +3374,7 @@ const I18N={};
   flow.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
   flow.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
   let shared=null;
-  function uiBack(){if(!$('#auth').hidden){if(AUTHUI&&AUTHUI.back)AUTHUI.back();else $('#auth').hidden=true;return}if(!$('#gloss').hidden){$('#gloss').hidden=true;return}if(!$('#art').hidden){$('#art').hidden=true;return}if(!$('#nyx').hidden){$('#nyx').hidden=true;return}if(!kv.hidden){if(kFromPass&&K.step==='res'){kFromPass=false;closeK();closeCountry();return}kBack();if(kv.hidden)backToSearch();return}if(flow.hidden&&(!pv.hidden||!sv.hidden)){closeTabs();backToSearch();return}if(!mapv.hidden){closeMap();backToSearch();return}if(flow.hidden&&!barS.hidden){closeSearch();return}if(flow.hidden&&!cv.hidden){if(backToSearch())return;closeCountry();return}if(!flow.hidden){if(step===5||step===0||(step===3&&SAJU_K)){closeFlow();backToSearch();return}show(step===3?0:step-1)}else if(!barS.hidden)closeSearch()}
+  function uiBack(){if(!$('#auth').hidden){if(AUTHUI&&AUTHUI.back)AUTHUI.back();else $('#auth').hidden=true;return}if(!$('#gloss').hidden){$('#gloss').hidden=true;return}if(!$('#art').hidden){$('#art').hidden=true;return}if(!$('#nyx').hidden){$('#nyx').hidden=true;return}if(!kv.hidden){if(kFromPass&&K.step==='res'){kFromPass=false;closeK();closeCountry();return}kBack();if(kv.hidden)backToSearch();return}if(flow.hidden&&(!pv.hidden||!sv.hidden)){closeTabs();backToSearch();return}if(!mapv.hidden){closeMap();backToSearch();return}if(flow.hidden&&!barS.hidden){closeSearch();return}if(flow.hidden&&!cv.hidden){if(backToSearch())return;closeCountry();return}if(!flow.hidden){if(BEDIT){endBirthEdit();return}if(step===5||step===0||(step===3&&SAJU_K)){closeFlow();backToSearch();return}show(step===3?0:step-1)}else if(!barS.hidden)closeSearch()}
   $('#back').onclick=back;
 
   /* Birth info forms (me, partner) */
@@ -3388,7 +3420,10 @@ const I18N={};
     leap.addEventListener('change',validate);
     notime.addEventListener('change',()=>{time.disabled=notime.checked;if(notime.checked)time.value='';validate()});
     root.querySelectorAll('.gbtn').forEach(b=>b.onclick=()=>{gender=b.dataset.g;root.querySelectorAll('.gbtn').forEach(x=>x.setAttribute('aria-pressed',x===b));validate()});
-    const go=()=>{if(typeof Solar==='undefined'||typeof Lunar==='undefined'){toast(L.toastNet);return}
+    const go=()=>{if(BEDIT){const pd=parseDate(),pl=placeSel.value,gk=geoOK(latI.value,lonI.value);
+        saveBirth({name:clean(name.value),...pd,lunar:cal()==='lunar',leap:leap.checked,time:parseTime()||null,gender,place:pl,lat:gk?+latI.value:null,lon:gk?+lonI.value:null,geoSrc:gk?(latI.dataset.auto&&lonI.dataset.auto?'city':'manual'):null});
+        endBirthEdit();if(!cv.hidden)renderCountry();toast(T(FX.birthSaved));return}
+      if(typeof Solar==='undefined'||typeof Lunar==='undefined'){toast(L.toastNet);return}
       try{renderResult()}catch(e){toast(L.toastCalc);return}
       {const d=R[0].p;saveBirth({name:d.name,y:d.y,m:d.m,d:d.d,lunar:d.lunar,leap:d.leap,time:d.time,gender:d.gender,place:d.place,lat:d.lat,lon:d.lon,geoSrc:d.geoSrc});saveRes('KOR','saju',sajuOut(d,R[0].r,R[0].a))}
       ev('saju_done',{cal:cal(),time:notime.checked?'unknown':'known',gender,lang:LANG,cat:CAT});show(5);markK('saju')};
@@ -3399,7 +3434,7 @@ const I18N={};
       data(){const pd=parseDate(),t=parseTime()||null,pl=placeSel.value;let sy=pd.y,sm=pd.m,sd=pd.d;
         if(cal()==='lunar')[sy,sm,sd]=KRCAL.solarOf(pd.y,pd.m,leap.checked,pd.d);
         const gk=geoOK(latI.value,lonI.value);return {name:clean(name.value),...pd,lunar:cal()==='lunar',leap:leap.checked,time:t,gender,place:pl,lat:gk?+latI.value:null,lon:gk?+lonI.value:null,geoSrc:gk?(latI.dataset.auto&&lonI.dataset.auto?'city':'manual'):null,...(z=>gk?{...z,lmt:Math.round(+lonI.value*4-z.tz)}:z)(placeTZ(pl,sy,sm,sd,t))}},
-      relabel(){const v=placeSel.value;placeSel.innerHTML=placeOptions(v);validate()},
+      relabel(){const v=placeSel.value;placeSel.innerHTML=placeOptions(v);validate();birthBtn()},
       go,
       fill(b){if(!b)return;name.value=b.name||'';date.value=`${b.y}.${pad(b.m)}.${pad(b.d)}`;root.querySelector(`input[value="${b.lunar?'lunar':'solar'}"]`).checked=true;
         leapWrap.hidden=!b.lunar;root.querySelector('[data-lhint]').hidden=!b.lunar;leap.checked=!!b.leap;
@@ -3978,7 +4013,7 @@ const I18N={};
   const needsGender=id=>['bazi','ny'].includes(id),genderOK=id=>!needsGender(id)||(BIRTH&&(BIRTH.gender==='m'||BIRTH.gender==='f'));
   function birthRows(b,id){const pl=b.place||'',c=pl.startsWith('c:')?placeById(pl.slice(2)):null,g=birthGeo(b),row=(k,v,warn)=>`<div class="ck-row${warn?' warn':''}"><span>${T(k)}</span><b>${esc(v)}</b></div>`;
     return row(ckT().name,b.name||T(ckT().none))+row(ckT().date,`${b.lunar?L.lunar:L.solar} ${b.y}.${pad(b.m)}.${pad(b.d)}${b.lunar&&b.leap?' ('+L.leap+')':''}`)+
-      row(ckT().time,b.time||L.noTime,needsTime(id)&&!b.time)+row(ckT().place,c?c[1]:pl.startsWith('o:')?offLabel(+pl.slice(2)):T(ckT().none))+
+      row(ckT().time,b.time||L.noTime,needsTime(id)&&!b.time)+row(ckT().place,c?placeName(c):pl.startsWith('o:')?offLabel(+pl.slice(2)):T(ckT().none))+
       (needsTime(id)?row(ckT().geo,g?`${(+g.lat).toFixed(2)}, ${(+g.lon).toFixed(2)}`:T(ckT().none)):'')+(b.gender?row(ckT().gender,b.gender==='m'?L.male:L.female):'')}
   function checkCard(id){return `<div class="ck"><h3>${T(ckT().t)}</h3><p class="ck-s">${T(ckT().s)}</p><div class="ck-box">${birthRows(BIRTH,id)}</div>
       ${needsTime(id)&&!BIRTH.time?`<p class="ck-tip">${T(ckT().timeTip)}</p>`:''}
@@ -3987,7 +4022,7 @@ const I18N={};
   /* saved details as one line on the method intro, with an edit button (F9) */
   const needInfo=id=>WF[id]?WF[id].need!=='none':!['yut','son'].includes(id);
   function meLine(b){const pl=b.place||'',c=pl.startsWith('c:')?placeById(pl.slice(2)):null;
-    return [b.name,`${b.lunar?L.lunar:L.solar} ${b.y}.${pad(b.m)}.${pad(b.d)}${b.lunar&&b.leap?' ('+L.leap+')':''}`,b.time||L.noTime,c?c[1]:pl.startsWith('o:')?offLabel(+pl.slice(2)):''].filter(Boolean).join(' · ')}
+    return [b.name,`${b.lunar?L.lunar:L.solar} ${b.y}.${pad(b.m)}.${pad(b.d)}${b.lunar&&b.leap?' ('+L.leap+')':''}`,b.time||L.noTime,c?placeName(c):pl.startsWith('o:')?offLabel(+pl.slice(2)):''].filter(Boolean).join(' · ')}
   function meCard(id){if(!BIRTH)return '';const tip=needsTime(id)&&!BIRTH.time;
     return `<div class="kme${tip?' warn':''}"><div class="kme-t"><span>${L.kf.setBirth}</span><b>${esc(meLine(BIRTH))}</b>${tip?`<small>${T(ckT().timeTip)}</small>`:''}</div><button type="button" class="kme-e" data-kedit>${T(ckT().edit)}</button></div>`}
   /* same check as a sheet for the saju flow */
@@ -4398,7 +4433,7 @@ const I18N={};
   /* ===== My passport and settings (bottom tabs) ===== */
   const pv=$('#pv'),pvBody=$('#pv-body'),sv=$('#sv'),svBody=$('#sv-body');
   function birthText(b){if(!b)return L.kf.setBirthNone;const pl=b.place||'',c=pl.startsWith('c:')?placeById(pl.slice(2)):null;
-    return `${b.lunar?L.lunar+' ':''}${b.y}.${pad(b.m)}.${pad(b.d)} · ${b.time||L.noTime} · ${c?c[1]:pl.startsWith('o:')?offLabel(+pl.slice(2)):'—'}${b.gender?' · '+(b.gender==='m'?L.male:L.female):''}`}
+    return `${b.lunar?L.lunar+' ':''}${b.y}.${pad(b.m)}.${pad(b.d)} · ${b.time||L.noTime}${c?' · '+placeName(c):pl.startsWith('o:')?' · '+offLabel(+pl.slice(2)):''}${b.gender?' · '+(b.gender==='m'?L.male:L.female):''}`}
   /* F5: open reports and the closest locked one; the other locked reports fold away */
   function prpsHTML(){const rs=STAMPS.map(st=>({id:st.id,u:isUnlocked(st.id),p:rpReq(st.id)?rpDone(st.id).length/rpReq(st.id):-1})),op=rs.filter(x=>x.u),lk=rs.filter(x=>!x.u).sort((a,b)=>b.p-a.p),top=[...op,...lk.slice(0,1)],rest=lk.slice(1),card=x=>rpCardHTML(x.id,'data-rpopen');
     return `<div class="prps">${top.map(card).join('')}</div>${rest.length?`<details class="prps-more"><summary>${L.kf.ppReports} +${rest.length}</summary><div class="prps">${rest.map(card).join('')}</div></details>`:''}`}
@@ -4443,7 +4478,7 @@ const I18N={};
     const d=e.target.closest('[data-pdo]');if(d){const [c,id]=d.dataset.pdo.split('|');closeTabs();openMethod(id);cvFrom='pass';setNav('pass');ev('pass_reopen',{country:c,method:id});/* seen today: it is free and the same, so go straight to the result */const o=RES[c]&&RES[c][id];if(WF[id]&&o&&new Date(o.at).toDateString()===new Date().toDateString()){const k=$('#kv-body [data-kstart]');if(k){k.click();kFromPass=K.step==='res'}}}});
   svBody.addEventListener('change',e=>{if(e.target.matches('[data-slangsel]')){applyLang(e.target.value);renderSet();ev('lang',{lang:e.target.value})}});
   svBody.addEventListener('click',e=>{const lg=e.target.closest('[data-slang]');if(lg){applyLang(lg.dataset.slang);renderSet();ev('lang',{lang:lg.dataset.slang});return}
-    if(e.target.closest('[data-sedit]')){closeTabs();openFlow();show(3);return}
+    if(e.target.closest('[data-sedit]')){closeTabs();openBirthEdit();return}
     if(e.target.closest('[data-sclear]')){clearBirth();renderSet();toast(L.kf.setCleared);return}
     if(e.target.closest('[data-sreset]')){askConfirm(L.kf.setResetQ,true).then(ok=>{if(!ok)return;try{['fn-results','fn-birth','fn-stamped','fated-stamps','fated-kr','fated-yut','fn-unlocked-KOR'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()})}});
   function openReport(c){c=c||CV;if(CV!==c){CV=c;cv.hidden=false}CVS='report';renderCountry();cv.scrollTop=0;nav('/c/'+c.toLowerCase()+'/report');ev('report_view',{country:c})}
@@ -4899,7 +4934,7 @@ const I18N={};
       ha=norm(280.46061837+360.98564736629*(ms/864e5+2440587.5-2451545)+lon-ra+180)-180,c=(Math.sin(rad(-0.833))-Math.sin(rad(lat))*Math.sin(dec))/(Math.cos(rad(lat))*Math.cos(dec));
       if(!(Math.abs(c)<=1))return null;ms+=((up?-1:1)*Math.acos(c)*180/Math.PI-ha)/360*864e5}out.push(ms)}return {rise:out[0],set:out[1]}}
   /* panchang place: the city of the device's time zone when it is in the city list; Delhi for India (the list's first Indian city is Kolkata) and as the fallback */
-  const pjPlace=()=>{const id=(defaultPlace().match(/^c:(.+)/)||[])[1],c0=id&&placeById(id),c=c0&&c0[2]!=='Asia/Kolkata'?c0:placeById('del');return {name:c[1],tz:c[2],lon:c[3],lat:c[4]}};
+  const pjPlace=()=>{const id=(defaultPlace().match(/^c:(.+)/)||[])[1],c0=id&&placeById(id),c=c0&&c0[2]!=='Asia/Kolkata'?c0:placeById('del');return {name:placeName(c),tz:c[2],lon:c[3],lat:c[4]}};
   /* civil date, weekday and HH:MM (to the nearest minute) of a UTC instant in an IANA zone; the device clock if the zone is unavailable */
   const atTZ=(ms,tz)=>{ms+=3e4;try{const p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit'}).formatToParts(ms).forEach(x=>p[x.type]=x.value);
     return {y:+p.year,m:+p.month,d:+p.day,wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),hm:`${pad(+p.hour%24)}:${p.minute}`}}catch(e){const t=new Date(ms);return {y:t.getFullYear(),m:t.getMonth()+1,d:t.getDate(),wd:t.getDay(),hm:`${pad(t.getHours())}:${pad(t.getMinutes())}`}}};
@@ -5234,6 +5269,7 @@ const I18N={};
     add:NM('생년월일 넣기','Add birth date','生年月日を入れる','输入出生日期','မွေးနေ့ ထည့်မယ်'),lucky:NM('행운','Lucky','ラッキー','幸运','ကံကောင်း'),doT:NM('해볼 것','Try','やってみる','试试','လုပ်ကြည့်ရန်'),
     more:NM('자세히 보기','See details','くわしく見る','查看详情','အသေးစိတ်'),dayOf:NM('{g}의 날','{g} day','{g}の日','{g}日','{g} နေ့'),asia:NM('오늘의 아시아','Today across Asia','今日のアジア','今日亚洲','ယနေ့ အာရှ'),
     img:NM('이미지로 공유','Share as image','画像でシェア','分享图片','ပုံအဖြစ် မျှဝေမယ်'),hint:NM('이미지를 길게 눌러 저장하거나 공유하세요.','Press and hold the image to save or share it.','画像を長押しして保存・共有してください。','长按图片即可保存或分享。','ပုံကို ဖိထားပြီး သိမ်းပါ သို့မဟုတ် မျှဝေပါ။'),
+    birthSaved:NM('출생 정보를 저장했어요.','Birth details saved.','生年月日を保存しました。','出生信息已保存。','မွေးဖွားမှု အချက်အလက် သိမ်းပြီးပါပြီ။'),
     save:NM('저장하기','Save','保存','保存','သိမ်းမယ်'),close:NM('닫기','Close','閉じる','关闭','ပိတ်မယ်'),sajuOf:NM('사주로 본 {c}운','{c} luck by saju','四柱で見る{c}運','八字看{c}运','ဆာဂျူနဲ့ {c} ကံ'),
     visitT:NM('방문 기록','Visit log','訪問の記録','访问记录','လာရောက်မှု မှတ်တမ်း'),visitS:NM('이번 달 {n}일 들렀어요. 빠진 날이 있어도 괜찮아요.','Days you stopped by this month: {n}. Missing a day is fine.','今月は{n}日立ち寄りました。休んだ日があっても大丈夫です。','本月来过{n}天，漏掉几天也没关系。','ဒီလ {n} ရက် ဝင်ခဲ့တယ်။ ရက်ကျော်သွားလည်း ရပါတယ်။'),
     crossT:NM('같은 생년월일, 다른 나라 방식으로','Same birthday, another country’s way','同じ生年月日を、別の国の方法で','同一生日，换个国家/地区的方法看','မွေးနေ့တူ၊ တခြားနိုင်ငံ နည်းနဲ့'),crossNew:NM('도장 아직 없음','No stamp yet','スタンプ未取得','还没有印章','တံဆိပ် မရသေး'),
@@ -5675,6 +5711,8 @@ const I18N={};
      Going live needs only AUTH_CFG.url/anonKey/on below plus the steps in 로그인-설정-안내.md; the screens stay the same. */
   let AUTHUI=null;/* set by the account block: label and opener for the search shortcut */
   (()=>{
+  /* the build tools write the build date here (tools/bundle.js, preview.js, web-build.js); LEGAL.ver is the date of the terms */
+  const APP_VER='2026-12-22';
   const LEGAL={ver:'2026-12-04',org:'Fortunaut',operator:'[운영자 상호·성명 / Operator name]',addr:'[사업장 주소 / Address]',email:'[문의 이메일 / Contact email]',cpo:'[개인정보 보호책임자 / Privacy officer]'};
   const AKEY='fn-account';
   let ACC=null;try{ACC=JSON.parse(localStorage.getItem(AKEY)||'null')}catch(e){}
@@ -5801,7 +5839,7 @@ const I18N={};
     setAcct:NM('계정','Account','アカウント','账号','အကောင့်'),setView:NM('화면','Display','表示','显示','မျက်နှာပြင်'),fontSize:NM('글자 크기','Text size','文字サイズ','文字大小','စာလုံးအရွယ်'),fs:[NM('보통','Normal','標準','标准','ပုံမှန်'),NM('크게','Large','大','大','ကြီး'),NM('아주 크게','Extra large','特大','特大','အရမ်းကြီး'),NM('작게','Small','小','小','သေး'),NM('아주 작게','Extra small','極小','特小','အရမ်းသေး')],
     skipck:NM('운세 볼 때 내 정보 확인 건너뛰기','Skip the details check before a fortune','占う前の情報確認を省く','看运势前不再确认信息','ဗေဒင်မကြည့်ခင် အချက်အလက် မစစ်တော့ဘူး'),
     motion:NM('움직임 줄이기','Reduce motion','動きを減らす','减少动态效果','လှုပ်ရှားမှု လျှော့မယ်'),
-    theme:NM('다크 모드','Dark mode','ダークモード','深色模式','အမှောင်မုဒ်'),th:{auto:NM('기기 따라','Match device','端末に合わせる','跟随系统','ဖုန်းအတိုင်း'),light:NM('밝게','Light','ライト','浅色','အလင်း'),dark:NM('어둡게','Dark','ダーク','深色','အမှောင်')},setNews:NM('소식 받기','News','お知らせ','消息通知','သတင်း'),mktOn:d=>NM(`광고성 정보 수신 동의 · ${d}`,`Marketing emails on · since ${d}`,`広告メール受信中 · ${d}から`,`已同意接收营销邮件 · ${d}`,`ကြော်ငြာ လက်ခံ · ${d}`),
+    theme:NM('테마','Theme','テーマ','主题','အပြင်အဆင်'),th:{auto:NM('기기 따라','Match device','端末に合わせる','跟随系统','ဖုန်းအတိုင်း'),light:NM('밝게','Light','ライト','浅色','အလင်း'),dark:NM('어둡게','Dark','ダーク','深色','အမှောင်')},setNews:NM('소식 받기','News','お知らせ','消息通知','သတင်း'),mktOn:d=>NM(`광고성 정보 수신 동의 · ${d}`,`Marketing emails on · since ${d}`,`広告メール受信中 · ${d}から`,`已同意接收营销邮件 · ${d}`,`ကြော်ငြာ လက်ခံ · ${d}`),
     mktOff:NM('광고성 정보 수신 안 함','Marketing emails off','広告メールは受け取らない','不接收营销邮件','ကြော်ငြာ မလက်ခံ'),mktNeedLogin:NM('로그인하면 소식 받기를 설정할 수 있어요.','Log in to choose whether to receive news.','ログインするとお知らせを設定できます。','登录后可设置是否接收消息。','လော့ဂ်အင်ဝင်မှ သတ်မှတ်နိုင်ပါတယ်။'),mktRe:d=>NM(`다음 수신 의사 확인: ${d}`,`Next reconfirmation: ${d}`,`次回の受信意思確認：${d}`,`下次确认日期：${d}`,`နောက်တစ်ကြိမ် အတည်ပြု: ${d}`),
     mktDone:NM('설정을 바꿨어요. 처리 결과: 즉시 반영','Updated: applied immediately','変更しました（即時反映）','已更新，立即生效','ပြောင်းပြီးပါပြီ'),
     setMyData:NM('내 데이터','My data','マイデータ','我的数据','ကိုယ့်ဒေတာ'),exp:NM('내 기록 내려받기(JSON)','Download my data (JSON)','データをダウンロード（JSON）','下载我的数据（JSON）','ဒေတာ ဒေါင်းလုဒ်'),expDone:NM('내 기록 파일을 내려받았어요.','Your data file was downloaded.','データをダウンロードしました。','已下载数据文件。','ဒေါင်းလုဒ် ပြီးပါပြီ။'),
@@ -5873,7 +5911,6 @@ const I18N={};
     addBirth:NM('입력하기','Add','入力する','填写','ထည့်မယ်'),
     edit:NM('수정','Edit','編集','编辑','ပြင်မယ်'),
     clearBirthQ:NM('저장된 내 생년월일을 지울까요? 운세 기록은 남아요.','Clear your saved birth details? Your readings stay.','保存した生年月日を消去しますか？占いの記録は残ります。','要清除已保存的出生信息吗？占卜记录会保留。','သိမ်းထားတဲ့ မွေးနေ့ကို ဖျက်မလား? မှတ်တမ်းတွေ ကျန်ပါမယ်။'),
-    localShort:NM('지금 기록은 이 기기에만 저장돼요.','Your records are saved on this device only.','記録はこの端末にだけ保存されています。','记录仅保存在本设备。','မှတ်တမ်းတွေကို ဒီစက်မှာပဲ သိမ်းထားတယ်။'),
     backupNote:NM('휴대폰을 바꿀 때 백업 파일을 새 기기에서 불러오면 기록이 그대로 옮겨져요.','Changing phones? Restore a backup on the new one to bring everything over.','機種変更の際は、新しい端末でバックアップを読み込めば記録を移せます。','换手机时，在新设备导入备份即可迁移记录。','ဖုန်းပြောင်းရင် အရန်ဖိုင်ကို ဖုန်းအသစ်မှာ ပြန်ထည့်ပါ။'),
     backup:NM('백업 만들기','Create a backup','バックアップを作る','创建备份','အရန် လုပ်မယ်'),
     restore:NM('백업 불러오기','Restore a backup','バックアップから復元','从备份恢复','အရန်မှ ပြန်ယူမယ်'),
@@ -5884,6 +5921,9 @@ const I18N={};
     pasteT:NM('백업 내용을 여기에 붙여 넣기','Paste the backup text here','バックアップ内容をここに貼り付け','在此粘贴备份内容','အရန်စာသားကို ဒီမှာ ကပ်ပါ'),
     pasteGo:NM('불러오기','Restore','復元する','恢复','ပြန်ယူမယ်'),
     wipeDev:NM('이 기기 데이터 지우기','Erase data on this device','この端末のデータを消去','清除本设备数据','ဒီစက်ထဲက ဒေတာ ဖျက်မယ်'),
+    wipeGo:NM('모두 지우기','Erase all','すべて消去','全部清除','အားလုံး ဖျက်မယ်'),
+    wipeTip:NM('지우기 전에 백업을 만들어 두는 걸 추천해요.','We suggest making a backup first.','消去する前にバックアップを作ることをおすすめします。','建议先创建备份。','မဖျက်ခင် အရန် လုပ်ထားဖို့ အကြံပြုပါတယ်။'),
+    moreInfo:NM('약관·정보','Terms & info','規約・情報','条款与信息','စည်းကမ်းနဲ့ အချက်အလက်'),
     wipeQ:NM('이 기기에 저장된 운세 기록, 여권 도장, 생년월일, 저장한 사람을 모두 지울까요? 되돌릴 수 없어요.','Erase all readings, passport stamps, birth details and saved people on this device? This can’t be undone.','この端末に保存された占い記録・スタンプ・生年月日・保存した人をすべて消去しますか？元に戻せません。','要清除本设备保存的所有占卜记录、护照印章、出生信息和保存的人吗？此操作无法撤销。','ဒီစက်ထဲက မှတ်တမ်း၊ တံဆိပ်၊ မွေးနေ့၊ သိမ်းထားသူ အားလုံး ဖျက်မလား? ပြန်ယူလို့ မရပါ။'),
     wipeQAcc:NM('로그아웃도 함께 되며, 계정에 저장된 기록은 남아요.','You’ll also be logged out; records in your account stay.','ログアウトもされますが、アカウントの記録は残ります。','同时会退出登录，账号中的记录会保留。','ထွက်ပါမယ်၊ အကောင့်ထဲက မှတ်တမ်းတွေ ကျန်ပါမယ်။'),
     helpT:NM('도움말·정보','Help & about','ヘルプ・情報','帮助与关于','အကူအညီ'),
@@ -6468,7 +6508,7 @@ const I18N={};
   function personScreen(id){const p=id?people().find(x=>x.id===id):null;ST.pid=p?p.id:'';
     show(t(p?PPL.editT:PPL.add),`<div class="kform au-prof">
       <label class="klab" for="au-pn">${L.fName}</label><input id="au-pn" type="text" maxlength="20" autocomplete="off" value="${esc(p&&p.name||'')}"><p class="kerr" id="au-nerr" hidden>${t(PPL.needName)}</p>
-      <label class="klab" for="au-date">${L.kf.fDate} <small>(${L.solar})</small></label><input id="au-date" type="text" inputmode="numeric" maxlength="10" placeholder="0000.00.00" autocomplete="off" value="${p?`${p.y}.${pad(p.m)}.${pad(p.d)}`:''}"><p class="kerr" id="au-derr" hidden>${L.errDate}</p>
+      <label class="klab" for="au-date">${L.kf.fDate}</label><input id="au-date" type="text" inputmode="numeric" maxlength="10" placeholder="0000.00.00" autocomplete="off" value="${p?`${p.y}.${pad(p.m)}.${pad(p.d)}`:''}"><p class="kerr" id="au-derr" hidden>${L.errDate}</p>
       <div class="krow"><label class="klab" for="au-time">${L.kf.fTime}</label><label class="kopt"><input type="checkbox" id="au-notime"${p&&!p.time?' checked':''}><span>${L.noTime}</span></label></div>
       <input id="au-time" type="text" inputmode="numeric" maxlength="5" placeholder="${esc(L.fTimePh)}" autocomplete="off" value="${esc(p&&p.time||'')}"${p&&!p.time?' disabled':''}><p class="kerr" id="au-terr" hidden>${L.errTime}</p>
       <label class="klab" for="au-place">${L.fPlace}</label><select id="au-place" class="kselect">${placeOptions(p&&p.place||(BIRTH&&BIRTH.place)||defaultPlace())}</select>
@@ -6531,7 +6571,7 @@ const I18N={};
     const dk=x.closest('#au-delok');if(dk){busy(dk,()=>deleteAccount($('#au-delwipe').checked));return}
     const g=x.closest('[data-ag]');if(g){authBody.querySelectorAll('[data-ag]').forEach(b=>b.setAttribute('aria-pressed',String(b===g)));return}
     if(x.closest('#au-psave')){savePerson();return}
-    if(x.closest('#au-pdel')){const id=ST.pid,pp=people().find(q=>q.id===id);askConfirm(t(PPL.delQ)+(pp?` (${pp.name})`:''),true).then(ok=>{if(!ok)return;personDel(id);ev('person_deleted');close();toast(t(PPL.deleted))});return}
+    if(x.closest('#au-pdel')){const id=ST.pid,pp=people().find(q=>q.id===id);askConfirm(t(PPL.delQ)+(pp?` (${pp.name})`:''),true,t(PPL.del)).then(ok=>{if(!ok)return;personDel(id);ev('person_deleted');close();toast(t(PPL.deleted))});return}
     if(x.closest('#au-bkcopy')){const ta=$('#au-bk');ta.select();clip(ta.value).then(ok=>toast(ok?t(SH.copied):L.toastCopyFail));return}
     if(x.closest('#au-file')){pickFile();return}
     if(x.closest('#au-pastego')){restoreFrom($('#au-paste').value);return}
@@ -6555,6 +6595,7 @@ const I18N={};
     subC:NM('내가 본 운세를 나라별로 모았어요. 공유할 운세를 눌러 주세요.','Your fortunes, grouped by country. Tap one to share it.','これまでの占いを国別にまとめました。シェアしたい占いをタップしてください。','按国家/地区整理了你看过的运势，点一下即可分享。','ကြည့်ခဲ့တဲ့ ဗေဒင်တွေကို နိုင်ငံအလိုက် စုထားပါတယ်။ မျှဝေချင်တာကို နှိပ်ပါ။'),
     subR:NM('나라마다 운세 2~3개를 모으면 종합 리포트가 열려요. 공유할 리포트를 눌러 주세요.','Each country’s report opens after 2–3 of its fortunes. Tap one to share it.','国ごとに占いを2〜3つ集めると総合レポートが開きます。シェアしたいレポートをタップしてください。','每个国家/地区集齐2～3种占卜即可开启综合报告，点一下即可分享。','နိုင်ငံတစ်ခုစီမှာ ဗေဒင် ၂–၃ ခု စုရင် အစီရင်ခံစာ ပွင့်ပါတယ်။'),
     empty:NM('아직 본 운세가 없어요. 아시아 지도에서 운세를 먼저 봐 주세요.','No fortunes yet. Try one from the Asia map first.','まだ占いがありません。まずアジア地図から占ってみましょう。','还没有看过运势，先从亚洲地图开始吧。','ဗေဒင် မကြည့်ရသေးပါ။ အာရှ မြေပုံကနေ စကြည့်ပါ။'),
+    goMap:NM('지도에서 운세 보기','Find a fortune on the map','地図から占いを選ぶ','去地图看运势','မြေပုံမှာ ဗေဒင် ရွေးမယ်'),
     cnt:NM(n=>`${n}개`,n=>`${n}`,n=>`${n}件`,n=>`${n}种`,n=>`${n} ခု`),
     lock:NM((n,r)=>`운세 ${r-n}개를 더 보면 열려요`,(n,r)=>`Opens after ${r-n} more`,(n,r)=>`あと${r-n}つで開きます`,(n,r)=>`再看${r-n}种即可开启`,(n,r)=>`နောက်ထပ် ${r-n} ခု ကြည့်ရင် ပွင့်မယ်`),
     ins:NM('인스타그램','Instagram','Instagram','Instagram','Instagram'),fb:NM('페이스북','Facebook','Facebook','Facebook','Facebook'),
@@ -6593,10 +6634,11 @@ const I18N={};
     toast(await clip(full)?t(SH.copied):L.toastCopyFail)}
   function openShare(kind){const body=kind==='r'?shItemsR():shItemsC(),w=document.createElement('div');w.className='fn-cf shs-w';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
     w.innerHTML=`<div class="fn-cf-box shs"><div class="shs-h"><h3>${t(kind==='r'?SH.btnR:SH.btnC)}</h3><button type="button" class="shs-x" data-shx aria-label="${esc(L.close||'Close')}">×</button></div>
-      <p class="ck-s">${t(kind==='r'?SH.subR:SH.subC)}</p><div class="shs-list">${body||`<p class="shs-empty">${t(SH.empty)}</p>`}</div></div>`;
+      <p class="ck-s">${t(kind==='r'?SH.subR:SH.subC)}</p><div class="shs-list">${body||`<p class="shs-empty">${t(SH.empty)}</p><button type="button" class="cta shs-go" data-shmap>${t(SH.goMap)}</button>`}</div></div>`;
     document.body.appendChild(w);ev('share_sheet',{kind});
     const close=()=>{w.remove();document.removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc_);
     w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-shx]')){close();return}
+      if(e.target.closest('[data-shmap]')){close();document.querySelector('.nav [data-nav="map"]').click();return}
       const tb=e.target.closest('[data-sht]');if(tb){const it=tb.closest('li').querySelector('.shs-i');shareTo(tb.dataset.sht,shText(it),kind);return}
       const it=e.target.closest('button.shs-i');if(!it)return;const li=it.closest('li'),open=li.querySelector('.shs-row');
       w.querySelectorAll('.shs-row').forEach(r=>{r.remove()});w.querySelectorAll('.shs-i[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));
@@ -6604,7 +6646,7 @@ const I18N={};
   /* 2026-12-08 (owner): "Share" opens two choices: send the site link, or invite a friend (bonus reading when they sign in and do a fortune) */
   let SHX_=null;const SHX=new Proxy({},{get:(_,k)=>(SHX_||(SHX_={
     sec:NM('공유 · 초대','Share & invite','シェア・招待','分享 · 邀请','မျှဝေ · ဖိတ်ခေါ်'),
-    sub:NM('링크 · 친구 초대하기','Link · invite a friend','リンク・友だちを招待','链接 · 邀请朋友','လင့်ခ် · သူငယ်ချင်း ဖိတ်မယ်'),
+    sub:NM('링크 · 친구 초대 · 운세 · 리포트','Link, invite, fortunes, reports','リンク・招待・占い・レポート','链接 · 邀请 · 运势 · 报告','လင့်ခ်၊ ဖိတ်ခေါ်မှု၊ ဗေဒင်၊ အစီရင်ခံစာ'),
     link:NM('링크 공유하기','Share the link','リンクをシェア','分享链接','လင့်ခ် မျှဝေမယ်'),
     linkS:NM('Fortunaut 주소를 보내요','Send the Fortunaut address','Fortunautのアドレスを送ります','发送Fortunaut网址','Fortunaut လိပ်စာ ပို့မယ်'),
     inv:NM('친구 초대하기','Invite a friend','友だちを招待','邀请朋友','သူငယ်ချင်း ဖိတ်မယ်'),
@@ -6627,16 +6669,19 @@ const I18N={};
   function openShareHub(){const w=document.createElement('div');w.className='fn-cf shs-w';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
     w.innerHTML=`<div class="fn-cf-box shs"><div class="shs-h"><h3>${t(AT.shareT)}</h3><button type="button" class="shs-x" data-shx aria-label="${esc(L.close||'Close')}">×</button></div>
       <div class="shub"><button type="button" class="shub-b" data-hub="link"><i>${ICO.link}</i><span><b>${t(SHX.link)}</b><small>${t(SHX.linkS)}</small></span></button>
-      <button type="button" class="shub-b" data-hub="inv"><i>${ICO.invite}</i><span><b>${t(SHX.inv)}</b><small>${t(SHX.invS)}</small></span></button></div></div>`;
+      <button type="button" class="shub-b" data-hub="inv"><i>${ICO.invite}</i><span><b>${t(SHX.inv)}</b><small>${t(SHX.invS)}</small></span></button>
+      <button type="button" class="shub-b" data-hub="c"><i>${ICO.pin}</i><span><b>${t(SH.btnC)}</b></span></button>
+      <button type="button" class="shub-b" data-hub="r"><i>${ICO.doc}</i><span><b>${t(SH.btnR)}</b></span></button></div></div>`;
     document.body.appendChild(w);ev('share_hub');const close=()=>{w.remove();document.removeEventListener('keydown',k)},k=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',k);
-    w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-shx]')){close();return}const b=e.target.closest('[data-hub]');if(!b)return;close();b.dataset.hub==='inv'?inviteFriend():shareLink()})}
+    w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-shx]')){close();return}const b=e.target.closest('[data-hub]');if(!b)return;close();const h=b.dataset.hub;h==='c'||h==='r'?openShare(h):h==='inv'?inviteFriend():shareLink()})}
   /* Text size scales only the text: every px font size in the page's style sheets is multiplied, the layout keeps its width */
   const FSK=[1,1.1,1.22,.92,.85],FS0=new WeakMap();
+  const fsz=(v,k)=>Math.max(v*k,Math.min(v,11)).toFixed(2); /* shrinking never goes below 11px */
   function scaleFonts(k){const one=r=>{const st=r.style;let o=FS0.get(r);
       if(!o){o={fs:st.getPropertyValue('font-size'),fsP:st.getPropertyPriority('font-size'),f:st.getPropertyValue('font'),fP:st.getPropertyPriority('font')};FS0.set(r,o)}
       const m=/^([\d.]+)px$/.exec(o.fs.trim());
-      if(m)st.setProperty('font-size',k===1?o.fs:(+m[1]*k).toFixed(2)+'px',o.fsP);
-      else if(!o.fs&&o.f){const nf=k===1?o.f:o.f.replace(/(^|\s)([\d.]+)px(?=\s*\/|\s)/,(x,a,v)=>a+(+v*k).toFixed(2)+'px');if(nf!==o.f||k===1)st.setProperty('font',nf,o.fP)}};
+      if(m)st.setProperty('font-size',k===1?o.fs:fsz(+m[1],k)+'px',o.fsP);
+      else if(!o.fs&&o.f){const nf=k===1?o.f:o.f.replace(/(^|\s)([\d.]+)px(?=\s*\/|\s)/,(x,a,v)=>a+fsz(+v,k)+'px');if(nf!==o.f||k===1)st.setProperty('font',nf,o.fP)}};
     const walk=rules=>{for(const r of rules){if(r.style)one(r);if(r.cssRules)walk(r.cssRules)}};
     for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}if(rs)walk(rs)}
     document.documentElement.style.fontSize=k===1?'':(16*k)+'px'}
@@ -6653,33 +6698,41 @@ const I18N={};
      Share buttons moved to the passport; "add to home screen" moved to the menu. */
   const chev='<i class="my-chev" aria-hidden="true">›</i>',row=(attr,label,sub,cls)=>`<button type="button" class="my-row${cls?' '+cls:''}" ${attr}><span class="my-rt"><b>${label}</b>${sub?`<small>${sub}</small>`:''}</span>${chev}</button>`;
   const langOpts=()=>['ko','en','ja','zh','my',...Object.keys(XLANG)].map(c=>`<option value="${c}"${c===LANG?' selected':''}>${({ko:'한국어',en:'English',ja:'日本語',zh:'中文',my:'မြန်မာ'})[c]||XLANG[c].name}${I18N[c]&&I18N[c].partial?' · '+esc(L.partialT||'partial'):''}</option>`).join('');
+  /* how many free readings are left today; hidden when the limit is off */
+  function myFree(){try{if(localStorage.getItem('fn-nolimit'))return ''}catch(e){}return `<p class="my-free"><span>${esc(T(BM.t))}</span><b>${esc(fill(T(BM.left),crFree()))}${CR.bonus?` · ${esc(fill(T(BM.bonus),CR.bonus))}`:''}</b></p>`}
+  /* one letter in five sizes says "text size" in any language and always fits */
+  const FSG={ko:'가',ja:'あ',zh:'文',my:'က',th:'ก',ru:'А'},FSPX={4:12,3:15,0:18,1:22,2:26};
   renderSet=function(){const a=ACC,b=BIRTH,ps=people();
     const prof=`<section class="my-prof"><div class="my-id"><span class="au-av">${a&&(a.nick||a.email)?esc(initial(a.nick||a.email)):USER_SVG}</span><div class="my-who"><b>${a?esc(a.nick||t(AT.member)):t(AT.guestName)}</b><small>${a?`${esc(provName(a.prov))} · ${t(AT.loggedIn)}${a.mode==='demo'?' · '+t(AT.soonTag):''}`:t(AT.guestSub)}</small></div>
         <button type="button" class="my-btn${a?'':' pri'}" data-sau="${a?'acct':'login'}">${t(a?AT.manage:AT.login)}</button></div>
-      ${a?'':`<p class="my-nudge">${t(AT.nudge)}</p>`}
+      ${myFree()}
       <div class="my-birth"><div><small>${L.kf.setBirth}</small><p>${b?esc(birthText(b)):t(AT.noBirth)}</p></div><button type="button" class="my-mini${b?'':' pri'}" data-sedit>${t(b?AT.edit:AT.addBirth)}</button></div>
       ${b?`<button type="button" class="my-clear" data-sclear2>${L.kf.setClear}</button>`:''}</section>`;
     const ppl=`<p class="cv-sec">${t(PPL.title)}${ps.length?` <small>${ps.length}</small>`:''}</p><div class="my-group">${ps.map(p=>row(`data-pedit="${p.id}"`,esc(p.name),`${p.y}.${pad(p.m)}.${pad(p.d)}${p.time?' · '+esc(p.time):''}${p.gender?' · '+(p.gender==='m'?L.male:L.female):''}`)).join('')}
       <button type="button" class="my-row my-add" data-padd><span class="my-rt"><b>＋ ${t(PPL.add)}</b>${ps.length?'':`<small>${t(PPL.none)}</small>`}</span></button></div>`;
     const disp=`<p class="cv-sec">${t(AT.setView)}</p><div class="my-group">
       <label class="my-row my-static"><span class="my-rt"><b>${L.kf.setLang}</b></span><select class="my-sel" data-slangsel aria-label="${esc(L.kf.setLang)}">${langOpts()}</select></label>
-      <div class="my-row my-static my-col"><span class="my-rt"><b>${t(AT.fontSize)}</b></span><div class="slang fs5" role="group" aria-label="${esc(t(AT.fontSize))}">${[4,3,0,1,2].map(i=>`<button type="button" data-sfs="${i}" aria-pressed="${PREF.fs===i}">${t(AT.fs[i])}</button>`).join('')}</div></div>
+      <div class="my-row my-static my-col"><span class="my-rt"><b>${t(AT.fontSize)} <small class="my-cur">${t(AT.fs[PREF.fs||0])}</small></b></span><div class="slang fs5" role="group" aria-label="${esc(t(AT.fontSize))}">${[4,3,0,1,2].map(i=>`<button type="button" data-sfs="${i}" aria-pressed="${(PREF.fs||0)===i}" aria-label="${esc(t(AT.fs[i]))}" style="font-size:${FSPX[i]}px">${FSG[LANG]||'A'}</button>`).join('')}</div></div>
       <label class="my-row my-static"><span class="my-rt"><b>${t(AT.motion)}</b></span><input type="checkbox" class="my-sw" role="switch" data-smotion${PREF.motion?' checked':''}></label>
-      <div class="my-row my-static my-col"><span class="my-rt"><b>${t(AT.theme)}</b></span><div class="slang" role="group" aria-label="${esc(t(AT.theme))}">${['auto','light','dark'].map(k=>`<button type="button" data-sth="${k}" aria-pressed="${(PREF.th||'auto')===k}">${t(AT.th[k])}</button>`).join('')}</div></div></div>`;
+      <div class="my-row my-static my-col"><span class="my-rt"><b>${t(AT.theme)}</b></span><div class="slang th3" role="group" aria-label="${esc(t(AT.theme))}">${['auto','light','dark'].map(k=>`<button type="button" data-sth="${k}" aria-pressed="${(PREF.th||'auto')===k}">${t(AT.th[k])}</button>`).join('')}</div></div></div>`;
     const data=`<p class="cv-sec">${t(AT.setMyData)}</p><div class="my-group">
-      <p class="my-note">${t(a&&a.mode==='live'?AT.syncOn:AT.localShort)} ${t(AT.backupNote)}</p>
+      <p class="my-note">${a&&a.mode==='live'?t(AT.syncOn)+' ':''}${t(AT.backupNote)}</p>
       ${row('data-sexp',t(AT.backup))}${row('data-simp',t(AT.restore))}
       <button type="button" class="my-row my-danger" data-swipe><span class="my-rt"><b>${t(AT.wipeDev)}</b></span></button></div>`;
     const help=`<p class="cv-sec">${t(AT.helpT)}</p><div class="my-group">
       ${row('data-sfaq',t(AT.faq))}
       ${LEGAL.email.startsWith('[')?'':`<a class="my-row" href="mailto:${esc(LEGAL.email)}"><span class="my-rt"><b>${t(AT.contact)}</b><small>${esc(LEGAL.email)}</small></span>${chev}</a>`}
-      ${row('data-sdoc="policy"',`<span class="my-strong">${t(AT.policy)}</span>`)}${row('data-sdoc="terms"',t(AT.terms))}${row('data-sdoc="oss"',t(AT.oss))}
-      <div class="my-row my-static"><span class="my-rt"><b>${t(AT.ver)}</b></span><span class="my-val">${LEGAL.ver}</span></div></div>`;
-    const share=`<p class="cv-sec">${t(SHX.sec)}</p><div class="my-group">${row('data-sshare',`<span class="my-strong">${t(AT.shareT)}</span>`,t(SHX.sub))}${row('data-shopen="c"',t(SH.btnC))}${row('data-shopen="r"',t(SH.btnR))}</div>`;
-    svBody.innerHTML=prof+share+ppl+disp+data+help};
+      ${row('data-sdoc="policy"',`<span class="my-strong">${t(AT.policy)}</span>`)}
+      <details class="my-fold"${FOLD?' open':''}><summary class="my-row"><span class="my-rt"><b>${t(AT.moreInfo)}</b></span>${chev}</summary>${row('data-sdoc="terms"',t(AT.terms))}${row('data-sdoc="oss"',t(AT.oss))}
+      <div class="my-row my-static"><span class="my-rt"><b>${t(AT.ver)}</b></span><span class="my-val">${APP_VER}</span></div></details></div>`;
+    const share=`<p class="cv-sec">${t(SHX.sec)}</p><div class="my-group">${row('data-sshare',`<span class="my-strong">${t(AT.shareT)}</span>`,t(SHX.sub))}</div>`;
+    /* most used first: display settings before sharing and saved people */
+    svBody.innerHTML=prof+disp+share+ppl+data+help};
+  /* the folded rows stay open when a document opened from them is closed */
+  let FOLD=false;svBody.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('my-fold'))FOLD=e.target.open},true);
   svBody.addEventListener('click',e=>{const x=e.target;
     const a=x.closest('[data-sau]');if(a){a.dataset.sau==='acct'?accountScreen():(ev('my_login'),openLogin());return}
-    if(x.closest('[data-sclear2]')){askConfirm(t(AT.clearBirthQ),true).then(ok=>{if(!ok)return;clearBirth();renderSet();toast(L.kf.setCleared)});return}
+    if(x.closest('[data-sclear2]')){askConfirm(t(AT.clearBirthQ),true,L.kf.setClear).then(ok=>{if(!ok)return;clearBirth();renderSet();toast(L.kf.setCleared)});return}
     if(x.closest('[data-padd]')){if(people().length>=PPL_MAX){toast(t(PPL.max));return}personScreen('');return}
     const pe=x.closest('[data-pedit]');if(pe){personScreen(pe.dataset.pedit);return}
     const f=x.closest('[data-sfs]');if(f){PREF.fs=+f.dataset.sfs;savePref();renderSet();return}
@@ -6689,7 +6742,7 @@ const I18N={};
       if(HOSTED&&!IS_APP){const url=URL.createObjectURL(new Blob([json],{type:'application/json'})),el=document.createElement('a');el.href=url;el.download=name;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);ev('data_export');toast(t(AT.expDone));return}
       ev('data_export',{via:'copy'});backupScreen();return}
     if(x.closest('[data-simp]')){restoreScreen();return}
-    if(x.closest('[data-swipe]')){askConfirm(t(AT.wipeQ)+(ACC?' '+t(AT.wipeQAcc):''),true).then(ok=>{if(!ok)return;ACC?signOut(true):wipeDevice()});return}
+    if(x.closest('[data-swipe]')){askConfirm(t(AT.wipeQ)+(ACC?' '+t(AT.wipeQAcc):'')+' '+t(AT.wipeTip),true,t(AT.wipeGo)).then(ok=>{if(!ok)return;ACC?signOut(true):wipeDevice()});return}
     if(x.closest('[data-sfaq]')){ev('faq_open');faqScreen();return}
     const so=x.closest('[data-shopen]');if(so){openShare(so.dataset.shopen);return}
     if(x.closest('[data-sshare]')){openShareHub();return}

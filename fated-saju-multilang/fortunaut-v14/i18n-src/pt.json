@@ -1639,5 +1639,12 @@
  "Country by country, starting with {k} · {d}": "País por país, começando por {k} · {d}",
  "Next stamp: {c} · {n} to go": "Próximo carimbo: {c} · faltam {n}",
  "{n} open": "{n} abertos",
- "No fortunes yet. Try one from the Asia map first.": "Nenhuma leitura ainda. Experimente uma no mapa da Ásia primeiro."
+ "No fortunes yet. Try one from the Asia map first.": "Nenhuma leitura ainda. Experimente uma no mapa da Ásia primeiro.",
+ "Birth details saved.": "Dados de nascimento salvos.",
+ "Erase all": "Apagar tudo",
+ "We suggest making a backup first.": "Recomendamos criar um backup antes.",
+ "Terms & info": "Termos e informações",
+ "Theme": "Tema",
+ "Link, invite, fortunes, reports": "Link, convite, leituras, relatórios",
+ "Find a fortune on the map": "Escolher uma leitura no mapa"
 }

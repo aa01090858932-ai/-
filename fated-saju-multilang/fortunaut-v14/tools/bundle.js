@@ -4,6 +4,8 @@
 const fs = require('fs'), path = require('path');
 const [,, dir, out] = process.argv;
 let html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+/* the version shown in the MY tab is the build date (Korean time) */
+html = html.replace(/const APP_VER='[^']*'/, `const APP_VER='${new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10)}'`);
 let n = 0;
 html = html.replace(/<script src="(i18n\/[a-z-]+\.js)"><\/script>/g, (m, rel) => {
   const js = fs.readFileSync(path.join(dir, rel), 'utf8');

@@ -1639,5 +1639,12 @@
  "Country by country, starting with {k} · {d}": "ทีละประเทศ เริ่มจาก{k} · {d}",
  "Next stamp: {c} · {n} to go": "แสตมป์ถัดไป: {c} · อีก {n}",
  "{n} open": "เปิดแล้ว {n}",
- "No fortunes yet. Try one from the Asia map first.": "ยังไม่มีผลดวง ลองดูดวงจากแผนที่เอเชียก่อนนะ"
+ "No fortunes yet. Try one from the Asia map first.": "ยังไม่มีผลดวง ลองดูดวงจากแผนที่เอเชียก่อนนะ",
+ "Birth details saved.": "บันทึกข้อมูลวันเกิดแล้ว",
+ "Erase all": "ลบทั้งหมด",
+ "We suggest making a backup first.": "แนะนำให้สร้างข้อมูลสำรองก่อน",
+ "Terms & info": "ข้อกำหนดและข้อมูล",
+ "Theme": "ธีม",
+ "Link, invite, fortunes, reports": "ลิงก์ คำเชิญ ดวง รายงาน",
+ "Find a fortune on the map": "เลือกดูดวงจากแผนที่"
 }
