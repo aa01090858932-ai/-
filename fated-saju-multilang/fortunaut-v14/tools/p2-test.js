@@ -41,9 +41,9 @@ const path = require('path'), fs = require('fs');
     await E(`document.getElementById('cv-back').click();1`); await b.wait(300);
     // passport
     await E(`document.querySelector('.nav [data-nav="pass"]').click();1`); await b.wait(700);
-    const pp = await E(`(()=>{const p=document.getElementById('pv-body');return {n:p.querySelectorAll('.pst-n').length,top:p.querySelectorAll(':scope>.prps [data-rpopen]').length,more:!!p.querySelector('.prps-more'),h:p.scrollHeight}})()`);
+    const pp = await E(`(()=>{const p=document.getElementById('pv-body');return {n:p.querySelectorAll('.pst-n').length,rp:p.querySelectorAll('.prp-all [data-rpopen]').length,loose:p.querySelectorAll('[data-rpopen]').length-p.querySelectorAll('.prp-all [data-rpopen]').length,folded:!!p.querySelector('.prp-all')&&!p.querySelector('.prp-all').open,h:p.scrollHeight}})()`);
     ok('F6 passport shows per-country progress', pp.n >= 9, JSON.stringify(pp));
-    ok('F5 passport shows at most open + 1 locked report', pp.top <= 2 && pp.more, JSON.stringify(pp));
+    ok('F5 passport keeps all 10 reports in one folded section', pp.rp === 10 && pp.loose === 0 && pp.folded, JSON.stringify(pp));
     await shot('3-passport');
     await E(`document.querySelector('#pv [data-tclose]').click();1`); await b.wait(300);
     // map
@@ -58,9 +58,10 @@ const path = require('path'), fs = require('fs');
     ok('F13 select switches language', await E(`document.documentElement.lang.startsWith('en')`));
     console.log('     settings height', await E(`document.getElementById('sv-body').scrollHeight`));
     await shot('4-settings');
-    // share sheet buttons
-    await E(`document.querySelector('#sv [data-tclose]').click();document.querySelector('.nav [data-nav="pass"]').click();1`); await b.wait(600);
-    await E(`(()=>{const s=document.querySelector('#pv-body [data-shopen="c"]');if(s)s.click()})();1`); await b.wait(500);
+    // share sheet buttons: MY tab → Share → country fortunes
+    await E(`document.querySelector('#sv-body [data-sshare]').click();1`); await b.wait(400);
+    ok('F7 one share sheet: link, invite, country fortunes, reports', await E(`[...document.querySelectorAll('.shs-w [data-hub]')].map(x=>x.dataset.hub).join()`) === 'link,inv,c,r');
+    await E(`(()=>{const s=document.querySelector('.shs-w [data-hub="c"]');if(s)s.click()})();1`); await b.wait(500);
     await E(`(()=>{const i=document.querySelector('.shs-w button.shs-i');if(i)i.click()})();1`); await b.wait(300);
     const sh = await E(`[...document.querySelectorAll('.shs-row [data-sht]')].map(x=>x.dataset.sht)`);
     ok('F7 share row has no copy-only duplicates here', sh.length > 0 && !sh.includes('ins') && !sh.includes('kakao') && !sh.includes('fb'), JSON.stringify(sh));

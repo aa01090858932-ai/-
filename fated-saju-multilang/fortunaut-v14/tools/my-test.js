@@ -19,13 +19,13 @@ const path = require('path'), fs = require('fs');
     await fresh();
     // 1. MY tab as guest
     await C('.nav [data-nav="set"]'); await b.wait(600);
-    const my = await E(`(()=>{const s=document.getElementById('sv-body');return {tab:document.querySelector('.nav [data-nav="set"] span').textContent,guest:!!s.querySelector('.my-prof [data-sau="login"]'),birth:(s.querySelector('.my-birth p')||{}).textContent||'',secs:[...s.querySelectorAll('.cv-sec')].map(x=>x.textContent.trim()),exp:!!s.querySelector('[data-sexp]'),imp:!!s.querySelector('[data-simp]'),wipe:!!s.querySelector('[data-swipe]'),share:!!s.querySelector('[data-shopen]'),faq:!!s.querySelector('[data-sfaq]'),lang:!!s.querySelector('[data-slangsel]')}})()`);
+    const my = await E(`(()=>{const s=document.getElementById('sv-body');return {tab:document.querySelector('.nav [data-nav="set"] span').textContent,guest:!!s.querySelector('.my-prof [data-sau="login"]'),birth:(s.querySelector('.my-birth p')||{}).textContent||'',secs:[...s.querySelectorAll('.cv-sec')].map(x=>x.textContent.trim()),exp:!!s.querySelector('[data-sexp]'),imp:!!s.querySelector('[data-simp]'),wipe:!!s.querySelector('[data-swipe]'),share:s.querySelectorAll('[data-sshare],[data-shopen]').length,faq:!!s.querySelector('[data-sfaq]'),lang:!!s.querySelector('[data-slangsel]')}})()`);
     ok('MY tab label renamed', lang !== 'ko' || my.tab === '마이', my.tab);
     ok('profile card: guest with login button', my.guest);
     ok('birth details shown in the card', /1995/.test(my.birth), my.birth);
-    ok('sections: people, display, data, help (5 headers incl. people)', my.secs.length === 4, JSON.stringify(my.secs));
+    ok('5 sections: display, share, people, data, help', my.secs.length === 5, JSON.stringify(my.secs));
     ok('backup + restore + wipe on every build', my.exp && my.imp && my.wipe);
-    ok('share buttons moved out of MY', !my.share);
+    ok('one share row in MY', my.share === 1, String(my.share));
     ok('FAQ and language present', my.faq && my.lang);
     await shot('1-my-guest');
     // 2. login screen
@@ -119,11 +119,11 @@ const path = require('path'), fs = require('fs');
     // 9. device wipe
     await C('.nav [data-nav="set"]'); await b.wait(400); await C('#sv-body [data-swipe]'); await b.wait(200); await C('.fn-cf [data-cf="1"]'); await b.wait(1800);
     const left = await E(`Object.keys(localStorage).filter(k=>/^(fn-|fated-)/.test(k)).sort()`);
-    ok('wipe removes records (today\'s visit may be re-added on load)', !left.includes('fn-birth') && !left.includes('fn-people') && !left.includes('fn-results') && left.every(k => ['fn-prefs', 'fated-lang', 'fn-intro', 'fn-legal-seen', 'fn-visits', 'fn-stamped'].includes(k)), JSON.stringify(left));
+    ok('wipe removes records (today\'s visit may be re-added on load)', !left.includes('fn-birth') && !left.includes('fn-people') && !left.includes('fn-results') && left.every(k => ['fn-prefs', 'fated-lang', 'fn-intro', 'fn-legal-seen', 'fn-visits', 'fn-stamped', 'fn-nolimit' /* set again by tools/cdp.js on every load */].includes(k)) && await E(`(localStorage.getItem('fn-stamped')||'{}')==='{}'&&JSON.parse(localStorage.getItem('fn-visits')||'[]').length<=1`), JSON.stringify(left));
     // 10. menu
     await fresh(); await C('#menu-btn'); await b.wait(300);
     const mm = await E(`(()=>{const m=document.getElementById('main-menu');return {items:[...m.querySelectorAll('[data-mm]')].filter(x=>x.offsetParent).map(x=>x.dataset.mm),acct:m.querySelector('.mm-acct-t b').textContent}})()`);
-    ok('menu: account, saju, countries, glossary, help, terms, policy', JSON.stringify(mm.items) === '["acct","fortune","country","gloss","help","terms","policy"]', JSON.stringify(mm.items));
+    ok('menu: account, saju, countries, help, terms, policy (glossary lives in search)', JSON.stringify(mm.items) === '["acct","fortune","country","help","terms","policy"]', JSON.stringify(mm.items));
     await shot('11-menu');
     await C('[data-mm="help"]'); await b.wait(300);
     ok('help opens FAQ (6 questions)', await E(`document.querySelectorAll('#auth-body .au-faq details').length`) === 6);
@@ -131,10 +131,10 @@ const path = require('path'), fs = require('fs');
     await C('#menu-btn'); await b.wait(200); await C('[data-mm="acct"]'); await b.wait(300);
     ok('menu account line (guest) opens login', !!(await E(`document.querySelector('#auth-body [data-prov]')`)));
     await E(`document.getElementById('auth-back').click();1`); await b.wait(200);
-    // 11. passport: share + nudge
+    // 11. passport: login nudge (sharing lives in the MY tab)
     await E(`localStorage.setItem('fn-results',JSON.stringify({KOR:{saju:{at:Date.now(),s:{love:70},kw:['l0'],ln:null}}}));1`); await b.goto(url, 1800);
     await C('.nav [data-nav="pass"]'); await b.wait(500);
-    ok('passport has share buttons and a login suggestion', await E(`!!document.querySelector('#pv-body [data-shopen="c"]')&&!!document.querySelector('#pv-body [data-plogin]')`));
+    ok('passport has a login suggestion and no share buttons', await E(`!!document.querySelector('#pv-body [data-plogin]')&&!document.querySelector('#pv-body [data-shopen],#pv-body [data-sshare]')`));
     await shot('12-passport');
     const errs = b.logs.filter(l => /EXCEPTION|Error/.test(l));
     ok('no page errors', errs.length === 0, JSON.stringify(errs.slice(0, 3)));
