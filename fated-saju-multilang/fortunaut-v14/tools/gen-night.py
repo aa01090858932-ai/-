@@ -202,6 +202,7 @@ EXTRA = '''
 :root.fn-night .pstamp:not(.done) img{background:#cfc4ab;box-shadow:0 0 0 2px #cfc4ab;filter:grayscale(1) brightness(var(--k,1)) opacity(.55)}
 :root.fn-night .pnext{background:#312c20;border-color:#5b513c;color:#f0e2c4}
 :root.fn-night .pnext i,:root.fn-night .rp-go{color:#e7a49e}
+:root.fn-night .ln-n{color:#b9b4a8}
 :root.fn-night .crd-more summary{color:#d9c28f}
 :root.fn-night .prps.prp-drop .rpcard:not(.off){background:#312c20}
 :root.fn-night .xhome .xc::after{color:#ddb7b5}

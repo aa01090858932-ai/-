@@ -1392,6 +1392,10 @@ body.lg-on #cv .cv-body::after{content:"";display:block;height:80px}
 .pstamp:not(.done) img{filter:grayscale(1) sepia(.2) brightness(var(--k,1)) opacity(calc(.36*var(--o,1)))}.pstamp:not(.done) .pst-f{border-radius:50%;outline:1.5px dashed #cdb98f;outline-offset:-1px}
 .pstamp.go .pst-n{color:#a0322a;font-weight:800}
 .pnext{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:14px 0 0;padding:11px 14px;border:1px solid var(--rule,#e3d6b8);border-radius:8px;background:#f1e2c2;color:#5a1d1d;font:700 14px/1.4 var(--font);cursor:pointer}.pnext i{font-style:normal;font-size:20px;color:#a0322a}.pnext:focus-visible{outline:2px solid #a0322a;outline-offset:2px}
+.tab-h:focus,.tab-h:focus-visible{outline:none!important}#pv .kv-head,#sv .kv-head,#mapv .mapv-head{padding-left:16px;padding-right:16px}
+html:lang(ko) .nudge-bar span{word-break:keep-all}
+@media (max-width:360px){html:not(:lang(ko)):not(:lang(ja)):not(:lang(zh)) .nudge-bar{flex-wrap:wrap}html:not(:lang(ko)):not(:lang(ja)):not(:lang(zh)) .nudge-bar span{flex:1 0 calc(100% - 50px)}html:not(:lang(ko)):not(:lang(ja)):not(:lang(zh)) .nudge-bar .lgbar-v{order:3;margin-left:auto;margin-right:6px}}
+.ln-n{margin-left:3px;font-size:12px;font-weight:500;color:#6f6656}
 .crd-more summary{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#7a5a2a;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:3px}.crd-more summary::-webkit-details-marker{display:none}.crd-more[open] summary{display:none}
 .prps.prp-drop .rpcard:not(.off){background:#f1e2c2}.prps.prp-drop .rpcard.off{padding-top:9px;padding-bottom:9px}.prps.prp-drop .rpcard.off .kcard-t b{font-size:14.5px}
 .rp-lk{font-style:normal;margin-right:3px;vertical-align:-1px;opacity:.75}.rp-go{font-size:20px;font-weight:400;color:#a0322a}
@@ -2442,6 +2446,8 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .pnext{border:1px solid var(--rule,#504938);background:#312c20;color:#e2c2c2}
 :root.fn-night .pnext i{color:#daa9a6}
 :root.fn-night .pnext:focus-visible{outline:2px solid #ba746f}
+:root.fn-night .tab-h:focus,:root.fn-night .tab-h:focus-visible{outline:none!important}
+:root.fn-night .ln-n{color:#c6c2bb}
 :root.fn-night .crd-more summary{color:#dbccb6}
 :root.fn-night .prps.prp-drop .rpcard:not(.off){background:#312c20}
 :root.fn-night .rp-go{color:#daa9a6}
@@ -2621,6 +2627,7 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .pstamp:not(.done) img{background:#cfc4ab;box-shadow:0 0 0 2px #cfc4ab;filter:grayscale(1) brightness(var(--k,1)) opacity(.55)}
 :root.fn-night .pnext{background:#312c20;border-color:#5b513c;color:#f0e2c4}
 :root.fn-night .pnext i,:root.fn-night .rp-go{color:#e7a49e}
+:root.fn-night .ln-n{color:#b9b4a8}
 :root.fn-night .crd-more summary{color:#d9c28f}
 :root.fn-night .prps.prp-drop .rpcard:not(.off){background:#312c20}
 :root.fn-night .xhome .xc::after{color:#ddb7b5}
@@ -2817,8 +2824,8 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 
   <div class="mapv" id="mapv" hidden role="dialog" aria-modal="true" aria-labelledby="mapv-t">
     <div class="mapv-head">
-      <button type="button" class="icon-btn" id="mapv-back" data-ia="aria-label:back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <h2 id="mapv-t" data-i="tabMap"></h2>
+      <button type="button" class="icon-btn" hidden id="mapv-back" data-ia="aria-label:back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 id="mapv-t" class="tab-h" tabindex="-1" data-i="tabMap"></h2>
     </div>
     <div class="mapv-body">
       <p class="mapv-hint" id="mapv-hint"></p>
@@ -2880,11 +2887,11 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
     </div>
   </div>
   <div class="cv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pv-t">
-    <div class="kv-head"><button type="button" class="icon-btn" data-tclose data-ia="aria-label:back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="pv-t" data-i="tabPass"></h2></div>
+    <div class="kv-head"><button type="button" class="icon-btn" hidden data-tclose data-ia="aria-label:back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="pv-t" class="tab-h" tabindex="-1" data-i="tabPass"></h2></div>
     <div class="cv-body" id="pv-body"></div>
   </div>
   <div class="cv" id="sv" hidden role="dialog" aria-modal="true" aria-labelledby="sv-t">
-    <div class="kv-head"><button type="button" class="icon-btn" data-tclose data-ia="aria-label:back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="sv-t" data-i="tabSet"></h2></div>
+    <div class="kv-head"><button type="button" class="icon-btn" hidden data-tclose data-ia="aria-label:back"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="sv-t" class="tab-h" tabindex="-1" data-i="tabSet"></h2></div>
     <div class="cv-body" id="sv-body"></div>
   </div>
   <div class="kv" id="kv" hidden role="dialog" aria-modal="true" aria-labelledby="kv-t">
@@ -3690,7 +3697,7 @@ const I18N={};
    const top=()=>[...document.querySelectorAll('[role="dialog"]')].filter(d=>modal(d)&&vis(d)).sort((a,b)=>(+getComputedStyle(b).zIndex||0)-(+getComputedStyle(a).zIndex||0))[0];
    new MutationObserver(ms=>{for(const m of ms){const el=m.target;if(!(el instanceof Element)||!modal(el))continue;
      if(vis(el)&&!opener.has(el)){const a=document.activeElement;opener.set(el,a&&a!==document.body&&!el.contains(a)?a:null);
-       setTimeout(()=>{if(!vis(el)||el.contains(document.activeElement))return;const f=focusables(el)[0];if(f)f.focus({preventScroll:true})},0)}
+       setTimeout(()=>{if(!vis(el)||el.contains(document.activeElement))return;const f=el.querySelector('.tab-h')||focusables(el)[0];/* a tab screen has no back arrow: its title takes the focus */if(f)f.focus({preventScroll:true})},0)}
      else if(!vis(el)&&opener.has(el)){const a=opener.get(el);opener.delete(el);
        setTimeout(()=>{const cur=document.activeElement;if(a&&a.isConnected&&a.offsetParent&&(!cur||cur===document.body||el.contains(cur)))a.focus({preventScroll:true})},0)}}})
      .observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden']});
@@ -4348,6 +4355,8 @@ const I18N={};
   function rpCardHTML(c,attr){const pool=(RPOOL[c]||[]).length,r=rpReq(c),n=Math.min(rpDone(c).length,r),u=isUnlocked(c);
     return `<button type="button" class="kcard rpcard${u?'':' off'}" ${attr}="${c}"><span class="kcard-t"><b>${esc(cf(L.kf.rpCardT,c))}</b><small>${!pool?L.kf.rpSoon:u?L.kf.rpOpen:(attr==='data-rpopen'&&r?`<i class="rp-lk">${ICO.lock}</i>`:'')+L.kf.rpLock(n,r)}</small></span><em class="rp-lock">${u?ICO.arrow:attr==='data-rpopen'&&r?'<b class="rp-go">›</b>':ICO.lock}</em></button>`}
   function rpProgHTML(c){const r=rpReq(c),n=Math.min(rpDone(c).length,r),u=isUnlocked(c);
+    /* 2026-12-22: until the stamp is in, one line says how many readings are left; the report's own count stays on its card below */
+    if(r&&!u&&!VISITED.includes(c)){const sn=cNeed(c),k=Math.min(cDone(c).length,sn);if(k<sn)return `<p class="cv-prog">${esc(T(FX.todayCLeft).replace('{n}',sn-k))}</p><div class="prog-bar cv-bar"><span style="width:${(k/sn*100).toFixed(0)}%"></span></div>`}
     return r?`<p class="cv-prog">${u?L.kf.rpReady:L.kf.rpProg(n,r)}</p><div class="prog-bar cv-bar"><span style="width:${(n/r*100).toFixed(0)}%"></span></div>`:`<p class="cv-prog soon">${L.soon}</p>`}
   const rpDone=c=>(RPOOL[c]||[]).filter(id=>RES[c]&&RES[c][id]);
   const UKEY=c=>'fn-unlocked-'+c;
@@ -4362,7 +4371,7 @@ const I18N={};
     let lo=0,lv=999;AX.forEach((k,i)=>{if(s[k]!=null&&s[k]<lv){lv=s[k];lo=i}});
     return {ids,recs,o:{s,kw,ln:null},top:topAxis(s),lo}}
   function reportHTML(c){const R2=buildReport(c);
-    const from=R2.ids.map((id,i)=>`<li><b>${esc(id==='saju'?natName('saju',L.kf.sajuN):kTitle(id))}</b><br>${lineOf(R2.recs[i])}</li>`).join('');
+    const from=R2.ids.map((id,i)=>`<li><b>${esc(id==='saju'?natName('saju',L.kf.sajuN):kTitle(id))}</b><br>${lineUI(R2.recs[i])}</li>`).join('');
     return `<section class="sum rp"><p class="sum-k">${cf(L.kf.rpT,c)}</p><h3 class="sum-line">${cf(L.kf.rpLine[R2.top],c)}</h3>${axisBlock(R2.o)}
       <p class="rp-low">${L.kf.rpLow[R2.lo]}</p>
       <button type="button" class="cta kinv" data-rpshare="${c}">${L.kf.rpShare}</button></section>
@@ -4381,6 +4390,10 @@ const I18N={};
   function prpAllHTML(){const op=STAMPS.filter(st=>isUnlocked(st.id)).length;
     return `<details class="prp-all"${(PRP_OPEN===null?op>0:PRP_OPEN)?' open':''}><summary class="cv-sec prp-sum"><b>${L.kf.ppReports}</b> <small>${esc(T(FX.repOpenN).replace('{n}',op))}</small><i class="prp-chev" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></i></summary>
       <div class="prps prp-drop">${[...STAMPS].sort((a,b)=>isUnlocked(b.id)-isUnlocked(a.id)).map((st,i)=>rpCardHTML(st.id,'data-rpopen').replace('class="kcard','style="--i:'+i+'" class="kcard')).join('')}</div></details>`}
+  /* "五黄土星 · 제왕의 별" → "제왕의 별 五黄土星": a script the reader does not use goes last and small */
+  function lineUI(o){const s=String(lineOf(o)||''),i=s.indexOf(' · ');if(i<1)return s;const a=s.slice(0,i),b=s.slice(i+3);
+    const far=/[\u0900-\u09ff]/.test(a)||(LANG!=='ja'&&/[\u3040-\u30ff]/.test(a))||(LANG!=='ja'&&LANG!=='zh'&&/[\u3400-\u9fff]/.test(a));
+    return far&&b&&!/[<>]/.test(a)?`${b} <small class="ln-n">${a}</small>`:s}
   function pdoDate(t){try{return new Date(t).toLocaleDateString(LANG==='my'?'my-MM':LANG,{month:'short',day:'numeric'})}catch(e){return ''}}
   function renderPass(){
     const stamps=STAMPS.map(st=>{const done=VISITED.includes(st.id),nm=(L.kf.cty[st.id]||{}).n||st.id;
@@ -4394,7 +4407,7 @@ const I18N={};
     const full=VISITED.length>=STAMPS.length;/* P1: a finished passport gets its own card and image */
     pvBody.innerHTML=`${full?`<section class="pfull"><b>${esc(T(FX.passDoneT))}</b><p>${esc(T(FX.passDoneS))}</p><button type="button" class="tc-img" data-shimg="passport">${esc(T(FX.img))}</button></section>`:''}<p class="cv-sec">${L.kf.ppStamps} <small>${VISITED.length} / ${STAMPS.length}</small></p><div class="pstamps">${stamps}</div>${nextL}${visitHTML()}
       ${prpAllHTML()}
-      <p class="cv-sec">${L.kf.ppDone}</p>${done.length?`<ul class="pdone">${done.map(x=>`<li><button type="button" class="pdo" data-pdo="${x.c}|${x.id}"><small class="pdo-m">${esc((L.kf.cty[x.c]||{}).n||x.c)} · ${esc(pdoDate(x.r.at))}</small><b>${esc(x.id==='saju'?natName('saju',L.kf.sajuN):kTitle(x.id))}</b><span>${lineOf(x.r)}</span><i class="pdo-go" aria-hidden="true">›</i></button></li>`).join('')}</ul>`:`<p class="kpick-s" style="margin:0;text-align:left">${L.kf.ppNone}</p>`}`}
+      <p class="cv-sec">${L.kf.ppDone}</p>${done.length?`<ul class="pdone">${done.map(x=>`<li><button type="button" class="pdo" data-pdo="${x.c}|${x.id}"><small class="pdo-m">${esc((L.kf.cty[x.c]||{}).n||x.c)} · ${esc(pdoDate(x.r.at))}</small><b>${esc(x.id==='saju'?natName('saju',L.kf.sajuN):kTitle(x.id))}</b><span>${lineUI(x.r)}</span><i class="pdo-go" aria-hidden="true">›</i></button></li>`).join('')}</ul>`:`<p class="kpick-s" style="margin:0;text-align:left">${L.kf.ppNone}</p>`}`}
   function renderSet(){
     svBody.innerHTML=`<p class="cv-sec">${L.kf.setLang}</p><select class="f-select sl-sel" data-slangsel aria-label="${esc(L.kf.setLang)}">${['ko','en','ja','zh','my',...Object.keys(XLANG)].map(c=>`<option value="${c}"${c===LANG?' selected':''}>${({ko:'한국어',en:'English',ja:'日本語',zh:'中文',my:'မြန်မာ'})[c]||XLANG[c].name}${I18N[c]&&I18N[c].partial?' · '+esc(L.partialT||'partial'):''}</option>`).join('')}</select>
       <p class="cv-sec">${L.kf.setBirth}</p><div class="kcatline"><p>${esc(birthText(BIRTH))}</p>
@@ -6671,6 +6684,16 @@ const I18N={};
     pvBody.insertAdjacentHTML('beforeend',`${!ACC&&has?`<div class="p-nudge"><p>${t(AT.nudge)}</p><button type="button" class="my-mini pri" data-plogin>${t(AT.login)}</button></div>`:''}
 `)};
   pvBody.addEventListener('click',e=>{const so=e.target.closest('[data-shopen]');if(so){openShare(so.dataset.shopen);return}if(e.target.closest('[data-plogin]')){ev('pass_login');openLogin()}});
+  /* 2026-12-22: the first stamp is when keeping records starts to matter, so a guest sees the login hint once, after the stamp and report messages */
+  const _markVisited=markVisited;
+  markVisited=function(id){const n=VISITED.length;_markVisited(id);if(n||VISITED.length!==1||ACC)return;
+    try{if(localStorage.getItem('fn-nudge-seen'))return}catch(e){return}
+    setTimeout(()=>{if(ACC||!$('#auth').hidden||document.querySelector('.lgbar'))return;try{localStorage.setItem('fn-nudge-seen','1')}catch(e){}
+      const w=document.createElement('div');w.className='lgbar nudge-bar';w.setAttribute('role','status');
+      w.innerHTML=`<span>${esc(t(AT.nudge))}</span><button type="button" class="lgbar-v">${esc(t(AT.login))}</button><button type="button" class="lgbar-x" aria-label="${esc(L.close||'Close')}">×</button>`;
+      const off=()=>{clearTimeout(tm);w.remove();document.removeEventListener('click',nv,true)},nv=e=>{if(e.target.closest('.nav [data-nav]'))off()},tm=setTimeout(off,15000);
+      w.querySelector('.lgbar-v').onclick=()=>{off();ev('stamp_login');openLogin()};w.querySelector('.lgbar-x').onclick=off;
+      document.addEventListener('click',nv,true);document.body.appendChild(w);ev('stamp_nudge')},3400)};
   /* menu: account line on top (guest → login, member → MY tab); help, "use as an app" (hosted web) and the two documents at the bottom */
   function refreshAuthMenu(){const r=mainMenu.querySelector('[data-mm="acct"]');if(!r)return;
     r.querySelector('.mm-av').innerHTML=ACC&&(ACC.nick||ACC.email)?esc(initial(ACC.nick||ACC.email)):USER_SVG;
