@@ -304,7 +304,7 @@ table.saju td small{display:block;font-size:10px;color:#6b6575;font-family:"Noto
 .mapv-body{padding:14px max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .mapcard{border-radius:16px;overflow:hidden;background:#17263c;box-shadow:0 0 0 1px #22314a}
 .mapcard{overflow:auto;-webkit-overflow-scrolling:touch;max-height:70vh}
-.mapcard img{display:block;width:100%;height:auto;aspect-ratio:1200/1290;max-width:none}
+.mapcard img{display:block;width:100%;height:auto;aspect-ratio:1200/942;max-width:none}
 .mapv-hint{margin:0 0 8px;font-size:12px;color:#697386}
 .mapcard.noimg{min-height:200px}
 .mapcard.noimg img{visibility:hidden}
@@ -533,7 +533,7 @@ main:has(.landing:not([hidden])){background:var(--fn-cream)}
 .mapv{background:var(--fn-cream);color:var(--fn-navy)}
 .mapv-head{background:var(--fn-cream)}
 .mapv-head .icon-btn{color:var(--fn-navy)}
-.mapv-hint{display:none}
+.mapv-hint{margin:0 0 10px;font-size:14px;line-height:1.5;color:#1d2b4f}
 .mapv-note{color:#696f85}
 .mapcard{background:#dfe7ec;box-shadow:0 0 0 1px #e1d7bf;cursor:default;max-height:none}
 .mapin{position:relative;width:100%}
@@ -1396,6 +1396,13 @@ body.lg-on #cv .cv-body::after{content:"";display:block;height:80px}
 html:lang(ko) .nudge-bar span{word-break:keep-all}
 @media (max-width:360px){html:not(:lang(ko)):not(:lang(ja)):not(:lang(zh)) .nudge-bar{flex-wrap:wrap}html:not(:lang(ko)):not(:lang(ja)):not(:lang(zh)) .nudge-bar span{flex:1 0 calc(100% - 50px)}html:not(:lang(ko)):not(:lang(ja)):not(:lang(zh)) .nudge-bar .lgbar-v{order:3;margin-left:auto;margin-right:6px}}
 .ln-n{margin-left:3px;font-size:12px;font-weight:500;color:#6f6656}
+.mapv-head h2{font-family:var(--serif)}
+.mapcard .mstamp{width:13%;min-width:0;transform:translate(-50%,-50%)}.mstamp::before{content:"";position:absolute;inset:-3px -3px -14px}.ms-f{display:block;width:100%;height:100%}.mapcard .mstamp img{aspect-ratio:1}
+.ms-n{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:1px;white-space:nowrap;font:700 11.5px/1.2 var(--font);color:#1d2b4f;text-shadow:0 0 2px #fffcf3,0 0 2px #fffcf3,0 0 3px #fffcf3,0 0 4px #fffcf3}
+.ms-k{z-index:1;position:absolute;right:-9px;top:-5px;padding:0 5px;border-radius:9px;background:#fffcf3;box-shadow:0 0 0 1.2px #a0322a;color:#a0322a;font:800 11px/16px var(--font);font-style:normal}
+.mstamp .pst-ok{right:-5px;top:-5px;width:16px;height:16px;font-size:10px;line-height:16px}
+.mlead line{stroke:#5a4a2a;stroke-width:1.5;stroke-dasharray:none;opacity:1}.map-cr{position:absolute;left:6px;bottom:4px;font-size:10px;line-height:1.2;color:#5f6877;pointer-events:none}
+#map-next .pnext{margin:12px 0 0}.pnext span{text-wrap:balance}#mapv .prog-t{display:block}#mapv .prog-t b{margin:0 2px}:lang(de) .nav button[aria-current=page]{letter-spacing:-.03em}#mapv #stampprog{margin:12px 0 0}
 .crd-more summary{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;color:#7a5a2a;cursor:pointer;list-style:none;text-decoration:underline;text-underline-offset:3px}.crd-more summary::-webkit-details-marker{display:none}.crd-more[open] summary{display:none}
 .prps.prp-drop .rpcard:not(.off){background:#f1e2c2}.prps.prp-drop .rpcard.off{padding-top:9px;padding-bottom:9px}.prps.prp-drop .rpcard.off .kcard-t b{font-size:14.5px}
 .rp-lk{font-style:normal;margin-right:3px;vertical-align:-1px;opacity:.75}.rp-go{font-size:20px;font-weight:400;color:#a0322a}
@@ -1889,6 +1896,7 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .mapv{background:var(--fn-cream);color:var(--fn-navy)}
 :root.fn-night .mapv-head{background:var(--fn-cream)}
 :root.fn-night .mapv-head .icon-btn{color:var(--fn-navy)}
+:root.fn-night .mapv-hint{color:#c7cfe3}
 :root.fn-night .mapv-note{color:#b2b4bd}
 :root.fn-night .mapcard{background:#1f2325;box-shadow:0 0 0 1px #4d473a}
 :root.fn-night .mlead line{stroke:#b8b3a8}
@@ -2448,6 +2456,10 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .pnext:focus-visible{outline:2px solid #ba746f}
 :root.fn-night .tab-h:focus,:root.fn-night .tab-h:focus-visible{outline:none!important}
 :root.fn-night .ln-n{color:#c6c2bb}
+:root.fn-night .ms-n{color:#c7cfe3}
+:root.fn-night .ms-k{background:#211d10;box-shadow:0 0 0 1.2px #ba746f;color:#daa9a6}
+:root.fn-night .mlead line{stroke:#dcd3c3}
+:root.fn-night .map-cr{color:#b8bcc2}
 :root.fn-night .crd-more summary{color:#dbccb6}
 :root.fn-night .prps.prp-drop .rpcard:not(.off){background:#312c20}
 :root.fn-night .rp-go{color:#daa9a6}
@@ -2628,6 +2640,11 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .pnext{background:#312c20;border-color:#5b513c;color:#f0e2c4}
 :root.fn-night .pnext i,:root.fn-night .rp-go{color:#e7a49e}
 :root.fn-night .ln-n{color:#b9b4a8}
+:root.fn-night .mapv-hint{color:#d6d3cc}
+:root.fn-night .ms-n{color:#f0e8d8;text-shadow:0 0 2px #1b1811,0 0 2px #1b1811,0 0 3px #1b1811,0 0 4px #1b1811}
+:root.fn-night .ms-k{background:#211d10;color:#e7a49e;box-shadow:0 0 0 1.2px #e7a49e}
+:root.fn-night .mlead line{stroke:#d8cdb4}
+:root.fn-night .map-cr{color:#aeb4bd}
 :root.fn-night .crd-more summary{color:#d9c28f}
 :root.fn-night .prps.prp-drop .rpcard:not(.off){background:#312c20}
 :root.fn-night .xhome .xc::after{color:#ddb7b5}
@@ -2648,7 +2665,7 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
 :root.fn-night .pstamp img,:root.fn-night .mstamp img{background:#e9dfc8;border-radius:50%;box-shadow:0 0 0 2px #e9dfc8}
 :root.fn-night .mstamp:not(.done):not(.open) img{background:#bdb29b;box-shadow:0 0 0 2px #bdb29b}
 :root.fn-night .ax em{background:#d8c49a}
-:root.fn-night img[src*="asia-map"]{filter:invert(.9) hue-rotate(180deg) sepia(.2) brightness(.95)}
+:root.fn-night img[src*="asia-map"]{filter:invert(.9) hue-rotate(180deg) sepia(.2) brightness(1.3)}
 /* night:end */
 </style>
 
@@ -2828,12 +2845,12 @@ html[lang="ko"] .pw .ck-s,html[lang="ko"] .pw-ways li{word-break:keep-all}
       <h2 id="mapv-t" class="tab-h" tabindex="-1" data-i="tabMap"></h2>
     </div>
     <div class="mapv-body">
-      <p class="mapv-hint" id="mapv-hint"></p>
-      <div class="mapcard" id="mapcard"><div class="mapin" id="mapin"><img loading="lazy" src="asia-map.webp" width="1200" height="1290" data-ia="alt:mapAlt" alt="" onerror="this.parentNode.parentNode.classList.add('noimg')"><svg class="mlead" id="mlead" viewBox="0 0 400 430" aria-hidden="true"></svg><div id="mstamps"></div></div></div>
-      <div class="prog" id="stampprog"><p class="prog-t" id="prog-t"></p><div class="prog-bar"><span id="prog-fill"></span></div><p class="prog-h" data-i="progHint"></p></div>
+      <p class="mapv-hint" data-i="mapNote"></p>
+      <div class="mapcard" id="mapcard"><div class="mapin" id="mapin"><img loading="lazy" src="asia-map.webp" width="1200" height="942" data-ia="alt:mapAlt" alt="" onerror="this.parentNode.parentNode.classList.add('noimg')"><svg class="mlead" id="mlead" viewBox="0 0 400 314" aria-hidden="true"></svg><div id="mstamps"></div><small class="map-cr">Natural Earth</small></div></div>
+      <div id="map-next"></div>
+      <div class="prog" id="stampprog"><p class="prog-t" id="prog-t"></p><div class="prog-bar"><span id="prog-fill"></span></div><p class="prog-h" data-i="progHint"></p><details class="crd-more"><summary id="map-more"></summary><p class="prog-h" data-i="progMore"></p></details></div>
       <div class="prog kprog" id="kprog"></div>
       <div class="prog cprog" id="cprog"></div>
-      <p class="mapv-note" data-i="mapNote"></p>
     </div>
   </div>
   <section class="art auth" id="auth" hidden role="dialog" aria-modal="true" aria-labelledby="auth-t">
@@ -3710,16 +3727,16 @@ const I18N={};
   /* Fortune map: light Asia map (Natural Earth, Web Mercator). Stamps are images placed over it as buttons; each opens that country's page.
      at = stamp centre and anchor = country point, both in the 400x430 map space. */
   const STAMPS=[
-    {id:'KOR',img:'stamp-kor.webp',at:[290,96],anchor:[307.6,156],state:'open'},
-    {id:'CHN',img:'stamp-chn.webp',at:[205,165],anchor:[197.6,170],state:'open'},
-    {id:'JPN',img:'stamp-jpn.webp',at:[363,124],anchor:[359,155.2],state:'open'},
-    {id:'MMR',img:'stamp-mmr.webp',at:[133,307],anchor:[156.6,240.2],state:'open'},
-    {id:'THA',img:'stamp-tha.webp',at:[183,358],anchor:[178.3,268.8],state:'open'},
-    {id:'VNM',img:'stamp-vnm.webp',at:[258,312],anchor:[210.1,268.2],state:'open'},
-    {id:'TWN',img:'stamp-twn.webp',at:[332,246],anchor:[274.5,226.5],state:'open'},
-    {id:'BGD',img:'stamp-bgd.webp',at:[100,168],anchor:[126.5,225.9],state:'open'},
-    {id:'IND',img:'stamp-ind.webp',at:[52,222],anchor:[67.5,235.6],state:'open'},
-    {id:'PHL',img:'stamp-phl.webp',at:[330,330],anchor:[277.1,278.7],state:'open'}];
+    {id:'KOR',img:'stamp-kor.webp',at:[306,97],anchor:[306,97],state:'open'},
+    {id:'CHN',img:'stamp-chn.webp',at:[195,95],anchor:[195,95],state:'open'},
+    {id:'JPN',img:'stamp-jpn.webp',at:[362,78],anchor:[362,78],state:'open'},
+    {id:'MMR',img:'stamp-mmr.webp',at:[148,174],anchor:[148,174],state:'open'},
+    {id:'THA',img:'stamp-tha.webp',at:[170,250],anchor:[170,250],state:'open'},
+    {id:'VNM',img:'stamp-vnm.webp',at:[238,222],anchor:[204.7,225.2],state:'open'},
+    {id:'TWN',img:'stamp-twn.webp',at:[312,175],anchor:[273.7,172.3],state:'open'},
+    {id:'BGD',img:'stamp-bgd.webp',at:[88,222],anchor:[107,168],state:'open'},
+    {id:'IND',img:'stamp-ind.webp',at:[42,162],anchor:[42,162],state:'open'},
+    {id:'PHL',img:'stamp-phl.webp',at:[300,251],anchor:[300,251],state:'open'}];
   const ROT={KOR:-7,CHN:5,JPN:-4,MMR:6,THA:-5,VNM:4,TWN:-6,BGD:5,IND:-4,PHL:6};
   const stampAlt=id=>{const LM={KOR:NM('숭례문','Sungnyemun Gate','崇礼門','崇礼门','Sungnyemun'),JPN:NM('이쓰쿠시마 신사 도리이','Itsukushima Shrine torii','厳島神社の大鳥居','严岛神社大鸟居','Itsukushima torii'),CHN:NM('천단 기년전','Temple of Heaven','天壇 祈年殿','天坛祈年殿','Temple of Heaven'),
     MMR:NM('쉐다곤 파고다','Shwedagon Pagoda','シュエダゴン・パゴダ','仰光大金塔','ရွှေတိဂုံ ဘုရား'),THA:NM('왓 아룬','Wat Arun','ワット・アルン','郑王庙','Wat Arun'),VNM:NM('일주사','One Pillar Pagoda','一柱寺','独柱寺','One Pillar Pagoda'),TWN:NM('타이베이 101','Taipei 101','台北101','台北101','Taipei 101'),
@@ -3757,11 +3774,12 @@ const I18N={};
   function renderProg(){const n=VISITED.length,t=STAMPS.length;
     $('#prog-t').innerHTML=L.progLabel(n,t);$('#prog-fill').style.width=(n/t*100).toFixed(1)+'%'}
   function renderMap(){
-    renderProg();renderKProg();renderCProg();
-    $('#mlead').innerHTML=STAMPS.map(st=>{const [ax,ay]=st.anchor,[sx,sy]=st.at,dx=sx-ax,dy=sy-ay,Ln=Math.hypot(dx,dy),r=st.img?30:24;
-      return (Ln>r+2?`<line x1="${ax}" y1="${ay}" x2="${(sx-dx/Ln*r).toFixed(1)}" y2="${(sy-dy/Ln*r).toFixed(1)}"/>`:'')+`<circle cx="${ax}" cy="${ay}" r="3.2"/>`}).join('');
-    $('#mstamps').innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),sz=st.img?64:50,nm=(L.kf.cty[st.id]||{}).n||st.id;
-      return `<button type="button" class="mstamp${done?' done':''}${st.img?'':' ph'}" data-st="${st.id}" aria-label="${esc(nm)}" style="left:${(st.at[0]/4).toFixed(2)}%;top:${(st.at[1]/4.3).toFixed(2)}%;width:${(sz/4).toFixed(2)}%;transform:translate(-50%,-50%) rotate(${ROT[st.id]||0}deg)">${stampFace(st)}</button>`}).join('');
+    renderProg();renderKProg();renderCProg();$('#map-more').textContent=T(FX.more);
+    /* 2026-12-22: places are in the 400 x 314 box of tools/gen-map.js, spread so the names stay apart at 320px. A stamp sits on its own country; one that cannot fit sits in the sea beside it, tied by a line */
+    $('#mlead').innerHTML=STAMPS.map(st=>{const [ax,ay]=st.anchor,[sx,sy]=st.at;return ax===sx&&ay===sy?'':`<line x1="${ax}" y1="${ay}" x2="${sx}" y2="${sy}"/><circle cx="${ax}" cy="${ay}" r="3.4"/>`}).join('');
+    $('#mstamps').innerHTML=STAMPS.map(st=>{const done=VISITED.includes(st.id),nm=(L.kf.cty[st.id]||{}).n||st.id,need=cNeed(st.id),k=Math.min(cDone(st.id).length,need);
+      return `<button type="button" class="mstamp${done?' done':''}${st.img?'':' ph'}" data-st="${st.id}" aria-label="${esc(nm)}${done?' ✓':` ${k} / ${need}`}" style="left:${(st.at[0]/4).toFixed(2)}%;top:${(st.at[1]/3.14).toFixed(2)}%"><span class="ms-f" style="transform:rotate(${ROT[st.id]||0}deg)">${stampFace(st)}</span>${done?'<i class="pst-ok" aria-hidden="true">✓</i>':k?`<i class="ms-k">${k}/${need}</i>`:''}<span class="ms-n">${esc(nm)}</span></button>`}).join('');
+    $('#map-next').innerHTML=nextStampHTML('data-st');
   }
   function onStamp(id,from){const st=STAMPS.find(x=>x.id===id);if(!st)return;ev('map_stamp',{country:id});from=from||(!mapv.hidden?'map':'');if(!mapv.hidden)closeMap();openCountry(id);cvFrom=from;if(from==='pass'||from==='map')setNav(from);/* 2026-12-18 (owner): a stamp opens that country's own page, as the map's note says */if(id==='KOR')openJeomjip();else{CVS='page';renderCountry();cv.scrollTop=0;nav('/c/'+id.toLowerCase()+'/page')}}
 
@@ -3813,9 +3831,8 @@ const I18N={};
   $('#cv-back').onclick=back;
   cvOther.addEventListener('click',e=>{const w=e.target.closest('[data-wm]');if(w){ev('kmethod',{country:CV,m:w.dataset.wm});openK(w.dataset.wm);return}const b=e.target.closest('[data-soon]');if(!b)return;const k=b.dataset.soon;ev('soon_click',{country:CV,method:k});toast(L.cvSoonToast(T(WF[k].name)));return;const i=+b.dataset.soon,c=L.kf.cty[CV];
     ev('soon_click',{country:CV,method:i});toast(L.cvSoonToast(c.m[i][0]))});
-  const mapv=$('#mapv'),mapcard=$('#mapcard'),mapHint=$('#mapv-hint');
-  function setHint(){mapHint.textContent=''}
-  function openMap(){closeMenus();renderMap();setHint();mapv.hidden=false;mapv.scrollTop=0;nav('/map')}
+  const mapv=$('#mapv'),mapcard=$('#mapcard');
+  function openMap(){closeMenus();renderMap();mapv.hidden=false;mapv.scrollTop=0;nav('/map')}
   function closeMap(){mapv.hidden=true;setNav('')}
   $('#mapv-back').onclick=back;
   mapv.addEventListener('click',e=>{const g=e.target.closest('[data-st]');if(g)onStamp(g.dataset.st)});
@@ -4395,13 +4412,14 @@ const I18N={};
     const far=/[\u0900-\u09ff]/.test(a)||(LANG!=='ja'&&/[\u3040-\u30ff]/.test(a))||(LANG!=='ja'&&LANG!=='zh'&&/[\u3400-\u9fff]/.test(a));
     return far&&b&&!/[<>]/.test(a)?`${b} <small class="ln-n">${a}</small>`:s}
   function pdoDate(t){try{return new Date(t).toLocaleDateString(LANG==='my'?'my-MM':LANG,{month:'short',day:'numeric'})}catch(e){return ''}}
+  /* 2026-12-19: the closest stamp to earn, as one tappable line (passport and map) */
+  function nextStampHTML(attr){const nx=STAMPS.filter(st=>!VISITED.includes(st.id)).map(st=>({id:st.id,k:Math.min(cDone(st.id).length,cNeed(st.id)),n:cNeed(st.id)})).sort((a,b)=>(b.k/b.n)-(a.k/a.n))[0];
+    return nx?`<button type="button" class="pnext" ${attr}="${nx.id}"><span>${esc(T(FX.passNext).replace('{c}',(L.kf.cty[nx.id]||{}).n||nx.id).replace('{n}',nx.n-nx.k))}</span><i aria-hidden="true">›</i></button>`:''}
   function renderPass(){
     const stamps=STAMPS.map(st=>{const done=VISITED.includes(st.id),nm=(L.kf.cty[st.id]||{}).n||st.id;
       const k=Math.min(cDone(st.id).length,cNeed(st.id));
       return `<button type="button" class="pstamp${done?' done':''}${!done&&k?' go':''}${st.img?'':' ph'}" data-pst="${st.id}" aria-label="${esc(nm)}"><span class="pst-f">${stampFace(st)}${done?'<i class="pst-ok" aria-hidden="true">✓</i>':''}</span><span>${esc(nm)}</span>${done?'':`<small class="pst-n">${k} / ${cNeed(st.id)}</small>`}</button>`}).join('');
-    /* 2026-12-19: the closest stamp to earn, as one tappable line */
-    const nx=STAMPS.filter(st=>!VISITED.includes(st.id)).map(st=>({id:st.id,k:Math.min(cDone(st.id).length,cNeed(st.id)),n:cNeed(st.id)})).sort((a,b)=>(b.k/b.n)-(a.k/a.n))[0];
-    const nextL=nx?`<button type="button" class="pnext" data-pst="${nx.id}"><span>${esc(T(FX.passNext).replace('{c}',(L.kf.cty[nx.id]||{}).n||nx.id).replace('{n}',nx.n-nx.k))}</span><i aria-hidden="true">›</i></button>`:'';
+    const nextL=nextStampHTML('data-pst');
 
     const done=Object.keys(RES).flatMap(c=>Object.keys(RES[c]).map(id=>({c,id,r:RES[c][id]}))).sort((a,b)=>b.r.at-a.r.at);
     const full=VISITED.length>=STAMPS.length;/* P1: a finished passport gets its own card and image */
@@ -5490,7 +5508,7 @@ const I18N={};
     love:'연애 사랑 애정 love romance 恋愛 恋 爱情 恋爱 အချစ် любовь amour liebe amor amore ความรัก tinhyeu cinta pagibig',money:'재물 돈 금전 재산 money wealth finance お金 金運 财运 钱 財運 ငွေ ငွေကြေး деньги argent geld dinero soldi dinheiro เงิน tien uang wang pera',
     job:'취업 직장 직업 일 커리어 합격 job career work 仕事 就職 事业 工作 အလုပ် работа travail arbeit beruf trabajo lavoro trabalho งาน congviec kerja pekerjaan kerjaya trabaho',happy:'행복 마음 happiness happy 幸せ 幸福 ပျော်ရွှင်မှု счастье bonheur gluck felicidad felicita felicidade ความสุข hanhphuc bahagia kebahagiaan kaligayahan',
     family:'가정 가족 부모 배우자 family 家庭 家族 မိသားစု семья famille familie familia famiglia familia ครอบครัว giadinh keluarga pamilya',future:'미래 앞날 future 未来 အနာဂတ် будущее avenir zukunft futuro อนาคต tuonglai masadepan hinaharap',
-    map:'지도 세계지도 map worldmap 地図 世界地図 地图 世界地图 မြေပုံ карта carte karte mapa mappa แผนที่ bando peta',pass:'여권 내여권 도장 스탬프 종합리포트 리포트 방문기록 출석 passport stamp stamps report visits パスポート スタンプ 护照 印章 报告 ပတ်စပို့ паспорт passeport reisepass pasaporte passaporto passaporte หนังสือเดินทาง hochieu paspor pasport pasaporte',
+    map:'지도 아시아 asia 세계지도 map worldmap 地図 世界地図 地图 世界地图 မြေပုံ карта carte karte mapa mappa แผนที่ bando peta',pass:'여권 내여권 도장 스탬프 종합리포트 리포트 방문기록 출석 passport stamp stamps report visits パスポート スタンプ 护照 印章 报告 ပတ်စပို့ паспорт passeport reisepass pasaporte passaporto passaporte หนังสือเดินทาง hochieu paspor pasport pasaporte',
     set:'마이 마이페이지 내정보 프로필 my me profile mypage マイページ 我的 설정 언어 글자크기 settings setting language 設定 言語 设置 语言 ဆက်တင် настройки язык parametres reglages langue einstellungen sprache ajustes configuracion idioma impostazioni lingua configuracoes ตั้งค่า caidat ngonngu pengaturan bahasa tetapan',login:'로그인 계정 회원가입 login account signin ログイン アカウント 登录 账号 အကောင့်',
     gloss:'용어 용어풀이 사전 glossary terms 用語 用語解説 术语 ဝေါဟာရ глоссарий словарь glossaire glossar glosario glossario glossario อภิธานศัพท์ thuatngu glosarium glosari'};
   const GOW={};Object.entries(GOKW).forEach(([k,v])=>GOW[k]=new Set(v.split(' ').map(snorm)));
@@ -5589,7 +5607,7 @@ const I18N={};
     document.querySelectorAll('[data-ia]').forEach(el=>el.dataset.ia.split(',').forEach(pr=>{const [at,k]=pr.split(':');el.setAttribute(at,L[k])}));
     langCur.textContent=LANG_CODE[c];
     langMenu.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.lang===c)));
-    renderShared();setHint();if(!barS.hidden)renderSearch(q.value);
+    renderShared();if(!barS.hidden)renderSearch(q.value);
     if(!mapv.hidden)renderMap();
     renderProg();if(!mmList.hidden)renderCountries();kfApply();forms.forEach(f=>f.relabel());if(!cv.hidden)renderCountry();
     if(!flow.hidden&&step===5&&R.length)renderPage();
@@ -6536,7 +6554,7 @@ const I18N={};
     btnR:NM('종합리포트 공유하기','Share overall reports','総合レポートをシェア','分享综合报告','စုစုပေါင်း အစီရင်ခံစာ မျှဝေမယ်'),
     subC:NM('내가 본 운세를 나라별로 모았어요. 공유할 운세를 눌러 주세요.','Your fortunes, grouped by country. Tap one to share it.','これまでの占いを国別にまとめました。シェアしたい占いをタップしてください。','按国家/地区整理了你看过的运势，点一下即可分享。','ကြည့်ခဲ့တဲ့ ဗေဒင်တွေကို နိုင်ငံအလိုက် စုထားပါတယ်။ မျှဝေချင်တာကို နှိပ်ပါ။'),
     subR:NM('나라마다 운세 2~3개를 모으면 종합 리포트가 열려요. 공유할 리포트를 눌러 주세요.','Each country’s report opens after 2–3 of its fortunes. Tap one to share it.','国ごとに占いを2〜3つ集めると総合レポートが開きます。シェアしたいレポートをタップしてください。','每个国家/地区集齐2～3种占卜即可开启综合报告，点一下即可分享。','နိုင်ငံတစ်ခုစီမှာ ဗေဒင် ၂–၃ ခု စုရင် အစီရင်ခံစာ ပွင့်ပါတယ်။'),
-    empty:NM('아직 본 운세가 없어요. 세계 지도에서 운세를 먼저 봐 주세요.','No fortunes yet. Try one from the world map first.','まだ占いがありません。まず世界地図から占ってみましょう。','还没有看过运势，先从世界地图开始吧。','ဗေဒင် မကြည့်ရသေးပါ။ ကမ္ဘာ့မြေပုံကနေ စကြည့်ပါ။'),
+    empty:NM('아직 본 운세가 없어요. 아시아 지도에서 운세를 먼저 봐 주세요.','No fortunes yet. Try one from the Asia map first.','まだ占いがありません。まずアジア地図から占ってみましょう。','还没有看过运势，先从亚洲地图开始吧。','ဗေဒင် မကြည့်ရသေးပါ။ အာရှ မြေပုံကနေ စကြည့်ပါ။'),
     cnt:NM(n=>`${n}개`,n=>`${n}`,n=>`${n}件`,n=>`${n}种`,n=>`${n} ခု`),
     lock:NM((n,r)=>`운세 ${r-n}개를 더 보면 열려요`,(n,r)=>`Opens after ${r-n} more`,(n,r)=>`あと${r-n}つで開きます`,(n,r)=>`再看${r-n}种即可开启`,(n,r)=>`နောက်ထပ် ${r-n} ခု ကြည့်ရင် ပွင့်မယ်`),
     ins:NM('인스타그램','Instagram','Instagram','Instagram','Instagram'),fb:NM('페이스북','Facebook','Facebook','Facebook','Facebook'),

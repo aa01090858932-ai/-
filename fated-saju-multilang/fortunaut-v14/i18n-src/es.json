@@ -1638,5 +1638,6 @@
  "Today’s weekday animal: {a}": "Animal del día de la semana: {a}",
  "Country by country, starting with {k} · {d}": "País por país, empezando por {k} · {d}",
  "Next stamp: {c} · {n} to go": "Próximo sello: {c} · faltan {n}",
- "{n} open": "{n} abiertos"
+ "{n} open": "{n} abiertos",
+ "No fortunes yet. Try one from the Asia map first.": "Todavía no hay lecturas. Prueba primero una desde el mapa de Asia."
 }

@@ -4,7 +4,7 @@
 I18N.de={
   full:true,
   htmlLang:'de',
-  brandLine:"Dein Schicksal, gelesen von der ganzen Welt.",brandSub:"Probiere Wahrsagekünste aus verschiedenen Ländern aus und sammle Stempel in deinem Pass",startBtn:"Los geht’s",openNow:"Jetzt offen: Korea · 9 weitere Länder folgen",fPlace:"Geburtsort",placeOther:"Nicht dabei (nach UTC-Versatz wählen)",placeHint:"Deine Geburtsstunde wird aus Zeitzone und Längengrad deines Geburtsorts berechnet. Wählst du eine Stadt, wird die Uhrzeit an ihren Längengrad angepasst (Seoul liegt etwa 32 Minuten hinter der koreanischen Normalzeit) und an eine damals geltende Sommerzeit. Die Zeitgleichung (wahre Sonnenzeit) wird nicht angewendet.",geoT:"Koordinaten (optional)",geoLat:"Breitengrad",geoLon:"Längengrad",geoHint:"Wird ausgefüllt, wenn du eine Stadt wählst. Ist deine nicht dabei, gib sie selbst ein (Nord und Ost sind +, Süd und West −). Wird für Deutungen gebraucht, die einen genauen Ort brauchen, etwa für den vedischen Aszendenten.",geoErr:"Gib einen Breitengrad zwischen −66 und 66 und einen Längengrad zwischen −180 und 180 ein.",cvOpenT:"Jetzt ausprobieren",cvSoonT:"Demnächst",tabMap:"Weltkarte",tabPass:"Mein Pass",tabSet:"Profil",worldT:"Weltkarte",cvSoonToast:n=>`${n} kommt bald`,
+  brandLine:"Dein Schicksal, gelesen von der ganzen Welt.",brandSub:"Probiere Wahrsagekünste aus verschiedenen Ländern aus und sammle Stempel in deinem Pass",startBtn:"Los geht’s",openNow:"Jetzt offen: Korea · 9 weitere Länder folgen",fPlace:"Geburtsort",placeOther:"Nicht dabei (nach UTC-Versatz wählen)",placeHint:"Deine Geburtsstunde wird aus Zeitzone und Längengrad deines Geburtsorts berechnet. Wählst du eine Stadt, wird die Uhrzeit an ihren Längengrad angepasst (Seoul liegt etwa 32 Minuten hinter der koreanischen Normalzeit) und an eine damals geltende Sommerzeit. Die Zeitgleichung (wahre Sonnenzeit) wird nicht angewendet.",geoT:"Koordinaten (optional)",geoLat:"Breitengrad",geoLon:"Längengrad",geoHint:"Wird ausgefüllt, wenn du eine Stadt wählst. Ist deine nicht dabei, gib sie selbst ein (Nord und Ost sind +, Süd und West −). Wird für Deutungen gebraucht, die einen genauen Ort brauchen, etwa für den vedischen Aszendenten.",geoErr:"Gib einen Breitengrad zwischen −66 und 66 und einen Längengrad zwischen −180 und 180 ein.",cvOpenT:"Jetzt ausprobieren",cvSoonT:"Demnächst",tabMap:"Asienkarte",tabPass:"Mein Pass",tabSet:"Profil",worldT:"Asienkarte",cvSoonToast:n=>`${n} kommt bald`,
   back:'Zurück',search:'Suche',glossTitle:'Glossar zum koreanischen Saju',searchPh:'Wonach suchst du?',close:'Schließen',langAria:'Sprache ändern',
   noResults:'Keine Ergebnisse',
   invFriend:'Gast',
@@ -229,12 +229,12 @@ I18N.de={
   mapTitle:'Reisekarte der Wahrsagekunst',
   mapHint:'Tippe auf die Karte zum Vergrößern',
   mapAlt:'Asienkarte der Wahrsagekunst: Tippe auf einen Länderstempel, um die Seite des Landes zu öffnen',
-  mapNote:'Tippe auf einen Stempel, um die Deutungsseite des Landes zu öffnen. Stempel werden farbig, sobald du dort eine Deutung abgeschlossen hast. Kartendaten: Natural Earth',
+  mapNote:'Tippe auf einen Stempel, um die Deutungsseite des Landes zu öffnen.',
   soon:'Demnächst',
   preparing:cap=>`${cap} ist noch in Vorbereitung`,
   menuAria:'Menü',menuCountry:'Land wählen',
   progLabel:(n,t)=>`Gesammelte Stempel: <b>${n}</b> / ${t}`,
-  progHint:'Probiere 2–3 verschiedene Deutungen aus einem Land aus, um seinen Stempel zu bekommen. Die Zahl hängt vom Land ab und steht in jedem Feld. Dieselbe noch einmal zählt nicht.',
+  progHint:'Probiere 2–3 verschiedene Deutungen aus einem Land aus, um seinen Stempel zu bekommen.',progMore:'Die Zahl hängt vom Land ab. Dieselbe noch einmal zählt nicht.',
   progToast:(n,t)=>`Neuer Stempel! ${n} / ${t} Deutungen gesammelt`
 };
 I18N.de.kf={

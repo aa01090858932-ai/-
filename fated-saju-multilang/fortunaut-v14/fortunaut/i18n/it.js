@@ -4,7 +4,7 @@
 I18N.it={
   full:true,
   htmlLang:'it',
-  brandLine:"La tua sorte, letta dal mondo.",brandSub:"Prova le arti divinatorie di diversi paesi e colleziona i timbri nel tuo passaporto",startBtn:"Inizia",openNow:"Disponibile ora: Corea · altri 9 paesi in arrivo",fPlace:"Luogo di nascita",placeOther:"Non in elenco (scegli in base al fuso UTC)",placeHint:"La tua ora di nascita viene calcolata dal fuso orario e dalla longitudine del tuo luogo di nascita. Se scegli una città, l’ora viene corretta in base alla sua longitudine (Seul è circa 32 minuti indietro rispetto all’ora ufficiale coreana) e all’eventuale ora legale allora in vigore. L’equazione del tempo (tempo solare vero) non viene applicata.",geoT:"Coordinate (facoltativo)",geoLat:"Latitudine",geoLon:"Longitudine",geoHint:"Si compilano quando scegli una città. Se la tua non è in elenco, inseriscile tu (nord ed est sono +, sud e ovest sono −). Servono alle letture che richiedono un luogo preciso, come l’ascendente vedico.",geoErr:"Inserisci una latitudine tra −66 e 66 e una longitudine tra −180 e 180.",cvOpenT:"Letture da provare subito",cvSoonT:"In arrivo",tabMap:"Mappa del mondo",tabPass:"Il mio passaporto",tabSet:"Profilo",worldT:"Mappa del mondo",cvSoonToast:n=>`${n} arriva presto`,
+  brandLine:"La tua sorte, letta dal mondo.",brandSub:"Prova le arti divinatorie di diversi paesi e colleziona i timbri nel tuo passaporto",startBtn:"Inizia",openNow:"Disponibile ora: Corea · altri 9 paesi in arrivo",fPlace:"Luogo di nascita",placeOther:"Non in elenco (scegli in base al fuso UTC)",placeHint:"La tua ora di nascita viene calcolata dal fuso orario e dalla longitudine del tuo luogo di nascita. Se scegli una città, l’ora viene corretta in base alla sua longitudine (Seul è circa 32 minuti indietro rispetto all’ora ufficiale coreana) e all’eventuale ora legale allora in vigore. L’equazione del tempo (tempo solare vero) non viene applicata.",geoT:"Coordinate (facoltativo)",geoLat:"Latitudine",geoLon:"Longitudine",geoHint:"Si compilano quando scegli una città. Se la tua non è in elenco, inseriscile tu (nord ed est sono +, sud e ovest sono −). Servono alle letture che richiedono un luogo preciso, come l’ascendente vedico.",geoErr:"Inserisci una latitudine tra −66 e 66 e una longitudine tra −180 e 180.",cvOpenT:"Letture da provare subito",cvSoonT:"In arrivo",tabMap:"Mappa dell’Asia",tabPass:"Il mio passaporto",tabSet:"Profilo",worldT:"Mappa dell’Asia",cvSoonToast:n=>`${n} arriva presto`,
   back:'Indietro',search:'Cerca',glossTitle:'Glossario del saju coreano',searchPh:'Che cosa stai cercando?',close:'Chiudi',langAria:'Cambia lingua',
   noResults:'Nessun risultato',
   invFriend:'Ospite',
@@ -229,12 +229,12 @@ I18N.it={
   mapTitle:'Mappa dei viaggi della sorte',
   mapHint:'Tocca la mappa per ingrandire',
   mapAlt:'Mappa della sorte in Asia: tocca il timbro di un paese per aprire la sua pagina',
-  mapNote:'Tocca un timbro per aprire la pagina delle letture di quel paese. I timbri si colorano quando completi una lettura lì. Dati della mappa: Natural Earth',
+  mapNote:'Tocca un timbro per aprire la pagina delle letture di quel paese.',
   soon:'In arrivo',
   preparing:cap=>`${cap}: ancora in preparazione`,
   menuAria:'Menu',menuCountry:'Scegli un paese',
   progLabel:(n,t)=>`Timbri della sorte raccolti: <b>${n}</b> / ${t}`,
-  progHint:'Prova 2–3 letture diverse di un paese per guadagnare il suo timbro. Il numero cambia da paese a paese ed è indicato in ogni casella. Rifare la stessa non conta.',
+  progHint:'Prova 2–3 letture diverse di un paese per guadagnare il suo timbro.',progMore:'Il numero cambia da paese a paese. Rifare la stessa non conta.',
   progToast:(n,t)=>`Nuovo timbro! ${n} / ${t} letture raccolte`
 };
 I18N.it.kf={

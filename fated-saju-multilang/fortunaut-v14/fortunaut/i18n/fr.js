@@ -4,7 +4,7 @@
 I18N.fr={
   full:true,
   htmlLang:'fr',
-  brandLine:"Votre destin, lu par le monde entier.",brandSub:"Essayez les arts divinatoires de différents pays et collectionnez les tampons de votre passeport",startBtn:"Commencer",openNow:"Ouvert : Corée · 9 autres pays bientôt",fPlace:"Lieu de naissance",placeOther:"Absent de la liste (choisir par décalage UTC)",placeHint:"Votre heure de naissance est calculée à partir du fuseau horaire et de la longitude de votre lieu de naissance. Si vous choisissez une ville, l’heure est corrigée selon sa longitude (Séoul a environ 32 minutes de retard sur l’heure officielle coréenne) et selon l’heure d’été alors en vigueur. L’équation du temps (heure solaire vraie) n’est pas appliquée.",geoT:"Coordonnées (facultatif)",geoLat:"Latitude",geoLon:"Longitude",geoHint:"Rempli automatiquement quand vous choisissez une ville. Si la vôtre n’est pas dans la liste, saisissez-les vous-même (nord et est en +, sud et ouest en −). Utilisé par les tirages qui demandent un lieu précis, comme l’ascendant védique.",geoErr:"Saisissez une latitude entre −66 et 66 et une longitude entre −180 et 180.",cvOpenT:"À essayer maintenant",cvSoonT:"Bientôt disponible",tabMap:"Carte du monde",tabPass:"Mon passeport",tabSet:"Profil",worldT:"Carte du monde",cvSoonToast:n=>`${n} : bientôt disponible`,
+  brandLine:"Votre destin, lu par le monde entier.",brandSub:"Essayez les arts divinatoires de différents pays et collectionnez les tampons de votre passeport",startBtn:"Commencer",openNow:"Ouvert : Corée · 9 autres pays bientôt",fPlace:"Lieu de naissance",placeOther:"Absent de la liste (choisir par décalage UTC)",placeHint:"Votre heure de naissance est calculée à partir du fuseau horaire et de la longitude de votre lieu de naissance. Si vous choisissez une ville, l’heure est corrigée selon sa longitude (Séoul a environ 32 minutes de retard sur l’heure officielle coréenne) et selon l’heure d’été alors en vigueur. L’équation du temps (heure solaire vraie) n’est pas appliquée.",geoT:"Coordonnées (facultatif)",geoLat:"Latitude",geoLon:"Longitude",geoHint:"Rempli automatiquement quand vous choisissez une ville. Si la vôtre n’est pas dans la liste, saisissez-les vous-même (nord et est en +, sud et ouest en −). Utilisé par les tirages qui demandent un lieu précis, comme l’ascendant védique.",geoErr:"Saisissez une latitude entre −66 et 66 et une longitude entre −180 et 180.",cvOpenT:"À essayer maintenant",cvSoonT:"Bientôt disponible",tabMap:"Carte d’Asie",tabPass:"Mon passeport",tabSet:"Profil",worldT:"Carte d’Asie",cvSoonToast:n=>`${n} : bientôt disponible`,
   back:'Retour',search:'Rechercher',glossTitle:'Lexique du saju coréen',searchPh:'Que cherchez-vous ?',close:'Fermer',langAria:'Changer de langue',
   noResults:'Aucun résultat',
   invFriend:'Invité',
@@ -229,12 +229,12 @@ I18N.fr={
   mapTitle:'Carte du voyage divinatoire',
   mapHint:'Touchez la carte pour zoomer',
   mapAlt:'Carte divinatoire de l’Asie : touchez le tampon d’un pays pour ouvrir sa page',
-  mapNote:'Touchez un tampon pour ouvrir la page de ce pays. Les tampons se colorent une fois que vous y avez terminé un tirage. Données cartographiques : Natural Earth',
+  mapNote:'Touchez un tampon pour ouvrir la page de ce pays.',
   soon:'Bientôt',
   preparing:cap=>`${cap} : en préparation`,
   menuAria:'Menu',menuCountry:'Choisir un pays',
   progLabel:(n,t)=>`Tampons collectés : <b>${n}</b> / ${t}`,
-  progHint:'Faites 2 ou 3 tirages différents d’un même pays pour gagner son tampon. Le nombre dépend du pays et s’affiche dans chaque case. Refaire le même tirage ne compte pas.',
+  progHint:'Faites 2 ou 3 tirages différents d’un même pays pour gagner son tampon.',progMore:'Le nombre dépend du pays. Refaire le même tirage ne compte pas.',
   progToast:(n,t)=>`Nouveau tampon ! ${n} / ${t} tirages faits`
 };
 I18N.fr.kf={

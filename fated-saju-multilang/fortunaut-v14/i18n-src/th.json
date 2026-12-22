@@ -1638,5 +1638,6 @@
  "Today’s weekday animal: {a}": "สัตว์ประจำวันนี้: {a}",
  "Country by country, starting with {k} · {d}": "ทีละประเทศ เริ่มจาก{k} · {d}",
  "Next stamp: {c} · {n} to go": "แสตมป์ถัดไป: {c} · อีก {n}",
- "{n} open": "เปิดแล้ว {n}"
+ "{n} open": "เปิดแล้ว {n}",
+ "No fortunes yet. Try one from the Asia map first.": "ยังไม่มีผลดวง ลองดูดวงจากแผนที่เอเชียก่อนนะ"
 }

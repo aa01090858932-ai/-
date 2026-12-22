@@ -203,6 +203,11 @@ EXTRA = '''
 :root.fn-night .pnext{background:#312c20;border-color:#5b513c;color:#f0e2c4}
 :root.fn-night .pnext i,:root.fn-night .rp-go{color:#e7a49e}
 :root.fn-night .ln-n{color:#b9b4a8}
+:root.fn-night .mapv-hint{color:#d6d3cc}
+:root.fn-night .ms-n{color:#f0e8d8;text-shadow:0 0 2px #1b1811,0 0 2px #1b1811,0 0 3px #1b1811,0 0 4px #1b1811}
+:root.fn-night .ms-k{background:#211d10;color:#e7a49e;box-shadow:0 0 0 1.2px #e7a49e}
+:root.fn-night .mlead line{stroke:#d8cdb4}
+:root.fn-night .map-cr{color:#aeb4bd}
 :root.fn-night .crd-more summary{color:#d9c28f}
 :root.fn-night .prps.prp-drop .rpcard:not(.off){background:#312c20}
 :root.fn-night .xhome .xc::after{color:#ddb7b5}
@@ -223,7 +228,7 @@ EXTRA = '''
 :root.fn-night .pstamp img,:root.fn-night .mstamp img{background:#e9dfc8;border-radius:50%;box-shadow:0 0 0 2px #e9dfc8}
 :root.fn-night .mstamp:not(.done):not(.open) img{background:#bdb29b;box-shadow:0 0 0 2px #bdb29b}
 :root.fn-night .ax em{background:#d8c49a}
-:root.fn-night img[src*="asia-map"]{filter:invert(.9) hue-rotate(180deg) sepia(.2) brightness(.95)}
+:root.fn-night img[src*="asia-map"]{filter:invert(.9) hue-rotate(180deg) sepia(.2) brightness(1.3)}
 '''
 
 

@@ -4,7 +4,7 @@
 I18N.vi={
   full:true,
   htmlLang:'vi',
-  brandLine:"Vận mệnh của bạn, qua con mắt cả thế giới.",brandSub:"Thử các cách xem bói của nhiều quốc gia và sưu tập con dấu vào hộ chiếu của bạn",startBtn:"Bắt đầu",openNow:"Đang mở: Hàn Quốc · 9 nước nữa sắp ra mắt",fPlace:"Nơi sinh",placeOther:"Không có trong danh sách (chọn theo múi giờ UTC)",placeHint:"Giờ sinh của bạn được tính từ múi giờ và kinh độ nơi bạn sinh ra. Nếu bạn chọn một thành phố, giờ đồng hồ sẽ được hiệu chỉnh theo kinh độ của thành phố đó (Seoul chậm hơn giờ chuẩn Hàn Quốc khoảng 32 phút) và theo giờ mùa hè nếu khi đó đang áp dụng. Không áp dụng phương trình thời gian (giờ mặt trời thực).",geoT:"Tọa độ nơi sinh (không bắt buộc)",geoLat:"Vĩ độ",geoLon:"Kinh độ",geoHint:"Tự động điền khi bạn chọn thành phố. Nếu thành phố của bạn không có trong danh sách, hãy tự nhập (bắc và đông là +, nam và tây là −). Dùng cho các cách xem cần vị trí chính xác, như cung mọc trong chiêm tinh Vệ Đà.",geoErr:"Hãy nhập vĩ độ từ −66 đến 66 và kinh độ từ −180 đến 180.",cvOpenT:"Các loại bói bạn có thể thử ngay",cvSoonT:"Sắp ra mắt",tabMap:"Bản đồ thế giới",tabPass:"Hộ chiếu của tôi",tabSet:"Tôi",worldT:"Bản đồ thế giới",cvSoonToast:n=>`${n} sắp ra mắt`,
+  brandLine:"Vận mệnh của bạn, qua con mắt cả thế giới.",brandSub:"Thử các cách xem bói của nhiều quốc gia và sưu tập con dấu vào hộ chiếu của bạn",startBtn:"Bắt đầu",openNow:"Đang mở: Hàn Quốc · 9 nước nữa sắp ra mắt",fPlace:"Nơi sinh",placeOther:"Không có trong danh sách (chọn theo múi giờ UTC)",placeHint:"Giờ sinh của bạn được tính từ múi giờ và kinh độ nơi bạn sinh ra. Nếu bạn chọn một thành phố, giờ đồng hồ sẽ được hiệu chỉnh theo kinh độ của thành phố đó (Seoul chậm hơn giờ chuẩn Hàn Quốc khoảng 32 phút) và theo giờ mùa hè nếu khi đó đang áp dụng. Không áp dụng phương trình thời gian (giờ mặt trời thực).",geoT:"Tọa độ nơi sinh (không bắt buộc)",geoLat:"Vĩ độ",geoLon:"Kinh độ",geoHint:"Tự động điền khi bạn chọn thành phố. Nếu thành phố của bạn không có trong danh sách, hãy tự nhập (bắc và đông là +, nam và tây là −). Dùng cho các cách xem cần vị trí chính xác, như cung mọc trong chiêm tinh Vệ Đà.",geoErr:"Hãy nhập vĩ độ từ −66 đến 66 và kinh độ từ −180 đến 180.",cvOpenT:"Các loại bói bạn có thể thử ngay",cvSoonT:"Sắp ra mắt",tabMap:"Bản đồ châu Á",tabPass:"Hộ chiếu của tôi",tabSet:"Tôi",worldT:"Bản đồ châu Á",cvSoonToast:n=>`${n} sắp ra mắt`,
   back:'Quay lại',search:'Tìm kiếm',glossTitle:'Thuật ngữ saju Hàn Quốc',searchPh:'Bạn đang tìm gì?',close:'Đóng',langAria:'Đổi ngôn ngữ',
   noResults:'Không tìm thấy kết quả',
   invFriend:'Khách',
@@ -229,12 +229,12 @@ I18N.vi={
   mapTitle:'Bản đồ du lịch bói toán',
   mapHint:'Chạm vào bản đồ để phóng to',
   mapAlt:'Bản đồ bói toán châu Á: chạm vào con dấu của một nước để mở trang bói của nước đó',
-  mapNote:'Chạm vào con dấu để mở trang bói của nước đó. Con dấu sẽ được tô màu khi bạn hoàn thành một loại bói ở đó. Dữ liệu bản đồ: Natural Earth',
+  mapNote:'Chạm vào con dấu để mở trang bói của nước đó.',
   soon:'Sắp ra mắt',
   preparing:cap=>`${cap} vẫn đang được chuẩn bị`,
   menuAria:'Menu',menuCountry:'Chọn quốc gia',
   progLabel:(n,t)=>`Con dấu bói toán đã sưu tập: <b>${n}</b> / ${t}`,
-  progHint:'Thử 2–3 loại bói khác nhau của một nước để nhận con dấu của nước đó. Số lượng tùy từng nước và được ghi trong mỗi ô. Làm lại cùng một loại sẽ không được tính.',
+  progHint:'Thử 2–3 loại bói khác nhau của một nước để nhận con dấu của nước đó.',progMore:'Số lượng tùy từng nước. Làm lại cùng một loại sẽ không được tính.',
   progToast:(n,t)=>`Con dấu mới! Đã sưu tập ${n} / ${t} loại bói`
 };
 I18N.vi.kf={

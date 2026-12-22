@@ -4,7 +4,7 @@
 I18N.es={
   full:true,
   htmlLang:'es',
-  brandLine:"Tu destino, leído por el mundo entero.",brandSub:"Prueba la adivinación de distintos países y colecciona sellos en tu pasaporte",startBtn:"Empezar",openNow:"Ya disponible: Corea · 9 países más en camino",fPlace:"Lugar de nacimiento",placeOther:"No está en la lista (elegir por diferencia con UTC)",placeHint:"Tu hora de nacimiento se calcula a partir de la zona horaria y la longitud del lugar donde naciste. Si eliges una ciudad, la hora del reloj se corrige según su longitud (Seúl va unos 32 minutos por detrás de la hora oficial de Corea) y según el horario de verano vigente en ese momento. No se aplica la ecuación del tiempo (hora solar verdadera).",geoT:"Coordenadas (opcional)",geoLat:"Latitud",geoLon:"Longitud",geoHint:"Se rellenan al elegir una ciudad. Si la tuya no aparece, escríbelas tú (norte y este son +, sur y oeste son −). Las usan las lecturas que necesitan una ubicación exacta, como el ascendente védico.",geoErr:"Introduce una latitud entre −66 y 66 y una longitud entre −180 y 180.",cvOpenT:"Para probar ya",cvSoonT:"Próximamente",tabMap:"Mapa del mundo",tabPass:"Mi pasaporte",tabSet:"Perfil",worldT:"Mapa del mundo",cvSoonToast:n=>`${n} llegará pronto`,
+  brandLine:"Tu destino, leído por el mundo entero.",brandSub:"Prueba la adivinación de distintos países y colecciona sellos en tu pasaporte",startBtn:"Empezar",openNow:"Ya disponible: Corea · 9 países más en camino",fPlace:"Lugar de nacimiento",placeOther:"No está en la lista (elegir por diferencia con UTC)",placeHint:"Tu hora de nacimiento se calcula a partir de la zona horaria y la longitud del lugar donde naciste. Si eliges una ciudad, la hora del reloj se corrige según su longitud (Seúl va unos 32 minutos por detrás de la hora oficial de Corea) y según el horario de verano vigente en ese momento. No se aplica la ecuación del tiempo (hora solar verdadera).",geoT:"Coordenadas (opcional)",geoLat:"Latitud",geoLon:"Longitud",geoHint:"Se rellenan al elegir una ciudad. Si la tuya no aparece, escríbelas tú (norte y este son +, sur y oeste son −). Las usan las lecturas que necesitan una ubicación exacta, como el ascendente védico.",geoErr:"Introduce una latitud entre −66 y 66 y una longitud entre −180 y 180.",cvOpenT:"Para probar ya",cvSoonT:"Próximamente",tabMap:"Mapa de Asia",tabPass:"Mi pasaporte",tabSet:"Perfil",worldT:"Mapa de Asia",cvSoonToast:n=>`${n} llegará pronto`,
   back:'Atrás',search:'Buscar',glossTitle:'Glosario de saju coreano',searchPh:'¿Qué estás buscando?',close:'Cerrar',langAria:'Cambiar idioma',
   noResults:'No hay resultados',
   invFriend:'Invitado',
@@ -229,12 +229,12 @@ I18N.es={
   mapTitle:'Mapa de viaje adivinatorio',
   mapHint:'Toca el mapa para ampliarlo',
   mapAlt:'Mapa adivinatorio de Asia: toca el sello de un país para abrir su página de lecturas',
-  mapNote:'Toca un sello para abrir la página de lecturas de ese país. Los sellos se llenan de color cuando completas una lectura allí. Datos del mapa: Natural Earth',
+  mapNote:'Toca un sello para abrir la página de lecturas de ese país.',
   soon:'Próximamente',
   preparing:cap=>`${cap} aún está en preparación`,
   menuAria:'Menú',menuCountry:'Elegir país',
   progLabel:(n,t)=>`Sellos de lectura conseguidos: <b>${n}</b> / ${t}`,
-  progHint:'Haz 2–3 lecturas distintas de un país para ganar su sello. El número depende del país y lo verás en cada casilla. Repetir la misma no cuenta.',
+  progHint:'Haz 2–3 lecturas distintas de un país para ganar su sello.',progMore:'El número depende del país. Repetir la misma no cuenta.',
   progToast:(n,t)=>`¡Nuevo sello! ${n} / ${t} lecturas conseguidas`
 };
 I18N.es.kf={

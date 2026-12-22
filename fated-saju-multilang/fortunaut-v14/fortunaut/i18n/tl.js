@@ -4,7 +4,7 @@
 I18N.tl={
   full:true,
   htmlLang:'tl',
-  brandLine:"Ang kapalaran mo, binasa ng buong mundo.",brandSub:"Subukan ang panghuhula mula sa iba’t ibang bansa at mangolekta ng stamp sa passport mo",startBtn:"Simulan",openNow:"Bukas na: Korea · 9 pang bansa ang paparating",fPlace:"Lugar ng kapanganakan",placeOther:"Wala sa listahan (pumili ayon sa UTC offset)",placeHint:"Kinukuwenta ang oras ng kapanganakan mo mula sa time zone at longitude ng lugar kung saan ka ipinanganak. Kapag pumili ka ng lungsod, itinatama ang oras sa orasan ayon sa longitude nito (mga 32 minutong nahuhuli ang Seoul sa Korean Standard Time) at sa anumang daylight saving time na umiiral noon. Hindi ginagamit ang equation of time (tunay na solar time).",geoT:"Coordinates (opsyonal)",geoLat:"Latitude",geoLon:"Longitude",geoHint:"Kusang napupunan kapag pumili ka ng lungsod. Kung wala sa listahan ang sa iyo, i-type ito (+ ang hilaga at silangan, − ang timog at kanluran). Ginagamit ito ng mga hulang nangangailangan ng eksaktong lokasyon, gaya ng Vedic ascendant.",geoErr:"Maglagay ng latitude mula −66 hanggang 66 at longitude mula −180 hanggang 180.",cvOpenT:"Mga hulang puwede mong subukan ngayon",cvSoonT:"Malapit na",tabMap:"Mapa ng mundo",tabPass:"Passport ko",tabSet:"Ako",worldT:"Mapa ng mundo",cvSoonToast:n=>`Malapit na ang ${n}`,
+  brandLine:"Ang kapalaran mo, binasa ng buong mundo.",brandSub:"Subukan ang panghuhula mula sa iba’t ibang bansa at mangolekta ng stamp sa passport mo",startBtn:"Simulan",openNow:"Bukas na: Korea · 9 pang bansa ang paparating",fPlace:"Lugar ng kapanganakan",placeOther:"Wala sa listahan (pumili ayon sa UTC offset)",placeHint:"Kinukuwenta ang oras ng kapanganakan mo mula sa time zone at longitude ng lugar kung saan ka ipinanganak. Kapag pumili ka ng lungsod, itinatama ang oras sa orasan ayon sa longitude nito (mga 32 minutong nahuhuli ang Seoul sa Korean Standard Time) at sa anumang daylight saving time na umiiral noon. Hindi ginagamit ang equation of time (tunay na solar time).",geoT:"Coordinates (opsyonal)",geoLat:"Latitude",geoLon:"Longitude",geoHint:"Kusang napupunan kapag pumili ka ng lungsod. Kung wala sa listahan ang sa iyo, i-type ito (+ ang hilaga at silangan, − ang timog at kanluran). Ginagamit ito ng mga hulang nangangailangan ng eksaktong lokasyon, gaya ng Vedic ascendant.",geoErr:"Maglagay ng latitude mula −66 hanggang 66 at longitude mula −180 hanggang 180.",cvOpenT:"Mga hulang puwede mong subukan ngayon",cvSoonT:"Malapit na",tabMap:"Mapa ng Asya",tabPass:"Passport ko",tabSet:"Ako",worldT:"Mapa ng Asya",cvSoonToast:n=>`Malapit na ang ${n}`,
   back:'Bumalik',search:'Maghanap',glossTitle:'Glosaryo ng Korean Saju',searchPh:'Ano ang hinahanap mo?',close:'Isara',langAria:'Palitan ang wika',
   noResults:'Walang nakitang resulta',
   invFriend:'Bisita',
@@ -229,12 +229,12 @@ I18N.tl={
   mapTitle:'Mapa ng Paglalakbay sa mga Hula',
   mapHint:'I-tap ang mapa para mag-zoom in',
   mapAlt:'Mapa ng mga hula sa Asya: i-tap ang stamp ng isang bansa para buksan ang pahina ng hula nito',
-  mapNote:'I-tap ang isang stamp para buksan ang pahina ng hula ng bansang iyon. Nagkakakulay ang stamp kapag natapos mo ang isang hula roon. Map data: Natural Earth',
+  mapNote:'I-tap ang isang stamp para buksan ang pahina ng hula ng bansang iyon.',
   soon:'Malapit na',
   preparing:cap=>`Inihahanda pa ang ${cap}`,
   menuAria:'Menu',menuCountry:'Pumili ng bansa',
   progLabel:(n,t)=>`Mga nakolektang stamp ng hula: <b>${n}</b> / ${t}`,
-  progHint:'Subukan ang 2–3 magkakaibang hula mula sa isang bansa para makuha ang stamp nito. Iba-iba ang bilang depende sa bansa at nakalagay ito sa bawat kahon. Hindi bilang ang pag-ulit sa parehong hula.',
+  progHint:'Subukan ang 2–3 magkakaibang hula mula sa isang bansa para makuha ang stamp nito.',progMore:'Iba-iba ang bilang depende sa bansa. Hindi bilang ang pag-ulit sa parehong hula.',
   progToast:(n,t)=>`Bagong stamp! ${n} / ${t} hula ang nakolekta`
 };
 I18N.tl.kf={

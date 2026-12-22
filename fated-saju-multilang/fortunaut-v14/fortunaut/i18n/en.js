@@ -3,7 +3,7 @@
 /* ===== English ===== */
 I18N.en={
   htmlLang:'en',
-  brandLine:"Your fortune, read by the world.",brandSub:"Try fortune-telling from different countries and collect stamps in your passport",startBtn:"Start",openNow:"Open now: Korea · 9 more countries coming",fPlace:"Place of birth",placeOther:"Not listed (choose by UTC offset)",placeHint:"Your birth hour is calculated from the time zone and longitude of where you were born. If you pick a city, the clock time is corrected for its longitude (Seoul runs about 32 minutes behind Korean Standard Time) and for any daylight saving time then in force. The equation of time (true solar time) is not applied.",geoT:"Birthplace coordinates (optional)",geoLat:"Latitude",geoLon:"Longitude",geoHint:"Filled in when you pick a city. If yours isn’t listed, type it in (north and east are +, south and west are −). Used by fortunes that need an exact location, such as the Vedic ascendant.",geoErr:"Enter a latitude between −66 and 66 and a longitude between −180 and 180.",cvOpenT:"Fortunes you can try now",cvSoonT:"Coming soon",tabMap:"World map",tabPass:"My passport",tabSet:"Me",worldT:"World map",cvSoonToast:n=>`${n} is coming soon`,
+  brandLine:"Your fortune, read by the world.",brandSub:"Try fortune-telling from different countries and collect stamps in your passport",startBtn:"Start",openNow:"Open now: Korea · 9 more countries coming",fPlace:"Place of birth",placeOther:"Not listed (choose by UTC offset)",placeHint:"Your birth hour is calculated from the time zone and longitude of where you were born. If you pick a city, the clock time is corrected for its longitude (Seoul runs about 32 minutes behind Korean Standard Time) and for any daylight saving time then in force. The equation of time (true solar time) is not applied.",geoT:"Birthplace coordinates (optional)",geoLat:"Latitude",geoLon:"Longitude",geoHint:"Filled in when you pick a city. If yours isn’t listed, type it in (north and east are +, south and west are −). Used by fortunes that need an exact location, such as the Vedic ascendant.",geoErr:"Enter a latitude between −66 and 66 and a longitude between −180 and 180.",cvOpenT:"Fortunes you can try now",cvSoonT:"Coming soon",tabMap:"Asia map",tabPass:"My passport",tabSet:"Me",worldT:"Asia map",cvSoonToast:n=>`${n} is coming soon`,
   back:'Back',search:'Search',glossTitle:'Korean Saju Glossary',searchPh:'What are you looking for?',close:'Close',langAria:'Change language',
   noResults:'No results found',
   invFriend:'Guest',
@@ -228,12 +228,12 @@ I18N.en={
   mapTitle:'Fortune Travel Map',
   mapHint:'Tap the map to zoom in',
   mapAlt:'Asia fortune map: tap a country stamp to open its fortune page',
-  mapNote:'Tap a stamp to open that country’s fortune page. Stamps fill with color once you finish a fortune there. Map data: Natural Earth',
+  mapNote:'Tap a stamp to open that country’s fortune page.',
   soon:'Coming soon',
   preparing:cap=>`${cap} is still being prepared`,
   menuAria:'Menu',menuCountry:'Choose a country',
   progLabel:(n,t)=>`Fortune stamps collected: <b>${n}</b> / ${t}`,
-  progHint:'Try 2–3 different fortunes from one country to earn its stamp. The number varies by country, so each box shows it. Doing the same one again doesn’t count.',
+  progHint:'Try 2–3 different fortunes from one country to earn its stamp.',progMore:'The number varies by country. Doing the same one again doesn’t count.',
   progToast:(n,t)=>`New stamp! ${n} / ${t} fortunes collected`
 };
 I18N.en.kf={

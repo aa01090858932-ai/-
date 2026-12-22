@@ -4,7 +4,7 @@
 I18N.ms={
   full:true,
   htmlLang:'ms',
-  brandLine:"Nasib anda, dibaca oleh dunia.",brandSub:"Cuba ramalan dari pelbagai negara dan kumpul cop dalam pasport anda",startBtn:"Mula",openNow:"Dibuka sekarang: Korea · 9 negara lagi akan datang",fPlace:"Tempat lahir",placeOther:"Tiada dalam senarai (pilih mengikut ofset UTC)",placeHint:"Jam lahir anda dikira daripada zon waktu dan longitud tempat anda dilahirkan. Jika anda memilih bandar, waktu jam diperbetulkan mengikut longitudnya (Seoul kira-kira 32 minit di belakang Waktu Piawai Korea) dan mengikut waktu jimat siang yang berkuat kuasa ketika itu. Persamaan masa (waktu suria sebenar) tidak digunakan.",geoT:"Koordinat tempat lahir (pilihan)",geoLat:"Latitud",geoLon:"Longitud",geoHint:"Diisi apabila anda memilih bandar. Jika bandar anda tiada dalam senarai, taipkannya sendiri (utara dan timur ialah +, selatan dan barat ialah −). Digunakan oleh ramalan yang memerlukan lokasi tepat, seperti ascendan Veda.",geoErr:"Masukkan latitud antara −66 dan 66 dan longitud antara −180 dan 180.",cvOpenT:"Ramalan yang boleh dicuba sekarang",cvSoonT:"Akan datang",tabMap:"Peta dunia",tabPass:"Pasport saya",tabSet:"Saya",worldT:"Peta dunia",cvSoonToast:n=>`${n} akan datang tidak lama lagi`,
+  brandLine:"Nasib anda, dibaca oleh dunia.",brandSub:"Cuba ramalan dari pelbagai negara dan kumpul cop dalam pasport anda",startBtn:"Mula",openNow:"Dibuka sekarang: Korea · 9 negara lagi akan datang",fPlace:"Tempat lahir",placeOther:"Tiada dalam senarai (pilih mengikut ofset UTC)",placeHint:"Jam lahir anda dikira daripada zon waktu dan longitud tempat anda dilahirkan. Jika anda memilih bandar, waktu jam diperbetulkan mengikut longitudnya (Seoul kira-kira 32 minit di belakang Waktu Piawai Korea) dan mengikut waktu jimat siang yang berkuat kuasa ketika itu. Persamaan masa (waktu suria sebenar) tidak digunakan.",geoT:"Koordinat tempat lahir (pilihan)",geoLat:"Latitud",geoLon:"Longitud",geoHint:"Diisi apabila anda memilih bandar. Jika bandar anda tiada dalam senarai, taipkannya sendiri (utara dan timur ialah +, selatan dan barat ialah −). Digunakan oleh ramalan yang memerlukan lokasi tepat, seperti ascendan Veda.",geoErr:"Masukkan latitud antara −66 dan 66 dan longitud antara −180 dan 180.",cvOpenT:"Ramalan yang boleh dicuba sekarang",cvSoonT:"Akan datang",tabMap:"Peta Asia",tabPass:"Pasport saya",tabSet:"Saya",worldT:"Peta Asia",cvSoonToast:n=>`${n} akan datang tidak lama lagi`,
   back:'Kembali',search:'Cari',glossTitle:'Glosari Saju Korea',searchPh:'Apa yang anda cari?',close:'Tutup',langAria:'Tukar bahasa',
   noResults:'Tiada hasil ditemui',
   invFriend:'Tetamu',
@@ -229,12 +229,12 @@ I18N.ms={
   mapTitle:'Peta Perjalanan Ramalan',
   mapHint:'Ketik peta untuk zum masuk',
   mapAlt:'Peta ramalan Asia: ketik cop negara untuk membuka halaman ramalannya',
-  mapNote:'Ketik cop untuk membuka halaman ramalan negara itu. Cop akan berwarna setelah anda menyelesaikan ramalan di sana. Data peta: Natural Earth',
+  mapNote:'Ketik cop untuk membuka halaman ramalan negara itu.',
   soon:'Akan datang',
   preparing:cap=>`${cap} masih dalam persediaan`,
   menuAria:'Menu',menuCountry:'Pilih negara',
   progLabel:(n,t)=>`Cop ramalan dikumpul: <b>${n}</b> / ${t}`,
-  progHint:'Cuba 2–3 ramalan berbeza dari satu negara untuk mendapat copnya. Bilangannya berbeza mengikut negara dan ditunjukkan dalam setiap kotak. Mengulang ramalan yang sama tidak dikira.',
+  progHint:'Cuba 2–3 ramalan berbeza dari satu negara untuk mendapat copnya.',progMore:'Bilangannya berbeza mengikut negara. Mengulang ramalan yang sama tidak dikira.',
   progToast:(n,t)=>`Cop baharu! ${n} / ${t} ramalan dikumpul`
 };
 I18N.ms.kf={

@@ -4,7 +4,7 @@
 I18N.id={
   full:true,
   htmlLang:'id',
-  brandLine:"Ramalanmu, dibaca oleh dunia.",brandSub:"Coba ramalan dari berbagai negara dan kumpulkan cap di paspormu",startBtn:"Mulai",openNow:"Sudah buka: Korea · 9 negara lagi segera hadir",fPlace:"Tempat lahir",placeOther:"Tidak ada di daftar (pilih berdasarkan selisih UTC)",placeHint:"Jam lahirmu dihitung dari zona waktu dan garis bujur tempat kamu lahir. Kalau kamu memilih kota, jamnya dikoreksi sesuai garis bujur kota itu (Seoul sekitar 32 menit di belakang Waktu Standar Korea) dan sesuai waktu musim panas (DST) yang berlaku saat itu. Persamaan waktu (waktu matahari sejati) tidak diterapkan.",geoT:"Koordinat tempat lahir (opsional)",geoLat:"Lintang",geoLon:"Bujur",geoHint:"Terisi otomatis saat kamu memilih kota. Kalau kotamu tidak ada di daftar, ketik sendiri (utara dan timur bernilai +, selatan dan barat bernilai −). Dipakai oleh ramalan yang butuh lokasi tepat, seperti ascendant Weda.",geoErr:"Masukkan lintang antara −66 dan 66 serta bujur antara −180 dan 180.",cvOpenT:"Ramalan yang bisa dicoba sekarang",cvSoonT:"Segera hadir",tabMap:"Peta dunia",tabPass:"Pasporku",tabSet:"Saya",worldT:"Peta dunia",cvSoonToast:n=>`${n} segera hadir`,
+  brandLine:"Ramalanmu, dibaca oleh dunia.",brandSub:"Coba ramalan dari berbagai negara dan kumpulkan cap di paspormu",startBtn:"Mulai",openNow:"Sudah buka: Korea · 9 negara lagi segera hadir",fPlace:"Tempat lahir",placeOther:"Tidak ada di daftar (pilih berdasarkan selisih UTC)",placeHint:"Jam lahirmu dihitung dari zona waktu dan garis bujur tempat kamu lahir. Kalau kamu memilih kota, jamnya dikoreksi sesuai garis bujur kota itu (Seoul sekitar 32 menit di belakang Waktu Standar Korea) dan sesuai waktu musim panas (DST) yang berlaku saat itu. Persamaan waktu (waktu matahari sejati) tidak diterapkan.",geoT:"Koordinat tempat lahir (opsional)",geoLat:"Lintang",geoLon:"Bujur",geoHint:"Terisi otomatis saat kamu memilih kota. Kalau kotamu tidak ada di daftar, ketik sendiri (utara dan timur bernilai +, selatan dan barat bernilai −). Dipakai oleh ramalan yang butuh lokasi tepat, seperti ascendant Weda.",geoErr:"Masukkan lintang antara −66 dan 66 serta bujur antara −180 dan 180.",cvOpenT:"Ramalan yang bisa dicoba sekarang",cvSoonT:"Segera hadir",tabMap:"Peta Asia",tabPass:"Pasporku",tabSet:"Saya",worldT:"Peta Asia",cvSoonToast:n=>`${n} segera hadir`,
   back:'Kembali',search:'Cari',glossTitle:'Glosarium Saju Korea',searchPh:'Kamu cari apa?',close:'Tutup',langAria:'Ganti bahasa',
   noResults:'Tidak ada hasil',
   invFriend:'Tamu',
@@ -229,12 +229,12 @@ I18N.id={
   mapTitle:'Peta Perjalanan Ramalan',
   mapHint:'Ketuk peta untuk memperbesar',
   mapAlt:'Peta ramalan Asia: ketuk cap negara untuk membuka halaman ramalannya',
-  mapNote:'Ketuk cap untuk membuka halaman ramalan negara itu. Cap akan berwarna setelah kamu menyelesaikan ramalan di sana. Data peta: Natural Earth',
+  mapNote:'Ketuk cap untuk membuka halaman ramalan negara itu.',
   soon:'Segera hadir',
   preparing:cap=>`${cap} masih disiapkan`,
   menuAria:'Menu',menuCountry:'Pilih negara',
   progLabel:(n,t)=>`Cap ramalan terkumpul: <b>${n}</b> / ${t}`,
-  progHint:'Coba 2–3 ramalan berbeda dari satu negara untuk mendapat capnya. Jumlahnya berbeda tiap negara dan tertera di setiap kotak. Mengulang ramalan yang sama tidak dihitung.',
+  progHint:'Coba 2–3 ramalan berbeda dari satu negara untuk mendapat capnya.',progMore:'Jumlahnya berbeda tiap negara. Mengulang ramalan yang sama tidak dihitung.',
   progToast:(n,t)=>`Cap baru! ${n} / ${t} ramalan terkumpul`
 };
 I18N.id.kf={

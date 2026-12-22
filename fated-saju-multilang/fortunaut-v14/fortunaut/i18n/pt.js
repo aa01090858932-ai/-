@@ -4,7 +4,7 @@
 I18N.pt={
   full:true,
   htmlLang:'pt',
-  brandLine:"A sua sorte, lida pelo mundo.",brandSub:"Experimente a adivinhação de vários países e colecione carimbos no seu passaporte",startBtn:"Começar",openNow:"Aberto agora: Coreia · mais 9 países em breve",fPlace:"Local de nascimento",placeOther:"Não está na lista (escolher pelo fuso UTC)",placeHint:"A sua hora de nascimento é calculada pelo fuso horário e pela longitude do lugar onde você nasceu. Se você escolher uma cidade, a hora do relógio é corrigida pela longitude (Seul fica cerca de 32 minutos atrás do horário padrão da Coreia) e por qualquer horário de verão em vigor na época. A equação do tempo (tempo solar verdadeiro) não é aplicada.",geoT:"Coordenadas (opcional)",geoLat:"Latitude",geoLon:"Longitude",geoHint:"Preenchidas quando você escolhe uma cidade. Se a sua não estiver na lista, digite-as (norte e leste são +, sul e oeste são −). Usadas pelas leituras que precisam de um local exato, como o ascendente védico.",geoErr:"Informe uma latitude entre −66 e 66 e uma longitude entre −180 e 180.",cvOpenT:"Leituras para fazer agora",cvSoonT:"Em breve",tabMap:"Mapa-múndi",tabPass:"Meu passaporte",tabSet:"Perfil",worldT:"Mapa-múndi",cvSoonToast:n=>`${n}: em breve`,
+  brandLine:"A sua sorte, lida pelo mundo.",brandSub:"Experimente a adivinhação de vários países e colecione carimbos no seu passaporte",startBtn:"Começar",openNow:"Aberto agora: Coreia · mais 9 países em breve",fPlace:"Local de nascimento",placeOther:"Não está na lista (escolher pelo fuso UTC)",placeHint:"A sua hora de nascimento é calculada pelo fuso horário e pela longitude do lugar onde você nasceu. Se você escolher uma cidade, a hora do relógio é corrigida pela longitude (Seul fica cerca de 32 minutos atrás do horário padrão da Coreia) e por qualquer horário de verão em vigor na época. A equação do tempo (tempo solar verdadeiro) não é aplicada.",geoT:"Coordenadas (opcional)",geoLat:"Latitude",geoLon:"Longitude",geoHint:"Preenchidas quando você escolhe uma cidade. Se a sua não estiver na lista, digite-as (norte e leste são +, sul e oeste são −). Usadas pelas leituras que precisam de um local exato, como o ascendente védico.",geoErr:"Informe uma latitude entre −66 e 66 e uma longitude entre −180 e 180.",cvOpenT:"Leituras para fazer agora",cvSoonT:"Em breve",tabMap:"Mapa da Ásia",tabPass:"Meu passaporte",tabSet:"Perfil",worldT:"Mapa da Ásia",cvSoonToast:n=>`${n}: em breve`,
   back:'Voltar',search:'Pesquisar',glossTitle:'Glossário do saju coreano',searchPh:'O que você procura?',close:'Fechar',langAria:'Mudar idioma',
   noResults:'Nenhum resultado encontrado',
   invFriend:'Visitante',
@@ -229,12 +229,12 @@ I18N.pt={
   mapTitle:'Mapa da viagem da sorte',
   mapHint:'Toque no mapa para ampliar',
   mapAlt:'Mapa da sorte da Ásia: toque no carimbo de um país para abrir a página de leituras dele',
-  mapNote:'Toque num carimbo para abrir a página de leituras desse país. Os carimbos ganham cor quando você termina uma leitura lá. Dados do mapa: Natural Earth',
+  mapNote:'Toque num carimbo para abrir a página de leituras desse país.',
   soon:'Em breve',
   preparing:cap=>`${cap}: em preparação`,
   menuAria:'Menu',menuCountry:'Escolher um país',
   progLabel:(n,t)=>`Carimbos de leitura coletados: <b>${n}</b> / ${t}`,
-  progHint:'Faça 2–3 leituras diferentes de um mesmo país para ganhar o carimbo dele. O número varia de país para país e aparece em cada quadro. Repetir a mesma leitura não conta.',
+  progHint:'Faça 2–3 leituras diferentes de um mesmo país para ganhar o carimbo dele.',progMore:'O número varia de país para país. Repetir a mesma leitura não conta.',
   progToast:(n,t)=>`Novo carimbo! ${n} / ${t} leituras coletadas`
 };
 I18N.pt.kf={
