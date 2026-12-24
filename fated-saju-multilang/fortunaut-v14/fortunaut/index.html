@@ -1126,6 +1126,12 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible,summary:focus-visi
 .ccard::before{content:"";position:absolute;inset:13px;z-index:2;border:1px solid rgba(243,217,164,.25);border-radius:12px;pointer-events:none}
 .ccard-t{font-family:var(--serif);letter-spacing:-.01em}
 .ccard-k{letter-spacing:.18em}
+/* Burmese letters stack marks above and below the line, so the country card needs taller lines; letter spacing would split its syllables */
+html[lang="my"] .ccard-t{font-size:30px;line-height:1.9;margin-top:10px;letter-spacing:0}
+html[lang="my"] .ccard .ccard-k,html[lang="my"] #cv-hero .ccard .ccard-go{letter-spacing:0}
+html[lang="my"] #cv-hero .ccard .ccard-go{margin-top:10px;font-family:var(--font)}
+html[lang="my"] .ccard-k{padding:0 22px;text-wrap:balance}
+html[lang="my"] .ccard-s{margin-top:2px}
 /* bottom bar: ruled edge on paper instead of a floating shadowed panel */
 .nav{border-radius:0;box-shadow:none;border-top:1px solid var(--rule);background:var(--paper)}
 /* bottom bar (2026-12-09 review): the four icons share the 1.6px pen of the other line icons and follow the travel-journal motifs
